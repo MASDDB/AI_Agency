@@ -1,0 +1,294 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { 
+  Calendar, 
+  Phone, 
+  MessageSquare, 
+  Settings, 
+  Share2, 
+  Zap,
+  Users,
+  TrendingUp,
+  Shield,
+  Clock,
+  Target,
+  ArrowRight
+} from 'lucide-react';
+
+const Services: React.FC = () => {
+  const assessmentUrl = 'https://effervescent-tiramisu-83b151.netlify.app';
+
+  const coreServices = [
+    {
+      icon: Calendar,
+      title: 'AI Appointment Setter',
+      description: 'Automated booking system that qualifies leads and schedules meetings 24/7',
+      features: ['Lead qualification', 'Calendar integration', 'Follow-up sequences', 'No-show prevention'],
+      price: 'Starting at $500/month',
+    },
+    {
+      icon: Phone,
+      title: 'Voice Agent Re-activation',
+      description: 'Human-like voice AI that reactivates cold leads with personalized calls',
+      features: ['Natural conversation', 'Lead scoring', 'Callback scheduling', 'CRM integration'],
+      price: 'Starting at $800/month',
+    },
+    {
+      icon: MessageSquare,
+      title: 'AI Customer Service',
+      description: 'Intelligent chatbots that handle customer inquiries and support tickets',
+      features: ['24/7 availability', 'Multi-channel support', 'Escalation protocols', 'Knowledge base'],
+      price: 'Starting at $300/month',
+    },
+    {
+      icon: Settings,
+      title: 'CRM Automation',
+      description: 'Smart pipeline management that updates and organizes your customer data',
+      features: ['Data synchronization', 'Pipeline automation', 'Reporting dashboards', 'Task management'],
+      price: 'Starting at $400/month',
+    },
+    {
+      icon: Share2,
+      title: 'Social Media Outreach',
+      description: 'AI-powered social engagement that builds relationships and generates leads',
+      features: ['Content automation', 'Engagement tracking', 'Lead identification', 'Response management'],
+      price: 'Starting at $600/month',
+    },
+    {
+      icon: Zap,
+      title: 'Workflow Automation',
+      description: 'Custom automation solutions for your specific business processes',
+      features: ['Process mapping', 'Custom integrations', 'Performance monitoring', 'Optimization'],
+      price: 'Custom pricing',
+    },
+  ];
+
+  const industries = [
+    {
+      icon: Users,
+      title: 'Contractors',
+      description: 'Lead qualification, project scheduling, and follow-up automation',
+      benefits: ['40% more qualified leads', 'Reduced no-shows', 'Faster project turnaround'],
+    },
+    {
+      icon: TrendingUp,
+      title: 'Coaches & Consultants',
+      description: 'Client onboarding, discovery calls, and nurture sequences',
+      benefits: ['Higher conversion rates', 'Automated onboarding', 'Scalable client management'],
+    },
+    {
+      icon: Shield,
+      title: 'Healthcare',
+      description: 'Patient scheduling, reminders, and follow-up care coordination',
+      benefits: ['Reduced missed appointments', 'Better patient outcomes', 'Streamlined workflows'],
+    },
+    {
+      icon: Target,
+      title: 'Real Estate',
+      description: 'Lead nurturing, showing scheduling, and client communication',
+      benefits: ['More showings booked', 'Faster lead response', 'Pipeline visibility'],
+    },
+  ];
+
+  return (
+    <div className="pb-20 md:pb-0">
+      {/* Hero Section */}
+      <section className="bg-gradient-to-br from-blue-50 to-purple-50 py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6"
+            >
+              AI Services That Scale Your Business
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="text-xl text-gray-600 max-w-3xl mx-auto mb-8"
+            >
+              Comprehensive AI automation solutions designed to grow your business without adding staff
+            </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+            >
+              <a
+                href={assessmentUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 shadow-lg hover:shadow-xl"
+              >
+                Take the 2-Minute Assessment
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </a>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Core Services */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Core AI Services</h2>
+            <p className="text-xl text-gray-600">Everything you need to automate and scale</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {coreServices.map((service, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+                className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-200 border border-gray-200"
+              >
+                <service.icon className="h-12 w-12 text-blue-600 mb-4" />
+                <h3 className="text-xl font-semibold mb-2">{service.title}</h3>
+                <p className="text-gray-600 mb-4">{service.description}</p>
+                <ul className="space-y-2 mb-4">
+                  {service.features.map((feature, idx) => (
+                    <li key={idx} className="flex items-center text-sm text-gray-600">
+                      <div className="w-2 h-2 bg-blue-600 rounded-full mr-2"></div>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <div className="text-blue-600 font-semibold">{service.price}</div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Industry Solutions */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Tailored by Industry</h2>
+            <p className="text-xl text-gray-600">Specialized solutions for your specific business needs</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {industries.map((industry, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+                className="bg-white p-6 rounded-lg shadow-lg"
+              >
+                <div className="flex items-center mb-4">
+                  <industry.icon className="h-8 w-8 text-blue-600 mr-3" />
+                  <h3 className="text-xl font-semibold">{industry.title}</h3>
+                </div>
+                <p className="text-gray-600 mb-4">{industry.description}</p>
+                <div className="space-y-2">
+                  {industry.benefits.map((benefit, idx) => (
+                    <div key={idx} className="flex items-center text-sm text-green-600">
+                      <div className="w-2 h-2 bg-green-600 rounded-full mr-2"></div>
+                      {benefit}
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ROI Calculator */}
+      <section className="py-20 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Calculate Your ROI</h2>
+            <p className="text-xl text-gray-600">See how much AI automation could save your business</p>
+          </div>
+
+          <div className="bg-gray-50 p-8 rounded-lg">
+            <form className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Monthly Revenue
+                  </label>
+                  <input
+                    type="number"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="$10,000"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Hours Spent on Follow-ups Weekly
+                  </label>
+                  <input
+                    type="number"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="15"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Current Conversion Rate (%)
+                  </label>
+                  <input
+                    type="number"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="10"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Industry
+                  </label>
+                  <select className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <option>Select Industry</option>
+                    <option>Contractor</option>
+                    <option>Coach/Consultant</option>
+                    <option>Healthcare</option>
+                    <option>Real Estate</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+              <div className="text-center">
+                <button
+                  type="submit"
+                  className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-200"
+                >
+                  Calculate My ROI
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-gradient-to-r from-blue-600 to-purple-600">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold text-white mb-4">Ready to Transform Your Business?</h2>
+          <p className="text-xl text-blue-100 mb-8">
+            Take the assessment to get matched with the right AI system for your needs
+          </p>
+          <a
+            href={assessmentUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-50 transition-colors duration-200 shadow-lg hover:shadow-xl"
+          >
+            Take the Free Assessment to Get Matched
+            <ArrowRight className="ml-2 h-5 w-5" />
+          </a>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Services;
