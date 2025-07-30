@@ -8,85 +8,93 @@ const Pricing: React.FC = () => {
 
   const plans = [
     {
-      name: 'LaunchPad',
+      name: 'LaunchPad AI Jump-Start',
       icon: Package,
-      score: '0–15',
+      score: '0–20',
       price: '$97',
+      setup: '$297 setup',
       period: '/month',
       color: 'from-red-400 to-red-600',
-      description: 'Ideal for solo founders or under $10K/month revenue',
+      description: 'Get a converting website + chatbot + basic nurture to capture & respond 24/7',
       features: [
-        'Free website build',
-        'AI chatbot included',
-        'Setup fee waived for online sign-up (normally $499)',
-        'Live chat support',
-        'Basic email automation',
-        'Monthly strategy call',
+        '1-page high-converting GHL website snapshot',
+        'AI chatbot installed & branded',
+        '7-day email/SMS nurture sequence',
+        'Weekly "Swipe & Deploy" social post ideas (PDF)',
+        'Guarantee: "First 10 leads or next month free"',
       ],
       ctaText: 'Start With LaunchPad',
       ctaLink: '/basic-growth',
       bestFor: '$0–20K/mo',
+      fulfillment: '100% GHL snapshots',
     },
     {
       name: 'Momentum Engine',
       icon: Rocket,
-      score: '16–30',
+      score: '21–40',
       price: '$497',
+      setup: '$997 setup',
       period: '/month',
       color: 'from-yellow-400 to-yellow-600',
-      description: 'Perfect for businesses making $10K–$50K/month',
+      description: 'Plug revenue leaks with AI follow-up, pipeline automation, and review booster',
       features: [
-        'Multi-channel AI follow-up (email + SMS)',
-        'Voice agent reactivation',
-        'Custom landing page funnel',
-        'CRM automation (basic)',
-        'Email + phone support',
-        'Weekly strategy calls',
+        'Everything in LaunchPad',
+        'AI missed-call text-back + ringless VM',
+        'Pipeline AI that auto-tags & follows up hot/warm/cold',
+        '100-review booster campaign',
+        '30-day "Sales Scripts Vault"',
+        'Guarantee: "Find $10K in lost revenue or we waive setup fee"',
       ],
       ctaText: 'Activate Momentum',
       ctaLink: '/growth-accelerator',
       bestFor: '$20–50K/mo',
       popular: true,
+      fulfillment: 'Same snapshot + 1-hour onboarding',
     },
     {
       name: 'AI Closer System',
       icon: Brain,
-      score: '31–45',
-      price: '$1,500',
+      score: '41–50',
+      price: '$1,497',
+      setup: '$2,997 setup',
       period: '/month',
-      color: 'from-yellow-400 to-yellow-600',
-      description: 'Ideal for $50K–$200K/mo companies needing scalable systems',
+      color: 'from-green-400 to-green-600',
+      description: 'Full AI phone & SMS agents that qualify, book, and close small deals while you sleep',
       features: [
-        'Inbound + outbound AI phone agents',
-        'CRM + pipeline integration',
-        'Missed call text-back automation',
-        'Full funnel + AI scripting',
-        'Phone + success manager support',
-        'Advanced analytics dashboard',
+        'Everything in Momentum',
+        'AI phone + SMS agent (RetellAI) with qualifying script',
+        'Real-time calendar booking & payment links',
+        'Live KPI dashboard (deals, ROAS, calls)',
+        'Quarterly "Offer Makeover Workshop" seat ($997 value)',
+        'Guarantee: "30 booked calls in 60 days or we work for free"',
       ],
-      ctaText: 'Deploy My AI System',
+      ctaText: 'Deploy AI System',
       ctaLink: '/ai-closer-system',
       bestFor: '$50–100K/mo',
+      fulfillment: 'RetellAI + GHL Agent + Zapier (templated)',
     },
     {
-      name: 'Infinity Stack',
+      name: 'Infinity Stack (Custom Elite)',
       icon: Settings,
-      score: '46–50',
+      score: '51–60',
       price: 'Custom',
-      period: ' Pricing',
-      color: 'from-green-400 to-green-600',
-      description: 'Ideal for $200K/mo+ orgs or complex tech stacks',
+      setup: 'starts $4,997',
+      period: '/month',
+      color: 'from-blue-400 to-blue-600',
+      description: 'Enterprise-grade, end-to-end AI ops: multi-channel agents, predictive ads, CFO dashboard',
       features: [
-        'AI infrastructure mapped to your business workflows',
-        'Zapier + n8n automation layers',
-        'Custom integrations (GHL, CRMs, webhooks)',
-        'Dedicated AI strategist + success plan',
-        'White-label options',
-        'Custom reporting & analytics',
+        'Everything in AI Closer',
+        'Omnichannel AI agents (voice, chat, social DMs)',
+        'Predictive ad spend optimizer (GHL + Ad Attribution)',
+        'CFO-level revenue & cash-flow dashboards',
+        'Dedicated Slack channel + 4-hr response SLA',
+        'On-Demand AI Dev Hours (10 hrs/mo)',
+        'ROI Guarantee: 3× your fee in 180 days or refund delta',
       ],
       ctaText: 'Apply for Custom Build',
       ctaLink: '/custom-growth',
       bestFor: '$100K+/mo',
+      fulfillment: 'Bespoke—limited slots',
     },
   ];
 
@@ -94,12 +102,17 @@ const Pricing: React.FC = () => {
     {
       category: 'Setup & Implementation',
       features: [
+        { name: 'GHL Website Snapshot', launchpad: '✅', momentum: '✅', closer: '✅', infinity: '✅' },
         { name: 'AI Chatbot Setup', launchpad: '✅', momentum: '✅', closer: '✅', infinity: '✅' },
-        { name: 'Voice Agent Reactivation', launchpad: '❌', momentum: '✅', closer: '✅', infinity: '✅' },
-        { name: 'Outbound Phone Agents', launchpad: '❌', momentum: '❌', closer: '✅', infinity: '✅' },
-        { name: 'CRM Integration', launchpad: 'Basic', momentum: 'Mid-tier', closer: 'Advanced', infinity: 'Custom' },
-        { name: 'Missed Call Text-Back', launchpad: '❌', momentum: '❌', closer: '✅', infinity: '✅' },
-        { name: 'Support Level', launchpad: 'Email', momentum: 'Email + Phone', closer: 'Phone + Success', infinity: 'Dedicated Team' },
+        { name: 'Email/SMS Nurture Sequence', launchpad: '✅', momentum: '✅', closer: '✅', infinity: '✅' },
+        { name: 'Missed Call Text-Back', launchpad: '❌', momentum: '✅', closer: '✅', infinity: '✅' },
+        { name: 'Pipeline AI Auto-Tagging', launchpad: '❌', momentum: '✅', closer: '✅', infinity: '✅' },
+        { name: 'AI Phone Agent (RetellAI)', launchpad: '❌', momentum: '❌', closer: '✅', infinity: '✅' },
+        { name: 'Live KPI Dashboard', launchpad: '❌', momentum: '❌', closer: '✅', infinity: '✅' },
+        { name: 'Omnichannel AI Agents', launchpad: '❌', momentum: '❌', closer: '❌', infinity: '✅' },
+        { name: 'Predictive Ad Optimizer', launchpad: '❌', momentum: '❌', closer: '❌', infinity: '✅' },
+        { name: 'CFO Dashboard', launchpad: '❌', momentum: '❌', closer: '❌', infinity: '✅' },
+        { name: 'Dedicated Slack Support', launchpad: '❌', momentum: '❌', closer: '❌', infinity: '✅' },
         { name: 'Best Fit', launchpad: '$0–20K/mo', momentum: '$20–50K/mo', closer: '$50–100K/mo', infinity: '$100K+/mo' },
       ],
     },
@@ -173,6 +186,11 @@ const Pricing: React.FC = () => {
               <span className={`ml-3 ${isAnnual ? 'text-blue-600 font-semibold' : 'text-gray-500'}`}>
                 Annual
               </span>
+              {isAnnual && (
+                <span className="ml-2 bg-green-100 text-green-800 px-2 py-1 rounded-full text-sm font-semibold">
+                  2 months free
+                </span>
+              )}
             </motion.div>
           </div>
         </div>
@@ -205,40 +223,42 @@ const Pricing: React.FC = () => {
                   <div className={`bg-gradient-to-r ${plan.color} text-white p-4 rounded-lg mb-6`}>
                     <div className="flex items-center mb-2">
                       <plan.icon className="h-8 w-8 mr-2" />
-                      <h3 className="text-2xl font-bold">{plan.name}</h3>
+                      <h3 className="text-xl font-bold">{plan.name}</h3>
                     </div>
                     <div className="text-sm opacity-90 mb-2">Score: {plan.score}</div>
-                    <div className="flex items-baseline">
-                      <span className="text-4xl font-bold">{plan.price}</span>
+                    <div className="flex items-baseline mb-1">
+                      <span className="text-3xl font-bold">{plan.price}</span>
                       <span className="text-lg ml-1">{plan.period}</span>
                     </div>
+                    <div className="text-sm opacity-90">+ {plan.setup}</div>
                   </div>
                   
-                  <p className="text-gray-600 mb-6">{plan.description}</p>
+                  <p className="text-gray-600 mb-4 text-sm">{plan.description}</p>
                   
-                  <ul className="space-y-3 mb-6">
+                  <ul className="space-y-2 mb-6">
                     {plan.features.map((feature, idx) => (
                       <li key={idx} className="flex items-start">
-                        <Check className="h-5 w-5 text-green-500 mr-3 flex-shrink-0 mt-0.5" />
-                        <span className="text-gray-700 text-sm">{feature}</span>
+                        <Check className="h-4 w-4 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
+                        <span className="text-gray-700 text-xs">{feature}</span>
                       </li>
                     ))}
                   </ul>
                   
                   <div className="text-center mb-4">
-                    <div className="text-sm text-gray-500">Best for: {plan.bestFor}</div>
+                    <div className="text-xs text-gray-500 mb-1">Best for: {plan.bestFor}</div>
+                    <div className="text-xs text-blue-600 font-medium">{plan.fulfillment}</div>
                   </div>
                   
                   <a
                     href={plan.ctaLink}
-                    className={`w-full inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold transition-all duration-200 ${
+                    className={`w-full inline-flex items-center justify-center px-4 py-3 rounded-lg font-semibold text-sm transition-all duration-200 ${
                       plan.popular
                         ? 'bg-purple-600 text-white hover:bg-purple-700'
                         : 'bg-gray-100 text-gray-900 hover:bg-gray-200'
                     }`}
                   >
                     {plan.ctaText}
-                    <ArrowRight className="ml-2 h-5 w-5" />
+                    <ArrowRight className="ml-2 h-4 w-4" />
                   </a>
                 </div>
               </motion.div>
@@ -262,9 +282,9 @@ const Pricing: React.FC = () => {
                   <tr>
                     <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900">Feature</th>
                     <th className="px-6 py-4 text-center text-sm font-semibold text-gray-900">LaunchPad</th>
-                    <th className="px-6 py-4 text-center text-sm font-semibold text-gray-900">Momentum Engine</th>
-                    <th className="px-6 py-4 text-center text-sm font-semibold text-gray-900">AI Closer System</th>
-                    <th className="px-6 py-4 text-center text-sm font-semibold text-gray-900">Infinity Stack</th>
+                    <th className="px-6 py-4 text-center text-sm font-semibold text-gray-900">Momentum</th>
+                    <th className="px-6 py-4 text-center text-sm font-semibold text-gray-900">AI Closer</th>
+                    <th className="px-6 py-4 text-center text-sm font-semibold text-gray-900">Infinity</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
