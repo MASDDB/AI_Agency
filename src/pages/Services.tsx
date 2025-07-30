@@ -201,73 +201,91 @@ const Services: React.FC = () => {
         </div>
       </section>
 
-      {/* ROI Calculator */}
-      <section className="py-20 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Calculate Your ROI</h2>
-            <p className="text-xl text-gray-600">See how much AI automation could save your business</p>
-          </div>
+     {/* ROI Calculator */}
+<section className="py-20 bg-white">
+  <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="text-center mb-12">
+      <h2 className="text-3xl font-bold text-gray-900 mb-4">
+        Calculate Your AI ROI
+      </h2>
+      <p className="text-xl text-gray-600">
+        Discover how much AI automation can save or make for your business
+      </p>
+    </div>
 
-          <div className="bg-gray-50 p-8 rounded-lg">
-            <form className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Monthly Revenue
-                  </label>
-                  <input
-                    type="number"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="$10,000"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Hours Spent on Follow-ups Weekly
-                  </label>
-                  <input
-                    type="number"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="15"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Current Conversion Rate (%)
-                  </label>
-                  <input
-                    type="number"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="10"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Industry
-                  </label>
-                  <select className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-                    <option>Select Industry</option>
-                    <option>Contractor</option>
-                    <option>Coach/Consultant</option>
-                    <option>Healthcare</option>
-                    <option>Real Estate</option>
-                    <option>Other</option>
-                  </select>
-                </div>
-              </div>
-              <div className="text-center">
-                <button
-                  type="submit"
-                  className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-200"
-                >
-                  Calculate My ROI
-                </button>
-              </div>
-            </form>
+    <div className="bg-gray-50 p-8 rounded-lg">
+      <form
+        className="space-y-6"
+        onSubmit={(e) => {
+          e.preventDefault();
+
+          const revenue = parseFloat(e.target.revenue.value) || 0;
+          const hours = parseFloat(e.target.hours.value) || 0;
+          const rate = parseFloat(e.target.rate.value) || 0;
+          const dealValue = parseFloat(e.target.dealValue.value) || 0;
+          const conversion = parseFloat(e.target.conversion.value) / 100 || 0;
+          const automation = parseFloat(e.target.automation.value) / 100 || 0;
+
+          const timeSavings = hours * automation; // Weekly hours saved
+          const annualTimeSavingsValue = timeSavings * rate * 52;
+
+          const additionalRevenue =
+            revenue * conversion * automation + dealValue * automation;
+
+          const roi = ((annualTimeSavingsValue + additionalRevenue) / (revenue || 1)) * 100;
+
+          const resultBox = document.getElementById("roi-result");
+          resultBox.innerHTML = `
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Your Estimated ROI</h3>
+            <p class="text-gray-700">💰 Time Savings Value: $${annualTimeSavingsValue.toFixed(0)}/yr</p>
+            <p class="text-gray-700">📈 Additional Revenue: $${additionalRevenue.toFixed(0)}/yr</p>
+            <p class="text-lg font-semibold text-green-600 mt-2">Total ROI: ${roi.toFixed(0)}%</p>
+          `;
+        }}
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Monthly Revenue
+            </label>
+            <input
+              type="number"
+              name="revenue"
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="$10,000"
+            />
           </div>
-        </div>
-      </section>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Hours Spent on Follow-ups Weekly
+            </label>
+            <input
+              type="number"
+              name="hours"
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="15"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Your Hourly Value ($/hr)
+            </label>
+            <input
+              type="number"
+              name="rate"
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="50"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Current Conversion Rate (%)
+            </label>
+            <input
+              type="number"
+              name="conversion"
+              className="w-full px-4 py-3 b
+
 
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-r from-blue-600 to-purple-600">
