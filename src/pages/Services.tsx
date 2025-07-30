@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 
 const Services: React.FC = () => {
-  const assessmentUrl = 'https://effervescent-tiramisu-83b151.netlify.app';
+  const assessmentUrl = 'https://lillianmgt.com';
 
   const coreServices = [
     {

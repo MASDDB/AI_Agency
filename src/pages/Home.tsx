@@ -16,7 +16,7 @@ import {
 import RotatingHeadline from '../components/RotatingHeadline';
 
 const Home: React.FC = () => {
-  const assessmentUrl = 'https://effervescent-tiramisu-83b151.netlify.app';
+  const assessmentUrl = 'https://lillianmgt.com';
 
   const services = [
     {

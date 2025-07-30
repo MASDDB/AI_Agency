@@ -12,7 +12,7 @@ const Contact: React.FC = () => {
     message: '',
   });
 
-  const assessmentUrl = 'https://effervescent-tiramisu-83b151.netlify.app';
+  const assessmentUrl = 'https://lillianmgt.com';
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

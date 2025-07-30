@@ -4,7 +4,7 @@ import { Check, Star, ArrowRight, Shield, Package, Rocket, Brain, Settings } fro
 
 const Pricing: React.FC = () => {
   const [isAnnual, setIsAnnual] = useState(false);
-  const assessmentUrl = 'https://effervescent-tiramisu-83b151.netlify.app';
+  const assessmentUrl = 'https://lillianmgt.com';
 
   const plans = [
     {
