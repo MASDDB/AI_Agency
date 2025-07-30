@@ -326,12 +326,39 @@ const Services: React.FC = () => {
             resultBox.style.display = "block";
             resultBox.innerHTML = `
               <h3 class="text-xl font-bold text-gray-800 mb-2">Your Estimated ROI</h3>
-              <p class="text-gray-700">⏱️ Hours Saved per Month (${taskLabel}): ${hoursSavedMonthly.toFixed(1)}</p>
-              <p class="text-gray-700">💰 Time Savings Value: $${(timeSavingsValue * 12).toLocaleString()}/year</p>
-              <p class="text-gray-700">📈 Additional Revenue: $${(additionalRevenue * 12).toLocaleString()}/year</p>
-              <p class="text-gray-700">🎯 Extra Deals Value: $${(extraDealsValue * 12).toLocaleString()}/year</p>
-              <p class="text-lg font-semibold text-green-600 mt-2">Total Annual ROI: ${roiPercent.toFixed(0)}%</p>
-              <p class="text-sm text-gray-500 mt-2">Based on your inputs and automation potential</p>
+             
+             <div class="space-y-4">
+               <div class="bg-blue-50 p-4 rounded-lg">
+                 <h4 class="font-semibold text-blue-800 mb-2">⏱️ Time Savings</h4>
+                 <p class="text-sm text-gray-700 mb-1">Calculation: ${hours} hrs/week × 52 weeks × ${automation * 100}% automation = ${(hours * 52 * automation).toFixed(1)} hrs/year</p>
+                 <p class="text-sm text-gray-700 mb-1">Value: ${(hours * 52 * automation).toFixed(1)} hrs × $${rate}/hr = <strong>$${(hours * 52 * automation * rate).toLocaleString()}/year</strong></p>
+               </div>
+               
+               <div class="bg-green-50 p-4 rounded-lg">
+                 <h4 class="font-semibold text-green-800 mb-2">📈 Additional Revenue</h4>
+                 <p class="text-sm text-gray-700 mb-1">Calculation: $${revenue.toLocaleString()}/month × 12 months × 20% growth × ${automation * 100}% automation</p>
+                 <p class="text-sm text-gray-700 mb-1">Value: $${(revenue * 12).toLocaleString()} × 20% × ${automation * 100}% = <strong>$${(additionalRevenue * 12).toLocaleString()}/year</strong></p>
+               </div>
+               
+               <div class="bg-purple-50 p-4 rounded-lg">
+                 <h4 class="font-semibold text-purple-800 mb-2">🎯 Extra Deal Value</h4>
+                 <p class="text-sm text-gray-700 mb-1">Calculation: $${dealValue.toLocaleString()} avg deal × 12 months × ${automation * 100}% automation</p>
+                 <p class="text-sm text-gray-700 mb-1">Value: <strong>$${(extraDealsValue * 12).toLocaleString()}/year</strong></p>
+               </div>
+               
+               <div class="bg-yellow-50 p-4 rounded-lg border-2 border-yellow-200">
+                 <h4 class="font-semibold text-yellow-800 mb-2">💰 Total Annual Benefits</h4>
+                 <p class="text-sm text-gray-700 mb-2">
+                   Time Savings: $${(hours * 52 * automation * rate).toLocaleString()}<br>
+                   + Additional Revenue: $${(additionalRevenue * 12).toLocaleString()}<br>
+                   + Extra Deal Value: $${(extraDealsValue * 12).toLocaleString()}
+                 </p>
+                 <p class="text-lg font-bold text-yellow-800">= $${totalBenefitAnnual.toLocaleString()} total annual benefit</p>
+                 <p class="text-lg font-bold text-green-600 mt-2">ROI: ${roiPercent.toFixed(0)}% return on investment</p>
+               </div>
+             </div>
+             
+             <p class="text-xs text-gray-500 mt-4 italic">* Calculations based on industry averages and your specific inputs. Individual results may vary.</p>
             `;
           }}
           className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-6 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-200"
