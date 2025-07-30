@@ -298,6 +298,20 @@ const Services: React.FC = () => {
               placeholder="50"
             />
           </div>
+
+          {/* Estimated Monthly Service Cost */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Estimated Monthly Service Cost ($)
+            </label>
+            <input
+              type="number"
+              name="serviceCost"
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="800"
+            />
+            <p className="text-xs text-gray-500 mt-1">Based on your selected services (typically $300-$1,500/month)</p>
+          </div>
         </div>
 
         {/* Calculate Button */}
@@ -312,14 +326,22 @@ const Services: React.FC = () => {
             const dealValue   = parseFloat(form.dealValue.value) || 0;
             const automation  = parseFloat(form.automation.value) / 100 || 0;
             const taskLabel   = form.task.value || "the task";
+            const serviceCost = parseFloat(form.serviceCost.value) || 0;
 
             /* --- ROI Logic --- */
             const hoursSavedMonthly   = hours * 4.33 * automation;         // monthly hours saved
             const timeSavingsValue    = hoursSavedMonthly * rate;          // $
             const additionalRevenue   = revenue * 0.20 * automation;       // 20% lift
             const extraDealsValue     = dealValue * automation;            // simple proxy
-            const totalBenefitAnnual  = (timeSavingsValue + additionalRevenue + extraDealsValue) * 12;
-            const roiPercent          = revenue > 0 ? (totalBenefitAnnual / (revenue * 12)) * 100 : 0;
+            
+            // Annual calculations
+            const timeSavingsAnnual   = hours * 52 * automation * rate;
+            const additionalRevenueAnnual = additionalRevenue * 12;
+            const extraDealsAnnual    = extraDealsValue * 12;
+            const totalBenefitAnnual  = timeSavingsAnnual + additionalRevenueAnnual + extraDealsAnnual;
+            const totalCostAnnual     = serviceCost * 12;
+            const netBenefitAnnual    = totalBenefitAnnual - totalCostAnnual;
+            const roiPercent          = totalCostAnnual > 0 ? (netBenefitAnnual / totalCostAnnual) * 100 : 0;
 
             /* --- Output --- */
             const resultBox = document.getElementById("roi-result");
@@ -331,34 +353,49 @@ const Services: React.FC = () => {
                <div class="bg-blue-50 p-4 rounded-lg">
                  <h4 class="font-semibold text-blue-800 mb-2">⏱️ Time Savings</h4>
                  <p class="text-sm text-gray-700 mb-1">Calculation: ${hours} hrs/week × 52 weeks × ${automation * 100}% automation = ${(hours * 52 * automation).toFixed(1)} hrs/year</p>
-                 <p class="text-sm text-gray-700 mb-1">Value: ${(hours * 52 * automation).toFixed(1)} hrs × $${rate}/hr = <strong>$${(hours * 52 * automation * rate).toLocaleString()}/year</strong></p>
+                 <p class="text-sm text-gray-700 mb-1">Value: ${(hours * 52 * automation).toFixed(1)} hrs × $${rate}/hr = <strong>$${timeSavingsAnnual.toLocaleString()}/year</strong></p>
                </div>
                
                <div class="bg-green-50 p-4 rounded-lg">
                  <h4 class="font-semibold text-green-800 mb-2">📈 Additional Revenue</h4>
                  <p class="text-sm text-gray-700 mb-1">Calculation: $${revenue.toLocaleString()}/month × 12 months × 20% growth × ${automation * 100}% automation</p>
-                 <p class="text-sm text-gray-700 mb-1">Value: $${(revenue * 12).toLocaleString()} × 20% × ${automation * 100}% = <strong>$${(additionalRevenue * 12).toLocaleString()}/year</strong></p>
+                 <p class="text-sm text-gray-700 mb-1">Value: $${(revenue * 12).toLocaleString()} × 20% × ${automation * 100}% = <strong>$${additionalRevenueAnnual.toLocaleString()}/year</strong></p>
                </div>
                
                <div class="bg-purple-50 p-4 rounded-lg">
                  <h4 class="font-semibold text-purple-800 mb-2">🎯 Extra Deal Value</h4>
                  <p class="text-sm text-gray-700 mb-1">Calculation: $${dealValue.toLocaleString()} avg deal × 12 months × ${automation * 100}% automation</p>
-                 <p class="text-sm text-gray-700 mb-1">Value: <strong>$${(extraDealsValue * 12).toLocaleString()}/year</strong></p>
+                 <p class="text-sm text-gray-700 mb-1">Value: <strong>$${extraDealsAnnual.toLocaleString()}/year</strong></p>
+               </div>
+               
+               <div class="bg-red-50 p-4 rounded-lg">
+                 <h4 class="font-semibold text-red-800 mb-2">💸 Implementation Cost</h4>
+                 <p class="text-sm text-gray-700 mb-1">Calculation: $${serviceCost.toLocaleString()}/month × 12 months</p>
+                 <p class="text-sm text-gray-700 mb-1">Annual Cost: <strong>$${totalCostAnnual.toLocaleString()}/year</strong></p>
                </div>
                
                <div class="bg-yellow-50 p-4 rounded-lg border-2 border-yellow-200">
-                 <h4 class="font-semibold text-yellow-800 mb-2">💰 Total Annual Benefits</h4>
+                 <h4 class="font-semibold text-yellow-800 mb-2">💰 Net ROI Calculation</h4>
                  <p class="text-sm text-gray-700 mb-2">
-                   Time Savings: $${(hours * 52 * automation * rate).toLocaleString()}<br>
-                   + Additional Revenue: $${(additionalRevenue * 12).toLocaleString()}<br>
-                   + Extra Deal Value: $${(extraDealsValue * 12).toLocaleString()}
+                   Time Savings: $${timeSavingsAnnual.toLocaleString()}<br>
+                   + Additional Revenue: $${additionalRevenueAnnual.toLocaleString()}<br>
+                   + Extra Deal Value: $${extraDealsAnnual.toLocaleString()}<br>
+                   <strong>= $${totalBenefitAnnual.toLocaleString()} total benefits</strong>
                  </p>
-                 <p class="text-lg font-bold text-yellow-800">= $${totalBenefitAnnual.toLocaleString()} total annual benefit</p>
-                 <p class="text-lg font-bold text-green-600 mt-2">ROI: ${roiPercent.toFixed(0)}% return on investment</p>
+                 <p class="text-sm text-gray-700 mb-2">
+                   - Implementation Cost: $${totalCostAnnual.toLocaleString()}<br>
+                   <strong>= $${netBenefitAnnual.toLocaleString()} net annual benefit</strong>
+                 </p>
+                 <p class="text-lg font-bold ${netBenefitAnnual > 0 ? 'text-green-600' : 'text-red-600'} mt-2">
+                   ROI: ${roiPercent.toFixed(0)}% return on investment
+                 </p>
+                 <p class="text-sm ${netBenefitAnnual > 0 ? 'text-green-600' : 'text-red-600'} mt-1">
+                   ${netBenefitAnnual > 0 ? 'Positive ROI - Investment pays for itself!' : 'Negative ROI - Consider adjusting automation scope or service level'}
+                 </p>
                </div>
              </div>
              
-             <p class="text-xs text-gray-500 mt-4 italic">* Calculations based on industry averages and your specific inputs. Individual results may vary.</p>
+             <p class="text-xs text-gray-500 mt-4 italic">* ROI = (Net Annual Benefit ÷ Annual Cost) × 100. Calculations based on industry averages and your inputs. Individual results may vary.</p>
             `;
           }}
           className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-6 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-200"
