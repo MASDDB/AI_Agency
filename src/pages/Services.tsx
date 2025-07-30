@@ -201,7 +201,7 @@ const Services: React.FC = () => {
         </div>
       </section>
 
-     {/* ROI Calculator */}
+     {/* ROI Calculator (dynamic task version) */}
 <section className="py-20 bg-white">
   <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
     <div className="text-center mb-12">
@@ -216,6 +216,7 @@ const Services: React.FC = () => {
     <div className="bg-gray-50 p-8 rounded-lg">
       <form className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Monthly Revenue (kept for revenue calc) */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Monthly Revenue
@@ -224,20 +225,42 @@ const Services: React.FC = () => {
               type="number"
               name="revenue"
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              placeholder="$10,000"
+              placeholder="50000"
             />
           </div>
+
+          {/* --- NEW: Task Type Dropdown --- */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Hours Spent on Follow-ups Weekly
+              Select Task to Automate
+            </label>
+            <select
+              name="task"
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            >
+              <option>Follow‑ups</option>
+              <option>Data Entry</option>
+              <option>Prospecting Outreach</option>
+              <option>Social Media Posting</option>
+              <option>Customer Support</option>
+              <option>Other Repetitive Task</option>
+            </select>
+          </div>
+
+          {/* Hours Spent Weekly on selected task */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Hours Spent on this Task Weekly
             </label>
             <input
               type="number"
               name="hours"
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              placeholder="15"
+              placeholder="10"
             />
           </div>
+
+          {/* Hourly Value */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Your Hourly Value ($/hr)
@@ -246,20 +269,11 @@ const Services: React.FC = () => {
               type="number"
               name="rate"
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              placeholder="50"
+              placeholder="40"
             />
           </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Current Conversion Rate (%)
-            </label>
-            <input
-              type="number"
-              name="conversion"
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              placeholder="5"
-            />
-          </div>
+
+          {/* Average Deal Value */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Average Deal Value
@@ -271,6 +285,8 @@ const Services: React.FC = () => {
               placeholder="2000"
             />
           </div>
+
+          {/* Automation Potential */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Automation Potential (%)
@@ -279,56 +295,61 @@ const Services: React.FC = () => {
               type="number"
               name="automation"
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              placeholder="70"
+              placeholder="50"
             />
           </div>
         </div>
-        
+
+        {/* Calculate Button */}
         <button
           type="button"
           onClick={(e) => {
             e.preventDefault();
-            
-            const form = e.target.closest('form');
-            const revenue = parseFloat(form.revenue.value) || 0;
-            const hours = parseFloat(form.hours.value) || 0;
-            const rate = parseFloat(form.rate.value) || 0;
-            const dealValue = parseFloat(form.dealValue.value) || 0;
-            const conversion = parseFloat(form.conversion.value) / 100 || 0;
-            const automation = parseFloat(form.automation.value) / 100 || 0;
+            const form = e.target.closest("form");
+            const revenue     = parseFloat(form.revenue.value) || 0;
+            const hours       = parseFloat(form.hours.value) || 0;
+            const rate        = parseFloat(form.rate.value) || 0;
+            const dealValue   = parseFloat(form.dealValue.value) || 0;
+            const automation  = parseFloat(form.automation.value) / 100 || 0;
+            const taskLabel   = form.task.value || "the task";
 
-            const timeSavings = hours * automation; // Weekly hours saved
-            const annualTimeSavingsValue = timeSavings * rate * 52;
+            /* --- ROI Logic --- */
+            const hoursSavedMonthly   = hours * 4.33 * automation;         // monthly hours saved
+            const timeSavingsValue    = hoursSavedMonthly * rate;          // $
+            const additionalRevenue   = revenue * 0.20 * automation;       // 20% lift
+            const extraDealsValue     = dealValue * automation;            // simple proxy
+            const totalBenefitAnnual  = (timeSavingsValue + additionalRevenue + extraDealsValue) * 12;
+            const roiPercent          = revenue > 0 ? (totalBenefitAnnual / (revenue * 12)) * 100 : 0;
 
-            const additionalRevenue = revenue * 12 * 0.2 * automation; // 20% revenue increase
-            const dealIncrease = dealValue * 12 * automation; // Additional deals per year
-
-            const totalBenefit = annualTimeSavingsValue + additionalRevenue + dealIncrease;
-            const roi = revenue > 0 ? ((totalBenefit) / (revenue * 12)) * 100 : 0;
-
+            /* --- Output --- */
             const resultBox = document.getElementById("roi-result");
-            resultBox.style.display = 'block';
+            resultBox.style.display = "block";
             resultBox.innerHTML = `
               <h3 class="text-xl font-bold text-gray-800 mb-2">Your Estimated ROI</h3>
-              <p class="text-gray-700">💰 Time Savings Value: $${annualTimeSavingsValue.toLocaleString()}/year</p>
-              <p class="text-gray-700">📈 Additional Revenue: $${additionalRevenue.toLocaleString()}/year</p>
-              <p class="text-gray-700">🎯 Extra Deals Value: $${dealIncrease.toLocaleString()}/year</p>
-              <p class="text-lg font-semibold text-green-600 mt-2">Total Annual ROI: ${roi.toFixed(0)}%</p>
-              <p class="text-sm text-gray-500 mt-2">Based on industry averages and automation potential</p>
+              <p class="text-gray-700">⏱️ Hours Saved per Month (${taskLabel}): ${hoursSavedMonthly.toFixed(1)}</p>
+              <p class="text-gray-700">💰 Time Savings Value: $${(timeSavingsValue * 12).toLocaleString()}/year</p>
+              <p class="text-gray-700">📈 Additional Revenue: $${(additionalRevenue * 12).toLocaleString()}/year</p>
+              <p class="text-gray-700">🎯 Extra Deals Value: $${(extraDealsValue * 12).toLocaleString()}/year</p>
+              <p class="text-lg font-semibold text-green-600 mt-2">Total Annual ROI: ${roiPercent.toFixed(0)}%</p>
+              <p class="text-sm text-gray-500 mt-2">Based on your inputs and automation potential</p>
             `;
           }}
           className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-6 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-200"
         >
           Calculate My ROI
         </button>
-        
-        <div id="roi-result" className="mt-6 p-4 bg-white rounded-lg border border-gray-200" style={{display: 'none'}}>
-          {/* Results will be displayed here */}
-        </div>
+
+        {/* Result Box */}
+        <div
+          id="roi-result"
+          className="mt-6 p-4 bg-white rounded-lg border border-gray-200"
+          style={{ display: "none" }}
+        ></div>
       </form>
     </div>
   </div>
 </section>
+
 
 
       {/* CTA Section */}
