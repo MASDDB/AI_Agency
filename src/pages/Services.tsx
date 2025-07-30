@@ -320,7 +320,7 @@ const Services: React.FC = () => {
         </button>
         
         <div id="roi-result" className="mt-6 p-4 bg-white rounded-lg border border-gray-200 hidden">
-          <!-- Results will be displayed here -->
+          {/* Results will be displayed here */}
         </div>
       </form>
     </div>
