@@ -284,7 +284,48 @@ const Services: React.FC = () => {
             <input
               type="number"
               name="conversion"
-              className="w-full px-4 py-3 b
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="5"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Average Deal Value
+            </label>
+            <input
+              type="number"
+              name="dealValue"
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="2000"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Automation Potential (%)
+            </label>
+            <input
+              type="number"
+              name="automation"
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="70"
+            />
+          </div>
+        </div>
+        
+        <button
+          type="submit"
+          className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-6 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-200"
+        >
+          Calculate My ROI
+        </button>
+        
+        <div id="roi-result" className="mt-6 p-4 bg-white rounded-lg border border-gray-200 hidden">
+          <!-- Results will be displayed here -->
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
 
 
       {/* CTA Section */}
