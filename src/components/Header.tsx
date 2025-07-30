@@ -14,7 +14,7 @@ const Header: React.FC = () => {
     { path: '/contact', label: 'Contact' },
   ];
 
-  const assessmentUrl = 'https://effervescent-tiramisu-83b151.netlify.app';
+  const assessmentUrl = 'https://lillianmgt.com';
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">

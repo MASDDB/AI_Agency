@@ -131,7 +131,7 @@ const Contact: React.FC = () => {
                   Skip the form and take our 2-minute assessment to get personalized recommendations instantly.
                 </p>
                 <a
-                  href={assessmentUrl}
+                  href="https://lillianmgt.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-200"

@@ -1,7 +1,7 @@
 import React from 'react';
 
 const StickyMobileCTA: React.FC = () => {
-  const assessmentUrl = 'https://effervescent-tiramisu-83b151.netlify.app';
+  const assessmentUrl = 'https://lillianmgt.com';
 
   return (
     <div className="md:hidden fixed bottom-0 left-0 right-0 bg-gradient-to-r from-blue-600 to-purple-600 p-4 shadow-lg z-50">

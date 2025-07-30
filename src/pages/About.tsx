@@ -265,7 +265,7 @@ const About: React.FC = () => {
             Let's see what AI automation can do for your business
           </p>
           <a
-            href={assessmentUrl}
+            href="https://lillianmgt.com"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-50 transition-colors duration-200 shadow-lg hover:shadow-xl"

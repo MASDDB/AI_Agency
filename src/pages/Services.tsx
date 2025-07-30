@@ -117,7 +117,7 @@ const Services: React.FC = () => {
               transition={{ delay: 0.4 }}
             >
               <a
-                href={assessmentUrl}
+                href="https://lillianmgt.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 shadow-lg hover:shadow-xl"
@@ -277,7 +277,7 @@ const Services: React.FC = () => {
             Take the assessment to get matched with the right AI system for your needs
           </p>
           <a
-            href={assessmentUrl}
+            href="https://lillianmgt.com"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-50 transition-colors duration-200 shadow-lg hover:shadow-xl"

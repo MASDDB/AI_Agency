@@ -250,7 +250,9 @@ const Pricing: React.FC = () => {
                   </div>
                   
                   <a
-                    href={plan.ctaLink}
+                    href="https://cal.com/derrick-barnett-kxiqoc/30min"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className={`w-full inline-flex items-center justify-center px-4 py-3 rounded-lg font-semibold text-sm transition-all duration-200 ${
                       plan.popular
                         ? 'bg-purple-600 text-white hover:bg-purple-700'
@@ -376,7 +378,7 @@ const Pricing: React.FC = () => {
             Discover which AI system is perfect for your business in just 2 minutes
           </p>
           <a
-            href={assessmentUrl}
+            href="https://lillianmgt.com"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-50 transition-colors duration-200 shadow-lg hover:shadow-xl"
