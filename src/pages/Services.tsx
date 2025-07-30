@@ -206,7 +206,7 @@ const Services: React.FC = () => {
   <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
     <div className="text-center mb-12">
       <h2 className="text-3xl font-bold text-gray-900 mb-4">
-        Calculate Your AI ROI
+        Calculate Your ROI
       </h2>
       <p className="text-xl text-gray-600">
         Discover how much AI automation can save or make for your business
@@ -214,35 +214,7 @@ const Services: React.FC = () => {
     </div>
 
     <div className="bg-gray-50 p-8 rounded-lg">
-      <form
-        className="space-y-6"
-        onSubmit={(e) => {
-          e.preventDefault();
-
-          const revenue = parseFloat(e.target.revenue.value) || 0;
-          const hours = parseFloat(e.target.hours.value) || 0;
-          const rate = parseFloat(e.target.rate.value) || 0;
-          const dealValue = parseFloat(e.target.dealValue.value) || 0;
-          const conversion = parseFloat(e.target.conversion.value) / 100 || 0;
-          const automation = parseFloat(e.target.automation.value) / 100 || 0;
-
-          const timeSavings = hours * automation; // Weekly hours saved
-          const annualTimeSavingsValue = timeSavings * rate * 52;
-
-          const additionalRevenue =
-            revenue * conversion * automation + dealValue * automation;
-
-          const roi = ((annualTimeSavingsValue + additionalRevenue) / (revenue || 1)) * 100;
-
-          const resultBox = document.getElementById("roi-result");
-          resultBox.innerHTML = `
-            <h3 class="text-xl font-bold text-gray-800 mb-2">Your Estimated ROI</h3>
-            <p class="text-gray-700">💰 Time Savings Value: $${annualTimeSavingsValue.toFixed(0)}/yr</p>
-            <p class="text-gray-700">📈 Additional Revenue: $${additionalRevenue.toFixed(0)}/yr</p>
-            <p class="text-lg font-semibold text-green-600 mt-2">Total ROI: ${roi.toFixed(0)}%</p>
-          `;
-        }}
-      >
+      <form className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -313,13 +285,44 @@ const Services: React.FC = () => {
         </div>
         
         <button
-          type="submit"
+          type="button"
+          onClick={(e) => {
+            e.preventDefault();
+            
+            const form = e.target.closest('form');
+            const revenue = parseFloat(form.revenue.value) || 0;
+            const hours = parseFloat(form.hours.value) || 0;
+            const rate = parseFloat(form.rate.value) || 0;
+            const dealValue = parseFloat(form.dealValue.value) || 0;
+            const conversion = parseFloat(form.conversion.value) / 100 || 0;
+            const automation = parseFloat(form.automation.value) / 100 || 0;
+
+            const timeSavings = hours * automation; // Weekly hours saved
+            const annualTimeSavingsValue = timeSavings * rate * 52;
+
+            const additionalRevenue = revenue * 12 * 0.2 * automation; // 20% revenue increase
+            const dealIncrease = dealValue * 12 * automation; // Additional deals per year
+
+            const totalBenefit = annualTimeSavingsValue + additionalRevenue + dealIncrease;
+            const roi = revenue > 0 ? ((totalBenefit) / (revenue * 12)) * 100 : 0;
+
+            const resultBox = document.getElementById("roi-result");
+            resultBox.style.display = 'block';
+            resultBox.innerHTML = `
+              <h3 class="text-xl font-bold text-gray-800 mb-2">Your Estimated ROI</h3>
+              <p class="text-gray-700">💰 Time Savings Value: $${annualTimeSavingsValue.toLocaleString()}/year</p>
+              <p class="text-gray-700">📈 Additional Revenue: $${additionalRevenue.toLocaleString()}/year</p>
+              <p class="text-gray-700">🎯 Extra Deals Value: $${dealIncrease.toLocaleString()}/year</p>
+              <p class="text-lg font-semibold text-green-600 mt-2">Total Annual ROI: ${roi.toFixed(0)}%</p>
+              <p class="text-sm text-gray-500 mt-2">Based on industry averages and automation potential</p>
+            `;
+          }}
           className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-6 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-200"
         >
           Calculate My ROI
         </button>
         
-        <div id="roi-result" className="mt-6 p-4 bg-white rounded-lg border border-gray-200 hidden">
+        <div id="roi-result" className="mt-6 p-4 bg-white rounded-lg border border-gray-200" style={{display: 'none'}}>
           {/* Results will be displayed here */}
         </div>
       </form>
