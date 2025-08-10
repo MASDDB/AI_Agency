@@ -7,7 +7,6 @@ import FeatureComparisonTable from '../components/FeatureComparisonTable';
 import Explainers from '../components/Explainers';
 import MicroFAQ from '../components/MicroFAQ';
 import MobileStickyCTA from '../components/MobileStickyCTA';
-import SiteFooter from '../components/SiteFooter';
 import { SITE } from '../config/pricing';
 
 const Pricing: React.FC = () => {
@@ -33,7 +32,6 @@ const Pricing: React.FC = () => {
           <MicroFAQ />
         </main>
         
-        <SiteFooter />
         <MobileStickyCTA />
       </div>
     </HelmetProvider>
