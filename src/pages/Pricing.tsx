@@ -37,7 +37,6 @@ const Pricing: React.FC = () => {
         <MobileStickyCTA />
       </div>
     </HelmetProvider>
-    </div>
   );
 };
 
