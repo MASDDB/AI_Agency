@@ -312,9 +312,6 @@ const Header: React.FC = () => {
                 Rate your business from 1 (high risk) to 10 (fully prepared) in each category:
               </p>
             </div>
-    </header>
-  );
-};
 
             <form className="space-y-6" onSubmit={(e) => {
               e.preventDefault();
@@ -450,4 +447,8 @@ const Header: React.FC = () => {
           </div>
         </div>
       )}
+    </header>
+  );
+};
+
 export default Header;
