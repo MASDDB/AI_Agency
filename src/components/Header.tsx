@@ -38,7 +38,14 @@ const Header: React.FC = () => {
                   <div
                     className="relative"
                     onMouseEnter={() => setDropdownOpen(true)}
-                    onMouseLeave={() => setDropdownOpen(false)}
+                    onMouseLeave={(e) => {
+                      // Add delay to prevent dropdown from closing too quickly
+                      setTimeout(() => {
+                        if (!e.currentTarget.contains(document.activeElement)) {
+                          setDropdownOpen(false);
+                        }
+                      }, 150);
+                    }}
                   >
                     <button
                       className="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors duration-200 flex items-center"
@@ -49,7 +56,11 @@ const Header: React.FC = () => {
                       </svg>
                     </button>
                     {dropdownOpen && (
-                      <div className="absolute top-full left-0 mt-1 w-64 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
+                      <div 
+                        className="absolute top-full left-0 mt-1 w-64 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50"
+                        onMouseEnter={() => setDropdownOpen(true)}
+                        onMouseLeave={() => setDropdownOpen(false)}
+                      >
                         <button
                           onClick={() => {
                             setShowInactionCalculator(true);
@@ -224,10 +235,24 @@ const Header: React.FC = () => {
                       <p class="text-xs text-red-600 mt-2 italic">
                         This is what you're potentially losing every month by not implementing AI systems.
                       </p>
+                      <div class="text-center mt-6">
+                        <a
+                          href="https://cal.com/derrick-barnett-kxiqoc/30min"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-200"
+                        >
+                          Book a Free Consultation
+                        </a>
+                      </div>
                     </div>
                   </div>
                 `;
                 resultDiv.style.display = 'block';
+                // Scroll to bottom of modal to show all results
+                setTimeout(() => {
+                  resultDiv.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                }, 100);
               }
             }}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -367,6 +392,10 @@ const Header: React.FC = () => {
                   </div>
                 `;
                 resultDiv.style.display = 'block';
+                // Scroll to bottom of modal to show all results
+                setTimeout(() => {
+                  resultDiv.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                }, 100);
               }
             }}>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
