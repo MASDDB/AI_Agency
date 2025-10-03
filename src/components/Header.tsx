@@ -531,9 +531,9 @@ const Header: React.FC = () => {
               
               // Service package costs
               const packages = {
-                'momentum': { setup: 997, monthly: 1497, name: 'Momentum Engine' },
-                'ai-closer': { setup: 2497, monthly: 3497, name: 'AI Closer' },
-                'infinity': { setup: 4997, monthly: 6997, name: 'Infinity Stack' }
+                'momentum': { setup: 297, monthly: 297, name: 'Momentum Engine' },
+                'ai-closer': { setup: 497, monthly: 497, name: 'AI Closer' },
+                'infinity': { setup: 997, monthly: 997, name: 'Infinity Stack' }
               };
               
               const selectedPackage = packages[servicePackage as keyof typeof packages];
@@ -740,9 +740,9 @@ const Header: React.FC = () => {
                     required
                   >
                     <option value="">Select a package</option>
-                    <option value="momentum">Momentum Engine ($997 setup + $1,497/month)</option>
-                    <option value="ai-closer">AI Closer ($2,497 setup + $3,497/month)</option>
-                    <option value="infinity">Infinity Stack ($4,997 setup + $6,997/month)</option>
+                    <option value="momentum">Momentum Engine ($297 setup + $297/month)</option>
+                    <option value="ai-closer">AI Closer ($497 setup + $497/month)</option>
+                    <option value="infinity">Infinity Stack ($997 setup + $997/month)</option>
                   </select>
                 </div>
               </div>

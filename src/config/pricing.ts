@@ -11,9 +11,9 @@ export const PLANS = [
     name: "Momentum Engine",
     color: "#e74c3c",
     tagline: "Build the foundation. Capture demand. Follow up automatically.",
-    setup: 997,
-    monthly: 1497,
-    annual: 13473, // 3 months free
+    setup: 297,
+    monthly: 297,
+    annual: 2673, // 3 months free
     guarantee: "60-day KPI Guarantee — or we work at no charge until it's hit (fair-use).",
     bestFor: "Foundational (0–50 score). New or under-systematized ops.",
     features: [
@@ -33,9 +33,9 @@ export const PLANS = [
     name: "AI Closer",
     color: "#f39c12",
     tagline: "Fix follow-up gaps. Lift show & close rates without extra ad spend.",
-    setup: 2497,
-    monthly: 3497,
-    annual: 31473,
+    setup: 497,
+    monthly: 497,
+    annual: 4473,
     guarantee: "20% more appointments OR 10+ hours saved weekly within 60 days, or we keep working at no charge (fair-use).",
     bestFor: "Intermediate (51–75 score). Leads in, conversions leaking.",
     features: [
@@ -56,9 +56,9 @@ export const PLANS = [
     name: "Infinity Stack",
     color: "#2ecc71",
     tagline: "Scale with omni-channel AI agents, advanced optimization & exec dashboards.",
-    setup: 4997,
-    monthly: 6997,
-    annual: 62973,
+    setup: 997,
+    monthly: 997,
+    annual: 8973,
     guarantee: "90-day ROI plan with milestone KPIs; miss a milestone and we extend service at no charge (fair-use).",
     bestFor: "Advanced (76–100 score). Ready to scale systems and channels.",
     features: [

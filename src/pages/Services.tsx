@@ -24,42 +24,36 @@ const Services: React.FC = () => {
       title: 'AI Appointment Setter',
       description: 'Automated booking system that qualifies leads and schedules meetings 24/7',
       features: ['Lead qualification', 'Calendar integration', 'Follow-up sequences', 'No-show prevention'],
-      price: 'Starting at $500/month',
     },
     {
       icon: Phone,
       title: 'Voice Agent Re-activation',
       description: 'Human-like voice AI that reactivates cold leads with personalized calls',
       features: ['Natural conversation', 'Lead scoring', 'Callback scheduling', 'CRM integration'],
-      price: 'Starting at $800/month',
     },
     {
       icon: MessageSquare,
       title: 'AI Customer Service',
       description: 'Intelligent chatbots that handle customer inquiries and support tickets',
       features: ['24/7 availability', 'Multi-channel support', 'Escalation protocols', 'Knowledge base'],
-      price: 'Starting at $300/month',
     },
     {
       icon: Settings,
       title: 'CRM Automation',
       description: 'Smart pipeline management that updates and organizes your customer data',
       features: ['Data synchronization', 'Pipeline automation', 'Reporting dashboards', 'Task management'],
-      price: 'Starting at $400/month',
     },
     {
       icon: Share2,
       title: 'Social Media Outreach',
       description: 'AI-powered social engagement that builds relationships and generates leads',
       features: ['Content automation', 'Engagement tracking', 'Lead identification', 'Response management'],
-      price: 'Starting at $600/month',
     },
     {
       icon: Zap,
       title: 'Workflow Automation',
       description: 'Custom automation solutions for your specific business processes',
       features: ['Process mapping', 'Custom integrations', 'Performance monitoring', 'Optimization'],
-      price: 'Custom pricing',
     },
   ];
 
@@ -158,7 +152,6 @@ const Services: React.FC = () => {
                     </li>
                   ))}
                 </ul>
-                <div className="text-blue-600 font-semibold">{service.price}</div>
               </motion.div>
             ))}
           </div>
