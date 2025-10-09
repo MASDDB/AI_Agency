@@ -50,7 +50,11 @@ const Header: React.FC = () => {
                     }}
                   >
                     <button
-                      className="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors duration-200 flex items-center"
+                      className={`text-sm font-medium transition-colors duration-200 flex items-center ${
+                        location.pathname === item.path
+                          ? 'text-blue-600 border-b-2 border-blue-600'
+                          : 'text-gray-700 hover:text-blue-600'
+                      }`}
                     >
                       {item.label}
                       <svg className="ml-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

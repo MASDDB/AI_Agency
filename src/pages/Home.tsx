@@ -70,7 +70,7 @@ const Home: React.FC = () => {
   return (
     <div className="pb-20 md:pb-0">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-50 to-purple-50 py-20">
+      <section className="bg-gradient-to-br from-blue-50 to-purple-50 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <RotatingHeadline />
