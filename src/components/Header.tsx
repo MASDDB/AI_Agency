@@ -41,8 +41,9 @@ const Header: React.FC = () => {
                     onMouseEnter={() => setDropdownOpen(true)}
                     onMouseLeave={(e) => {
                       // Add delay to prevent dropdown from closing too quickly
+                     const capturedCurrentTarget = e.currentTarget;
                       setTimeout(() => {
-                        if (!e.currentTarget.contains(document.activeElement)) {
+                       if (!document.activeElement || !capturedCurrentTarget.contains(document.activeElement)) {
                           setDropdownOpen(false);
                         }
                       }, 150);
