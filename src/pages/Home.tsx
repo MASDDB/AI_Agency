@@ -22,27 +22,27 @@ const Home: React.FC = () => {
     {
       icon: Calendar,
       title: 'AI Appointment Setter',
-      description: 'Books qualified meetings 24/7 while you sleep',
+      description: 'Automated booking system that qualifies leads and schedules meetings 24/7',
     },
     {
       icon: Phone,
       title: 'Voice Agent Re-activation',
-      description: 'Reactivates cold leads with personal voice calls',
+      description: 'Human-like voice AI that reactivates cold leads with personalized calls',
     },
     {
       icon: MessageSquare,
       title: 'AI Customer Service',
-      description: 'Handles FAQs and support tickets instantly',
+      description: 'Intelligent chatbots that handle customer inquiries and support tickets',
     },
     {
       icon: Settings,
       title: 'CRM Automation',
-      description: 'Syncs and manages your pipeline automatically',
+      description: 'Smart pipeline management that updates and organizes your customer data',
     },
     {
       icon: Share2,
-      title: 'Social Media Outreach',
-      description: 'Engages prospects across all platforms',
+      title: 'AI PPC Campaigns',
+      description: 'AI-driven ad automation that creates, monitors, and optimizes ad campaigns for superior ROI',
     },
   ];
 

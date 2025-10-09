@@ -72,7 +72,7 @@ const Footer: React.FC = () => {
               <li>Voice Agent Re-activation</li>
               <li>AI Customer Service</li>
               <li>CRM Automation</li>
-              <li>Social Media Outreach</li>
+              <li>AI PPC Campaigns</li>
             </ul>
           </div>
         </div>

@@ -45,9 +45,9 @@ const Services: React.FC = () => {
     },
     {
       icon: Share2,
-      title: 'Social Media Outreach',
-      description: 'AI-powered social engagement that builds relationships and generates leads',
-      features: ['Content automation', 'Engagement tracking', 'Lead identification', 'Response management'],
+      title: 'AI PPC Campaigns',
+      description: 'AI-driven ad automation that creates, monitors, and optimizes ad campaigns for superior ROI',
+      features: ['Facebook Ads', 'Instagram Ads', 'Google Ads', 'Real-time optimization'],
     },
     {
       icon: Zap,
