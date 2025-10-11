@@ -14,6 +14,7 @@ import {
 import { Link } from 'react-router-dom';
 
 const Services: React.FC = () => {
+  const assessmentUrl = 'https://lillianmgt.com';
   const mainServices = [
     {
       icon: Phone,
