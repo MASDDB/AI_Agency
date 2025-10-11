@@ -2,249 +2,240 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
-  Calendar, 
   Phone, 
   MessageSquare, 
-  Settings, 
-  Share2, 
+  TrendingUp, 
   CheckCircle, 
-  XCircle, 
-  Bot,
   ArrowRight,
-  Star
+  Star,
+  Play,
+  Calendar,
+  Settings
 } from 'lucide-react';
-import RotatingHeadline from '../components/RotatingHeadline';
 
 const Home: React.FC = () => {
   const assessmentUrl = 'https://lillianmgt.com';
 
-  const services = [
+  const socialProofLogos = [
+    'HVAC Pro Solutions',
+    'Elite Plumbing Co',
+    'Spark Electric',
+    'Comfort Masters',
+    'Flow Right Plumbing'
+  ];
+
+  const problemSolutions = [
     {
-      icon: Calendar,
-      title: 'AI Appointment Setter',
-      description: 'Automated booking system that qualifies leads and schedules meetings 24/7',
-    },
-    {
+      problem: 'Missed Calls = Lost Revenue',
+      solution: 'Our AI answers in 2 seconds',
       icon: Phone,
-      title: 'Voice Agent Re-activation',
-      description: 'Human-like voice AI that reactivates cold leads with personalized calls',
     },
     {
+      problem: 'Leads Go Cold Fast',
+      solution: 'Automated follow-up sequences',
       icon: MessageSquare,
-      title: 'AI Customer Service',
-      description: 'Intelligent chatbots that handle customer inquiries and support tickets',
     },
     {
-      icon: Settings,
-      title: 'CRM Automation',
-      description: 'Smart pipeline management that updates and organizes your customer data',
-    },
-    {
-      icon: Share2,
-      title: 'AI PPC Campaigns',
-      description: 'AI-driven ad automation that creates, monitors, and optimizes ad campaigns for superior ROI',
+      problem: 'No Time for Marketing',
+      solution: 'AI manages your entire pipeline',
+      icon: TrendingUp,
     },
   ];
 
-  const testimonials = [
+  const products = [
     {
-      name: 'Mike Johnson',
-      business: 'Johnson Construction',
-      quote: 'The assessment perfectly matched me with the right AI system. Within 30 days, I had 40% more qualified appointments booked.',
-      rating: 5,
+      icon: Phone,
+      title: 'AI Receptionist',
+      description: 'Answers calls, qualifies leads, and books appointments 24/7',
+      features: ['Instant call pickup', 'Lead qualification', 'Calendar booking', 'SMS follow-up'],
     },
     {
-      name: 'Sarah Williams',
-      business: 'Williams Real Estate',
-      quote: 'I was skeptical about the assessment, but it identified exactly what my business needed. The voice agent reactivated $50K in dead leads.',
-      rating: 5,
+      icon: MessageSquare,
+      title: 'Database Reactivation',
+      description: 'Revives old leads with personalized campaigns at 50/50 rev-share',
+      features: ['Zero upfront cost', '50% revenue share', 'Proven templates', '2-week campaigns'],
     },
     {
-      name: 'Tom Rodriguez',
-      business: 'Rodriguez Coaching',
-      quote: 'The assessment took 2 minutes but saved me months of trial and error. Got the perfect AI system for my coaching business.',
-      rating: 5,
+      icon: Settings,
+      title: 'AI Ad Optimizer',
+      description: 'Creates and monitors ads for steady pipeline growth',
+      features: ['Auto ad creation', 'Budget optimization', 'Performance tracking', 'ROI reporting'],
+    },
+  ];
+
+  const caseStudies = [
+    {
+      company: 'ABC HVAC',
+      result: '$37k/mo in booked jobs',
+      improvement: '300% increase in qualified leads',
+      timeframe: 'Within 60 days',
+    },
+    {
+      company: 'Elite Plumbing',
+      result: '$28k/mo additional revenue',
+      improvement: '85% call answer rate',
+      timeframe: 'First month',
+    },
+    {
+      company: 'Spark Electric',
+      result: '$45k/mo pipeline growth',
+      improvement: '40% more appointments',
+      timeframe: 'Within 90 days',
     },
   ];
 
   return (
     <div className="pb-20 md:pb-0">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-50 to-purple-50 py-16">
+      <section className="bg-gradient-to-br from-blue-50 to-purple-50 py-16 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <RotatingHeadline />
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="mt-6 text-xl text-gray-600 max-w-3xl mx-auto"
-            >
-              Lillian Management builds AI agents that book appointments, reactivate leads, and automate your follow-up—so you grow without burnout or adding staff.
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="mt-8"
-            >
-              <a
-                href="https://lillianmgt.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 shadow-lg hover:shadow-xl"
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6"
               >
-                Take the 2-Minute Assessment
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </a>
-            </motion.div>
+                Your 24/7 AI Employee That Books Jobs While You Sleep
+              </motion.h1>
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="text-xl text-gray-600 mb-8"
+              >
+                Lillian Management helps HVAC, plumbing, and electrical pros fill their calendars automatically using AI Receptionists + Reactivation Campaigns.
+              </motion.p>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+                className="flex flex-col sm:flex-row gap-4"
+              >
+                <Link
+                  to="/book-demo"
+                  className="inline-flex items-center bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 shadow-lg hover:shadow-xl"
+                >
+                  <Calendar className="mr-2 h-5 w-5" />
+                  Book a Demo
+                </Link>
+                <button className="inline-flex items-center bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg border-2 border-blue-600 hover:bg-blue-50 transition-all duration-200">
+                  <Play className="mr-2 h-5 w-5" />
+                  See How It Works
+                </button>
+              </motion.div>
+            </div>
+            <div className="relative">
+              <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg p-8 text-white">
+                <div className="text-center">
+                  <Phone className="h-16 w-16 mx-auto mb-4 text-white" />
+                  <h3 className="text-2xl font-bold mb-2">AI Agent Taking Call</h3>
+                  <p className="text-blue-100">
+                    "Hi, this is Lillian from ABC HVAC. I can help schedule your service call right now..."
+                  </p>
+                  <div className="mt-4 flex items-center justify-center space-x-2">
+                    <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                    <span className="text-sm">Live Call in Progress</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Problem > Solution > Result Section */}
-      <section className="py-20 bg-white">
+      {/* Social Proof Strip */}
+      <section className="py-12 bg-white border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-center p-6 rounded-lg bg-red-50 border border-red-200"
-            >
-              <XCircle className="h-12 w-12 text-red-600 mx-auto mb-4" />
-              <h3 className="text-2xl font-bold text-red-900 mb-4">The Problem</h3>
-              <p className="text-red-700">
-                You're drowning in leads that slip through the cracks while working 70-hour weeks.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-center p-6 rounded-lg bg-blue-50 border border-blue-200"
-            >
-              <Bot className="h-12 w-12 text-blue-600 mx-auto mb-4" />
-              <h3 className="text-2xl font-bold text-blue-900 mb-4">The Solution</h3>
-              <p className="text-blue-700">
-                AI agents that handle booking, follow-up, and FAQs 24/7—without a sick day.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="text-center p-6 rounded-lg bg-green-50 border border-green-200"
-            >
-              <CheckCircle className="h-12 w-12 text-green-600 mx-auto mb-4" />
-              <h3 className="text-2xl font-bold text-green-900 mb-4">The Result</h3>
-              <p className="text-green-700">
-                More booked calls, higher conversion rates, and 10+ hours back in your week.
-              </p>
-            </motion.div>
+          <div className="text-center mb-8">
+            <p className="text-gray-600 font-medium">
+              Trusted by service pros in Cook, DuPage & Will Counties — and beyond
+            </p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 items-center">
+            {socialProofLogos.map((logo, index) => (
+              <div key={index} className="text-center">
+                <div className="bg-gray-100 rounded-lg p-4 h-16 flex items-center justify-center">
+                  <span className="text-gray-600 font-semibold text-sm">{logo}</span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* How It Works Section */}
+      {/* Problem → Promise Section */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">How It Works</h2>
-            <p className="text-xl text-gray-600">Simple 3-step process to transform your business</p>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Stop Losing Money on Missed Opportunities</h2>
           </div>
-
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-center"
-            >
-              <div className="bg-blue-600 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
-                1
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Take the 2-Minute Assessment</h3>
-              <p className="text-gray-600">We analyze your business needs and current workflow</p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-center"
-            >
-              <div className="bg-purple-600 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
-                2
-              </div>
-              <h3 className="text-xl font-semibold mb-2">We Set Up Your AI Team</h3>
-              <p className="text-gray-600">Custom AI agents tailored to your industry and goals</p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="text-center"
-            >
-              <div className="bg-green-600 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
-                3
-              </div>
-              <h3 className="text-xl font-semibold mb-2">You Scale Without Stress</h3>
-              <p className="text-gray-600">Watch your business grow while you focus on what matters</p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services Preview Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Our AI Services</h2>
-            <p className="text-xl text-gray-600">Powerful automation tools for every business need</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, index) => (
+            {problemSolutions.map((item, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-200 border border-gray-200"
+                className="text-center"
               >
-                <service.icon className="h-12 w-12 text-blue-600 mb-4" />
-                <h3 className="text-xl font-semibold mb-2">{service.title}</h3>
-                <p className="text-gray-600">{service.description}</p>
+                <div className="bg-white p-6 rounded-lg shadow-lg">
+                  <item.icon className="h-12 w-12 text-red-600 mx-auto mb-4" />
+                  <h3 className="text-lg font-semibold text-red-900 mb-2">{item.problem}</h3>
+                  <div className="flex items-center justify-center my-4">
+                    <ArrowRight className="h-6 w-6 text-gray-400" />
+                  </div>
+                  <item.icon className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                  <h3 className="text-lg font-semibold text-green-900">{item.solution}</h3>
+                </div>
               </motion.div>
             ))}
-          </div>
-
-          <div className="text-center mt-12">
-            <Link
-              to="/services"
-              className="inline-flex items-center bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-200"
-            >
-              View All Services
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
           </div>
         </div>
       </section>
 
-      {/* Testimonials Section */}
+      {/* Product Explainer */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Your Complete AI Growth Engine</h2>
+            <p className="text-xl text-gray-600">Three powerful tools working together to fill your calendar</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {products.map((product, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+                className="bg-gradient-to-br from-blue-50 to-purple-50 p-6 rounded-lg border border-blue-200"
+              >
+                <product.icon className="h-12 w-12 text-blue-600 mb-4" />
+                <h3 className="text-xl font-semibold mb-2">{product.title}</h3>
+                <p className="text-gray-600 mb-4">{product.description}</p>
+                <ul className="space-y-2">
+                  {product.features.map((feature, idx) => (
+                    <li key={idx} className="flex items-center text-sm text-gray-700">
+                      <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Case Study Carousel */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">What Our Clients Say</h2>
-            <p className="text-xl text-gray-600">See how the assessment helped match them with the perfect AI system</p>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Real Results from Real Businesses</h2>
+            <p className="text-xl text-gray-600">See how our AI systems transformed these service companies</p>
           </div>
-
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
+            {caseStudies.map((study, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
@@ -252,38 +243,56 @@ const Home: React.FC = () => {
                 transition={{ delay: index * 0.1 }}
                 className="bg-white p-6 rounded-lg shadow-lg"
               >
-                <div className="flex items-center mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="h-5 w-5 text-yellow-400 fill-current" />
-                  ))}
-                </div>
-                <p className="text-gray-600 mb-4 italic">"{testimonial.quote}"</p>
-                <div>
-                  <p className="font-semibold">{testimonial.name}</p>
-                  <p className="text-sm text-gray-500">{testimonial.business}</p>
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">{study.company}</h3>
+                  <div className="text-3xl font-bold text-green-600 mb-2">{study.result}</div>
+                  <p className="text-gray-600 mb-2">{study.improvement}</p>
+                  <p className="text-sm text-gray-500">{study.timeframe}</p>
+                  <div className="flex justify-center mt-4">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="h-5 w-5 text-yellow-400 fill-current" />
+                    ))}
+                  </div>
                 </div>
               </motion.div>
             ))}
           </div>
+          <div className="text-center mt-12">
+            <Link
+              to="/case-studies"
+              className="inline-flex items-center text-blue-600 hover:text-blue-700 font-semibold"
+            >
+              View All Case Studies
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* CTA Banner */}
+      {/* CTA Strip */}
       <section className="py-20 bg-gradient-to-r from-blue-600 to-purple-600">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">Ready to Scale Without Hiring?</h2>
+          <h2 className="text-3xl font-bold text-white mb-4">Stop Losing Leads. Start Booking 24/7.</h2>
           <p className="text-xl text-blue-100 mb-8">
-            Join hundreds of businesses already growing with AI automation
+            Join hundreds of service professionals who never miss another opportunity
           </p>
-          <a
-            href="https://lillianmgt.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-50 transition-colors duration-200 shadow-lg hover:shadow-xl"
-          >
-            Take the Free Assessment Now
-            <ArrowRight className="ml-2 h-5 w-5" />
-          </a>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              to="/book-demo"
+              className="inline-flex items-center bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-50 transition-colors duration-200 shadow-lg hover:shadow-xl"
+            >
+              Book Your Demo Now
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Link>
+            <a
+              href={assessmentUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-blue-600 transition-all duration-200"
+            >
+              Take 2-Minute Assessment
+            </a>
+          </div>
         </div>
       </section>
     </div>

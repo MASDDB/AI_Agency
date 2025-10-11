@@ -1,87 +1,89 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { 
-  Calendar, 
   Phone, 
   MessageSquare, 
   Settings, 
-  Share2, 
-  Zap,
-  Users,
-  TrendingUp,
-  Shield,
-  Clock,
-  Target,
-  ArrowRight
+  Star,
+  CheckCircle,
+  ArrowRight,
+  DollarSign,
+  Calendar,
+  BarChart3
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const Services: React.FC = () => {
-  const assessmentUrl = 'https://lillianmgt.com';
-
-  const coreServices = [
-    {
-      icon: Calendar,
-      title: 'AI Appointment Setter',
-      description: 'Automated booking system that qualifies leads and schedules meetings 24/7',
-      features: ['Lead qualification', 'Calendar integration', 'Follow-up sequences', 'No-show prevention'],
-    },
+  const mainServices = [
     {
       icon: Phone,
-      title: 'Voice Agent Re-activation',
-      description: 'Human-like voice AI that reactivates cold leads with personalized calls',
-      features: ['Natural conversation', 'Lead scoring', 'Callback scheduling', 'CRM integration'],
+      title: 'AI Receptionist',
+      price: '$297/mo',
+      description: 'Your 24/7 virtual receptionist that never misses a call',
+      features: [
+        'Inbound voice calls answered instantly',
+        'SMS and DM management',
+        'Lead qualification and scoring',
+        'Automatic calendar booking',
+        'Follow-up sequences',
+        'CRM integration'
+      ],
+      highlight: 'Most Popular',
+      color: 'blue'
     },
     {
       icon: MessageSquare,
-      title: 'AI Customer Service',
-      description: 'Intelligent chatbots that handle customer inquiries and support tickets',
-      features: ['24/7 availability', 'Multi-channel support', 'Escalation protocols', 'Knowledge base'],
+      title: 'Database Reactivation',
+      price: '0 down / 50% rev-share',
+      description: 'Turn your cold leads into hot prospects with proven campaigns',
+      features: [
+        'Zero upfront investment',
+        '50% revenue share model',
+        '2-week campaign cycles',
+        'Personalized messaging',
+        'Multi-channel outreach',
+        'Performance tracking'
+      ],
+      highlight: 'No Risk',
+      color: 'green'
     },
     {
       icon: Settings,
-      title: 'CRM Automation',
-      description: 'Smart pipeline management that updates and organizes your customer data',
-      features: ['Data synchronization', 'Pipeline automation', 'Reporting dashboards', 'Task management'],
-    },
-    {
-      icon: Share2,
-      title: 'AI PPC Campaigns',
-      description: 'AI-driven ad automation that creates, monitors, and optimizes ad campaigns for superior ROI',
-      features: ['Facebook Ads', 'Instagram Ads', 'Google Ads', 'Real-time optimization'],
-    },
-    {
-      icon: Zap,
-      title: 'Workflow Automation',
-      description: 'Custom automation solutions for your specific business processes',
-      features: ['Process mapping', 'Custom integrations', 'Performance monitoring', 'Optimization'],
-    },
+      title: 'AI PPC Automation',
+      price: 'Custom plan',
+      description: 'Automated ad creation and optimization for steady lead flow',
+      features: [
+        'Facebook & Instagram ads',
+        'Google Ads management',
+        'Creative generation',
+        'Budget optimization',
+        'Performance monitoring',
+        'ROI reporting'
+      ],
+      highlight: 'Premium',
+      color: 'purple'
+    }
   ];
 
-  const industries = [
+  const addOns = [
     {
-      icon: Users,
-      title: 'Contractors',
-      description: 'Lead qualification, project scheduling, and follow-up automation',
-      benefits: ['40% more qualified leads', 'Reduced no-shows', 'Faster project turnaround'],
+      icon: Star,
+      title: 'Review Management',
+      description: 'Automated review requests and reputation monitoring',
+      price: '+$97/mo'
     },
     {
-      icon: TrendingUp,
-      title: 'Coaches & Consultants',
-      description: 'Client onboarding, discovery calls, and nurture sequences',
-      benefits: ['Higher conversion rates', 'Automated onboarding', 'Scalable client management'],
+      icon: Calendar,
+      title: 'Onboarding Automation',
+      description: 'Streamlined customer onboarding workflows',
+      price: '+$147/mo'
     },
     {
-      icon: Shield,
-      title: 'Healthcare',
-      description: 'Patient scheduling, reminders, and follow-up care coordination',
-      benefits: ['Reduced missed appointments', 'Better patient outcomes', 'Streamlined workflows'],
-    },
-    {
-      icon: Target,
-      title: 'Real Estate',
-      description: 'Lead nurturing, showing scheduling, and client communication',
-      benefits: ['More showings booked', 'Faster lead response', 'Pipeline visibility'],
-    },
+      icon: BarChart3,
+      title: 'CRM Integrations',
+      description: 'Connect with your existing tools and systems',
+      price: '+$197/mo'
+    }
   ];
 
   return (
@@ -95,7 +97,7 @@ const Services: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6"
             >
-              AI Services That Scale Your Business
+              Pick Your Growth Engine
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -103,328 +105,210 @@ const Services: React.FC = () => {
               transition={{ delay: 0.2 }}
               className="text-xl text-gray-600 max-w-3xl mx-auto mb-8"
             >
-              Comprehensive AI automation solutions designed to grow your business without adding staff
+              Choose the AI solution that fits your business needs and budget. All plans include setup, training, and ongoing support.
             </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-            >
-              <a
-                href="https://lillianmgt.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 shadow-lg hover:shadow-xl"
-              >
-                Take the 2-Minute Assessment
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </a>
-            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Core Services */}
+      {/* Main Services */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Core AI Services</h2>
-            <p className="text-xl text-gray-600">Everything you need to automate and scale</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {coreServices.map((service, index) => (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {mainServices.map((service, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-200 border border-gray-200"
+                className={`relative bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-200 border-2 ${
+                  service.color === 'blue' ? 'border-blue-200' : 
+                  service.color === 'green' ? 'border-green-200' : 
+                  'border-purple-200'
+                }`}
               >
-                <service.icon className="h-12 w-12 text-blue-600 mb-4" />
-                <h3 className="text-xl font-semibold mb-2">{service.title}</h3>
-                <p className="text-gray-600 mb-4">{service.description}</p>
-                <ul className="space-y-2 mb-4">
-                  {service.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-center text-sm text-gray-600">
-                      <div className="w-2 h-2 bg-blue-600 rounded-full mr-2"></div>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
+                {service.highlight && (
+                  <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                    <div className={`px-4 py-1 rounded-full text-sm font-semibold text-white ${
+                      service.color === 'blue' ? 'bg-blue-600' : 
+                      service.color === 'green' ? 'bg-green-600' : 
+                      'bg-purple-600'
+                    }`}>
+                      {service.highlight}
+                    </div>
+                  </div>
+                )}
+                
+                <div className="p-8">
+                  <div className="text-center mb-6">
+                    <service.icon className={`h-12 w-12 mx-auto mb-4 ${
+                      service.color === 'blue' ? 'text-blue-600' : 
+                      service.color === 'green' ? 'text-green-600' : 
+                      'text-purple-600'
+                    }`} />
+                    <h3 className="text-2xl font-bold text-gray-900 mb-2">{service.title}</h3>
+                    <div className={`text-3xl font-bold mb-2 ${
+                      service.color === 'blue' ? 'text-blue-600' : 
+                      service.color === 'green' ? 'text-green-600' : 
+                      'text-purple-600'
+                    }`}>
+                      {service.price}
+                    </div>
+                    <p className="text-gray-600">{service.description}</p>
+                  </div>
+
+                  <ul className="space-y-3 mb-8">
+                    {service.features.map((feature, idx) => (
+                      <li key={idx} className="flex items-start">
+                        <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0 mt-0.5" />
+                        <span className="text-gray-700">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <Link
+                    to="/book-demo"
+                    className={`w-full inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold transition-all duration-200 ${
+                      service.color === 'blue' ? 'bg-blue-600 hover:bg-blue-700 text-white' : 
+                      service.color === 'green' ? 'bg-green-600 hover:bg-green-700 text-white' : 
+                      'bg-purple-600 hover:bg-purple-700 text-white'
+                    }`}
+                  >
+                    Get Started
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Link>
+                </div>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Industry Solutions */}
+      {/* Add-ons Section */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Tailored by Industry</h2>
-            <p className="text-xl text-gray-600">Specialized solutions for your specific business needs</p>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Supercharge Your Results</h2>
+            <p className="text-xl text-gray-600">Optional add-ons to maximize your AI investment</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {industries.map((industry, index) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {addOns.map((addon, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white p-6 rounded-lg shadow-lg"
+                className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-200"
               >
-                <div className="flex items-center mb-4">
-                  <industry.icon className="h-8 w-8 text-blue-600 mr-3" />
-                  <h3 className="text-xl font-semibold">{industry.title}</h3>
-                </div>
-                <p className="text-gray-600 mb-4">{industry.description}</p>
-                <div className="space-y-2">
-                  {industry.benefits.map((benefit, idx) => (
-                    <div key={idx} className="flex items-center text-sm text-green-600">
-                      <div className="w-2 h-2 bg-green-600 rounded-full mr-2"></div>
-                      {benefit}
-                    </div>
-                  ))}
-                </div>
+                <addon.icon className="h-10 w-10 text-blue-600 mb-4" />
+                <h3 className="text-xl font-semibold mb-2">{addon.title}</h3>
+                <p className="text-gray-600 mb-4">{addon.description}</p>
+                <div className="text-2xl font-bold text-blue-600">{addon.price}</div>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-     {/* ROI Calculator (dynamic task version) */}
-<section className="py-20 bg-white">
-  <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div className="text-center mb-12">
-      <h2 className="text-3xl font-bold text-gray-900 mb-4">
-        Calculate Your ROI
-      </h2>
-      <p className="text-xl text-gray-600">
-        Discover how much AI automation can save or make for your business
-      </p>
-    </div>
-
-    <div className="bg-gray-50 p-8 rounded-lg">
-      <form className="space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Monthly Revenue (kept for revenue calc) */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Monthly Revenue
-            </label>
-            <input
-              type="number"
-              name="revenue"
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              placeholder="50000"
-            />
+      {/* ROI Calculator */}
+      <section className="py-20 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Calculate Your ROI</h2>
+            <p className="text-xl text-gray-600">See how much our AI services can save and earn for your business</p>
           </div>
 
-          {/* --- NEW: Task Type Dropdown --- */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Select Task to Automate
-            </label>
-            <select
-              name="task"
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            >
-              <option>Follow‑ups</option>
-              <option>Data Entry</option>
-              <option>Prospecting Outreach</option>
-              <option>Social Media Posting</option>
-              <option>Customer Support</option>
-              <option>Other Repetitive Task</option>
-            </select>
-          </div>
+          <div className="bg-gradient-to-br from-blue-50 to-purple-50 p-8 rounded-lg">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+              <div className="bg-white p-6 rounded-lg">
+                <h3 className="text-xl font-semibold mb-4 flex items-center">
+                  <DollarSign className="h-6 w-6 text-red-600 mr-2" />
+                  Cost of Missed Calls
+                </h3>
+                <div className="space-y-4">
+                  <div className="flex justify-between">
+                    <span>Average job value:</span>
+                    <span className="font-semibold">$350</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Missed calls per week:</span>
+                    <span className="font-semibold">15</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Conversion rate:</span>
+                    <span className="font-semibold">25%</span>
+                  </div>
+                  <div className="border-t pt-4 flex justify-between text-lg font-bold text-red-600">
+                    <span>Monthly lost revenue:</span>
+                    <span>$5,250</span>
+                  </div>
+                </div>
+              </div>
 
-          {/* Hours Spent Weekly on selected task */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Hours Spent on this Task Weekly
-            </label>
-            <input
-              type="number"
-              name="hours"
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              placeholder="10"
-            />
-          </div>
+              <div className="bg-white p-6 rounded-lg">
+                <h3 className="text-xl font-semibold mb-4 flex items-center">
+                  <CheckCircle className="h-6 w-6 text-green-600 mr-2" />
+                  AI Receptionist ROI
+                </h3>
+                <div className="space-y-4">
+                  <div className="flex justify-between">
+                    <span>Monthly service cost:</span>
+                    <span className="font-semibold">$297</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Calls captured:</span>
+                    <span className="font-semibold">95%</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Additional revenue:</span>
+                    <span className="font-semibold">$4,988</span>
+                  </div>
+                  <div className="border-t pt-4 flex justify-between text-lg font-bold text-green-600">
+                    <span>Monthly profit:</span>
+                    <span>$4,691</span>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-          {/* Hourly Value */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Your Hourly Value ($/hr)
-            </label>
-            <input
-              type="number"
-              name="rate"
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              placeholder="40"
-            />
-          </div>
-
-          {/* Average Deal Value */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Average Deal Value
-            </label>
-            <input
-              type="number"
-              name="dealValue"
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              placeholder="2000"
-            />
-          </div>
-
-          {/* Automation Potential */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Automation Potential (%)
-            </label>
-            <input
-              type="number"
-              name="automation"
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              placeholder="50"
-            />
-          </div>
-
-          {/* Estimated Monthly Service Cost */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Estimated Monthly Service Cost ($)
-            </label>
-            <input
-              type="number"
-              name="serviceCost"
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              placeholder="800"
-            />
-            <p className="text-xs text-gray-500 mt-1">Based on your selected services (typically $300-$1,500/month)</p>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-green-600 mb-2">1,580% ROI</div>
+              <p className="text-gray-600 mb-6">Your AI Receptionist pays for itself in the first week</p>
+              <Link
+                to="/book-demo"
+                className="inline-flex items-center bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 shadow-lg hover:shadow-xl"
+              >
+                Start Saving Money Today
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </div>
           </div>
         </div>
-
-        {/* Calculate Button */}
-        <button
-          type="button"
-          onClick={(e) => {
-            e.preventDefault();
-            const form = e.target.closest("form");
-            const revenue     = parseFloat(form.revenue.value) || 0;
-            const hours       = parseFloat(form.hours.value) || 0;
-            const rate        = parseFloat(form.rate.value) || 0;
-            const dealValue   = parseFloat(form.dealValue.value) || 0;
-            const automation  = parseFloat(form.automation.value) / 100 || 0;
-            const taskLabel   = form.task.value || "the task";
-            const serviceCost = parseFloat(form.serviceCost.value) || 0;
-
-            /* --- ROI Logic --- */
-            const hoursSavedMonthly   = hours * 4.33 * automation;         // monthly hours saved
-            const timeSavingsValue    = hoursSavedMonthly * rate;          // $
-            const additionalRevenue   = revenue * 0.20 * automation;       // 20% lift
-            const extraDealsValue     = dealValue * automation;            // simple proxy
-            
-            // Annual calculations
-            const timeSavingsAnnual   = hours * 52 * automation * rate;
-            const additionalRevenueAnnual = additionalRevenue * 12;
-            const extraDealsAnnual    = extraDealsValue * 12;
-            const totalBenefitAnnual  = timeSavingsAnnual + additionalRevenueAnnual + extraDealsAnnual;
-            const totalCostAnnual     = serviceCost * 12;
-            const netBenefitAnnual    = totalBenefitAnnual - totalCostAnnual;
-            const roiPercent          = totalCostAnnual > 0 ? (netBenefitAnnual / totalCostAnnual) * 100 : 0;
-
-            /* --- Output --- */
-            const resultBox = document.getElementById("roi-result");
-            resultBox.style.display = "block";
-            resultBox.innerHTML = `
-              <h3 class="text-xl font-bold text-gray-800 mb-2">Your Estimated ROI</h3>
-             
-             <div class="space-y-4">
-               <div class="bg-blue-50 p-4 rounded-lg">
-                 <h4 class="font-semibold text-blue-800 mb-2">⏱️ Time Savings</h4>
-                 <p class="text-sm text-gray-700 mb-1">Calculation: ${hours} hrs/week × 52 weeks × ${automation * 100}% automation = ${(hours * 52 * automation).toFixed(1)} hrs/year</p>
-                 <p class="text-sm text-gray-700 mb-1">Value: ${(hours * 52 * automation).toFixed(1)} hrs × $${rate}/hr = <strong>$${timeSavingsAnnual.toLocaleString()}/year</strong></p>
-               </div>
-               
-               <div class="bg-green-50 p-4 rounded-lg">
-                 <h4 class="font-semibold text-green-800 mb-2">📈 Additional Revenue</h4>
-                 <p class="text-sm text-gray-700 mb-1">Calculation: $${revenue.toLocaleString()}/month × 12 months × 20% growth × ${automation * 100}% automation</p>
-                 <p class="text-sm text-gray-700 mb-1">Value: $${(revenue * 12).toLocaleString()} × 20% × ${automation * 100}% = <strong>$${additionalRevenueAnnual.toLocaleString()}/year</strong></p>
-               </div>
-               
-               <div class="bg-purple-50 p-4 rounded-lg">
-                 <h4 class="font-semibold text-purple-800 mb-2">🎯 Extra Deal Value</h4>
-                 <p class="text-sm text-gray-700 mb-1">Calculation: $${dealValue.toLocaleString()} avg deal × 12 months × ${automation * 100}% automation</p>
-                 <p class="text-sm text-gray-700 mb-1">Value: <strong>$${extraDealsAnnual.toLocaleString()}/year</strong></p>
-               </div>
-               
-               <div class="bg-red-50 p-4 rounded-lg">
-                 <h4 class="font-semibold text-red-800 mb-2">💸 Implementation Cost</h4>
-                 <p class="text-sm text-gray-700 mb-1">Calculation: $${serviceCost.toLocaleString()}/month × 12 months</p>
-                 <p class="text-sm text-gray-700 mb-1">Annual Cost: <strong>$${totalCostAnnual.toLocaleString()}/year</strong></p>
-               </div>
-               
-               <div class="bg-yellow-50 p-4 rounded-lg border-2 border-yellow-200">
-                 <h4 class="font-semibold text-yellow-800 mb-2">💰 Net ROI Calculation</h4>
-                 <p class="text-sm text-gray-700 mb-2">
-                   Time Savings: $${timeSavingsAnnual.toLocaleString()}<br>
-                   + Additional Revenue: $${additionalRevenueAnnual.toLocaleString()}<br>
-                   + Extra Deal Value: $${extraDealsAnnual.toLocaleString()}<br>
-                   <strong>= $${totalBenefitAnnual.toLocaleString()} total benefits</strong>
-                 </p>
-                 <p class="text-sm text-gray-700 mb-2">
-                   - Implementation Cost: $${totalCostAnnual.toLocaleString()}<br>
-                   <strong>= $${netBenefitAnnual.toLocaleString()} net annual benefit</strong>
-                 </p>
-                 <p class="text-lg font-bold ${netBenefitAnnual > 0 ? 'text-green-600' : 'text-red-600'} mt-2">
-                   ROI: ${roiPercent.toFixed(0)}% return on investment
-                 </p>
-                 <p class="text-sm ${netBenefitAnnual > 0 ? 'text-green-600' : 'text-red-600'} mt-1">
-                   ${netBenefitAnnual > 0 ? 'Positive ROI - Investment pays for itself!' : 'Negative ROI - Consider adjusting automation scope or service level'}
-                 </p>
-               </div>
-             </div>
-             
-             <p class="text-xs text-gray-500 mt-4 italic">* ROI = (Net Annual Benefit ÷ Annual Cost) × 100. Calculations based on industry averages and your inputs. Individual results may vary.</p>
-            `;
-          }}
-          className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-6 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-200"
-        >
-          Calculate My ROI
-        </button>
-
-        {/* Result Box */}
-        <div
-          id="roi-result"
-          className="mt-6 p-4 bg-white rounded-lg border border-gray-200"
-          style={{ display: "none" }}
-        ></div>
-      </form>
-    </div>
-  </div>
-</section>
-
-
+      </section>
 
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-r from-blue-600 to-purple-600">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-white mb-4">Ready to Transform Your Business?</h2>
           <p className="text-xl text-blue-100 mb-8">
-            Take the assessment to get matched with the right AI system for your needs
+            Book a demo to see exactly how our AI systems will work for your business
           </p>
-          <a
-            href="https://lillianmgt.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-50 transition-colors duration-200 shadow-lg hover:shadow-xl"
-          >
-            Take the Free Assessment to Get Matched
-            <ArrowRight className="ml-2 h-5 w-5" />
-          </a>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              to="/book-demo"
+              className="inline-flex items-center bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-50 transition-colors duration-200 shadow-lg hover:shadow-xl"
+            >
+              Book Your Demo
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Link>
+            <Link
+              to="/pricing"
+              className="inline-flex items-center bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-blue-600 transition-all duration-200"
+            >
+              View All Plans
+            </Link>
+          </div>
         </div>
       </section>
     </div>
