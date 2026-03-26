@@ -45,21 +45,21 @@ const Home: React.FC = () => {
   const products = [
     {
       icon: Phone,
-      title: 'AI Receptionist',
+      title: 'No More Missed Calls',
       description: 'Answers calls, qualifies leads, and books appointments 24/7',
       features: ['Instant call pickup', 'Lead qualification', 'Calendar booking', 'SMS follow-up'],
     },
     {
       icon: MessageSquare,
-      title: 'Database Reactivation',
-      description: 'Revives old leads with personalized campaigns at 50/50 rev-share',
-      features: ['Zero upfront cost', '50% revenue share', 'Proven templates', '2-week campaigns'],
+      title: 'Cash Boost',
+      description: 'Revives old leads with personalized campaigns with rev-share',
+      features: ['Zero upfront cost', 'Up to 50% revenue share', 'Proven templates', '2-week campaigns'],
     },
     {
       icon: Settings,
-      title: 'AI Ad Optimizer',
-      description: 'Creates and monitors ads for steady pipeline growth',
-      features: ['Auto ad creation', 'Budget optimization', 'Performance tracking', 'ROI reporting'],
+      title: 'Review Management',
+      description: 'Automated review requests and reputation monitoring',
+      features: ['Automated review requests', 'Review response templates', 'Reputation monitoring', 'Review funnel optimization'],
     },
   ];
 
