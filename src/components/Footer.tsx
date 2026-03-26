@@ -4,30 +4,30 @@ import { Bot, Phone, Mail, MapPin } from 'lucide-react';
 
 const Footer: React.FC = () => {
   return (
-    <footer className="bg-gray-900 text-white">
+    <footer className="bg-[#032636] text-white border-t border-[#032636]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Company Info */}
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center space-x-2 mb-4">
-              <Bot className="h-8 w-8 text-blue-400" />
+              <Bot className="h-8 w-8 text-[#69d4ff]" />
               <span className="text-xl font-bold">Lillian Management LLC</span>
             </div>
-            <p className="text-gray-300 mb-4">
+            <p className="text-[#a5c2cf] mb-4">
               We build AI agents that book appointments, reactivate leads, and automate your follow-up—so you grow without burnout or adding staff.
             </p>
             <div className="space-y-2">
               <div className="flex items-center space-x-2">
-                <Phone className="h-4 w-4 text-blue-400" />
-                <span className="text-gray-300">(888) 725-8040</span>
+                <Phone className="h-4 w-4 text-[#69d4ff]" />
+                <span className="text-[#a5c2cf]">(888) 725-8040</span>
               </div>
               <div className="flex items-center space-x-2">
-                <Mail className="h-4 w-4 text-blue-400" />
-                <span className="text-gray-300">derrick@lillianmgmt.com</span>
+                <Mail className="h-4 w-4 text-[#69d4ff]" />
+                <span className="text-[#a5c2cf]">derrick@lillianmgmt.com</span>
               </div>
               <div className="flex items-center space-x-2">
-                <MapPin className="h-4 w-4 text-blue-400" />
-                <span className="text-gray-300">Cook & Will County, IL</span>
+                <MapPin className="h-4 w-4 text-[#69d4ff]" />
+                <span className="text-[#a5c2cf]">Cook & Will County, IL</span>
               </div>
             </div>
           </div>
@@ -37,27 +37,33 @@ const Footer: React.FC = () => {
             <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-2">
               <li>
-                <Link to="/" className="text-gray-300 hover:text-white transition-colors">
+                <Link to="/" className="text-[#a5c2cf] hover:text-white transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="text-gray-300 hover:text-white transition-colors">
+                <Link to="/about" className="text-[#a5c2cf] hover:text-white transition-colors">
                   About
                 </Link>
               </li>
               <li>
-                <Link to="/services" className="text-gray-300 hover:text-white transition-colors">
+                <Link to="/services" className="text-[#a5c2cf] hover:text-white transition-colors">
                   Services
                 </Link>
               </li>
               <li>
-                <Link to="/pricing" className="text-gray-300 hover:text-white transition-colors">
-                  Pricing
+                <a 
+                  href="https://legacy-architect-os.netlify.app/" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="text-[#a5c2cf] hover:text-white transition-colors"
+                >
+                  Business Exit
+                </a>
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="text-gray-300 hover:text-white transition-colors">
+                <Link to="/contact" className="text-[#a5c2cf] hover:text-white transition-colors">
                   Contact
                 </Link>
               </li>
@@ -67,7 +73,7 @@ const Footer: React.FC = () => {
           {/* Services */}
           <div>
             <h3 className="text-lg font-semibold mb-4">Services</h3>
-            <ul className="space-y-2 text-gray-300">
+            <ul className="space-y-2 text-[#a5c2cf]">
               <li>AI Appointment Setter</li>
               <li>Voice Agent Re-activation</li>
               <li>AI Customer Service</li>
@@ -77,15 +83,15 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <div className="text-gray-400 text-sm">
+        <div className="border-t border-[#03070a] mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+          <div className="text-[#a5c2cf] text-sm">
             © 2025 Lillian Management LLC. All rights reserved.
           </div>
           <div className="flex space-x-6 mt-4 md:mt-0">
-            <Link to="/privacy" className="text-gray-400 hover:text-white text-sm transition-colors">
+            <Link to="/privacy" className="text-[#a5c2cf] hover:text-white text-sm transition-colors">
               Privacy Policy
             </Link>
-            <Link to="/terms" className="text-gray-400 hover:text-white text-sm transition-colors">
+            <Link to="/terms" className="text-[#a5c2cf] hover:text-white text-sm transition-colors">
               Terms
             </Link>
           </div>

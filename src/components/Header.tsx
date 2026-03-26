@@ -10,39 +10,50 @@ const Header: React.FC = () => {
     { path: '/', label: 'Home' },
     { path: '/services', label: 'Services' },
     { path: '/industries', label: 'Industries' },
-    { path: '/case-studies', label: 'Case Studies' },
-    { path: '/pricing', label: 'Pricing' },
     { path: '/about', label: 'About' },
     { path: '/resources', label: 'Resources' },
+    { path: 'https://legacy-architect-os.netlify.app/', label: 'Business Exit', external: true },
     { path: '/contact', label: 'Contact' },
   ];
 
   const assessmentUrl = 'https://lillianmgt.com';
 
   return (
-    <header className="bg-white shadow-sm sticky top-0 z-50">
+    <header className="bg-[#03070a] shadow-sm sticky top-0 z-50 border-b border-[#032636]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2">
-            <Bot className="h-8 w-8 text-blue-600" />
-            <span className="text-xl font-bold text-gray-900">Lillian Management LLC</span>
+            <Bot className="h-8 w-8 text-[#69d4ff]" />
+            <span className="text-xl font-bold text-white">Lillian Management LLC</span>
           </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex space-x-8">
             {navItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`text-sm font-medium transition-colors duration-200 ${
-                  location.pathname === item.path
-                    ? 'text-blue-600 border-b-2 border-blue-600'
-                    : 'text-gray-700 hover:text-blue-600'
-                }`}
-              >
-                {item.label}
-              </Link>
+              item.external ? (
+                <a
+                  key={item.path}
+                  href={item.path}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-medium text-[#a5c2cf] hover:text-[#69d4ff] transition-colors duration-200"
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`text-sm font-medium transition-colors duration-200 ${
+                    location.pathname === item.path
+                      ? 'text-[#69d4ff] border-b-2 border-[#69d4ff]'
+                      : 'text-[#a5c2cf] hover:text-[#69d4ff]'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              )
             ))}
           </nav>
 
@@ -52,7 +63,7 @@ const Header: React.FC = () => {
               href={assessmentUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-2 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-200 shadow-lg hover:shadow-xl"
+              className="bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-6 py-2 rounded-lg font-semibold hover:from-[#69d4ff] hover:to-[#032636] hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl"
             >
               Take Assessment
             </a>
@@ -60,7 +71,7 @@ const Header: React.FC = () => {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2"
+            className="md:hidden p-2 text-[#a5c2cf] hover:text-[#69d4ff]"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -69,27 +80,40 @@ const Header: React.FC = () => {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden py-4 border-t">
+          <div className="md:hidden py-4 border-t border-[#032636]">
             <nav className="flex flex-col space-y-4">
               {navItems.map((item) => (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  className={`text-sm font-medium transition-colors duration-200 ${
-                    location.pathname === item.path
-                      ? 'text-blue-600'
-                      : 'text-gray-700 hover:text-blue-600'
-                  }`}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.label}
-                </Link>
+                item.external ? (
+                  <a
+                    key={item.path}
+                    href={item.path}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-medium text-[#a5c2cf] hover:text-[#69d4ff] transition-colors duration-200"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    className={`text-sm font-medium transition-colors duration-200 ${
+                      location.pathname === item.path
+                        ? 'text-[#69d4ff]'
+                        : 'text-[#a5c2cf] hover:text-[#69d4ff]'
+                    }`}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                )
               ))}
               <a
                 href={assessmentUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-2 rounded-lg font-semibold text-center"
+                className="bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-6 py-2 rounded-lg font-semibold text-center"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Take Assessment
