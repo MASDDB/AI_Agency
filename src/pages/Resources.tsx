@@ -16,21 +16,21 @@ const Resources: React.FC = () => {
     {
       icon: FileText,
       title: 'The Service Pro\'s Guide to AI Automation',
-      description: 'Complete 25-page guide showing how HVAC, plumbing, and electrical contractors can use AI to double their bookings',
+      description: 'Complete 25-page guide showing how HVAC, plumbing, and electrical contractors can use automation to double their bookings',
       type: 'PDF Guide',
       downloadUrl: '#'
     },
     {
       icon: FileText,
       title: 'ROI Calculator Worksheet',
-      description: 'Calculate exactly how much money you\'re losing on missed calls and how AI can fix it',
+      description: 'Calculate exactly how much money you\'re losing on missed calls and how automation can fix it',
       type: 'Excel Template',
       downloadUrl: '#'
     },
     {
       icon: FileText,
       title: 'AI Implementation Checklist',
-      description: 'Step-by-step checklist to prepare your business for AI automation success',
+      description: 'Step-by-step checklist to prepare your business for automation success',
       type: 'PDF Checklist',
       downloadUrl: '#'
     }
@@ -91,7 +91,7 @@ const Resources: React.FC = () => {
     {
       icon: Video,
       title: 'AI Receptionist Demo Video',
-      description: 'Watch a live demonstration of how our AI handles real customer calls',
+      description: 'Watch a live demonstration of how our 24/7 Receptionist handles real customer calls',
       type: 'Video',
       duration: '12 min'
     },
@@ -123,7 +123,7 @@ const Resources: React.FC = () => {
               transition={{ delay: 0.2 }}
               className="text-xl text-[#a5c2cf] max-w-3xl mx-auto mb-8"
             >
-              Guides, tools, and insights to help you grow your service business with AI automation
+              Guides, tools, and insights to help you grow your service business with automation
             </motion.p>
           </div>
         </div>
@@ -134,7 +134,7 @@ const Resources: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-white mb-4">Free Downloads</h2>
-            <p className="text-xl text-[#a5c2cf]">Essential resources to get you started with AI automation</p>
+            <p className="text-xl text-[#a5c2cf]">Essential resources to get you started with automation</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -269,7 +269,7 @@ const Resources: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-white mb-4">Ready to Implement What You've Learned?</h2>
           <p className="text-xl text-[#a5c2cf] mb-8">
-            Book a free consultation to see how AI automation can transform your business
+            Book a free consultation to see how automation can transform your business
           </p>
           <Link
             to="/book-demo"

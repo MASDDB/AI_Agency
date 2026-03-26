@@ -79,7 +79,7 @@ const About: React.FC = () => {
               transition={{ delay: 0.2 }}
               className="text-xl text-[#a5c2cf] max-w-3xl mx-auto"
             >
-              We're on a mission to help business owners reclaim their time and scale their operations through intelligent AI automation.
+              We're on a mission to help business owners reclaim their time and scale their operations through intelligent automation.
             </motion.p>
           </div>
         </div>
@@ -96,7 +96,7 @@ const About: React.FC = () => {
             >
               <h2 className="text-3xl font-bold text-white">Meet Derrick, Our Founder</h2>
               <p className="text-lg text-[#a5c2cf]">
-                After 8 years in Chicago's financial district learing high-frequency trading systems, Derrick knew the power of automation. When he transitioned to real estate, he was shocked by how much manual work was involved—and how much potential was being lost.
+                After 8 years in Chicago's financial district learning high-frequency trading systems, Derrick knew the power of automation. When he transitioned to real estate, he was shocked by how much manual work was involved—and how much potential was being lost.
               </p>
               <p className="text-lg text-[#a5c2cf]">
                 "I was working 70-hour weeks, chasing leads, and constantly playing catch-up. I knew there had to be a better way," says Derrick. "That's when I started building systems for my own business."
@@ -128,7 +128,7 @@ const About: React.FC = () => {
                 <div className="flex items-center space-x-4">
                   <Brain className="h-8 w-8 text-[#69d4ff]" />
                   <div>
-                    <h3 className="text-xl font-semibold">AI Innovation</h3>
+                    <h3 className="text-xl font-semibold">Automation Innovation</h3>
                     <p className="text-[#a5c2cf]">300% lead growth through automation</p>
                   </div>
                 </div>
@@ -179,7 +179,7 @@ const About: React.FC = () => {
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-white mb-4">Our Mission & Values</h2>
             <p className="text-xl text-[#a5c2cf] max-w-3xl mx-auto">
-              We believe every business owner deserves to work ON their business, not IN it. Our AI systems give you the freedom to focus on strategy, growth, and what you love most.
+              Let's see what automation can do for your business
             </p>
           </div>
 

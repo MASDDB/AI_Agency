@@ -18,7 +18,7 @@ const Services: React.FC = () => {
   const mainServices = [
     {
       icon: Phone,
-      title: 'AI Receptionist',
+      title: '24/7 Receptionist',
       price: '$297/mo',
       description: 'Your 24/7 virtual receptionist that never misses a call',
       features: [
@@ -50,9 +50,9 @@ const Services: React.FC = () => {
     },
     {
       icon: Settings,
-      title: 'AI PPC Automation',
+      title: 'PPC Automation',
       price: 'Custom plan',
-      description: 'Automated ad creation and optimization for steady lead flow',
+      description: 'Our infrastructure creates and optimizes ads for steady lead flow',
       features: [
         'Facebook & Instagram ads',
         'Google Ads management',
@@ -217,7 +217,7 @@ const Services: React.FC = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-white mb-4">Calculate Your ROI</h2>
-            <p className="text-xl text-[#a5c2cf]">See how much our AI services can save and earn for your business</p>
+            <p className="text-xl text-[#a5c2cf]">See how much our services can save and earn for your business</p>
           </div>
 
           <div className="bg-[#03070a] border border-[#69d4ff] p-8 rounded-lg">
@@ -250,7 +250,7 @@ const Services: React.FC = () => {
               <div className="bg-[#032636] border border-[#69d4ff] p-6 rounded-lg">
                 <h3 className="text-xl font-semibold mb-4 flex items-center">
                   <CheckCircle className="h-6 w-6 text-[#69d4ff] mr-2" />
-                  AI Receptionist ROI
+                  24/7 Receptionist ROI
                 </h3>
                 <div className="space-y-4">
                   <div className="flex justify-between">
@@ -275,7 +275,7 @@ const Services: React.FC = () => {
 
             <div className="text-center">
               <div className="text-3xl font-bold text-[#69d4ff] mb-2">1,580% ROI</div>
-              <p className="text-[#a5c2cf] mb-6">Your AI Receptionist pays for itself in the first week</p>
+              <p className="text-[#a5c2cf] mb-6">Your 24/7 Receptionist pays for itself in the first week</p>
               <Link
                 to="/book-demo"
                 className="inline-flex items-center bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl"

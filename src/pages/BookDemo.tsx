@@ -21,8 +21,8 @@ const BookDemo: React.FC = () => {
   const demoTakeaways = [
     {
       icon: Phone,
-      title: 'See Your AI Receptionist in Action',
-      description: 'Watch a live demo of how your AI will handle real customer calls'
+      title: 'See Your 24/7 Receptionist in Action',
+      description: 'Watch a live demo of how your receptionist will handle real customer calls'
     },
     {
       icon: MessageSquare,
@@ -77,7 +77,7 @@ const BookDemo: React.FC = () => {
               transition={{ delay: 0.2 }}
               className="text-xl text-[#a5c2cf] max-w-3xl mx-auto mb-8"
             >
-              See exactly how our AI systems will work for your business. Get a personalized demo tailored to your industry and specific needs.
+              See exactly how our systems will work for your business. Get a personalized demo tailored to your industry and specific needs.
             </motion.p>
           </div>
         </div>
@@ -168,7 +168,7 @@ const BookDemo: React.FC = () => {
                 className="mt-8 bg-[#03070a] border border-[#69d4ff] p-6 rounded-lg shadow-lg"
               >
                 <blockquote className="text-[#a5c2cf] italic mb-4">
-                  "The demo showed me exactly how the AI would work for my HVAC business. Within 30 days of implementation, we were booking 40% more jobs. Best decision I've made for my company."
+                  "The demo showed me exactly how the system would work for my HVAC business. Within 30 days of implementation, we were booking 40% more jobs. Best decision I've made for my company."
                 </blockquote>
                 <div className="flex items-center">
                   <div>

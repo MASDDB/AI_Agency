@@ -73,7 +73,7 @@ const Footer: React.FC = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Services</h3>
             <ul className="space-y-2 text-[#a5c2cf]">
-              <li>AI Appointment Setter</li>
+              <li>24/7 Appointment Setter</li>
               <li>Voice Agent Re-activation</li>
               <li>Customer Service</li>
               <li>CRM Automation</li>

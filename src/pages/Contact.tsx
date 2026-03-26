@@ -54,7 +54,7 @@ const Contact: React.FC = () => {
               transition={{ delay: 0.2 }}
               className="text-xl text-[#a5c2cf] max-w-3xl mx-auto"
             >
-              Ready to transform your business with AI automation? We're here to help you get started.
+              Ready to transform your business with automation? We're here to help you get started.
             </motion.p>
           </div>
         </div>
@@ -73,7 +73,7 @@ const Contact: React.FC = () => {
               <div>
                 <h2 className="text-3xl font-bold text-white mb-6">Let's Start a Conversation</h2>
                 <p className="text-lg text-[#a5c2cf] mb-8">
-                  We're excited to learn about your business and show you how AI automation can help you scale without stress.
+                  We're excited to learn about your business and show you how automation can help you scale without stress.
                 </p>
               </div>
 
@@ -128,7 +128,7 @@ const Contact: React.FC = () => {
               <div className="bg-[#03070a] border border-[#69d4ff] p-6 rounded-lg">
                 <h3 className="text-lg font-semibold text-white mb-2">Want Faster Results?</h3>
                 <p className="text-[#a5c2cf] mb-4">
-                  Skip the form and take our 2-minute assessment to get personalized recommendations instantly.
+                  Skip the form and take our 2-minute assessment to get personalized automation recommendations instantly.
                 </p>
                 <a
                   href="https://lillianmgt.com"

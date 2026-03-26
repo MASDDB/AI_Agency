@@ -25,9 +25,9 @@ const Industries: React.FC = () => {
         'Complex scheduling for installations',
         'High-value jobs require quick response'
       ],
-      aiSolution: 'Our AI Receptionist handles emergency calls 24/7, qualifies leads for installations vs. repairs, and automatically schedules based on technician availability and job complexity.',
+      aiSolution: 'Our 24/7 Receptionist handles emergency calls 24/7, qualifies leads for installations vs. repairs, and automatically schedules based on technician availability and job complexity.',
       testimonial: {
-        quote: "Since implementing Lillian's AI system, we've captured 40% more emergency calls and our installation bookings increased by 60%. The AI knows exactly how to handle different types of HVAC calls.",
+        quote: "Since implementing Lillian's system, we've captured 40% more emergency calls and our installation bookings increased by 60%. The system knows exactly how to handle different types of HVAC calls.",
         author: "Mike Thompson",
         company: "Comfort Masters HVAC",
         result: "$45k additional monthly revenue"
@@ -44,9 +44,9 @@ const Industries: React.FC = () => {
         'Difficult to qualify job size over phone',
         'Customers need immediate response'
       ],
-      aiSolution: 'AI instantly triages emergency vs. routine calls, asks the right diagnostic questions, and books appropriate time slots while dispatching emergency teams for urgent situations.',
+      aiSolution: 'Our infrastructure instantly triages emergency vs. routine calls, asks the right diagnostic questions, and books appropriate time slots while dispatching emergency teams for urgent situations.',
       testimonial: {
-        quote: "The AI system has been a game-changer for our plumbing business. It handles emergency calls perfectly and has increased our booking rate by 55%. Customers love the instant response.",
+        quote: "The system has been a game-changer for our plumbing business. It handles emergency calls perfectly and has increased our booking rate by 55%. Customers love the instant response.",
         author: "Sarah Martinez",
         company: "Flow Right Plumbing",
         result: "$38k additional monthly revenue"
@@ -63,9 +63,9 @@ const Industries: React.FC = () => {
         'Permit and inspection scheduling',
         'Residential vs. commercial needs'
       ],
-      aiSolution: 'Our AI identifies electrical emergencies, schedules safety inspections, qualifies residential vs. commercial projects, and coordinates with permit offices for seamless project management.',
+      aiSolution: 'Our infrastructure identifies electrical emergencies, schedules safety inspections, qualifies residential vs. commercial projects, and coordinates with permit offices for seamless project management.',
       testimonial: {
-        quote: "Lillian's AI has transformed how we handle electrical calls. It properly qualifies commercial projects and emergency situations, leading to better job matches and higher profits.",
+        quote: "Lillian's infrastructure has transformed how we handle electrical calls. It properly qualifies commercial projects and emergency situations, leading to better job matches and higher profits.",
         author: "David Chen",
         company: "Spark Electric Solutions",
         result: "$52k additional monthly revenue"
@@ -82,9 +82,9 @@ const Industries: React.FC = () => {
         'Subcontractor coordination',
         'Permit and timeline management'
       ],
-      aiSolution: 'AI qualifies project scope, budget, and timeline, schedules consultations based on project type, and maintains communication throughout long sales cycles with automated follow-ups.',
+      aiSolution: 'Our infrastructure qualifies project scope, budget, and timeline, schedules consultations based on project type, and maintains communication throughout long sales cycles with automated follow-ups.',
       testimonial: {
-        quote: "The AI system keeps our pipeline full and organized. It's like having a dedicated project coordinator who never sleeps. Our consultation booking rate went up 45%.",
+        quote: "The system keeps our pipeline full and organized. It's like having a dedicated project coordinator who never sleeps. Our consultation booking rate went up 45%.",
         author: "Robert Johnson",
         company: "Premier Construction Group",
         result: "$67k additional monthly revenue"
@@ -112,7 +112,7 @@ const Industries: React.FC = () => {
               transition={{ delay: 0.2 }}
               className="text-xl text-[#a5c2cf] max-w-3xl mx-auto mb-8"
             >
-              Where time = money, and every missed call is lost revenue. Our AI systems are built specifically for the unique challenges of service-based businesses.
+              Where time = money, and every missed call is lost revenue. Our infrastructure is built specifically for the unique challenges of service-based businesses.
             </motion.p>
           </div>
         </div>
@@ -149,7 +149,7 @@ const Industries: React.FC = () => {
 
                 {/* AI Solution */}
                 <div className="mb-8">
-                  <h3 className="text-xl font-semibold text-[#69d4ff] mb-4">Our AI Solution:</h3>
+                  <h3 className="text-xl font-semibold text-[#69d4ff] mb-4">Our Solution:</h3>
                   <p className="text-[#a5c2cf] leading-relaxed">{industry.aiSolution}</p>
                 </div>
 
@@ -237,7 +237,7 @@ const Industries: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-white mb-4">Ready to Dominate Your Industry?</h2>
           <p className="text-xl text-[#a5c2cf] mb-8">
-            See exactly how our AI systems work for businesses like yours
+            See exactly how our systems work for businesses like yours
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link

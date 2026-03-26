@@ -46,19 +46,19 @@ const Home: React.FC = () => {
     {
       icon: Phone,
       title: 'No More Missed Calls',
-      description: 'Answers calls, qualifies leads, and books appointments 24/7',
+      description: 'Our infrastructure answers calls, qualifies leads, and books appointments 24/7',
       features: ['Instant call pickup', 'Lead qualification', 'Calendar booking', 'SMS follow-up'],
     },
     {
       icon: MessageSquare,
       title: 'Cash Boost',
-      description: 'Revives old leads with personalized campaigns with rev-share',
+      description: 'Our infrastructure revives old leads with personalized campaigns with rev-share',
       features: ['Zero upfront cost', 'Up to 50% revenue share', 'Proven templates', '2-week campaigns'],
     },
     {
       icon: Settings,
       title: 'Review Management',
-      description: 'Automated review requests and reputation monitoring',
+      description: 'Our infrastructure automates review requests and reputation monitoring',
       features: ['Automated review requests', 'Review response templates', 'Reputation monitoring', 'Review funnel optimization'],
     },
   ];
@@ -96,7 +96,7 @@ const Home: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6"
               >
-                Your 24/7 AI Employee That Books Jobs While You Sleep
+                Your 24/7 Receptionist That Books Jobs While You Sleep
               </motion.h1>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
@@ -104,7 +104,7 @@ const Home: React.FC = () => {
                 transition={{ delay: 0.2 }}
                 className="text-xl text-[#a5c2cf] mb-8"
               >
-                Lillian Management helps HVAC, plumbing, and electrical pros fill their calendars automatically using AI Receptionists + Reactivation Campaigns.
+                Lillian Management helps HVAC, plumbing, and electrical pros fill their calendars automatically using our 24/7 Receptionist + Reactivation Campaigns.
               </motion.p>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -129,7 +129,7 @@ const Home: React.FC = () => {
               <div className="bg-[#03070a] border-2 border-[#69d4ff] rounded-lg p-8 text-white">
                 <div className="text-center">
                   <Phone className="h-16 w-16 mx-auto mb-4 text-white" />
-                  <h3 className="text-2xl font-bold mb-2">AI Agent Taking Call</h3>
+                  <h3 className="text-2xl font-bold mb-2">Receptionist Taking Call</h3>
                   <p className="text-[#a5c2cf]">
                     "Hi, this is Lillian from ABC HVAC. I can help schedule your service call right now..."
                   </p>
@@ -198,7 +198,7 @@ const Home: React.FC = () => {
       <section className="py-20 bg-[#032636]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-4">Your Complete AI Growth Engine</h2>
+            <h2 className="text-3xl font-bold text-white mb-4">Your Complete Growth Engine</h2>
             <p className="text-xl text-[#a5c2cf]">Three powerful tools working together to fill your calendar</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
