@@ -18,7 +18,7 @@ const Industries: React.FC = () => {
     {
       icon: Wind,
       title: 'HVAC Contractors',
-      heroImage: 'https://images.pexels.com/photos/8005394/pexels-photo-8005394.jpeg?auto=compress&cs=tinysrgb&w=800',
+      heroImage: 'https://images.pexels.com/photos/3807517/pexels-photo-3807517.jpeg?auto=compress&cs=tinysrgb&w=800',
       painPoints: [
         'Emergency calls at all hours',
         'Seasonal demand fluctuations',
@@ -37,7 +37,7 @@ const Industries: React.FC = () => {
     {
       icon: Droplets,
       title: 'Plumbing Services',
-      heroImage: 'https://images.pexels.com/photos/8005394/pexels-photo-8005394.jpeg?auto=compress&cs=tinysrgb&w=800',
+      heroImage: 'https://images.pexels.com/photos/8005397/pexels-photo-8005397.jpeg?auto=compress&cs=tinysrgb&w=800',
       painPoints: [
         'Emergency plumbing calls',
         'Water damage urgency',
@@ -56,7 +56,7 @@ const Industries: React.FC = () => {
     {
       icon: Zap,
       title: 'Electrical Contractors',
-      heroImage: 'https://images.pexels.com/photos/8005394/pexels-photo-8005394.jpeg?auto=compress&cs=tinysrgb&w=800',
+      heroImage: 'https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&w=800',
       painPoints: [
         'Safety-critical emergency calls',
         'Complex project estimations',
@@ -75,7 +75,7 @@ const Industries: React.FC = () => {
     {
       icon: Wrench,
       title: 'General Contractors',
-      heroImage: 'https://images.pexels.com/photos/8005394/pexels-photo-8005394.jpeg?auto=compress&cs=tinysrgb&w=800',
+      heroImage: 'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=800',
       painPoints: [
         'Multiple project types and sizes',
         'Long sales cycles',
