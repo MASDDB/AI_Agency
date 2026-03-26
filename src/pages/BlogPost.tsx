@@ -1843,22 +1843,7 @@ const BlogPost: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="prose prose-lg prose-invert max-w-none"
-            style={{
-              '--tw-prose-body': '#a5c2cf',
-              '--tw-prose-headings': '#ffffff',
-              '--tw-prose-links': '#69d4ff',
-              '--tw-prose-bold': '#ffffff',
-              '--tw-prose-counters': '#69d4ff',
-              '--tw-prose-bullets': '#69d4ff',
-              '--tw-prose-quotes': '#a5c2cf',
-              '--tw-prose-quote-borders': '#69d4ff',
-              '--tw-prose-code': '#69d4ff',
-              '--tw-prose-pre-code': '#a5c2cf',
-              '--tw-prose-pre-bg': '#032636',
-              '--tw-prose-th-borders': '#69d4ff',
-              '--tw-prose-td-borders': '#032636',
-            } as React.CSSProperties}
+            className="article-content"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
         </div>
