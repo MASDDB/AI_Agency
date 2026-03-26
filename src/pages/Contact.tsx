@@ -38,13 +38,13 @@ const Contact: React.FC = () => {
   return (
     <div className="pb-20 md:pb-0">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-50 to-purple-50 py-16">
+      <section className="bg-[#03070a] py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6"
+              className="text-4xl sm:text-5xl font-bold text-white mb-6"
             >
               Get in Touch
             </motion.h1>
@@ -52,7 +52,7 @@ const Contact: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-xl text-gray-600 max-w-3xl mx-auto"
+              className="text-xl text-[#a5c2cf] max-w-3xl mx-auto"
             >
               Ready to transform your business with AI automation? We're here to help you get started.
             </motion.p>
@@ -61,7 +61,7 @@ const Contact: React.FC = () => {
       </section>
 
       {/* Contact Information & Form */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-[#032636]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Contact Information */}
@@ -71,70 +71,70 @@ const Contact: React.FC = () => {
               className="space-y-8"
             >
               <div>
-                <h2 className="text-3xl font-bold text-gray-900 mb-6">Let's Start a Conversation</h2>
-                <p className="text-lg text-gray-600 mb-8">
+                <h2 className="text-3xl font-bold text-white mb-6">Let's Start a Conversation</h2>
+                <p className="text-lg text-[#a5c2cf] mb-8">
                   We're excited to learn about your business and show you how AI automation can help you scale without stress.
                 </p>
               </div>
 
               <div className="space-y-6">
                 <div className="flex items-start space-x-4">
-                  <div className="bg-blue-100 p-3 rounded-lg">
-                    <Phone className="h-6 w-6 text-blue-600" />
+                  <div className="bg-[#69d4ff] p-3 rounded-lg">
+                    <Phone className="h-6 w-6 text-[#03070a]" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-900">Phone</h3>
-                    <p className="text-gray-600">(888) 725-8040</p>
-                    <p className="text-sm text-gray-500">Monday - Friday, 9 AM - 6 PM CT</p>
+                    <h3 className="text-lg font-semibold text-white">Phone</h3>
+                    <p className="text-[#a5c2cf]">(888) 725-8040</p>
+                    <p className="text-sm text-[#a5c2cf]">Monday - Friday, 9 AM - 6 PM CT</p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="bg-purple-100 p-3 rounded-lg">
-                    <Mail className="h-6 w-6 text-purple-600" />
+                  <div className="bg-[#032636] border border-[#69d4ff] p-3 rounded-lg">
+                    <Mail className="h-6 w-6 text-[#69d4ff]" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-900">Email</h3>
-                    <p className="text-gray-600">derrick@lillianmgmt.com</p>
-                    <p className="text-sm text-gray-500">We respond within 24 hours</p>
+                    <h3 className="text-lg font-semibold text-white">Email</h3>
+                    <p className="text-[#a5c2cf]">derrick@lillianmgmt.com</p>
+                    <p className="text-sm text-[#a5c2cf]">We respond within 24 hours</p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="bg-green-100 p-3 rounded-lg">
-                    <MapPin className="h-6 w-6 text-green-600" />
+                  <div className="bg-[#032636] border border-[#69d4ff] p-3 rounded-lg">
+                    <MapPin className="h-6 w-6 text-[#69d4ff]" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-900">Service Area</h3>
-                    <p className="text-gray-600">Cook & Will County, Illinois</p>
-                    <p className="text-sm text-gray-500">Remote services available nationwide</p>
+                    <h3 className="text-lg font-semibold text-white">Service Area</h3>
+                    <p className="text-[#a5c2cf]">Cook & Will County, Illinois</p>
+                    <p className="text-sm text-[#a5c2cf]">Remote services available nationwide</p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="bg-yellow-100 p-3 rounded-lg">
-                    <Clock className="h-6 w-6 text-yellow-600" />
+                  <div className="bg-[#032636] border border-[#69d4ff] p-3 rounded-lg">
+                    <Clock className="h-6 w-6 text-[#69d4ff]" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-900">Business Hours</h3>
-                    <p className="text-gray-600">Monday - Friday: 9 AM - 6 PM CT</p>
-                    <p className="text-gray-600">Saturday: 10 AM - 2 PM CT</p>
-                    <p className="text-sm text-gray-500">Emergency support available 24/7</p>
+                    <h3 className="text-lg font-semibold text-white">Business Hours</h3>
+                    <p className="text-[#a5c2cf]">Monday - Friday: 9 AM - 6 PM CT</p>
+                    <p className="text-[#a5c2cf]">Saturday: 10 AM - 2 PM CT</p>
+                    <p className="text-sm text-[#a5c2cf]">Emergency support available 24/7</p>
                   </div>
                 </div>
               </div>
 
               {/* Quick Assessment CTA */}
-              <div className="bg-gradient-to-r from-blue-50 to-purple-50 p-6 rounded-lg border border-blue-200">
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Want Faster Results?</h3>
-                <p className="text-gray-600 mb-4">
+              <div className="bg-[#03070a] border border-[#69d4ff] p-6 rounded-lg">
+                <h3 className="text-lg font-semibold text-white mb-2">Want Faster Results?</h3>
+                <p className="text-[#a5c2cf] mb-4">
                   Skip the form and take our 2-minute assessment to get personalized recommendations instantly.
                 </p>
                 <a
                   href="https://lillianmgt.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-200"
+                  className="inline-flex items-center bg-[#69d4ff] text-[#03070a] px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-colors duration-200"
                 >
                   Take the Assessment Instead
                   <ArrowRight className="ml-2 h-5 w-5" />
@@ -146,13 +146,13 @@ const Contact: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
-              className="bg-gray-50 p-8 rounded-lg"
+              className="bg-[#03070a] border border-[#69d4ff] p-8 rounded-lg"
             >
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Send Us a Message</h3>
+              <h3 className="text-2xl font-bold text-white mb-6">Send Us a Message</h3>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
+                    <label htmlFor="name" className="block text-sm font-medium text-white mb-2">
                       Name *
                     </label>
                     <input
@@ -162,12 +162,12 @@ const Contact: React.FC = () => {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-4 py-3 bg-[#032636] border border-[#69d4ff] text-white rounded-lg focus:ring-2 focus:ring-[#69d4ff] focus:border-transparent"
                       placeholder="Your full name"
                     />
                   </div>
                   <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                    <label htmlFor="email" className="block text-sm font-medium text-white mb-2">
                       Email *
                     </label>
                     <input
@@ -177,7 +177,7 @@ const Contact: React.FC = () => {
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-4 py-3 bg-[#032636] border border-[#69d4ff] text-white rounded-lg focus:ring-2 focus:ring-[#69d4ff] focus:border-transparent"
                       placeholder="your@email.com"
                     />
                   </div>
@@ -185,7 +185,7 @@ const Contact: React.FC = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
+                    <label htmlFor="phone" className="block text-sm font-medium text-white mb-2">
                       Phone *
                     </label>
                     <input
@@ -195,12 +195,12 @@ const Contact: React.FC = () => {
                       value={formData.phone}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-4 py-3 bg-[#032636] border border-[#69d4ff] text-white rounded-lg focus:ring-2 focus:ring-[#69d4ff] focus:border-transparent"
                       placeholder="(312) 555-0123"
                     />
                   </div>
                   <div>
-                    <label htmlFor="industry" className="block text-sm font-medium text-gray-700 mb-2">
+                    <label htmlFor="industry" className="block text-sm font-medium text-white mb-2">
                       Industry *
                     </label>
                     <select
@@ -209,7 +209,7 @@ const Contact: React.FC = () => {
                       value={formData.industry}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-4 py-3 bg-[#032636] border border-[#69d4ff] text-white rounded-lg focus:ring-2 focus:ring-[#69d4ff] focus:border-transparent"
                     >
                       <option value="">Select your industry</option>
                       <option value="contractor">Contractor</option>
@@ -223,7 +223,7 @@ const Contact: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="monthlyRevenue" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="monthlyRevenue" className="block text-sm font-medium text-white mb-2">
                     Monthly Revenue (Optional)
                   </label>
                   <select
@@ -231,7 +231,7 @@ const Contact: React.FC = () => {
                     name="monthlyRevenue"
                     value={formData.monthlyRevenue}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-4 py-3 bg-[#032636] border border-[#69d4ff] text-white rounded-lg focus:ring-2 focus:ring-[#69d4ff] focus:border-transparent"
                   >
                     <option value="">Select revenue range</option>
                     <option value="0-10k">$0 - $10,000</option>
@@ -243,7 +243,7 @@ const Contact: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="message" className="block text-sm font-medium text-white mb-2">
                     Message *
                   </label>
                   <textarea
@@ -253,14 +253,14 @@ const Contact: React.FC = () => {
                     onChange={handleChange}
                     required
                     rows={4}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-4 py-3 bg-[#032636] border border-[#69d4ff] text-white rounded-lg focus:ring-2 focus:ring-[#69d4ff] focus:border-transparent"
                     placeholder="Tell us about your business and automation goals..."
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-6 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-200 shadow-lg hover:shadow-xl"
+                  className="w-full bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white py-3 px-6 rounded-lg font-semibold hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl"
                 >
                   Send Message
                 </button>

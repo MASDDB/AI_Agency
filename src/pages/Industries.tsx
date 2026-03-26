@@ -96,13 +96,13 @@ const Industries: React.FC = () => {
   return (
     <div className="pb-20 md:pb-0">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-50 to-purple-50 py-16">
+      <section className="bg-[#03070a] py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6"
+              className="text-4xl sm:text-5xl font-bold text-white mb-6"
             >
               We Specialize in Blue-Collar Industries
             </motion.h1>
@@ -110,7 +110,7 @@ const Industries: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-xl text-gray-600 max-w-3xl mx-auto mb-8"
+              className="text-xl text-[#a5c2cf] max-w-3xl mx-auto mb-8"
             >
               Where time = money, and every missed call is lost revenue. Our AI systems are built specifically for the unique challenges of service-based businesses.
             </motion.p>
@@ -120,7 +120,7 @@ const Industries: React.FC = () => {
 
       {/* Industries Sections */}
       {industries.map((industry, index) => (
-        <section key={index} className={`py-20 ${index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}`}>
+        <section key={index} className={`py-20 ${index % 2 === 0 ? 'bg-[#032636]' : 'bg-[#03070a]'}`}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? 'lg:grid-flow-col-dense' : ''}`}>
               {/* Content */}
@@ -130,18 +130,18 @@ const Industries: React.FC = () => {
                 className={index % 2 === 1 ? 'lg:col-start-2' : ''}
               >
                 <div className="flex items-center mb-6">
-                  <industry.icon className="h-12 w-12 text-blue-600 mr-4" />
-                  <h2 className="text-3xl font-bold text-gray-900">{industry.title}</h2>
+                  <industry.icon className="h-12 w-12 text-[#69d4ff] mr-4" />
+                  <h2 className="text-3xl font-bold text-white">{industry.title}</h2>
                 </div>
 
                 {/* Pain Points */}
                 <div className="mb-8">
-                  <h3 className="text-xl font-semibold text-red-900 mb-4">Common Challenges:</h3>
+                  <h3 className="text-xl font-semibold text-red-400 mb-4">Common Challenges:</h3>
                   <ul className="space-y-2">
                     {industry.painPoints.map((point, idx) => (
                       <li key={idx} className="flex items-start">
                         <div className="w-2 h-2 bg-red-500 rounded-full mr-3 mt-2 flex-shrink-0"></div>
-                        <span className="text-gray-700">{point}</span>
+                        <span className="text-[#a5c2cf]">{point}</span>
                       </li>
                     ))}
                   </ul>
@@ -149,32 +149,32 @@ const Industries: React.FC = () => {
 
                 {/* AI Solution */}
                 <div className="mb-8">
-                  <h3 className="text-xl font-semibold text-green-900 mb-4">Our AI Solution:</h3>
-                  <p className="text-gray-700 leading-relaxed">{industry.aiSolution}</p>
+                  <h3 className="text-xl font-semibold text-[#69d4ff] mb-4">Our AI Solution:</h3>
+                  <p className="text-[#a5c2cf] leading-relaxed">{industry.aiSolution}</p>
                 </div>
 
                 {/* Key Benefits */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-                  <div className="text-center p-4 bg-blue-50 rounded-lg">
-                    <Phone className="h-8 w-8 text-blue-600 mx-auto mb-2" />
-                    <div className="text-2xl font-bold text-blue-600">24/7</div>
-                    <div className="text-sm text-gray-600">Call Coverage</div>
+                  <div className="text-center p-4 bg-[#03070a] border border-[#69d4ff] rounded-lg">
+                    <Phone className="h-8 w-8 text-[#69d4ff] mx-auto mb-2" />
+                    <div className="text-2xl font-bold text-[#69d4ff]">24/7</div>
+                    <div className="text-sm text-[#a5c2cf]">Call Coverage</div>
                   </div>
-                  <div className="text-center p-4 bg-green-50 rounded-lg">
-                    <Calendar className="h-8 w-8 text-green-600 mx-auto mb-2" />
-                    <div className="text-2xl font-bold text-green-600">95%</div>
-                    <div className="text-sm text-gray-600">Booking Rate</div>
+                  <div className="text-center p-4 bg-[#03070a] border border-[#69d4ff] rounded-lg">
+                    <Calendar className="h-8 w-8 text-[#69d4ff] mx-auto mb-2" />
+                    <div className="text-2xl font-bold text-[#69d4ff]">95%</div>
+                    <div className="text-sm text-[#a5c2cf]">Booking Rate</div>
                   </div>
-                  <div className="text-center p-4 bg-purple-50 rounded-lg">
-                    <TrendingUp className="h-8 w-8 text-purple-600 mx-auto mb-2" />
-                    <div className="text-2xl font-bold text-purple-600">40%</div>
-                    <div className="text-sm text-gray-600">More Revenue</div>
+                  <div className="text-center p-4 bg-[#03070a] border border-[#69d4ff] rounded-lg">
+                    <TrendingUp className="h-8 w-8 text-[#69d4ff] mx-auto mb-2" />
+                    <div className="text-2xl font-bold text-[#69d4ff]">40%</div>
+                    <div className="text-sm text-[#a5c2cf]">More Revenue</div>
                   </div>
                 </div>
 
                 <Link
                   to="/book-demo"
-                  className="inline-flex items-center bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-200"
+                  className="inline-flex items-center bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-all duration-200"
                 >
                   Get Industry-Specific Demo
                   <ArrowRight className="ml-2 h-5 w-5" />
@@ -206,25 +206,25 @@ const Industries: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              className="mt-12 bg-white p-8 rounded-lg shadow-lg border-l-4 border-blue-600"
+              className="mt-12 bg-[#032636] border border-[#69d4ff] p-8 rounded-lg shadow-lg"
             >
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
                 <div className="lg:col-span-2">
-                  <blockquote className="text-lg text-gray-700 italic mb-4">
+                  <blockquote className="text-lg text-[#a5c2cf] italic mb-4">
                     "{industry.testimonial.quote}"
                   </blockquote>
                   <div className="flex items-center">
                     <div>
-                      <div className="font-semibold text-gray-900">{industry.testimonial.author}</div>
-                      <div className="text-gray-600">{industry.testimonial.company}</div>
+                      <div className="font-semibold text-white">{industry.testimonial.author}</div>
+                      <div className="text-[#a5c2cf]">{industry.testimonial.company}</div>
                     </div>
                   </div>
                 </div>
                 <div className="text-center lg:text-right">
-                  <div className="text-3xl font-bold text-green-600 mb-1">
+                  <div className="text-3xl font-bold text-[#69d4ff] mb-1">
                     {industry.testimonial.result}
                   </div>
-                  <div className="text-sm text-gray-600">Additional Revenue</div>
+                  <div className="text-sm text-[#a5c2cf]">Additional Revenue</div>
                 </div>
               </div>
             </motion.div>
@@ -233,23 +233,23 @@ const Industries: React.FC = () => {
       ))}
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-blue-600 to-purple-600">
+      <section className="py-20 bg-gradient-to-r from-[#69d4ff] to-[#032636]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-white mb-4">Ready to Dominate Your Industry?</h2>
-          <p className="text-xl text-blue-100 mb-8">
+          <p className="text-xl text-[#a5c2cf] mb-8">
             See exactly how our AI systems work for businesses like yours
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               to="/book-demo"
-              className="inline-flex items-center bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-50 transition-colors duration-200 shadow-lg hover:shadow-xl"
+              className="inline-flex items-center bg-white text-[#032636] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#a5c2cf] transition-colors duration-200 shadow-lg hover:shadow-xl"
             >
               Book Industry Demo
               <ArrowRight className="ml-2 h-5 w-5" />
             </Link>
             <Link
               to="/case-studies"
-              className="inline-flex items-center bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-blue-600 transition-all duration-200"
+              className="inline-flex items-center bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-[#032636] transition-all duration-200"
             >
               View Success Stories
             </Link>
