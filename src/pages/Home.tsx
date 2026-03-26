@@ -87,7 +87,7 @@ const Home: React.FC = () => {
   return (
     <div className="pb-20 md:pb-0">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-[#03070a] to-[#032636] py-16 relative overflow-hidden">
+      <section className="bg-[#03070a] py-16 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -126,7 +126,7 @@ const Home: React.FC = () => {
               </motion.div>
             </div>
             <div className="relative">
-              <div className="bg-gradient-to-r from-[#69d4ff] to-[#032636] rounded-lg p-8 text-white">
+              <div className="bg-[#03070a] border-2 border-[#69d4ff] rounded-lg p-8 text-white">
                 <div className="text-center">
                   <Phone className="h-16 w-16 mx-auto mb-4 text-white" />
                   <h3 className="text-2xl font-bold mb-2">AI Agent Taking Call</h3>
@@ -149,7 +149,7 @@ const Home: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
             <p className="text-[#a5c2cf] font-medium">
-              Trusted by service pros in Cook, DuPage & Will Counties — and beyond
+              Trusted by pros nationwide
             </p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-8 items-center">
@@ -256,15 +256,6 @@ const Home: React.FC = () => {
                 </div>
               </motion.div>
             ))}
-          </div>
-          <div className="text-center mt-12">
-            <Link
-              to="/case-studies"
-              className="inline-flex items-center text-[#69d4ff] hover:text-white font-semibold"
-            >
-              View All Case Studies
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
           </div>
         </div>
       </section>
