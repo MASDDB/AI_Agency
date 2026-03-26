@@ -60,7 +60,6 @@ const Footer: React.FC = () => {
                 >
                   Business Exit
                 </a>
-                </Link>
               </li>
               <li>
                 <Link to="/contact" className="text-[#a5c2cf] hover:text-white transition-colors">
