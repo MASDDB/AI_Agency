@@ -1,7 +1,7 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Calendar, User, Clock, Tag, ArrowRight } from 'lucide-react';
+import { Calendar, User, Clock, Tag, ArrowRight, ArrowLeft, Share2 } from 'lucide-react';
 
 const BlogPost: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
