@@ -14,7 +14,7 @@ const Footer: React.FC = () => {
               <span className="text-xl font-bold">Lillian Management LLC</span>
             </div>
             <p className="text-[#a5c2cf] mb-4">
-              We build AI agents that book appointments, reactivate leads, and automate your follow-up—so you grow without burnout or adding staff.
+              We build infrastructure that book appointments, reactivate leads, and automate your follow-up—so you grow without burnout or adding staff.
             </p>
             <div className="space-y-2">
               <div className="flex items-center space-x-2">
@@ -75,16 +75,16 @@ const Footer: React.FC = () => {
             <ul className="space-y-2 text-[#a5c2cf]">
               <li>AI Appointment Setter</li>
               <li>Voice Agent Re-activation</li>
-              <li>AI Customer Service</li>
+              <li>Customer Service</li>
               <li>CRM Automation</li>
-              <li>AI PPC Campaigns</li>
+              <li>Review Management</li>
             </ul>
           </div>
         </div>
 
         <div className="border-t border-[#03070a] mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
           <div className="text-[#a5c2cf] text-sm">
-            © 2025 Lillian Management LLC. All rights reserved.
+            © 2026 Lillian Management LLC. All rights reserved.
           </div>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <Link to="/privacy" className="text-[#a5c2cf] hover:text-white text-sm transition-colors">
