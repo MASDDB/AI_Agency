@@ -18,7 +18,7 @@ const Industries: React.FC = () => {
     {
       icon: Wind,
       title: 'HVAC Contractors',
-      heroImage: 'https://images.pexels.com/photos/3807517/pexels-photo-3807517.jpeg?auto=compress&cs=tinysrgb&w=800',
+      heroImage: 'https://images.pexels.com/photos/32497161/pexels-photo-32497161.jpeg?auto=compress&cs=tinysrgb&w=800',
       painPoints: [
         'Emergency calls at all hours',
         'Seasonal demand fluctuations',
@@ -37,7 +37,7 @@ const Industries: React.FC = () => {
     {
       icon: Droplets,
       title: 'Plumbing Services',
-      heroImage: 'https://images.pexels.com/photos/8005397/pexels-photo-8005397.jpeg?auto=compress&cs=tinysrgb&w=800',
+      heroImage: 'https://images.pexels.com/photos/6419128/pexels-photo-6419128.jpeg?auto=compress&cs=tinysrgb&w=800',
       painPoints: [
         'Emergency plumbing calls',
         'Water damage urgency',
