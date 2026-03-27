@@ -161,7 +161,7 @@ const Resources: React.FC = () => {
       </section>
 
       {/* Blog Posts */}
-      <section className="py-20 bg-[#03070a]">
+      <section id="latest-articles" className="py-20 bg-[#03070a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-white mb-4">Latest Articles</h2>

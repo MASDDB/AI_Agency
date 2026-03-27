@@ -1,15 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Phone, 
-  MessageSquare, 
-  Settings, 
+import {
+  Phone,
+  MessageSquare,
+  Settings,
   Star,
   CheckCircle,
   ArrowRight,
   DollarSign,
   Calendar,
-  BarChart3
+  BarChart3,
+  LogOut,
+  Database
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -70,22 +72,31 @@ const Services: React.FC = () => {
     {
       icon: Star,
       title: 'Review Management',
-      description: 'Automated review requests and reputation monitoring',
-      price: '+$97/mo'
+      description: 'Automated review requests sent after every job. Monitor your reputation across platforms and respond to feedback before it hurts your ranking.',
     },
     {
-      icon: Calendar,
-      title: 'Onboarding Automation',
-      description: 'Streamlined customer onboarding workflows',
-      price: '+$147/mo'
+      icon: LogOut,
+      title: 'Exit Readiness Check-up',
+      description: 'A structured assessment of your business\'s sellability score. We identify gaps in systems, documentation, and transferability before you go to market.',
     },
     {
-      icon: BarChart3,
-      title: 'CRM Integrations',
-      description: 'Connect with your existing tools and systems',
-      price: '+$197/mo'
+      icon: Database,
+      title: 'Buyer Ready Data Room',
+      description: 'We organize and present your financials, ops docs, and growth metrics in a secure data room that makes serious buyers move faster and offer more.',
     }
   ];
+
+  const [jobValue, setJobValue] = useState(500);
+  const [missedCalls, setMissedCalls] = useState(15);
+  const [conversionRate, setConversionRate] = useState(25);
+
+  const serviceCost = 297;
+  const captureRate = 0.95;
+  const monthlyMissed = missedCalls * 4.33;
+  const monthlyLost = Math.round(monthlyMissed * (conversionRate / 100) * jobValue);
+  const additionalRevenue = Math.round(monthlyLost * captureRate);
+  const monthlyProfit = additionalRevenue - serviceCost;
+  const roi = Math.round((monthlyProfit / serviceCost) * 100);
 
   return (
     <div className="pb-20 md:pb-0">
@@ -204,8 +215,7 @@ const Services: React.FC = () => {
               >
                 <addon.icon className="h-10 w-10 text-[#69d4ff] mb-4" />
                 <h3 className="text-xl font-semibold text-white mb-2">{addon.title}</h3>
-                <p className="text-[#a5c2cf] mb-4">{addon.description}</p>
-                <div className="text-2xl font-bold text-[#69d4ff]">{addon.price}</div>
+                <p className="text-[#a5c2cf]">{addon.description}</p>
               </motion.div>
             ))}
           </div>
@@ -222,40 +232,87 @@ const Services: React.FC = () => {
 
           <div className="bg-[#03070a] border border-[#69d4ff] p-8 rounded-lg">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+              {/* Interactive: Cost of Missed Calls */}
               <div className="bg-[#032636] border border-[#69d4ff] p-6 rounded-lg">
-                <h3 className="text-xl font-semibold mb-4 flex items-center">
+                <h3 className="text-xl font-semibold text-white mb-6 flex items-center">
                   <DollarSign className="h-6 w-6 text-red-400 mr-2" />
                   Cost of Missed Calls
                 </h3>
-                <div className="space-y-4">
-                  <div className="flex justify-between">
-                    <span className="text-[#a5c2cf]">Average job value:</span>
-                    <span className="font-semibold text-white">$350</span>
+                <div className="space-y-5">
+                  <div>
+                    <div className="flex justify-between mb-1">
+                      <label className="text-[#a5c2cf] text-sm">Enter Average Job Value</label>
+                      <span className="font-semibold text-white">${jobValue.toLocaleString()}</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={100}
+                      max={5000}
+                      step={50}
+                      value={jobValue}
+                      onChange={e => setJobValue(Number(e.target.value))}
+                      className="w-full accent-[#69d4ff]"
+                    />
+                    <div className="flex justify-between text-xs text-[#a5c2cf] mt-1">
+                      <span>$100</span><span>$5,000</span>
+                    </div>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#a5c2cf]">Missed calls per week:</span>
-                    <span className="font-semibold text-white">15</span>
+
+                  <div>
+                    <div className="flex justify-between mb-1">
+                      <label className="text-[#a5c2cf] text-sm">Missed Calls Per Week</label>
+                      <span className="font-semibold text-white">{missedCalls}</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={1}
+                      max={50}
+                      step={1}
+                      value={missedCalls}
+                      onChange={e => setMissedCalls(Number(e.target.value))}
+                      className="w-full accent-[#69d4ff]"
+                    />
+                    <div className="flex justify-between text-xs text-[#a5c2cf] mt-1">
+                      <span>1</span><span>50</span>
+                    </div>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#a5c2cf]">Conversion rate:</span>
-                    <span className="font-semibold text-white">25%</span>
+
+                  <div>
+                    <div className="flex justify-between mb-1">
+                      <label className="text-[#a5c2cf] text-sm">Conversion Rate</label>
+                      <span className="font-semibold text-white">{conversionRate}%</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={5}
+                      max={80}
+                      step={5}
+                      value={conversionRate}
+                      onChange={e => setConversionRate(Number(e.target.value))}
+                      className="w-full accent-[#69d4ff]"
+                    />
+                    <div className="flex justify-between text-xs text-[#a5c2cf] mt-1">
+                      <span>5%</span><span>80%</span>
+                    </div>
                   </div>
-                  <div className="border-t pt-4 flex justify-between text-lg font-bold text-red-600">
+
+                  <div className="border-t border-[#69d4ff]/30 pt-4 flex justify-between text-lg font-bold">
                     <span className="text-red-400">Monthly lost revenue:</span>
-                    <span>$5,250</span>
+                    <span className="text-white">${monthlyLost.toLocaleString()}</span>
                   </div>
                 </div>
               </div>
 
+              {/* 24/7 Receptionist ROI */}
               <div className="bg-[#032636] border border-[#69d4ff] p-6 rounded-lg">
-                <h3 className="text-xl font-semibold mb-4 flex items-center">
+                <h3 className="text-xl font-semibold text-white mb-6 flex items-center">
                   <CheckCircle className="h-6 w-6 text-[#69d4ff] mr-2" />
                   24/7 Receptionist ROI
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-5">
                   <div className="flex justify-between">
                     <span className="text-[#a5c2cf]">Monthly service cost:</span>
-                    <span className="font-semibold text-white">$297</span>
+                    <span className="font-semibold text-white">${serviceCost}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[#a5c2cf]">Calls captured:</span>
@@ -263,18 +320,18 @@ const Services: React.FC = () => {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[#a5c2cf]">Additional revenue:</span>
-                    <span className="font-semibold text-white">$4,988</span>
+                    <span className="font-semibold text-white">${additionalRevenue.toLocaleString()}</span>
                   </div>
-                  <div className="border-t pt-4 flex justify-between text-lg font-bold text-[#69d4ff]">
+                  <div className="border-t border-[#69d4ff]/30 pt-4 flex justify-between text-lg font-bold">
                     <span className="text-white">Monthly profit:</span>
-                    <span>$4,691</span>
+                    <span className="text-[#69d4ff]">${monthlyProfit.toLocaleString()}</span>
                   </div>
                 </div>
               </div>
             </div>
 
             <div className="text-center">
-              <div className="text-3xl font-bold text-[#69d4ff] mb-2">1,580% ROI</div>
+              <div className="text-3xl font-bold text-[#69d4ff] mb-2">{roi.toLocaleString()}% ROI</div>
               <p className="text-[#a5c2cf] mb-6">Your 24/7 Receptionist pays for itself in the first week</p>
               <Link
                 to="/book-demo"

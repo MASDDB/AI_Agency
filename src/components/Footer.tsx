@@ -52,17 +52,7 @@ const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <a 
-                  href="https://legacy-architect-os.netlify.app/" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="text-[#a5c2cf] hover:text-white transition-colors"
-                >
-                  Business Exit
-                </a>
-              </li>
-              <li>
-                <Link to="/resources" className="text-[#a5c2cf] hover:text-white transition-colors">
+                <Link to="/resources#latest-articles" className="text-[#a5c2cf] hover:text-white transition-colors">
                   Blog
                 </Link>
               </li>
