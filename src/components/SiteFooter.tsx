@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Bot, Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail, MapPin } from 'lucide-react';
 import { SITE } from '../config/pricing';
 
 const SiteFooter: React.FC = () => {
@@ -11,7 +11,7 @@ const SiteFooter: React.FC = () => {
           {/* Company Info */}
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center space-x-2 mb-4">
-              <Bot className="h-8 w-8 text-blue-400" />
+              <img src="/Lillian_Head_White_192x192.png" alt="Lillian Management" className="h-7 w-7 object-contain" />
               <span className="text-xl font-bold">{SITE.name}</span>
             </div>
             <p className="text-gray-300 mb-4">
@@ -59,6 +59,11 @@ const SiteFooter: React.FC = () => {
               <li>
                 <Link to="/pricing" className="text-gray-300 hover:text-white transition-colors">
                   Pricing
+                </Link>
+              </li>
+              <li>
+                <Link to="/resources" className="text-gray-300 hover:text-white transition-colors">
+                  Blog
                 </Link>
               </li>
               <li>

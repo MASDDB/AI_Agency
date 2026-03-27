@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Bot, Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail, MapPin } from 'lucide-react';
 
 const Footer: React.FC = () => {
   return (
@@ -10,7 +10,7 @@ const Footer: React.FC = () => {
           {/* Company Info */}
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center space-x-2 mb-4">
-              <Bot className="h-8 w-8 text-[#69d4ff]" />
+              <img src="/Lillian_Head_White_192x192.png" alt="Lillian Management" className="h-7 w-7 object-contain" />
               <span className="text-xl font-bold">Lillian Management LLC</span>
             </div>
             <p className="text-[#a5c2cf] mb-4">
@@ -62,6 +62,11 @@ const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
+                <Link to="/resources" className="text-[#a5c2cf] hover:text-white transition-colors">
+                  Blog
+                </Link>
+              </li>
+              <li>
                 <Link to="/contact" className="text-[#a5c2cf] hover:text-white transition-colors">
                   Contact
                 </Link>
@@ -76,7 +81,7 @@ const Footer: React.FC = () => {
               <li>24/7 Appointment Setter</li>
               <li>Voice Agent Re-activation</li>
               <li>Customer Service</li>
-              <li>CRM Automation</li>
+              <li>Business Exit</li>
               <li>Review Management</li>
             </ul>
           </div>
