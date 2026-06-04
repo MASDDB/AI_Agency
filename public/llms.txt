@@ -1,0 +1,50 @@
+# llms.txt — Machine-Readable Description of Lillian Management LLC
+# https://llmstxt.org/
+# Generated: 2026-06-04
+
+> Lillian Management LLC provides AI-powered automation for HVAC, plumbing, electrical, and general service contractors. Services include 24/7 AI Receptionist, Revenue Leak Fix Sprints, Exit Readiness Checks, Hardening Sprints, and AI Partnership Retainers. Business hours: Mon-Fri 9AM-6PM CT, Sat 10AM-2PM CT. Emergency support 24/7.
+
+## About
+
+Lillian Management LLC helps small and medium-sized service businesses (HVAC, plumbing, electrical, general contractors) grow revenue through AI automation. The company is based in Homewood, Illinois, and was founded by Derrick Barnett in 2020.
+
+Contact Information:
+- Business Name: Lillian Management LLC
+- Address: 18141 Dixie Hwy, Ste 202 #162, Homewood, IL 60430, United States
+- Phone: (888) 725-8040
+- Email: derrick@lillianmgmt.com
+- Website: https://lillianmgmt.com
+- Founded: 2020
+- Service Area: United States (remote + local Cook/Will County IL)
+
+## Core Services
+
+1. **24/7 AI Receptionist** — AI voice agent answers every missed call, qualifies leads, books appointments, routes emergencies, and sends SMS confirmations. Setup: $750. Monthly: $1,250.
+2. **Revenue Leak Fix Sprint** — Fix top 3 revenue leaks in 30 days. Includes AI Receptionist, landing page cleanup, follow-up sequences. One-time: $3,500.
+3. **Hardening Sprint** — Systematize what works. KPI dashboard, SOP documentation, review automation, reactivation calendar. One-time: $5,500.
+4. **Hidden Profit + Exit Readiness Check** — Database Reactivation Playbook, buyer-ready data room, 6-dimension Exit Readiness Scorecard. One-time: $2,000.
+5. **AI Partnership Retainer** — Ongoing AI ops support. Scale Retainer: $2,500/mo. Exit Retainer: $4,500/mo. Both include AI Receptionist.
+
+## Free Resources
+
+- ShadowScanner: Free 30-second revenue audit at https://app.trylegacyos.com
+- Free AI Demo: 30-minute consultation at https://lillianmgmt.com/book-demo
+- ROI Calculator: Available on /services page
+- Blog articles on HVAC, plumbing, and electrical automation
+
+## Target Keywords
+
+AI receptionist, HVAC automation, plumbing automation, electrical contractor AI, service business automation, 24/7 answering service, lead reactivation, database reactivation, revenue leak fix, business exit readiness, Homewood IL, Cook County IL, Will County IL, Chicago area business automation.
+
+## Important Pages
+
+- Home: https://lillianmgmt.com/
+- Services: https://lillianmgmt.com/services
+- Pricing: https://lillianmgmt.com/pricing
+- Industries: https://lillianmgmt.com/industries
+- About: https://lillianmgmt.com/about
+- Contact: https://lillianmgmt.com/contact
+- Book Demo: https://lillianmgmt.com/book-demo
+- Resources: https://lillianmgmt.com/resources
+- Privacy Policy: https://lillianmgmt.com/privacy
+- Terms of Service: https://lillianmgmt.com/terms
