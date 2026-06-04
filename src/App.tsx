@@ -13,24 +13,24 @@ import Terms from './pages/Terms';
 import BlogPost from './pages/BlogPost';
 
 function App() {
-  return (
-    <Router>
-      <Layout>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/industries" element={<Industries />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/resources" element={<Resources />} />
-          <Route path="/book-demo" element={<BookDemo />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/terms" element={<Terms />} />
-          <Route path="/blog/:slug" element={<BlogPost />} />
-        </Routes>
-      </Layout>
-    </Router>
-  );
+ return (
+  <Router>
+   <Layout>
+    <Routes>
+     <Route path="/" element={<Home />} />
+     <Route path="/services" element={<Services />} />
+     <Route path="/industries" element={<Industries />} />
+     <Route path="/about" element={<About />} />
+     <Route path="/resources" element={<Resources />} />
+     <Route path="/book-demo" element={<BookDemo />} />
+     <Route path="/contact" element={<Contact />} />
+     <Route path="/privacy" element={<Privacy />} />
+     <Route path="/terms" element={<Terms />} />
+     <Route path="/blog/:slug" element={<BlogPost />} />
+    </Routes>
+   </Layout>
+  </Router>
+ );
 }
 
 export default App;
