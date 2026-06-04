@@ -20,51 +20,85 @@ const Services: React.FC = () => {
   const mainServices = [
     {
       icon: Phone,
-      title: '24/7 Receptionist',
-      price: '$297/mo',
-      description: 'Your 24/7 virtual receptionist that never misses a call',
+      title: '24/7 AI Receptionist',
+      setup: '$750',
+      monthly: '$1,250/mo',
+      description: 'Your AI voice agent answers every missed call, books appointments, and routes emergencies—24/7/365.',
       features: [
-        'Inbound voice calls answered instantly',
-        'SMS and DM management',
-        'Lead qualification and scoring',
-        'Automatic calendar booking',
-        'Follow-up sequences',
-        'CRM integration'
+        'Answers every call that hits voicemail or after-hours',
+        'Qualifies leads and books into your calendar',
+        'Routes emergencies to on-call staff via SMS',
+        'Sends confirmation to customer within 60 seconds',
+        'Monthly report: calls answered, revenue recovered',
+        'Dedicated local phone number'
       ],
-      highlight: 'Most Popular',
+      highlight: 'Anchor Product',
       color: 'blue'
     },
     {
-      icon: MessageSquare,
-      title: 'Database Reactivation',
-      price: '0 down / 50% rev-share',
-      description: 'Turn your cold leads into hot prospects with proven campaigns',
+      icon: Settings,
+      title: 'Revenue Leak Fix Sprint',
+      price: '$3,500',
+      description: 'Fix your top 3 revenue leaks in 30 days. Includes AI Receptionist setup.',
       features: [
-        'Zero upfront investment',
-        '50% revenue share model',
-        '2-week campaign cycles',
-        'Personalized messaging',
-        'Multi-channel outreach',
-        'Performance tracking'
+        'AI Receptionist deployed (setup included)',
+        'CTA / landing page cleanup based on audit',
+        'Quote follow-up sequence (24h / 72h / 7d)',
+        'SOP documentation for all 3 fixes',
+        '30-day metrics dashboard',
+        'Results review call with action plan'
       ],
-      highlight: 'No Risk',
+      highlight: 'Most Popular',
+      color: 'orange'
+    },
+    {
+      icon: Database,
+      title: 'Exit Readiness + Hidden Profit',
+      price: '$2,000',
+      description: 'Find database reactivation gold and build your buyer-ready data room.',
+      features: [
+        'Database Reactivation Playbook',
+        'Buyer-Ready Data Room (digital)',
+        'Exit Readiness Scorecard (6 dimensions)',
+        'Financial normalization summary',
+        'Owner-dependence assessment',
+        'Systems maturity scan report'
+      ],
+      highlight: 'For Sellers',
       color: 'green'
     },
     {
-      icon: Settings,
-      title: 'PPC Automation',
-      price: 'Custom plan',
-      description: 'Our infrastructure creates and optimizes ads for steady lead flow',
+      icon: BarChart3,
+      title: 'Hardening Sprint',
+      price: '$5,500',
+      description: 'Systematize what works. Build the machine that scales.',
       features: [
-        'Facebook & Instagram ads',
-        'Google Ads management',
-        'Creative generation',
-        'Budget optimization',
-        'Performance monitoring',
-        'ROI reporting'
+        'Everything in Fix Sprint',
+        'Live KPI dashboard (5 metrics, hourly)',
+        '5 core SOPs documented in Canopy',
+        'Review auto-solicitation system',
+        'Database reactivation calendar',
+        'Monthly profit pulse report'
       ],
-      highlight: 'Premium',
+      highlight: 'Scale Up',
       color: 'purple'
+    },
+    {
+      icon: Star,
+      title: 'AI Partnership Retainer',
+      price: '$2,500/mo',
+      description: 'AI agents running your ops. You focus on growth.',
+      features: [
+        'AI Receptionist (always included)',
+        'Weekly profit pulse call (15 min)',
+        'Monthly improvement deployment',
+        'Quarterly strategic review deck',
+        'Buyer-ready data room maintained',
+        'Territory expansion research',
+        'Priority agent access'
+      ],
+      highlight: 'Ongoing',
+      color: 'teal'
     }
   ];
 

@@ -7,15 +7,15 @@ import FeatureComparisonTable from '../components/FeatureComparisonTable';
 import Explainers from '../components/Explainers';
 import MicroFAQ from '../components/MicroFAQ';
 import MobileStickyCTA from '../components/MobileStickyCTA';
-import { SITE } from '../config/pricing';
+import { OFFERS } from '../config/pricing';
 
 const Pricing: React.FC = () => {
   return (
     <HelmetProvider>
       <div className="min-h-screen bg-white">
         <SEOHead
-          title="AI Systems Pricing & Features | Lillian Management LLC"
-          description="Assessment-first pricing for AI systems. Compare Momentum Engine, AI Closer, and Infinity Stack. Take the 2-minute assessment to get your recommended plan."
+          title="Revenue Leak Fix Plans | Lillian Management LLC"
+          description="AI-powered receptionist, fix sprints, hardening, and retainers for service businesses. Get your free ShadowScanner audit at app.trylegacyos.com"
         />
         
         <header>
@@ -25,8 +25,8 @@ const Pricing: React.FC = () => {
         </header>
         
         <main>
-          <PricingHero />
-          <PricingGrid />
+          <PricingHero offers={OFFERS} />
+          <PricingGrid offers={OFFERS} />
           <FeatureComparisonTable />
           <Explainers />
           <MicroFAQ />
