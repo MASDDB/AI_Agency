@@ -1,0 +1,293 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { 
+  Phone, 
+  MessageSquare, 
+  TrendingUp, 
+  CheckCircle, 
+  ArrowRight,
+  Star,
+  Play,
+  Calendar,
+  Settings
+} from 'lucide-react';
+
+const Home: React.FC = () => {
+  const assessmentUrl = 'https://lillianmgt.com';
+
+  const socialProofLogos = [
+    'HVAC Pro Solutions',
+    'Elite Plumbing Co',
+    'Spark Electric',
+    'Comfort Masters',
+    'Flow Right Plumbing'
+  ];
+
+  const problemSolutions = [
+    {
+      problem: 'Missed Calls = Lost Revenue',
+      solution: 'Our AI answers in 2 seconds',
+      icon: Phone,
+    },
+    {
+      problem: 'Leads Go Cold Fast',
+      solution: 'Automated follow-up sequences',
+      icon: MessageSquare,
+    },
+    {
+      problem: 'No Time for Marketing',
+      solution: 'AI manages your entire pipeline',
+      icon: TrendingUp,
+    },
+  ];
+
+  const products = [
+    {
+      icon: Phone,
+      title: 'No More Missed Calls',
+      description: 'Our infrastructure answers calls, qualifies leads, and books appointments 24/7',
+      features: ['Instant call pickup', 'Lead qualification', 'Calendar booking', 'SMS follow-up'],
+    },
+    {
+      icon: MessageSquare,
+      title: 'Cash Boost',
+      description: 'Our infrastructure revives old leads with personalized campaigns with rev-share',
+      features: ['Zero upfront cost', 'Up to 50% revenue share', 'Proven templates', '2-week campaigns'],
+    },
+    {
+      icon: Settings,
+      title: 'Review Management',
+      description: 'Our infrastructure automates review requests and reputation monitoring',
+      features: ['Automated review requests', 'Review response templates', 'Reputation monitoring', 'Review funnel optimization'],
+    },
+  ];
+
+  const caseStudies = [
+    {
+      company: 'ABC HVAC',
+      result: '$37k/mo in booked jobs',
+      improvement: '300% increase in qualified leads',
+      timeframe: 'Within 60 days',
+    },
+    {
+      company: 'Elite Plumbing',
+      result: '$28k/mo additional revenue',
+      improvement: '85% call answer rate',
+      timeframe: 'First month',
+    },
+    {
+      company: 'Spark Electric',
+      result: '$45k/mo pipeline growth',
+      improvement: '40% more appointments',
+      timeframe: 'Within 90 days',
+    },
+  ];
+
+  return (
+    <div className="pb-20 md:pb-0">
+      {/* Hero Section */}
+      <section className="bg-[#03070a] py-16 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6"
+              >
+                Your 24/7 Receptionist That Books Jobs While You Sleep
+              </motion.h1>
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="text-xl text-[#a5c2cf] mb-8"
+              >
+                Lillian Management helps HVAC, plumbing, and electrical pros fill their calendars automatically using our 24/7 Receptionist + Reactivation Campaigns.
+              </motion.p>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+                className="flex flex-col sm:flex-row gap-4"
+              >
+                <Link
+                  to="/book-demo"
+                  className="inline-flex items-center bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl"
+                >
+                  <Calendar className="mr-2 h-5 w-5" />
+                  Book a Demo
+                </Link>
+                <button className="inline-flex items-center bg-white text-[#032636] px-8 py-4 rounded-lg font-semibold text-lg border-2 border-[#69d4ff] hover:bg-[#69d4ff] hover:text-white transition-all duration-200">
+                  <Play className="mr-2 h-5 w-5" />
+                  See How It Works
+                </button>
+              </motion.div>
+            </div>
+            <div className="relative">
+              <div className="bg-[#03070a] border-2 border-[#69d4ff] rounded-lg p-8 text-white">
+                <div className="text-center">
+                  <Phone className="h-16 w-16 mx-auto mb-4 text-white" />
+                  <h3 className="text-2xl font-bold mb-2">Receptionist Taking Call</h3>
+                  <p className="text-[#a5c2cf]">
+                    "Hi, this is Lillian from ABC HVAC. I can help schedule your service call right now..."
+                  </p>
+                  <div className="mt-4 flex items-center justify-center space-x-2">
+                    <div className="w-3 h-3 bg-[#69d4ff] rounded-full animate-pulse"></div>
+                    <span className="text-sm">Live Call in Progress</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Social Proof Strip */}
+      <section className="py-12 bg-[#032636] border-b border-[#03070a]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <p className="text-[#a5c2cf] font-medium">
+              Trusted by pros nationwide
+            </p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 items-center">
+            {socialProofLogos.map((logo, index) => (
+              <div key={index} className="text-center">
+                <div className="bg-[#03070a] rounded-lg p-4 h-16 flex items-center justify-center border border-[#69d4ff]">
+                  <span className="text-[#a5c2cf] font-semibold text-sm">{logo}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Problem → Promise Section */}
+      <section className="py-20 bg-[#03070a]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-white mb-4">Stop Losing Money on Missed Opportunities</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {problemSolutions.map((item, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+                className="text-center"
+              >
+                <div className="bg-[#032636] p-6 rounded-lg shadow-lg border border-[#69d4ff]">
+                  <item.icon className="h-12 w-12 text-red-400 mx-auto mb-4" />
+                  <h3 className="text-lg font-semibold text-red-300 mb-2">{item.problem}</h3>
+                  <div className="flex items-center justify-center my-4">
+                    <ArrowRight className="h-6 w-6 text-[#a5c2cf]" />
+                  </div>
+                  <item.icon className="h-12 w-12 text-[#69d4ff] mx-auto mb-4" />
+                  <h3 className="text-lg font-semibold text-white">{item.solution}</h3>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Product Explainer */}
+      <section className="py-20 bg-[#032636]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-white mb-4">Your Complete Growth Engine</h2>
+            <p className="text-xl text-[#a5c2cf]">Three powerful tools working together to fill your calendar</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {products.map((product, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+                className="bg-[#03070a] p-6 rounded-lg border border-[#69d4ff]"
+              >
+                <product.icon className="h-12 w-12 text-[#69d4ff] mb-4" />
+                <h3 className="text-xl font-semibold text-white mb-2">{product.title}</h3>
+                <p className="text-[#a5c2cf] mb-4">{product.description}</p>
+                <ul className="space-y-2">
+                  {product.features.map((feature, idx) => (
+                    <li key={idx} className="flex items-center text-sm text-[#a5c2cf]">
+                      <CheckCircle className="h-4 w-4 text-[#69d4ff] mr-2" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Case Study Carousel */}
+      <section className="py-20 bg-[#03070a]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-white mb-4">Real Results from Real Businesses</h2>
+            <p className="text-xl text-[#a5c2cf]">See how our AI systems transformed these service companies</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {caseStudies.map((study, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+                className="bg-[#032636] p-6 rounded-lg shadow-lg border border-[#69d4ff]"
+              >
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-white mb-2">{study.company}</h3>
+                  <div className="text-3xl font-bold text-[#69d4ff] mb-2">{study.result}</div>
+                  <p className="text-[#a5c2cf] mb-2">{study.improvement}</p>
+                  <p className="text-sm text-[#a5c2cf]">{study.timeframe}</p>
+                  <div className="flex justify-center mt-4">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="h-5 w-5 text-[#69d4ff] fill-current" />
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Strip */}
+      <section className="py-20 bg-gradient-to-r from-[#69d4ff] to-[#032636]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold text-white mb-4">Stop Losing Leads. Start Booking 24/7.</h2>
+          <p className="text-xl text-[#a5c2cf] mb-8">
+            Join hundreds of service professionals who never miss another opportunity
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              to="/book-demo"
+              className="inline-flex items-center bg-white text-[#032636] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#a5c2cf] transition-colors duration-200 shadow-lg hover:shadow-xl"
+            >
+              Book Your Demo Now
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Link>
+            <a
+              href={assessmentUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-[#032636] transition-all duration-200"
+            >
+              Take 2-Minute Assessment
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Home;
