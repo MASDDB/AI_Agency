@@ -38,7 +38,7 @@ const About: React.FC = () => {
       "foundingDate": "2020",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "18141 Dixie Hwy, Ste 202 #162",
+        "streetAddress": "18141 Dixie Hwy",
         "addressLocality": "Homewood",
         "addressRegion": "IL",
         "postalCode": "60430",

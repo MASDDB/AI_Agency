@@ -27,7 +27,7 @@ const Footer: React.FC = () => {
               </div>
               <div className="flex items-center space-x-2">
                 <MapPin className="h-4 w-4 text-[#69d4ff]" />
-                <span className="text-[#a5c2cf]" itemprop="streetAddress">18141 Dixie Hwy, Ste 202 #162</span>
+                <span className="text-[#a5c2cf]" itemprop="streetAddress">18141 Dixie Hwy</span>
               </div>
               <div className="flex items-start space-x-2 ml-6">
                 <span className="text-[#a5c2cf]" itemprop="addressLocality">Homewood, IL <span itemprop="postalCode">60430</span></span>

@@ -21,14 +21,14 @@ export const SEO = {
   },
   address: {
     street: "18141 Dixie Hwy",
-    suite: "Ste 202 #162",
+    suite: "",
     city: "Homewood",
     state: "IL",
     stateFull: "Illinois",
     zip: "60430",
     country: "US",
     countryFull: "United States",
-    full: "18141 Dixie Hwy, Ste 202 #162, Homewood, IL 60430",
+    full: "18141 Dixie Hwy, Homewood, IL 60430",
     short: "18141 Dixie Hwy, Homewood, IL 60430",
     lat: 41.5663,
     lng: -87.6503

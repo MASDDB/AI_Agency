@@ -38,7 +38,7 @@ const Contact: React.FC = () => {
       "email": "derrick@lillianmgmt.com",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "18141 Dixie Hwy, Ste 202 #162",
+        "streetAddress": "18141 Dixie Hwy",
         "addressLocality": "Homewood",
         "addressRegion": "IL",
         "postalCode": "60430",
@@ -157,7 +157,7 @@ const Contact: React.FC = () => {
                   <div>
                     <h3 className="text-lg font-semibold text-white">Address</h3>
                     <p className="text-[#a5c2cf]">
-                      <span itemprop="streetAddress">18141 Dixie Hwy, Ste 202 #162</span><br />
+                      <span itemprop="streetAddress">18141 Dixie Hwy</span><br />
                       <span itemprop="addressLocality">Homewood</span>, <span itemprop="addressRegion">IL</span> <span itemprop="postalCode">60430</span>
                     </p>
                     <p className="text-sm text-[#a5c2cf]">Serving nationwide + local Cook &amp; Will County, IL</p>
