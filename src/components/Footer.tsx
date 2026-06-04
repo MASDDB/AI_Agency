@@ -69,7 +69,6 @@ const Footer: React.FC = () => {
             <Link to="/privacy" className="text-[#a5c2cf] hover:text-white text-sm transition-colors">Privacy Policy</Link>
             <Link to="/terms" className="text-[#a5c2cf] hover:text-white text-sm transition-colors">Terms</Link>
             <a href="/sitemap.xml" className="text-[#a5c2cf] hover:text-white text-sm transition-colors">Sitemap</a>
-            <a href="/llms.txt" className="text-[#a5c2cf] hover:text-white text-sm transition-colors" rel="llms">llms.txt</a>
           </div>
         </div>
       </div>
