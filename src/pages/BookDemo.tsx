@@ -47,9 +47,9 @@ const BookDemo: React.FC = () => {
  return (
   <div className="pb-20 md:pb-0">
    <Helmet>
-    <title>Book a Free AI Demo | Lillian Management LLC</title>
+    <title>Book a Free AI Demo | Lillian Management LLC | Homewood, IL</title>
     <meta name="description" content="Book a free 30-minute demo to see how our AI receptionist and automation systems work for your HVAC, plumbing, or electrical business. No obligation." />
-    <meta name="keywords" content="free AI demo, automation demo, HVAC demo, plumbing demo, AI receptionist demo" />
+    <meta name="keywords" content="free AI demo, automation demo, HVAC demo, plumbing demo, AI receptionist demo, Homewood IL" />
     <link rel="canonical" href="https://lillianmgmt.com/book-demo" />
     <meta property="og:title" content="Book a Free AI Demo | Lillian Management LLC" />
     <meta property="og:description" content="See how our AI receptionist and automation systems work for your business. Free 30-minute demo." />

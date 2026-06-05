@@ -29,15 +29,26 @@ const Contact: React.FC = () => {
   "@context": "https://schema.org",
   "@type": "ContactPage",
   "name": "Contact Lillian Management LLC",
-  "description": "Contact Lillian Management LLC for AI automation services. Phone: (888) 725-8040. Address: , IL .",
+  "description": "Contact Lillian Management LLC for AI automation services. Phone: (888) 725-8040. Address: 18141 Dixie Hwy, Ste 202 #246, Homewood, IL 60430.",
   "url": "https://lillianmgmt.com/contact",
   "mainEntity": {
    "@type": "LocalBusiness",
    "name": "Lillian Management LLC",
    "telephone": "+1-888-725-8040",
    "email": "derrick@lillianmgmt.com",
-
-
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "18141 Dixie Hwy, Ste 202 #246",
+    "addressLocality": "Homewood",
+    "addressRegion": "IL",
+    "postalCode": "60430",
+    "addressCountry": "US"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 41.5663,
+    "longitude": -87.6503
+   },
    "openingHoursSpecification": [
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "18:00" },
     { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "14:00" }
@@ -59,18 +70,18 @@ const Contact: React.FC = () => {
  return (
   <div className="pb-20 md:pb-0">
    <Helmet>
-    <title>Contact Lillian Management LLC | IL</title>
-    <meta name="description" content="Contact Lillian Management LLC at (888) 725-8040.." />
-    <meta name="keywords" content="contact Lillian Management, IL business, AI automation consultation, service business help, IL" />
+    <title>Contact Lillian Management LLC | Homewood, IL</title>
+    <meta name="description" content="Contact Lillian Management LLC at (888) 725-8040 or visit our office at 18141 Dixie Hwy, Ste 202 #246, Homewood, IL 60430. AI automation experts serving service businesses nationwide." />
+    <meta name="keywords" content="contact Lillian Management, Homewood IL business, AI automation consultation, service business help, Cook County IL" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://lillianmgmt.com/contact" />
-    <meta property="og:title" content="Contact Lillian Management LLC | IL" />
+    <meta property="og:title" content="Contact Lillian Management LLC | Homewood, IL" />
     <meta property="og:description" content="Contact Lillian Management LLC at (888) 725-8040. AI automation experts for HVAC, plumbing, electrical contractors." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://lillianmgmt.com/contact" />
     <meta name="geo.region" content="US-IL" />
-    <meta name="geo.placename" content="" />
-    <meta name="geo.position" content=";" />
+    <meta name="geo.placename" content="Homewood" />
+    <meta name="geo.position" content="41.5663;-87.6503" />
     <script type="application/ld+json">{JSON.stringify(contactSchema)}</script>
     <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
    </Helmet>
@@ -139,6 +150,20 @@ const Contact: React.FC = () => {
          </div>
         </div>
 
+
+        <div className="flex items-start space-x-4" itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+         <div className="bg-[#032636] border border-[#69d4ff] p-3 rounded-lg">
+          <MapPin className="h-6 w-6 text-[#69d4ff]" />
+         </div>
+         <div>
+          <h3 className="text-lg font-semibold text-white">Address</h3>
+          <p className="text-[#a5c2cf]">
+           <span itemprop="streetAddress">18141 Dixie Hwy, Ste 202 #246</span><br />
+           <span itemprop="addressLocality">Homewood</span>, <span itemprop="addressRegion">IL</span> <span itemprop="postalCode">60430</span>
+          </p>
+          <p className="text-sm text-[#a5c2cf]">Serving nationwide + local Cook &amp; Will County, IL</p>
+         </div>
+        </div>
 
         <div className="flex items-start space-x-4">
          <div className="bg-[#032636] border border-[#69d4ff] p-3 rounded-lg">

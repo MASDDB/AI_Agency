@@ -83,7 +83,7 @@ const Privacy: React.FC = () => {
        <div className="mt-2">
         <p className="text-[#69d4ff]">Email: info@lillianmgmt.com</p>
         <p>Lillian Management LLC</p>
-        <p>United States</p>
+        <p>Cook & Will County, IL</p>
        </div>
       </section>
      </div>

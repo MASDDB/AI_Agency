@@ -24,7 +24,7 @@ const CaseStudies: React.FC = () => {
    company: 'ABC HVAC Solutions',
    industry: 'HVAC',
    icon: Wind,
-   location: 'Illinois',
+   location: 'Cook County, IL',
    challenge: 'Missing 60% of after-hours emergency calls, losing $15k monthly in potential revenue',
    solution: 'AI Receptionist + Database Reactivation',
    timeline: '60 days',
@@ -47,7 +47,7 @@ const CaseStudies: React.FC = () => {
    company: 'Elite Plumbing Co',
    industry: 'Plumbing',
    icon: Droplets,
-   location: 'Illinois',
+   location: 'Cook County, IL',
    challenge: 'Inconsistent lead follow-up resulting in 40% lead leakage and poor customer experience',
    solution: 'AI Receptionist + Review Management',
    timeline: '30 days',
@@ -70,7 +70,7 @@ const CaseStudies: React.FC = () => {
    company: 'Spark Electric Solutions',
    industry: 'Electrical',
    icon: Zap,
-   location: 'Illinois',
+   location: 'Cook County, IL',
    challenge: 'Complex project qualification over phone leading to mismatched appointments and wasted time',
    solution: 'AI Receptionist + PPC Automation',
    timeline: '90 days',
@@ -93,7 +93,7 @@ const CaseStudies: React.FC = () => {
    company: 'Premier Construction Group',
    industry: 'General Contracting',
    icon: Wrench,
-   location: 'Illinois',
+   location: 'Cook County, IL',
    challenge: 'Long sales cycles with poor lead nurturing causing 50% of qualified leads to go cold',
    solution: 'Full Infinity Stack',
    timeline: '120 days',
@@ -140,7 +140,7 @@ const CaseStudies: React.FC = () => {
        transition={{ delay: 0.2 }}
        className="text-xl text-gray-600 max-w-3xl mx-auto mb-8"
       >
-       See how service professionals nationwide transformed their businesses with our AI systems
+       See how service professionals across Chicagoland transformed their businesses with our AI systems
       </motion.p>
      </div>
     </div>

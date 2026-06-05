@@ -28,6 +28,10 @@ const SiteFooter: React.FC = () => {
         <Mail className="h-4 w-4 text-blue-400" />
         <span className="text-gray-300">derrick@lillianmgmt.com</span>
        </div>
+       <div className="flex items-center space-x-2">
+        <MapPin className="h-4 w-4 text-blue-400" />
+        <span className="text-gray-300">18141 Dixie Hwy, Ste 202 #246, Homewood, IL 60430</span>
+       </div>
       </div>
      </div>
 

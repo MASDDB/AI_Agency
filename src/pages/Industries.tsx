@@ -26,7 +26,7 @@ const Industries: React.FC = () => {
    <Helmet>
     <title>AI Automation for HVAC, Plumbing &amp; Electrical Industries | Lillian Management LLC</title>
     <meta name="description" content="Industry-specific AI solutions for HVAC contractors, plumbing services, electrical contractors, and general contractors. Capture every lead 24/7 with Lillian Management LLC." />
-    <meta name="keywords" content="HVAC automation, plumbing automation, electrical contractor AI, general contractor automation, service industry AI" />
+    <meta name="keywords" content="HVAC automation, plumbing automation, electrical contractor AI, general contractor automation, service industry AI, Homewood IL" />
     <link rel="canonical" href="https://lillianmgmt.com/industries" />
     <meta property="og:title" content="AI Automation for HVAC, Plumbing &amp; Electrical Industries" />
     <meta property="og:description" content="Industry-specific AI solutions for service contractors. Capture every lead 24/7." />

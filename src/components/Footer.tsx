@@ -4,16 +4,16 @@ import { Phone, Mail, MapPin } from 'lucide-react';
 
 const Footer: React.FC = () => {
  return (
-  <footer className="bg-[#032636] text-white border-t border-[#032636]">
+  <footer className="bg-[#032636] text-white border-t border-[#032636]" itemscope itemtype="https://schema.org/LocalBusiness">
    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
      {/* Company Info */}
      <div className="col-span-1 md:col-span-2">
       <div className="flex items-center space-x-2 mb-4">
-       <img src="/Lillian_Head_White_192x192.png" alt="Lillian Management LLC logo" className="h-7 w-7 object-contain" />
-       <span className="text-xl font-bold">Lillian Management LLC</span>
+       <img src="/Lillian_Head_White_192x192.png" alt="Lillian Management LLC logo" itemprop="image" className="h-7 w-7 object-contain" />
+       <span className="text-xl font-bold" itemprop="name">Lillian Management LLC</span>
       </div>
-      <p className="text-[#a5c2cf] mb-4">
+      <p className="text-[#a5c2cf] mb-4" itemprop="description">
        We build infrastructure that books appointments, reactivates leads, and automates your follow-up—so you grow without burnout or adding staff.
       </p>
       <div className="space-y-2" itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
@@ -23,13 +23,12 @@ const Footer: React.FC = () => {
        </div>
        <div className="flex items-center space-x-2">
         <Mail className="h-4 w-4 text-[#69d4ff]" />
-        <a href="mailto:derrick@lillianmgmt.com" className="text-[#a5c2cf] hover:text-white transition-colors">derrick@lillianmgmt.com</a>
+        <a href="mailto:derrick@lillianmgmt.com" className="text-[#a5c2cf] hover:text-white transition-colors" itemprop="email">derrick@lillianmgmt.com</a>
        </div>
        <div className="flex items-center space-x-2">
         <MapPin className="h-4 w-4 text-[#69d4ff]" />
-
+        <span className="text-[#a5c2cf]">18141 Dixie Hwy, Homewood, IL 60430</span>
        </div>
-
       </div>
      </div>
 
@@ -61,7 +60,7 @@ const Footer: React.FC = () => {
     <div className="border-t border-[#03070a] mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
      <div className="text-[#a5c2cf] text-sm">
       © 2026 Lillian Management LLC. All rights reserved.
-      <span className="hidden">Mo-Fr 09:00-18:00, Sa 10:00-14:00</span>
+      <span className="hidden" itemprop="openingHours">Mo-Fr 09:00-18:00, Sa 10:00-14:00</span>
      </div>
      <div className="flex space-x-6 mt-4 md:mt-0">
       <Link to="/privacy" className="text-[#a5c2cf] hover:text-white text-sm transition-colors">Privacy Policy</Link>

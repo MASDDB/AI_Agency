@@ -11,10 +11,11 @@ Lillian Management LLC helps small and medium-sized service businesses (HVAC, pl
 Contact Information:
 - Business Name: Lillian Management LLC
 - Phone: (888) 725-8040
+- Address: 18141 Dixie Hwy, Ste 202 #246, Homewood, IL 60430, United States
 - Email: derrick@lillianmgmt.com
 - Website: https://lillianmgmt.com
 - Founded: 2020
-- Service Area: United States
+- Service Area: United States (remote + local Cook/Will County IL)
 
 ## Core Services
 

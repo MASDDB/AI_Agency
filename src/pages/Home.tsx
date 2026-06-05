@@ -54,7 +54,7 @@ const Home: React.FC = () => {
    <Helmet>
     <title>AI Automation for HVAC, Plumbing & Electrical Contractors | Lillian Management LLC</title>
     <meta name="description" content="Lillian Management LLC helps service businesses grow with 24/7 AI receptionists, revenue leak fix sprints, and automated follow-up systems. Free ShadowScanner audit." />
-    <meta name="keywords" content="AI receptionist, HVAC automation, plumbing automation, electrical contractor AI, service business automation, 24/7 answering service, lead reactivation" />
+    <meta name="keywords" content="AI receptionist, HVAC automation, plumbing automation, electrical contractor AI, service business automation, 24/7 answering service, lead reactivation, Homewood IL, Cook County, Will County" />
     <link rel="canonical" href="https://lillianmgmt.com/" />
     <meta property="og:title" content="AI Automation for HVAC, Plumbing & Electrical Contractors | Lillian Management LLC" />
     <meta property="og:description" content="24/7 AI receptionists, revenue leak fix sprints, and automation for service businesses." />

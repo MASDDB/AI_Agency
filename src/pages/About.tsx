@@ -36,7 +36,14 @@ const About: React.FC = () => {
    "name": "Lillian Management LLC",
    "founder": { "@type": "Person", "name": "Derrick Barnett" },
    "foundingDate": "2020",
-
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "18141 Dixie Hwy, Ste 202 #246",
+    "addressLocality": "Homewood",
+    "addressRegion": "IL",
+    "postalCode": "60430",
+    "addressCountry": "US"
+   },
    "url": "https://lillianmgmt.com",
    "telephone": "+1-888-725-8040",
    "email": "derrick@lillianmgmt.com"
@@ -47,8 +54,8 @@ const About: React.FC = () => {
   <div className="pb-20 md:pb-0">
    <Helmet>
     <title>About Lillian Management LLC | AI Automation Experts</title>
-    <meta name="description" content="Founded by Derrick Barnett, Lillian Management LLC helps service businesses automate lead capture, follow-up, and customer service.." />
-    <meta name="keywords" content="Lillian Management, Derrick Barnett, AI automation company, service business automation" />
+    <meta name="description" content="Founded by Derrick Barnett, Lillian Management LLC helps service businesses automate lead capture, follow-up, and customer service. Based in Homewood, IL." />
+    <meta name="keywords" content="Lillian Management, Derrick Barnett, AI automation company, Homewood IL business, service business automation" />
     <link rel="canonical" href="https://lillianmgmt.com/about" />
     <meta property="og:title" content="About Lillian Management LLC | AI Automation Experts" />
     <meta property="og:description" content="Founded by Derrick Barnett in 2020. Helping service businesses automate with AI." />
@@ -112,7 +119,7 @@ const About: React.FC = () => {
      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-center"><div className="bg-[#69d4ff] text-[#03070a] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"><Award className="h-8 w-8" /></div><h3 className="text-xl font-semibold text-white mb-3">Proven Track Record</h3><p className="text-[#a5c2cf]">Our founder used these exact systems to grow his own business by 300%. We don\'t just talk about results—we deliver them.</p></motion.div>
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-center"><div className="bg-[#032636] border-2 border-[#69d4ff] text-[#69d4ff] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"><Brain className="h-8 w-8" /></div><h3 className="text-xl font-semibold text-white mb-3">Industry Expertise</h3><p className="text-[#a5c2cf]">We understand the unique challenges of small and medium businesses because we\'ve been there.</p></motion.div>
-      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="text-center"><div className="bg-[#032636] border-2 border-[#69d4ff] text-[#69d4ff] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"><Users className="h-8 w-8" /></div><h3 className="text-xl font-semibold text-white mb-3">Local Focus</h3><p className="text-[#a5c2cf]">We understand the service business market and provide personalized automation solutions.</p></motion.div>
+      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="text-center"><div className="bg-[#032636] border-2 border-[#69d4ff] text-[#69d4ff] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"><Users className="h-8 w-8" /></div><h3 className="text-xl font-semibold text-white mb-3">Local Focus</h3><p className="text-[#a5c2cf]">Based at 18141 Dixie Hwy, Ste 202 #246, Homewood, IL, we understand the local market and provide personalized service.</p></motion.div>
      </div>
     </div>
    </section>
