@@ -79,9 +79,15 @@
   <priority>0.8</priority>
  </url>
  <url>
-  <loc>https://lillianmgmt.com/hvac-after-hours-calls</loc>
-  <lastmod>2026-06-04</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.8</priority>
+   <loc>https://lillianmgmt.com/hvac-after-hours-calls</loc>
+   <lastmod>2026-06-04</lastmod>
+   <changefreq>monthly</changefreq>
+   <priority>0.8</priority>
+ </url>
+ <url>
+   <loc>https://lillianmgmt.com/hvac-database-reactivation</loc>
+   <lastmod>2026-06-05</lastmod>
+   <changefreq>monthly</changefreq>
+   <priority>0.8</priority>
  </url>
 </urlset>

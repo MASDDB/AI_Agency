@@ -15,6 +15,7 @@ import HvacReceptionistChicago from './pages/HvacReceptionistChicago';
 import HvacMissedCallCost from './pages/HvacMissedCallCost';
 import HvacAiVsAnsweringService from './pages/HvacAiVsAnsweringService';
 import HvacAfterHoursCalls from './pages/HvacAfterHoursCalls';
+import HvacDatabaseReactivation from './pages/HvacDatabaseReactivation';
 
 function App() {
  return (
@@ -35,6 +36,7 @@ function App() {
      <Route path="/hvac-missed-call-cost" element={<HvacMissedCallCost />} />
      <Route path="/hvac-ai-vs-answering-service" element={<HvacAiVsAnsweringService />} />
      <Route path="/hvac-after-hours-calls" element={<HvacAfterHoursCalls />} />
+     <Route path="/hvac-database-reactivation" element={<HvacDatabaseReactivation />} />
     </Routes>
    </Layout>
   </Router>
