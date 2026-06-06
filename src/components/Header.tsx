@@ -11,6 +11,7 @@ const Header: React.FC = () => {
     { path: '/services', label: 'Services' },
     { path: '/industries', label: 'Industries' },
     { path: '/about', label: 'About' },
+    { path: '/faq', label: 'FAQ' },
     { path: '/resources', label: 'Resources' },
     { path: 'https://legacy-architect-os.netlify.app/', label: 'Business Exit', external: true },
     { path: '/contact', label: 'Contact' },
