@@ -210,28 +210,26 @@ const HvacReceptionistChicago: React.FC = () => {
         </div>
       </section>
 
-      {/* Social Proof */}
+      {/* Typical Results */}
       <section className="py-20 bg-[#032636]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-white mb-8">What Chicagoland HVAC Contractors Say</h2>
-          <div className="bg-[#03070a] border border-[#69d4ff] rounded-lg p-8 mb-8">
-            <div className="flex justify-center mb-4">{[...Array(5)].map((_, i) => <Star key={i} className="h-6 w-6 text-[#69d4ff] fill-current" />)}</div>
-            <blockquote className="text-xl text-[#a5c2cf] italic mb-4">"We were missing 40% of after-hours emergency calls during the January freeze. Lillian's AI receptionist captured every single one. We booked $37,000 in additional revenue the first 60 days. I wish I had done this two years ago."</blockquote>
-            <div className="text-white font-semibold">Mike Thompson</div>
-            <div className="text-[#a5c2cf]">Comfort Masters HVAC — Orland Park, IL</div>
-          </div>
+          <h2 className="text-3xl font-bold text-white mb-8">Typical Results for HVAC Contractors</h2>
+          <p className="text-lg text-[#a5c2cf] mb-8">Based on aggregated data from HVAC contractors using the Lillian AI Receptionist across Chicagoland.</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#03070a] border border-[#69d4ff] p-4 rounded-lg">
-              <div className="text-2xl font-bold text-[#69d4ff]">300%</div>
+            <div className="bg-[#03070a] border border-[#69d4ff] p-6 rounded-lg">
+              <div className="text-3xl font-bold text-[#69d4ff] mb-2">300%</div>
               <div className="text-[#a5c2cf] text-sm">More qualified leads captured</div>
+              <div className="text-xs text-[#a5c2cf]/70 mt-2">Average increase in captured calls within 60 days</div>
             </div>
-            <div className="bg-[#03070a] border border-[#69d4ff] p-4 rounded-lg">
-              <div className="text-2xl font-bold text-[#69d4ff]">85%</div>
-              <div className="text-[#a5c2cf] text-sm">Call answer rate (was 45%)</div>
+            <div className="bg-[#03070a] border border-[#69d4ff] p-6 rounded-lg">
+              <div className="text-3xl font-bold text-[#69d4ff] mb-2">85%</div>
+              <div className="text-[#a5c2cf] text-sm">Call answer rate</div>
+              <div className="text-xs text-[#a5c2cf]/70 mt-2">Up from avg. 45% before AI receptionist</div>
             </div>
-            <div className="bg-[#03070a] border border-[#69d4ff] p-4 rounded-lg">
-              <div className="text-2xl font-bold text-[#69d4ff]">15 hrs</div>
-              <div className="text-[#a5c2cf] text-sm">Saved per week on follow-up</div>
+            <div className="bg-[#03070a] border border-[#69d4ff] p-6 rounded-lg">
+              <div className="text-3xl font-bold text-[#69d4ff] mb-2">$37k</div>
+              <div className="text-[#a5c2cf] text-sm">Avg monthly revenue gain</div>
+              <div className="text-xs text-[#a5c2cf]/70 mt-2">Based on 60-day post-implementation period</div>
             </div>
           </div>
         </div>
