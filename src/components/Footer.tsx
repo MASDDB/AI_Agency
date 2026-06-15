@@ -23,11 +23,11 @@ const Footer: React.FC = () => {
        </div>
        <div className="flex items-center space-x-2">
         <Mail className="h-4 w-4 text-[#69d4ff]" />
-        <a href="mailto:derrick@lillianmgmt.com" className="text-[#a5c2cf] hover:text-white transition-colors" itemprop="email">derrick@lillianmgmt.com</a>
+        <a href="mailto:support@lilianmgmt.com" className="text-[#a5c2cf] hover:text-white transition-colors" itemprop="email">support@lilianmgmt.com</a>
        </div>
        <div className="flex items-center space-x-2">
         <MapPin className="h-4 w-4 text-[#69d4ff]" />
-        <span className="text-[#a5c2cf]">18141 Dixie Hwy, Homewood, IL 60430</span>
+        <span className="text-[#a5c2cf]" itemprop="addressCountry">United States</span>
        </div>
       </div>
      </div>
@@ -39,7 +39,7 @@ const Footer: React.FC = () => {
        <li><Link to="/" className="text-[#a5c2cf] hover:text-white transition-colors">Home</Link></li>
        <li><Link to="/about" className="text-[#a5c2cf] hover:text-white transition-colors">About</Link></li>
        <li><Link to="/services" className="text-[#a5c2cf] hover:text-white transition-colors">Services</Link></li>
-       <li><Link to="/resources#latest-articles" className="text-[#a5c2cf] hover:text-white transition-colors">Blog</Link></li>
+       <li><Link to="/blog" className="text-[#a5c2cf] hover:text-white transition-colors">Blog</Link></li>
        <li><Link to="/contact" className="text-[#a5c2cf] hover:text-white transition-colors">Contact</Link></li>
       </ul>
      </div>

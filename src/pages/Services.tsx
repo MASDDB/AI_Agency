@@ -56,7 +56,7 @@ const Services: React.FC = () => {
   <Helmet>
   <title>AI Services for Service Businesses | 24/7 Receptionist &amp; Revenue Sprints | Lillian Management LLC</title>
   <meta name="description" content="AI-powered receptionist ($750 setup + $1,250/mo), revenue leak fix sprints ($3,500), exit readiness checks ($2,000), and hardening sprints ($5,500). All plans include setup, training, and support." />
-  <meta name="keywords" content="AI receptionist pricing, revenue leak fix, business automation services, HVAC AI, plumbing AI, electrical AI, Homewood IL" />
+  <meta name="keywords" content="AI receptionist pricing, revenue leak fix, business automation services, HVAC AI, plumbing AI, electrical AI" />
   <link rel="canonical" href="https://lillianmgmt.com/services" />
   <meta property="og:title" content="AI Services for Service Businesses | 24/7 Receptionist &amp; Revenue Sprints" />
   <meta property="og:description" content="AI-powered services with transparent pricing. Get your free assessment today." />

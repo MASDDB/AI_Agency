@@ -26,11 +26,11 @@ const SiteFooter: React.FC = () => {
        </div>
        <div className="flex items-center space-x-2">
         <Mail className="h-4 w-4 text-blue-400" />
-        <span className="text-gray-300">derrick@lillianmgmt.com</span>
+        <span className="text-gray-300">support@lilianmgmt.com</span>
        </div>
        <div className="flex items-center space-x-2">
         <MapPin className="h-4 w-4 text-blue-400" />
-        <span className="text-gray-300">18141 Dixie Hwy, Ste 202 #246, Homewood, IL 60430</span>
+        <span className="text-gray-300">United States</span>
        </div>
       </div>
      </div>
@@ -60,7 +60,7 @@ const SiteFooter: React.FC = () => {
         </Link>
        </li>
        <li>
-        <Link to="/resources" className="text-gray-300 hover:text-white transition-colors">
+        <Link to="/blog" className="text-gray-300 hover:text-white transition-colors">
          Blog
         </Link>
        </li>

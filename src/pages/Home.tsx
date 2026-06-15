@@ -54,7 +54,7 @@ const Home: React.FC = () => {
    <Helmet>
     <title>AI Automation for HVAC, Plumbing & Electrical Contractors | Lillian Management LLC</title>
     <meta name="description" content="Lillian Management LLC helps service businesses grow with 24/7 AI receptionists, revenue leak fix sprints, and automated follow-up systems. Free ShadowScanner audit." />
-    <meta name="keywords" content="AI receptionist, HVAC automation, plumbing automation, electrical contractor AI, service business automation, 24/7 answering service, lead reactivation, Homewood IL, Cook County, Will County" />
+    <meta name="keywords" content="AI receptionist, HVAC automation, plumbing automation, electrical contractor AI, service business automation, 24/7 answering service, lead reactivation, AI for contractors, missed call solution" />
     <link rel="canonical" href="https://lillianmgmt.com/" />
     <meta property="og:title" content="AI Automation for HVAC, Plumbing & Electrical Contractors | Lillian Management LLC" />
     <meta property="og:description" content="24/7 AI receptionists, revenue leak fix sprints, and automation for service businesses." />
@@ -132,6 +132,38 @@ const Home: React.FC = () => {
      <div className="flex flex-col sm:flex-row gap-4 justify-center">
       <Link to="/book-demo" className="inline-flex items-center bg-white text-[#032636] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#a5c2cf] transition-colors duration-200 shadow-lg hover:shadow-xl">Book Your Demo Now<ArrowRight className="ml-2 h-5 w-5" /></Link>
       <a href={assessmentUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-[#032636] transition-all duration-200">Take 2-Minute Assessment</a>
+     </div>
+    </div>
+   </section>
+
+   {/* Blog Links for SEO */}
+   <section className="py-16 bg-[#03070a]">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div className="text-center mb-10">
+      <h2 className="text-2xl font-bold text-white mb-3">From the Blog</h2>
+      <p className="text-[#a5c2cf]">Latest insights for service contractors</p>
+     </div>
+     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <Link to="/blog/missed-calls-cost-service-business-revenue-analysis" className="bg-[#032636] border border-[#69d4ff]/30 hover:border-[#69d4ff] p-5 rounded-lg transition-all duration-300 group">
+       <span className="text-xs text-[#69d4ff] font-semibold">Business Growth</span>
+       <h3 className="text-white group-hover:text-[#69d4ff] font-semibold mt-1 mb-2 transition-colors">The $50,000 Problem: How Missed Calls Kill Revenue</h3>
+       <span className="text-sm text-[#a5c2cf]">6 min read</span>
+      </Link>
+      <Link to="/blog/database-reactivation-strategy-dead-leads-30k-monthly-revenue" className="bg-[#032636] border border-[#69d4ff]/30 hover:border-[#69d4ff] p-5 rounded-lg transition-all duration-300 group">
+       <span className="text-xs text-[#69d4ff] font-semibold">Lead Generation</span>
+       <h3 className="text-white group-hover:text-[#69d4ff] font-semibold mt-1 mb-2 transition-colors">Database Reactivation: Turn Dead Leads into $30k/mo</h3>
+       <span className="text-sm text-[#a5c2cf]">10 min read</span>
+      </Link>
+      <Link to="/blog/chicago-hvac-company-47k-monthly-revenue-ai-case-study" className="bg-[#032636] border border-[#69d4ff]/30 hover:border-[#69d4ff] p-5 rounded-lg transition-all duration-300 group">
+       <span className="text-xs text-[#69d4ff] font-semibold">Case Study</span>
+       <h3 className="text-white group-hover:text-[#69d4ff] font-semibold mt-1 mb-2 transition-colors">Chicago HVAC Company Added $47k Monthly with AI</h3>
+       <span className="text-sm text-[#a5c2cf]">15 min read</span>
+      </Link>
+     </div>
+     <div className="text-center mt-8">
+      <Link to="/blog" className="inline-flex items-center text-[#69d4ff] hover:text-white font-semibold transition-colors">
+       View All Articles <ArrowRight className="ml-2 h-4 w-4" />
+      </Link>
      </div>
     </div>
    </section>

@@ -40,10 +40,6 @@ const HvacReceptionistChicago: React.FC = () => {
       "telephone": "+1-888-725-8040",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "18141 Dixie Hwy, Ste 202 #246",
-        "addressLocality": "Homewood",
-        "addressRegion": "IL",
-        "postalCode": "60430",
         "addressCountry": "US"
       }
     },

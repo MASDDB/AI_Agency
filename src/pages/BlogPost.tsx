@@ -561,8 +561,8 @@ const BlogPost: React.FC = () => {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
      <h1 className="text-3xl font-bold text-white mb-4">Article Not Found</h1>
      <p className="text-[#a5c2cf] mb-8">The article you're looking for doesn't exist.</p>
-     <Link to="/resources" className="text-[#69d4ff] hover:underline">
-      ← Back to Resources
+     <Link to="/blog" className="text-[#69d4ff] hover:underline">
+      Back to Blog
      </Link>
     </div>
    </div>
@@ -582,12 +582,12 @@ const BlogPost: React.FC = () => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
      >
-      <Link 
-       to="/resources" 
+      <Link
+       to="/blog"
        className="inline-flex items-center text-[#69d4ff] hover:text-white mb-6 transition-colors"
       >
        <ArrowLeft className="h-4 w-4 mr-2" />
-       Back to Resources
+       Back to Blog
       </Link>
       
       <div className="mb-6">
@@ -647,6 +647,51 @@ const BlogPost: React.FC = () => {
        <Share2 className="h-4 w-4 mr-2" />
        Share Article
       </button>
+     </div>
+    </div>
+   </section>
+
+   {/* Related Articles */}
+   <section className="py-12 bg-[#03070a] border-t border-[#032636]">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+     <h3 className="text-2xl font-bold text-white mb-6">Related Articles</h3>
+     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {Object.entries(blogPosts)
+       .filter(([key]) => key !== slug)
+       .slice(0, 4)
+       .map(([key, relatedPost]) => (
+        <Link
+         key={key}
+         to={`/blog/${key}`}
+         className="bg-[#032636] border border-[#69d4ff]/30 hover:border-[#69d4ff] p-5 rounded-lg transition-all duration-300 group"
+        >
+         <span className="text-xs text-[#69d4ff] font-semibold">{relatedPost.category}</span>
+         <h4 className="text-white group-hover:text-[#69d4ff] font-semibold mt-1 mb-2 transition-colors">{relatedPost.title}</h4>
+         <span className="text-sm text-[#a5c2cf]">{relatedPost.readTime}</span>
+        </Link>
+       ))}
+     </div>
+     <div className="mt-6 text-center">
+      <Link to="/blog" className="inline-flex items-center text-[#69d4ff] hover:text-white font-semibold transition-colors">
+       View All Articles <ArrowRight className="ml-2 h-4 w-4" />
+      </Link>
+     </div>
+    </div>
+   </section>
+
+   {/* Internal Links */}
+   <section className="py-12 bg-[#032636]">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <Link to="/services" className="text-center p-4 bg-[#03070a] rounded-lg border border-[#69d4ff]/20 hover:border-[#69d4ff] transition-colors">
+       <span className="text-white font-semibold text-sm">Our Services</span>
+      </Link>
+      <Link to="/industries" className="text-center p-4 bg-[#03070a] rounded-lg border border-[#69d4ff]/20 hover:border-[#69d4ff] transition-colors">
+       <span className="text-white font-semibold text-sm">Industries We Serve</span>
+      </Link>
+      <Link to="/contact" className="text-center p-4 bg-[#03070a] rounded-lg border border-[#69d4ff]/20 hover:border-[#69d4ff] transition-colors">
+       <span className="text-white font-semibold text-sm">Contact Us</span>
+      </Link>
      </div>
     </div>
    </section>

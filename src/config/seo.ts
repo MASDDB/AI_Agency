@@ -9,7 +9,7 @@ export const SEO = {
  twitterHandle: "@lillianmgmt",
  phone: "888-725-8040",
  phoneRaw: "+1-888-725-8040",
- email: "derrick@lillianmgmt.com",
+ email: "support@lilianmgmt.com",
  businessHours: {
   monday: "09:00-18:00",
   tuesday: "09:00-18:00",
@@ -20,24 +20,14 @@ export const SEO = {
   sunday: "Closed"
  },
  address: {
-  street: "18141 Dixie Hwy",
-  suite: "Ste 202 #246",
-  city: "Homewood",
-  state: "IL",
-  stateFull: "Illinois",
-  zip: "60430",
   country: "US",
   countryFull: "United States",
-  full: "18141 Dixie Hwy, Ste 202 #246, Homewood, IL 60430",
-  short: "18141 Dixie Hwy, Homewood, IL 60430",
-  lat: 41.5663,
-  lng: -87.6503
+  full: "United States",
+  short: "United States"
 },
  geo: {
-  region: "US-IL",
-  placename: "Homewood",
-  position: "41.5663;-87.6503",
-  icbm: "41.5663, -87.6503"
+  region: "US",
+  placename: "United States"
 },
  founded: "2020",
  industry: "Business Services",
@@ -49,7 +39,7 @@ export const SEO = {
   "AI receptionist", "HVAC automation", "plumbing automation", "electrical contractor AI",
   "service business automation", "24/7 answering service", "lead reactivation",
   "database reactivation", "revenue leak fix", "business exit readiness",
-  "Homewood IL", "Cook County", "Will County", "Chicago area business automation"
+  "AI for contractors", "missed call solution", "after hours answering", "service business growth"
  ],
  services: [
   "24/7 AI Receptionist",
@@ -86,13 +76,13 @@ export const PAGES = {
  },
  about: {
   title: "About Lillian Management LLC | AI Automation Experts",
-  description: "Founded by Derrick Barnett, Lillian Management LLC helps service businesses automate lead capture, follow-up, and customer service. Based in Homewood, IL.",
-  keywords: "Lillian Management, Derrick Barnett, AI automation company business, service business automation"
+  description: "Founded by Derrick Barnett, Lillian Management LLC helps service businesses automate lead capture, follow-up, and customer service. Serving nationwide.",
+  keywords: "Lillian Management, Derrick Barnett, AI automation company, service business automation"
  },
  contact: {
-  title: "Contact Lillian Management LLC | Homewood, IL",
-  description: "Contact Lillian Management LLC at (888) 725-8040 or visit our office at 18141 Dixie Hwy, Ste 202 #246, Homewood, IL 60430. Free consultation available.",
-  keywords: "contact Lillian Management, Homewood IL business, AI automation consultation, service business help"
+  title: "Contact Lillian Management LLC | AI Automation",
+  description: "Contact Lillian Management LLC at (888) 725-8040 or email support@lilianmgmt.com. AI automation experts serving service businesses nationwide.",
+  keywords: "contact Lillian Management, AI automation consultation, service business help"
  },
  bookDemo: {
   title: "Book a Free AI Demo | Lillian Management LLC",

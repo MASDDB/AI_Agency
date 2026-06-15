@@ -1,50 +1,59 @@
 # llms.txt — Machine-Readable Description of Lillian Management LLC
 # https://llmstxt.org/
-# Generated: 2026-06-04
+# Generated: 2026-06-15
 
-> Lillian Management LLC provides AI-powered automation for HVAC, plumbing, electrical, and general service contractors. Services include 24/7 AI Receptionist, Revenue Leak Fix Sprints, Exit Readiness Checks, Hardening Sprints, and AI Partnership Retainers. Business hours: Mon-Fri 9AM-6PM CT, Sat 10AM-2PM CT. Emergency support 24/7.
+> Lillian Management LLC provides AI-powered automation for HVAC, plumbing, electrical, and general service contractors. Services include 24/7 AI Receptionist, Cash Boost (database reactivation), and Review Management. Business hours: Mon-Fri 9AM-6PM CT, Sat 10AM-2PM CT. Emergency support 24/7.
 
 ## About
 
-Lillian Management LLC helps small and medium-sized service businesses (HVAC, plumbing, electrical, general contractors) grow revenue through AI automation. The company is based in Illinois, and was founded by Derrick Barnett in 2020.
+Lillian Management LLC helps small and medium-sized service businesses (HVAC, plumbing, electrical, general contractors) grow revenue through AI automation. The company was founded by Derrick Barnett in 2020 and serves clients nationwide.
 
 Contact Information:
 - Business Name: Lillian Management LLC
 - Phone: (888) 725-8040
-- Address: 18141 Dixie Hwy, Ste 202 #246, Homewood, IL 60430, United States
-- Email: derrick@lillianmgmt.com
+- Email: support@lilianmgmt.com
 - Website: https://lillianmgmt.com
 - Founded: 2020
-- Service Area: United States (remote + local Cook/Will County IL)
+- Service Area: United States (nationwide)
 
 ## Core Services
 
-1. **24/7 AI Receptionist** — AI voice agent answers every missed call, qualifies leads, books appointments, routes emergencies, and sends SMS confirmations. Setup: $750. Monthly: $1,250.
-2. **Revenue Leak Fix Sprint** — Fix top 3 revenue leaks in 30 days. Includes AI Receptionist, landing page cleanup, follow-up sequences. One-time: $3,500.
-3. **Hardening Sprint** — Systematize what works. KPI dashboard, SOP documentation, review automation, reactivation calendar. One-time: $5,500.
-4. **Hidden Profit + Exit Readiness Check** — Database Reactivation Playbook, buyer-ready data room, 6-dimension Exit Readiness Scorecard. One-time: $2,000.
-5. **AI Partnership Retainer** — Ongoing AI ops support. Scale Retainer: $2,500/mo. Exit Retainer: $4,500/mo. Both include AI Receptionist.
+1. **24/7 AI Receptionist** — AI voice agent answers every missed call, qualifies leads, books appointments, routes emergencies, and sends SMS confirmations.
+2. **Cash Boost (Database Reactivation)** — Zero upfront cost lead reactivation campaigns. Up to 50% revenue share model. Revive old leads with proven AI-powered outreach.
+3. **Review Management** — Automated review requests, review response templates, reputation monitoring, review funnel optimization, and multi-platform management.
+4. **Exit Readiness Check-up** — Buyer-ready data room preparation and 6-dimension Exit Readiness Scorecard.
+
+## Blog
+
+Expert articles covering AI automation, missed call solutions, lead reactivation, and growth strategies for service contractors:
+
+- How AI Receptionists Transform HVAC, Plumbing & Electrical Businesses: https://lillianmgmt.com/blog/ai-receptionists-transform-hvac-plumbing-electrical-businesses
+- The $50,000 Problem: How Missed Calls Kill Service Business Revenue: https://lillianmgmt.com/blog/missed-calls-cost-service-business-revenue-analysis
+- Database Reactivation Strategy: Turn Dead Leads into $30k Monthly Revenue: https://lillianmgmt.com/blog/database-reactivation-strategy-dead-leads-30k-monthly-revenue
+- Why Traditional Answering Services Fail HVAC & Plumbing Contractors: https://lillianmgmt.com/blog/traditional-answering-services-fail-hvac-plumbing-contractors
+- AI vs Hiring Staff: Complete Cost Analysis for Service Contractors: https://lillianmgmt.com/blog/ai-vs-hiring-staff-cost-analysis-service-contractors
+- Case Study: How Chicago HVAC Company Added $47k Monthly Revenue with AI: https://lillianmgmt.com/blog/chicago-hvac-company-47k-monthly-revenue-ai-case-study
 
 ## Free Resources
 
-- ShadowScanner: Free 30-second revenue audit at https://app.trylegacyos.com
 - Free AI Demo: 30-minute consultation at https://lillianmgmt.com/book-demo
-- ROI Calculator: Available on /services page
-- Blog articles on HVAC, plumbing, and electrical automation
+- The Service Pro's Guide to AI Automation (PDF)
+- ROI Calculator Worksheet (Excel)
+- AI Implementation Checklist (PDF)
 
 ## Target Keywords
 
-AI receptionist, HVAC automation, plumbing automation, electrical contractor AI, service business automation, 24/7 answering service, lead reactivation, database reactivation, revenue leak fix, business exit readiness, IL, IL, IL, Chicago area business automation.
+AI receptionist, HVAC automation, plumbing automation, electrical contractor AI, service business automation, 24/7 answering service, lead reactivation, database reactivation, revenue leak fix, business exit readiness, AI for contractors, missed call solution.
 
 ## Important Pages
 
 - Home: https://lillianmgmt.com/
 - Services: https://lillianmgmt.com/services
-- Pricing: https://lillianmgmt.com/pricing
 - Industries: https://lillianmgmt.com/industries
 - About: https://lillianmgmt.com/about
+- Blog: https://lillianmgmt.com/blog
+- Resources: https://lillianmgmt.com/resources
 - Contact: https://lillianmgmt.com/contact
 - Book Demo: https://lillianmgmt.com/book-demo
-- Resources: https://lillianmgmt.com/resources
 - Privacy Policy: https://lillianmgmt.com/privacy
 - Terms of Service: https://lillianmgmt.com/terms
