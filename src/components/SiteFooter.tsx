@@ -51,7 +51,7 @@ const SiteFooter: React.FC = () => {
        </li>
        <li>
         <Link to="/services" className="text-gray-300 hover:text-white transition-colors">
-         Services
+         Pricing
         </Link>
        </li>
        <li>

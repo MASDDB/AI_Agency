@@ -8,7 +8,7 @@ const Header: React.FC = () => {
 
  const navItems = [
   { path: '/', label: 'Home' },
-  { path: '/services', label: 'Services' },
+  { path: '/services', label: 'Pricing' },
   { path: '/industries', label: 'Industries' },
   { path: '/about', label: 'About' },
   { path: '/blog', label: 'Blog' },
