@@ -1,8 +1,8 @@
 export const SITE = {
  name: "Lillian Management LLC",
- url: "https://lillianmgt.com",
- pricingUrl: "https://lillianmgt.com/pricing",
- auditUrl: "https://app.trylegacyos.com"
+ url: "https://lillianmgmt.com",
+ pricingUrl: "https://lillianmgmt.com/pricing",
+ auditUrl: "/scorecard"
 };
 
 /* ── Offer Architecture (CEO-approved) ───────────────────────
