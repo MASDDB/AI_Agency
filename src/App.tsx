@@ -23,6 +23,11 @@ import HvacMissedCallCost from './pages/HvacMissedCallCost';
 import HvacAiVsAnsweringService from './pages/HvacAiVsAnsweringService';
 import HvacAfterHoursCalls from './pages/HvacAfterHoursCalls';
 import HvacDatabaseReactivation from './pages/HvacDatabaseReactivation';
+import ScorecardLandingPage from './pages/ScorecardLandingPage';
+import ScorecardAssessmentPage from './pages/ScorecardAssessmentPage';
+import ScorecardResultsPage from './pages/ScorecardResultsPage';
+import ScorecardBookPage from './pages/ScorecardBookPage';
+import ScorecardPrivacyPage from './pages/ScorecardPrivacyPage';
 
 function App() {
  return (
@@ -46,6 +51,11 @@ function App() {
      <Route path="/hvac-ai-vs-answering-service" element={<HvacAiVsAnsweringService />} />
      <Route path="/hvac-after-hours-calls" element={<HvacAfterHoursCalls />} />
      <Route path="/hvac-database-reactivation" element={<HvacDatabaseReactivation />} />
+     <Route path="/scorecard" element={<ScorecardLandingPage />} />
+     <Route path="/scorecard/assessment" element={<ScorecardAssessmentPage />} />
+     <Route path="/scorecard/results" element={<ScorecardResultsPage />} />
+     <Route path="/scorecard/book" element={<ScorecardBookPage />} />
+     <Route path="/scorecard/privacy" element={<ScorecardPrivacyPage />} />
     </Routes>
    </Layout>
   </Router>
