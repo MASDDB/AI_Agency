@@ -1,28 +1,22 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { TrendingUp, Target, Users, Award, ArrowRight, Building, Brain, Heart } from 'lucide-react';
+import { Target, Users, ArrowRight, Brain, Heart, Wrench } from 'lucide-react';
 
 const About: React.FC = () => {
  const values = [
-  { icon: Brain, title: 'Innovation First', description: 'We leverage cutting-edge AI technology to solve real business problems, not just follow trends.' },
-  { icon: Heart, title: 'Human-Centered', description: 'AI should enhance human potential, not replace it. We build systems that give you time for what matters.' },
-  { icon: Target, title: 'Results-Driven', description: 'Every system we build is designed to deliver measurable ROI and tangible business growth.' },
-  { icon: Users, title: 'Partnership Approach', description: 'We\'re not just vendors—we\'re partners in your success, committed to your long-term growth.' },
- ];
-
- const milestones = [
-  { year: '1994-2002', title: 'Wall Street Foundation', description: 'Derrick spent 8 years in high-frequency trading, learning how automation and data-driven decisions create competitive advantages.' },
-  { year: '2002-2013', title: 'Real Estate Success', description: 'Transitioned to real estate, building a successful practice while discovering the pain points that manual processes create.' },
-  { year: '2013-2020', title: 'Digital Marketer', description: 'Began building his own websites and marketing solutions to solve his own business challenges, seeing 300% growth in qualified leads.' },
-  { year: '2020-Present', title: 'Lillian Management LLC', description: 'Founded Lillian Management to help other business owners achieve the same transformation through AI automation.' },
+  { icon: Heart, title: 'Human-Centered', description: 'Automation should give your team time for the work that actually matters—serving customers—not replace the people behind your business.' },
+  { icon: Target, title: 'Revenue-First', description: 'We focus on the gaps that quietly cost service businesses the most: missed calls, slow follow-up, and leads that slip through the cracks.' },
+  { icon: Brain, title: 'Practical Technology', description: 'We use proven automation and AI where it earns its keep. No hype, no tech for tech’s sake—just systems that get put to work.' },
+  { icon: Users, title: 'Partnership Approach', description: 'We’re an early-stage company that treats every client as a partner. Your goals shape what we build, not the other way around.' },
  ];
 
  const aboutSchema = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
-  "name": "About Lillian Management LLC | AI Automation Experts",
-  "description": "Founded by Derrick Barnett, Lillian Management LLC helps service businesses automate lead capture, follow-up, and customer service..",
+  "name": "About Lillian Management LLC",
+  "description": "Lillian Management LLC is an early-stage company building focused revenue recovery systems for HVAC, plumbing, and electrical contractors.",
   "url": "https://lillianmgmt.com/about",
   "breadcrumb": {
    "@type": "BreadcrumbList",
@@ -35,7 +29,6 @@ const About: React.FC = () => {
    "@type": "Organization",
    "name": "Lillian Management LLC",
    "founder": { "@type": "Person", "name": "Derrick Barnett" },
-   "foundingDate": "2020",
    "address": {
     "@type": "PostalAddress",
     "addressCountry": "US"
@@ -49,12 +42,12 @@ const About: React.FC = () => {
  return (
   <div className="pb-20 md:pb-0">
    <Helmet>
-    <title>About Lillian Management LLC | AI Automation Experts</title>
-    <meta name="description" content="Founded by Derrick Barnett, Lillian Management LLC helps service businesses automate lead capture, follow-up, and customer service. Serving nationwide." />
-    <meta name="keywords" content="Lillian Management, Derrick Barnett, AI automation company, service business automation" />
+    <title>About Lillian Management LLC | Revenue Recovery for Service Businesses</title>
+    <meta name="description" content="Lillian Management LLC is an early-stage company building focused revenue recovery systems for HVAC, plumbing, and electrical contractors. Founded by Derrick Barnett." />
+    <meta name="keywords" content="Lillian Management, Derrick Barnett, revenue recovery, service business automation, HVAC, plumbing, electrical contractors" />
     <link rel="canonical" href="https://lillianmgmt.com/about" />
-    <meta property="og:title" content="About Lillian Management LLC | AI Automation Experts" />
-    <meta property="og:description" content="Founded by Derrick Barnett in 2020. Helping service businesses automate with AI." />
+    <meta property="og:title" content="About Lillian Management LLC | Revenue Recovery for Service Businesses" />
+    <meta property="og:description" content="An early-stage company helping service businesses recover lost revenue from missed calls and slow follow-up. Founded by Derrick Barnett." />
     <meta property="og:url" content="https://lillianmgmt.com/about" />
     <script type="application/ld+json">{JSON.stringify(aboutSchema)}</script>
    </Helmet>
@@ -63,7 +56,7 @@ const About: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
      <div className="text-center">
       <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl font-bold text-white mb-6">About Lillian Management</motion.h1>
-      <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-[#a5c2cf] max-w-3xl mx-auto">We\'re on a mission to help business owners reclaim their time and scale their operations through intelligent automation.</motion.p>
+      <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-[#a5c2cf] max-w-3xl mx-auto">We help service businesses recover the revenue they lose to missed calls, slow follow-up, and leads that fall through the cracks.</motion.p>
      </div>
     </div>
    </section>
@@ -73,15 +66,15 @@ const About: React.FC = () => {
      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
       <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} className="space-y-6">
        <h2 className="text-3xl font-bold text-white">Meet Derrick, Our Founder</h2>
-       <p className="text-lg text-[#a5c2cf]">After 8 years in Chicago\'s financial district learning high-frequency trading systems, Derrick knew the power of automation. When he transitioned to real estate, he was shocked by how much manual work was involved—and how much potential was being lost.</p>
-       <p className="text-lg text-[#a5c2cf]">"I was working 70-hour weeks, chasing leads, and constantly playing catch-up. I knew there had to be a better way," says Derrick. "That\'s when I started building systems for my own business."</p>
-       <p className="text-lg text-[#a5c2cf]">The results were incredible: 300% more qualified leads, 40% higher conversion rates, and 15 hours back in his week. That\'s when Lillian Management was born—to help other business owners achieve the same transformation.</p>
+       <p className="text-lg text-[#a5c2cf]">Lillian Management LLC was founded by Derrick Barnett. After seeing how often service businesses lose jobs they should have won—because a call went unanswered, a lead was never followed up, or a customer was simply forgotten—he set out to build systems that close those gaps.</p>
+       <p className="text-lg text-[#a5c2cf]">We’re an early-stage company, and we own that. That means we’re not running on a playbook we inherited—we’re building it with the contractors we work with, testing what actually moves revenue, and shipping the systems that prove themselves.</p>
+       <p className="text-lg text-[#a5c2cf]">No inflated credentials, no invented track record. Just a clear focus on one problem: helping home-service businesses stop losing money to the conversations they never had.</p>
       </motion.div>
       <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} className="bg-[#03070a] border border-[#69d4ff] rounded-lg p-8 text-white">
        <div className="space-y-6">
-        <div className="flex items-center space-x-4"><Building className="h-8 w-8 text-[#69d4ff]" /><div><h3 className="text-xl font-semibold">Financial Background</h3><p className="text-[#a5c2cf]">8 years in high-frequency trading</p></div></div>
-        <div className="flex items-center space-x-4"><TrendingUp className="h-8 w-8 text-[#69d4ff]" /><div><h3 className="text-xl font-semibold">Real Estate Success</h3><p className="text-[#a5c2cf]">Built thriving practice from scratch</p></div></div>
-        <div className="flex items-center space-x-4"><Brain className="h-8 w-8 text-[#69d4ff]" /><div><h3 className="text-xl font-semibold">Automation Innovation</h3><p className="text-[#a5c2cf]">300% lead growth through automation</p></div></div>
+        <div className="flex items-center space-x-4"><Wrench className="h-8 w-8 text-[#69d4ff]" /><div><h3 className="text-xl font-semibold">Built for the Trades</h3><p className="text-[#a5c2cf]">HVAC, plumbing, and electrical contractors who live and die by the phone ringing</p></div></div>
+        <div className="flex items-center space-x-4"><Target className="h-8 w-8 text-[#69d4ff]" /><div><h3 className="text-xl font-semibold">One Clear Focus</h3><p className="text-[#a5c2cf]">Revenue recovery from missed calls and slow follow-up</p></div></div>
+        <div className="flex items-center space-x-4"><Users className="h-8 w-8 text-[#69d4ff]" /><div><h3 className="text-xl font-semibold">Honest About Where We Are</h3><p className="text-[#a5c2cf]">An early-stage team building alongside its clients</p></div></div>
        </div>
       </motion.div>
      </div>
@@ -90,32 +83,44 @@ const About: React.FC = () => {
 
    <section className="py-20 bg-[#03070a]">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-     <div className="text-center mb-12"><h2 className="text-3xl font-bold text-white mb-4">Our Journey</h2><p className="text-xl text-[#a5c2cf]">From the Financial District to helping businesses scale with AI</p></div>
-     <div className="relative">
-      <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-[#69d4ff]"></div>
-      <div className="space-y-12">
-       {milestones.map((milestone, index) => (<motion.div key={index} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.1 }} className={`flex items-center ${index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'}`}><div className="flex-1 px-6"><div className={`bg-[#032636] border border-[#69d4ff] p-6 rounded-lg shadow-lg ${index % 2 === 0 ? 'mr-6' : 'ml-6'}`}><div className="text-[#69d4ff] font-semibold mb-2">{milestone.year}</div><h3 className="text-xl font-semibold text-white mb-2">{milestone.title}</h3><p className="text-[#a5c2cf]">{milestone.description}</p></div></div><div className="w-4 h-4 bg-[#69d4ff] rounded-full border-4 border-[#03070a] shadow-lg z-10"></div><div className="flex-1"></div></motion.div>))}
-      </div>
+     <div className="text-center mb-12">
+      <h2 className="text-3xl font-bold text-white mb-4">The Problem We’re Built to Solve</h2>
+      <p className="text-xl text-[#a5c2cf] max-w-3xl mx-auto">Every missed call is a job that went to someone else. Every slow follow-up is a customer who moved on. That’s the leak we exist to fix.</p>
+     </div>
+     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-[#032636] border border-[#69d4ff] p-6 rounded-lg">
+       <div className="bg-[#69d4ff] text-[#03070a] w-12 h-12 rounded-full flex items-center justify-center mb-4"><Target className="h-6 w-6" /></div>
+       <h3 className="text-xl font-semibold text-white mb-3">Missed Calls Become Missed Jobs</h3>
+       <p className="text-[#a5c2cf]">A contractor who can’t answer the phone loses the lead before the conversation ever starts. We build systems that pick up where the day gets in the way.</p>
+      </motion.div>
+      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="bg-[#032636] border border-[#69d4ff] p-6 rounded-lg">
+       <div className="bg-[#69d4ff] text-[#03070a] w-12 h-12 rounded-full flex items-center justify-center mb-4"><Brain className="h-6 w-6" /></div>
+       <h3 className="text-xl font-semibold text-white mb-3">Slow Follow-Up Loses Customers</h3>
+       <p className="text-[#a5c2cf]">Leads go cold fast. We focus on fast, consistent follow-up so the business that responds first is the one that gets hired.</p>
+      </motion.div>
+      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="bg-[#032636] border border-[#69d4ff] p-6 rounded-lg">
+       <div className="bg-[#69d4ff] text-[#03070a] w-12 h-12 rounded-full flex items-center justify-center mb-4"><Users className="h-6 w-6" /></div>
+       <h3 className="text-xl font-semibold text-white mb-3">Old Customers Get Forgotten</h3>
+       <p className="text-[#a5c2cf]">The customers you already have are your cheapest source of new work. We help you stay in touch instead of starting from zero every month.</p>
+      </motion.div>
      </div>
     </div>
    </section>
 
    <section className="py-20 bg-[#032636]">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-     <div className="text-center mb-12"><h2 className="text-3xl font-bold text-white mb-4">Our Mission & Values</h2><p className="text-xl text-[#a5c2cf] max-w-3xl mx-auto">Let\'s see what automation can do for your business</p></div>
-     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-      {values.map((value, index) => (<motion.div key={index} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.1 }} className="bg-[#03070a] border border-[#69d4ff] p-6 rounded-lg"><value.icon className="h-10 w-10 text-[#69d4ff] mb-4" /><h3 className="text-xl font-semibold text-white mb-3">{value.title}</h3><p className="text-[#a5c2cf]">{value.description}</p></motion.div>))}
+     <div className="text-center mb-12">
+      <h2 className="text-3xl font-bold text-white mb-4">Our Mission &amp; Values</h2>
+      <p className="text-xl text-[#a5c2cf] max-w-3xl mx-auto">Help service businesses recover the revenue they’re already earning the right to—but never booking.</p>
      </div>
-    </div>
-   </section>
-
-   <section className="py-20 bg-[#03070a]">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-     <div className="text-center mb-12"><h2 className="text-3xl font-bold text-white mb-4">What Makes Lillian Management Different</h2></div>
-     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-center"><div className="bg-[#69d4ff] text-[#03070a] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"><Award className="h-8 w-8" /></div><h3 className="text-xl font-semibold text-white mb-3">Proven Track Record</h3><p className="text-[#a5c2cf]">Our founder used these exact systems to grow his own business by 300%. We don\'t just talk about results—we deliver them.</p></motion.div>
-      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-center"><div className="bg-[#032636] border-2 border-[#69d4ff] text-[#69d4ff] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"><Brain className="h-8 w-8" /></div><h3 className="text-xl font-semibold text-white mb-3">Industry Expertise</h3><p className="text-[#a5c2cf]">We understand the unique challenges of small and medium businesses because we\'ve been there.</p></motion.div>
-      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="text-center"><div className="bg-[#032636] border-2 border-[#69d4ff] text-[#69d4ff] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"><Users className="h-8 w-8" /></div><h3 className="text-xl font-semibold text-white mb-3">Nationwide Reach</h3><p className="text-[#a5c2cf]">We serve service businesses across the United States, providing personalized AI automation solutions regardless of location.</p></motion.div>
+     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {values.map((value, index) => (
+       <motion.div key={index} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.1 }} className="bg-[#03070a] border border-[#69d4ff] p-6 rounded-lg">
+        <value.icon className="h-10 w-10 text-[#69d4ff] mb-4" />
+        <h3 className="text-xl font-semibold text-white mb-3">{value.title}</h3>
+        <p className="text-[#a5c2cf]">{value.description}</p>
+       </motion.div>
+      ))}
      </div>
     </div>
    </section>
@@ -123,8 +128,11 @@ const About: React.FC = () => {
    <section className="py-20 bg-gradient-to-r from-[#69d4ff] to-[#032636]">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
      <h2 className="text-3xl font-bold text-white mb-4">Ready to Transform Your Business?</h2>
-     <p className="text-xl text-[#a5c2cf] mb-8">Let\'s see what AI automation can do for your business</p>
-     <a href="#" target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-white text-[#032636] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#a5c2cf] transition-colors duration-200 shadow-lg hover:shadow-xl">Let\'s See What AI Can Do For You<ArrowRight className="ml-2 h-5 w-5" /></a>
+     <p className="text-xl text-[#a5c2cf] mb-8">See how focused revenue recovery fits the way your trade already works.</p>
+     <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <Link to="/book-demo" className="inline-flex items-center bg-white text-[#032636] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#a5c2cf] transition-colors duration-200 shadow-lg hover:shadow-xl">Book a Demo<ArrowRight className="ml-2 h-5 w-5" /></Link>
+      <Link to="/scorecard" className="inline-flex items-center bg-[#03070a] text-white border border-[#69d4ff] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#032636] transition-colors duration-200 shadow-lg hover:shadow-xl">Take the Free Scorecard<ArrowRight className="ml-2 h-5 w-5" /></Link>
+     </div>
     </div>
    </section>
   </div>

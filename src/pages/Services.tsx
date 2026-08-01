@@ -12,36 +12,35 @@ const Services: React.FC = () => {
    badge: 'Free',
    price: 'Free',
    sub: 'No credit card required',
-   description: 'Find the revenue your website is leaking.',
+   description: 'Find the revenue your business is leaking.',
    features: [
-    'Free 30-second audit',
+    'Free 2-minute Revenue Leak Scorecard',
     'Marketing & messaging score',
     'Reputation & review gap analysis',
     'SEO opportunity snapshot',
     'Sales funnel leak report',
-    'Legal compliance check',
-    'See exactly what\'s costing you customers',
+    "See exactly what's costing you customers",
    ],
-   cta: 'Get Started',
-   ctaHref: 'https://app.trylegacyos.com/',
-   external: true,
+   cta: 'Take the Assessment',
+   ctaHref: '/scorecard',
+   external: false,
    highlight: null,
    featured: false,
   },
   {
    icon: Phone,
-   name: '24/7 AI Receptionist',
+   name: 'Speed-to-Lead System',
    badge: 'Most Popular',
-   price: '$750',
-   sub: 'setup + $1,250/mo',
-   description: 'Your AI voice agent answers every missed call, books appointments, and routes emergencies — 24/7/365.',
+   price: 'Custom',
+   sub: 'Book a demo for pricing',
+   description: 'Track and accelerate how fast your team responds to new leads, and recover the ones that go cold.',
    features: [
-    'Answers every call that hits voicemail or after-hours',
-    'Qualifies leads and books into your calendar',
-    'Routes emergencies to on-call staff via SMS',
-    'Sends confirmation to customer within 60 seconds',
-    'Monthly report: calls answered, revenue recovered',
-    'Dedicated local phone number',
+    'Lead response time tracking',
+    'Automatic contact attempt logging',
+    'Booked appointment attribution',
+    'Operator dashboard with HVAC focus',
+    'Weekly ROI report with real numbers',
+    'Recovery plan per lead',
    ],
    cta: 'Book a Demo',
    ctaHref: '/book-demo',
@@ -51,18 +50,18 @@ const Services: React.FC = () => {
   },
   {
    icon: Database,
-   name: 'Cash Boost',
+   name: 'Database Reactivation',
    badge: null,
-   price: '$2,000',
-   sub: 'one-time',
-   description: 'Find database reactivation gold and build your buyer-ready data room.',
+   price: 'Custom',
+   sub: 'Book a demo for pricing',
+   description: 'Reactivate dormant leads and past customers with targeted multi-touch campaigns.',
    features: [
-    'Database Reactivation Playbook',
-    'Buyer-Ready Data Room (digital)',
-    'Exit Readiness Scorecard (6 dimensions)',
-    'Financial normalization summary',
-    'Owner-dependence assessment',
-    'Systems maturity scan report',
+    'CSV import of old leads and customers',
+    '3-touch reactivation cadence (Day 0, 3, 7)',
+    'Segment-based campaign targeting',
+    'Touch outcome tracking (responded/booked/expired)',
+    'Reactivation revenue attribution',
+    'Separate from speed-to-lead in ROI report',
    ],
    cta: 'Book a Demo',
    ctaHref: '/book-demo',
@@ -75,13 +74,8 @@ const Services: React.FC = () => {
  const [jobValue, setJobValue] = useState(500);
  const [missedCalls, setMissedCalls] = useState(15);
  const [conversionRate, setConversionRate] = useState(25);
- const serviceCost = 1250;
- const captureRate = 0.95;
  const monthlyMissed = missedCalls * 4.33;
  const monthlyLost = Math.round(monthlyMissed * (conversionRate / 100) * jobValue);
- const additionalRevenue = Math.round(monthlyLost * captureRate);
- const monthlyProfit = additionalRevenue - serviceCost;
- const roi = Math.round((monthlyProfit / serviceCost) * 100);
 
  const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -256,28 +250,27 @@ const Services: React.FC = () => {
 
        <div className="bg-[#03070a] border border-[#69d4ff]/20 p-6 rounded-xl">
         <h3 className="text-lg font-semibold text-white mb-6 flex items-center gap-2">
-         <CheckCircle className="h-5 w-5 text-[#69d4ff]" />24/7 Receptionist ROI
+         <CheckCircle className="h-5 w-5 text-[#69d4ff]" /> The Cost of Inaction
         </h3>
         <div className="space-y-5">
-         <div className="flex justify-between"><span className="text-[#a5c2cf]">Monthly service cost:</span><span className="font-semibold text-white">${serviceCost.toLocaleString()}</span></div>
-         <div className="flex justify-between"><span className="text-[#a5c2cf]">Calls captured:</span><span className="font-semibold text-white">95%</span></div>
-         <div className="flex justify-between"><span className="text-[#a5c2cf]">Additional revenue:</span><span className="font-semibold text-white">${additionalRevenue.toLocaleString()}</span></div>
-         <div className="border-t border-[#69d4ff]/20 pt-4 flex justify-between text-base font-bold">
-          <span className="text-white">Monthly profit:</span>
-          <span className="text-[#69d4ff]">${monthlyProfit.toLocaleString()}</span>
+         <div className="flex justify-between"><span className="text-[#a5c2cf]">Missed calls per month:</span><span className="font-semibold text-white">{Math.round(monthlyMissed)}</span></div>
+         <div className="flex justify-between"><span className="text-[#a5c2cf]">Revenue lost per month:</span><span className="font-semibold text-white">${monthlyLost.toLocaleString()}</span></div>
+         <div className="flex justify-between"><span className="text-[#a5c2cf]">Revenue lost per year:</span><span className="font-semibold text-red-400">${(monthlyLost * 12).toLocaleString()}</span></div>
+         <div className="border-t border-[#69d4ff]/20 pt-4 text-sm text-[#a5c2cf]">
+          Every week you wait, you lose another ${Math.round(monthlyLost / 4).toLocaleString()} in leaked revenue.
          </div>
         </div>
        </div>
       </div>
 
       <div className="text-center">
-       <div className="text-4xl font-bold text-[#69d4ff] mb-2">{roi.toLocaleString()}% ROI</div>
-       <p className="text-[#a5c2cf] mb-6">Your AI Receptionist pays for itself in the first week</p>
+       <div className="text-4xl font-bold text-[#69d4ff] mb-2">${(monthlyLost * 12).toLocaleString()}/yr</div>
+       <p className="text-[#a5c2cf] mb-6">That's how much revenue is leaking from your business right now</p>
        <Link
         to="/book-demo"
         className="inline-flex items-center gap-2 bg-[#69d4ff] text-[#03070a] px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg"
        >
-        Start Saving Money Today <ArrowRight className="h-5 w-5" />
+        Book a Demo <ArrowRight className="h-5 w-5" />
        </Link>
       </div>
      </div>
@@ -288,15 +281,13 @@ const Services: React.FC = () => {
    <section className="py-20 bg-gradient-to-r from-[#69d4ff] to-[#032636]">
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
      <h2 className="text-3xl font-bold text-white mb-4">Not sure where to start?</h2>
-     <p className="text-xl text-white/80 mb-8">Run your free audit in 30 seconds — no credit card, no sales call required.</p>
-     <a
-      href="https://app.trylegacyos.com/"
-      target="_blank"
-      rel="noopener noreferrer"
+     <p className="text-xl text-white/80 mb-8">Take the free 2-minute Revenue Leak Scorecard — no credit card, no sales call required.</p>
+     <Link
+      to="/scorecard"
       className="inline-flex items-center gap-2 bg-white text-[#032636] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#a5c2cf] transition-colors duration-200 shadow-lg"
      >
-      Get My Free Audit <ArrowRight className="h-5 w-5" />
-     </a>
+      Take the Assessment <ArrowRight className="h-5 w-5" />
+     </Link>
     </div>
    </section>
   </div>

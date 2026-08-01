@@ -79,12 +79,11 @@ const SiteFooter: React.FC = () => {
 
      {/* Services */}
      <div>
-      <h3 className="text-lg font-semibold mb-4">AI Systems</h3>
+      <h3 className="text-lg font-semibold mb-4">Services</h3>
       <ul className="space-y-2 text-gray-300">
-       <li>Momentum Engine</li>
-       <li>AI Closer</li>
-       <li>Infinity Stack</li>
-       <li>Custom Solutions</li>
+       <li><Link to="/scorecard" className="text-gray-300 hover:text-white transition-colors">Revenue Leak Scorecard</Link></li>
+       <li><Link to="/book-demo" className="text-gray-300 hover:text-white transition-colors">Speed-to-Lead System</Link></li>
+       <li><Link to="/book-demo" className="text-gray-300 hover:text-white transition-colors">Database Reactivation</Link></li>
       </ul>
      </div>
     </div>
