@@ -501,12 +501,13 @@ const sendWebhook = async (leadPayload) => {
   }
 };
 
-// Forward to LAOS backend so the scorecard lead appears in the operator dashboard
-const forwardToLAOS = async (input, results) => {
+// Forward to LAOS backend — this is now the single source of truth for scoring.
+// LAOS stores the lead AND returns the calculated scores.
+const forwardToLAOS = async (input) => {
   const laosUrl = getEnv('LAOS_SCORECARD_ENDPOINT', 'SCORECARD_LAOS_URL');
 
   if (!laosUrl) {
-    return { status: 'not_configured', error: null };
+    return { status: 'not_configured', error: null, results: null, leadId: null };
   }
 
   const payload = {
@@ -540,13 +541,30 @@ const forwardToLAOS = async (input, results) => {
 
     if (!response.ok) {
       const text = await response.text();
-      return { status: 'failed', error: `LAOS returned ${response.status}: ${text}` };
+      return { status: 'failed', error: `LAOS returned ${response.status}: ${text}`, results: null, leadId: null };
     }
 
     const data = await response.json();
-    return { status: 'sent', error: null, laosLeadId: data?.lead?.id || null };
+    const results = data.results || null;
+    const leadId = data?.lead?.id || null;
+
+    // Map LAOS snake_case scores back to camelCase for the frontend
+    const mappedResults = results ? {
+      hiddenProfitScore: results.hidden_profit_score,
+      speedToLeadScore: results.speed_to_lead_score,
+      ownerDependencyScore: results.owner_dependency_score,
+      systemsDocumentationScore: results.systems_documentation_score,
+      exitReadinessScore: results.exit_readiness_score,
+      overallScore: results.overall_score,
+      scoreLabel: results.score_label,
+      lowestScoreCategory: results.lowest_category,
+      recommendedOffer: results.recommended_offer,
+      topPriorityGaps: results.top_priority_gaps || [],
+    } : null;
+
+    return { status: 'sent', error: null, results: mappedResults, leadId };
   } catch (error) {
-    return { status: 'failed', error: error instanceof Error ? error.message : 'Unknown LAOS forwarding error' };
+    return { status: 'failed', error: error instanceof Error ? error.message : 'Unknown LAOS forwarding error', results: null, leadId: null };
   }
 };
 
@@ -577,15 +595,25 @@ const runScorecardSubmit = async (event) => {
       return json(400, { error: 'Consent is required before results can be unlocked.' });
     }
 
-    const results = calculateResults(input);
     const tracking = buildTracking(event, input);
+
+    // Call LAOS first — it's the single source of truth for scoring and lead storage
+    const laosResult = await forwardToLAOS(input);
+
+    // Use LAOS scores if available, otherwise fall back to local calculation
+    const results = laosResult.results || calculateResults(input);
+
     const leadPayload = buildLeadPayload(input, results, tracking);
     const supabaseRow = buildSupabaseRow(input, results, tracking);
 
-    const [supabaseResult, webhookResult, laosResult] = await Promise.all([
-      persistLeadToSupabase(supabaseRow),
+    // Only push to Supabase if LAOS didn't store it (fallback mode)
+    const supabasePromise = laosResult.status === 'sent'
+      ? Promise.resolve({ status: 'not_needed', authMode: 'laos', leadId: null, error: null })
+      : persistLeadToSupabase(supabaseRow);
+
+    const [supabaseResult, webhookResult] = await Promise.all([
+      supabasePromise,
       sendWebhook(leadPayload),
-      forwardToLAOS(input, results),
     ]);
 
     return json(200, {
@@ -593,10 +621,12 @@ const runScorecardSubmit = async (event) => {
       lead: input,
       results,
       bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || DEFAULT_BOOKING_URL,
-      storageMode: resolveStorageMode({
-        supabaseStatus: supabaseResult.status,
-        webhookStatus: webhookResult.status,
-      }),
+      storageMode: laosResult.status === 'sent'
+        ? 'laos'
+        : resolveStorageMode({
+            supabaseStatus: supabaseResult.status,
+            webhookStatus: webhookResult.status,
+          }),
       supabaseStatus: supabaseResult.status,
       supabaseAuthMode: supabaseResult.authMode,
       supabaseLeadId: supabaseResult.leadId,
@@ -604,7 +634,7 @@ const runScorecardSubmit = async (event) => {
       webhookStatus: webhookResult.status,
       webhookError: webhookResult.error,
       laosStatus: laosResult.status,
-      laosLeadId: laosResult.laosLeadId || null,
+      laosLeadId: laosResult.leadId || null,
       laosError: laosResult.error,
     });
   } catch (error) {
