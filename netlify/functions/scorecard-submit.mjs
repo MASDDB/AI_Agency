@@ -501,6 +501,55 @@ const sendWebhook = async (leadPayload) => {
   }
 };
 
+// Forward to LAOS backend so the scorecard lead appears in the operator dashboard
+const forwardToLAOS = async (input, results) => {
+  const laosUrl = getEnv('LAOS_SCORECARD_ENDPOINT', 'SCORECARD_LAOS_URL');
+
+  if (!laosUrl) {
+    return { status: 'not_configured', error: null };
+  }
+
+  const payload = {
+    first_name: input.firstName,
+    last_name: input.lastName,
+    business_name: input.businessName,
+    email: input.email,
+    phone: input.phone,
+    business_type: input.businessType,
+    annual_revenue: input.annualRevenue,
+    lead_response_time: input.leadResponseTime,
+    after_hours_handling: input.afterHoursHandling,
+    reactivation_cadence: input.reactivationCadence,
+    owner_dependence: input.ownerDependence,
+    documentation_level: input.documentationLevel,
+    financial_cleanliness: input.financialCleanliness,
+    ebitda_awareness: input.ebitdaAwareness,
+    data_room_status: input.dataRoomStatus,
+    exit_timeline: input.exitTimeline,
+    primary_goal: input.primaryGoal,
+    consent: true,
+    consent_text: input.consentText || DEFAULT_CONSENT_TEXT,
+  };
+
+  try {
+    const response = await fetch(laosUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      const text = await response.text();
+      return { status: 'failed', error: `LAOS returned ${response.status}: ${text}` };
+    }
+
+    const data = await response.json();
+    return { status: 'sent', error: null, laosLeadId: data?.lead?.id || null };
+  } catch (error) {
+    return { status: 'failed', error: error instanceof Error ? error.message : 'Unknown LAOS forwarding error' };
+  }
+};
+
 const resolveStorageMode = ({ supabaseStatus, webhookStatus }) => {
   const supabaseStored = supabaseStatus === 'stored';
   const webhookSent = webhookStatus === 'sent';
@@ -533,9 +582,10 @@ const runScorecardSubmit = async (event) => {
     const leadPayload = buildLeadPayload(input, results, tracking);
     const supabaseRow = buildSupabaseRow(input, results, tracking);
 
-    const [supabaseResult, webhookResult] = await Promise.all([
+    const [supabaseResult, webhookResult, laosResult] = await Promise.all([
       persistLeadToSupabase(supabaseRow),
       sendWebhook(leadPayload),
+      forwardToLAOS(input, results),
     ]);
 
     return json(200, {
@@ -553,6 +603,9 @@ const runScorecardSubmit = async (event) => {
       supabaseError: supabaseResult.error,
       webhookStatus: webhookResult.status,
       webhookError: webhookResult.error,
+      laosStatus: laosResult.status,
+      laosLeadId: laosResult.laosLeadId || null,
+      laosError: laosResult.error,
     });
   } catch (error) {
     return json(500, {
