@@ -12,7 +12,7 @@ const Header: React.FC = () => {
   { path: '/industries', label: 'Industries' },
   { path: '/about', label: 'About' },
   { path: '/blog', label: 'Blog' },
-  { path: '/resources', label: 'Resources' },
+ // { path: '/resources', label: 'Resources' }, // hidden
   { path: '/contact', label: 'Contact' },
  ];
 

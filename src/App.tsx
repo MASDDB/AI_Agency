@@ -11,7 +11,7 @@ import Home from './pages/Home';
 import Services from './pages/Services';
 import Industries from './pages/Industries';
 import About from './pages/About';
-import Resources from './pages/Resources';
+// import Resources from './pages/Resources'; // hidden
 import Blog from './pages/Blog';
 import BookDemo from './pages/BookDemo';
 import Contact from './pages/Contact';
@@ -41,7 +41,7 @@ function App() {
      <Route path="/industries" element={<Industries />} />
      <Route path="/about" element={<About />} />
      <Route path="/blog" element={<Blog />} />
-     <Route path="/resources" element={<Resources />} />
+     // <Route path="/resources" element={<Resources />} /> {/* hidden */}
      <Route path="/book-demo" element={<BookDemo />} />
      <Route path="/contact" element={<Contact />} />
      <Route path="/privacy" element={<Privacy />} />

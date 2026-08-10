@@ -41,7 +41,7 @@ const Footer: React.FC = () => {
        <li><Link to="/industries" className="text-[#a5c2cf] hover:text-white transition-colors">Industries</Link></li>
        <li><Link to="/about" className="text-[#a5c2cf] hover:text-white transition-colors">About</Link></li>
        <li><Link to="/blog" className="text-[#a5c2cf] hover:text-white transition-colors">Blog</Link></li>
-       <li><Link to="/resources" className="text-[#a5c2cf] hover:text-white transition-colors">Resources</Link></li>
+       {/* <li><Link to="/resources" className="text-[#a5c2cf] hover:text-white transition-colors">Resources</Link></li> */}
        <li><Link to="/contact" className="text-[#a5c2cf] hover:text-white transition-colors">Contact</Link></li>
       </ul>
      </div>
