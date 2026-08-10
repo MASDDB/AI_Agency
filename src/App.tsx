@@ -41,7 +41,7 @@ function App() {
      <Route path="/industries" element={<Industries />} />
      <Route path="/about" element={<About />} />
      <Route path="/blog" element={<Blog />} />
-     // <Route path="/resources" element={<Resources />} /> {/* hidden */}
+     {/* /resources route hidden */}
      <Route path="/book-demo" element={<BookDemo />} />
      <Route path="/contact" element={<Contact />} />
      <Route path="/privacy" element={<Privacy />} />
