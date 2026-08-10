@@ -28,6 +28,7 @@ import ScorecardAssessmentPage from './pages/ScorecardAssessmentPage';
 import ScorecardResultsPage from './pages/ScorecardResultsPage';
 import ScorecardBookPage from './pages/ScorecardBookPage';
 import ScorecardPrivacyPage from './pages/ScorecardPrivacyPage';
+import AuditCheckup from './pages/AuditCheckup';
 
 function App() {
  return (
@@ -56,6 +57,7 @@ function App() {
      <Route path="/scorecard/results" element={<ScorecardResultsPage />} />
      <Route path="/scorecard/book" element={<ScorecardBookPage />} />
      <Route path="/scorecard/privacy" element={<ScorecardPrivacyPage />} />
+     <Route path="/audit-checkup" element={<AuditCheckup />} />
     </Routes>
    </Layout>
   </Router>
