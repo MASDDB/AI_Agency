@@ -8,7 +8,7 @@ const StickyMobileCTA: React.FC = () => {
         to="/audit-checkup"
         className="w-full bg-white text-[#032636] font-bold py-3 px-6 rounded-lg text-center block hover:bg-[#a5c2cf] transition-colors duration-200"
       >
-        Check for Leaks
+        Check for Hidden Profits
       </Link>
     </div>
   );

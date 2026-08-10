@@ -56,11 +56,11 @@ const Pricing: React.FC = () => {
  return (
   <div className="min-h-screen bg-white">
    <Helmet>
-    <title>Revenue Leak Fix Plans &amp; AI Receptionist Pricing | Lillian Management LLC</title>
+    <title>Hidden Profit Fix Plans &amp; AI Receptionist Pricing | Lillian Management LLC</title>
     <meta name="description" content="Transparent pricing for AI-powered receptionist, fix sprints, hardening, and retainers. All plans include setup, training, and ongoing support. Free ShadowScanner audit." />
     <meta name="keywords" content="AI receptionist pricing, automation service pricing, HVAC automation cost, business automation ROI" />
     <link rel="canonical" href="https://lillianmgmt.com/pricing" />
-    <meta property="og:title" content="Revenue Leak Fix Plans &amp; AI Receptionist Pricing | Lillian Management LLC" />
+    <meta property="og:title" content="Hidden Profit Fix Plans &amp; AI Receptionist Pricing | Lillian Management LLC" />
     <meta property="og:description" content="Transparent pricing for AI-powered business automation services." />
     <meta property="og:url" content="https://lillianmgmt.com/pricing" />
     <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>

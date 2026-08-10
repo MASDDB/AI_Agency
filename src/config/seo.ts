@@ -4,7 +4,7 @@ export const SEO = {
  siteNameShort: "Lillian Management",
  titleTemplate: "%s | Lillian Management LLC",
  defaultTitle: "AI Automation for HVAC Plumbing &amp; Electrical Contractors | Lillian Management LLC",
- defaultDescription: "Lillian Management LLC helps service businesses grow with 24/7 AI receptionists, revenue leak fix sprints, database reactivation, and automated follow-up systems..",
+ defaultDescription: "Lillian Management LLC helps service businesses grow with 24/7 AI receptionists, hidden profit fix sprints, database reactivation, and automated follow-up systems..",
  defaultImage: "https://lillianmgmt.com/og-image.jpg",
  twitterHandle: "@lillianmgmt",
  phone: "888-725-8040",
@@ -38,12 +38,12 @@ export const SEO = {
  keywords: [
   "AI receptionist", "HVAC automation", "plumbing automation", "electrical contractor AI",
   "service business automation", "24/7 answering service", "lead reactivation",
-  "database reactivation", "revenue leak fix", "business exit readiness",
+  "database reactivation", "hidden profit fix", "business exit readiness",
   "AI for contractors", "missed call solution", "after hours answering", "service business growth"
  ],
  services: [
   "24/7 AI Receptionist",
-  "Revenue Leak Fix Sprint",
+  "Hidden Profit Fix Sprint",
   "Exit Readiness Check",
   "Hardening Sprint",
   "AI Partnership Retainer",
@@ -56,16 +56,16 @@ export const SEO = {
 export const PAGES = {
  home: {
   title: "AI Automation for HVAC Plumbing &amp; Electrical Contractors",
-  description: "Lillian Management LLC helps service businesses grow with 24/7 AI receptionists, revenue leak fix sprints, and automated follow-up systems. Free ShadowScanner audit.",
+  description: "Lillian Management LLC helps service businesses grow with 24/7 AI receptionists, hidden profit fix sprints, and automated follow-up systems. Free ShadowScanner audit.",
   keywords: "AI receptionist, HVAC automation, plumbing automation, electrical contractor AI, service business automation, 24/7 answering service, lead reactivation"
  },
  services: {
   title: "AI Services for Service Businesses | 24/7 Receptionist &amp; Revenue Sprints",
-  description: "AI-powered receptionist ($750 setup + $1,250/mo), revenue leak fix sprints ($3,500), exit readiness checks ($2,000), and hardening sprints ($5,500).",
-  keywords: "AI receptionist pricing, revenue leak fix, business automation services, HVAC AI, plumbing AI, electrical AI"
+  description: "AI-powered receptionist ($750 setup + $1,250/mo), hidden profit fix sprints ($3,500), exit readiness checks ($2,000), and hardening sprints ($5,500).",
+  keywords: "AI receptionist pricing, hidden profit fix, business automation services, HVAC AI, plumbing AI, electrical AI"
  },
  pricing: {
-  title: "Revenue Leak Fix Plans &amp; AI Receptionist Pricing",
+  title: "Hidden Profit Fix Plans &amp; AI Receptionist Pricing",
   description: "Transparent pricing for AI-powered receptionist, fix sprints, hardening, and retainers. All plans include setup, training, and ongoing support.",
   keywords: "AI receptionist pricing, automation service pricing, HVAC automation cost, business automation ROI"
  },

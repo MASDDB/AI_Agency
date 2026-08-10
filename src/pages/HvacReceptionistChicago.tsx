@@ -278,7 +278,7 @@ const HvacReceptionistChicago: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link to="/hvac-missed-call-cost" className="bg-[#032636] border border-[#69d4ff] p-4 rounded-lg hover:bg-[#032636]/80 transition-colors">
               <div className="text-[#69d4ff] font-semibold">How Much Revenue HVAC Companies Lose From Missed Calls</div>
-              <div className="text-[#a5c2cf] text-sm">Calculate your exact revenue leakage with our interactive calculator.</div>
+              <div className="text-[#a5c2cf] text-sm">Calculate your exact revenue hidden with our interactive calculator.</div>
             </Link>
             <Link to="/hvac-ai-vs-answering-service" className="bg-[#032636] border border-[#69d4ff] p-4 rounded-lg hover:bg-[#032636]/80 transition-colors">
               <div className="text-[#69d4ff] font-semibold">AI Receptionist vs HVAC Answering Service</div>

@@ -123,7 +123,7 @@ export default function ScorecardResultsPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#69d4ff]">Recommended next steps</p>
               <h3 className="mt-2 text-2xl font-semibold text-white">Book your free Hidden Profit + Exit Readiness Review</h3>
               <p className="mt-3 text-sm leading-7 text-[#d8eef7]">
-                In this review, we’ll look at your score, identify the biggest value leak, and map the fastest path to more profit, less owner dependence, and a cleaner future exit.
+                In this review, we’ll look at your score, identify the biggest hidden profit gap, and map the fastest path to more profit, less owner dependence, and a cleaner future exit.
               </p>
               <div className="mt-6 space-y-3">
                 <Link

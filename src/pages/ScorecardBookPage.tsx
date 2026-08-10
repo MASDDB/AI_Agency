@@ -8,7 +8,7 @@ export default function ScorecardBookPage() {
     <ScorecardShell
       eyebrow="Free Review"
       title="Claim Your Free Hidden Profit + Exit Readiness Review"
-      subtitle="In this review, we’ll look at your score, identify the biggest value leak, and map the fastest path to more profit, less owner dependence, and a cleaner future exit."
+      subtitle="In this review, we’ll look at your score, identify the biggest hidden profit gap, and map the fastest path to more profit, less owner dependence, and a cleaner future exit."
     >
       <div className="space-y-6">
         <section className="rounded-[28px] border border-[#032636] bg-[#08131a] p-6 sm:p-8">

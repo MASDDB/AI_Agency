@@ -63,7 +63,7 @@ const Header: React.FC = () => {
       to={assessmentUrl}
       className="bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-6 py-2 rounded-lg font-semibold hover:from-[#69d4ff] hover:to-[#032636] hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl"
      >
-      Check for Leaks
+      Check for Hidden Profits
      </Link>
     </div>
 
@@ -112,7 +112,7 @@ const Header: React.FC = () => {
         className="bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-6 py-2 rounded-lg font-semibold text-center"
         onClick={() => setIsMenuOpen(false)}
        >
-        Check for Leaks
+        Check for Hidden Profits
        </Link>
       </nav>
      </div>

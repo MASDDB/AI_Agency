@@ -12,7 +12,7 @@ const Home: React.FC = () => {
     {
       icon: Gauge,
       title: 'Speed-to-Lead Tracking',
-      description: 'See how fast your business responds to inbound leads. We instrument your intake so you know exactly where leads stall, slip, or go cold — and where revenue is leaking out.',
+      description: 'See how fast your business responds to inbound leads. We instrument your intake so you know exactly where leads stall, slip, or go cold — and where revenue is hidden undiscovered.',
       features: [
         'Lead response time measurement',
         'Intake funnel instrumentation',
@@ -33,19 +33,19 @@ const Home: React.FC = () => {
     },
   ];
 
-  // Real problems contractors face — reframed as leaks you can find and fix,
+  // Real problems contractors face — reframed as hidden profits you can find and recover,
   // not oversold promises about a product that doesn't exist yet.
-  const problemLeaks = [
-    { problem: 'Slow Lead Response', leak: 'Leads contacted 5+ minutes after inquiry convert dramatically lower. Every minute past the first response leaks revenue.', icon: Phone },
-    { problem: 'Dead Leads in Your Database', leak: 'Contacts who said "not now" months ago are still sitting unreached. That\'s jobs you already paid to generate.', icon: Database },
-    { problem: 'No Visibility Into What\'s Slipping', leak: 'If you can\'t see where leads stall or drop off, you can\'t fix the leak. Most contractors are flying blind on their own funnel.', icon: Search },
+  const hiddenProfits = [
+    { problem: 'Slow Lead Response', insight: 'Leads contacted 5+ minutes after inquiry convert dramatically lower. Every minute past the first response hides revenue.', icon: Phone },
+    { problem: 'Dead Leads in Your Database', insight: 'Contacts who said "not now" months ago are still sitting unreached. That\'s jobs you already paid to generate.', icon: Database },
+    { problem: 'No Visibility Into What\'s Slipping', insight: 'If you can\'t see where leads stall or drop off, you can\'t fix what you can\'t see. Most contractors are flying blind on their own funnel.', icon: Search },
   ];
 
   const homeSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Revenue Recovery for HVAC, Plumbing & Electrical Contractors | Lillian Management LLC",
-    "description": "Lillian Management LLC helps HVAC, plumbing, and electrical contractors find and recover leaked revenue with a free Hidden Profit Check-Up, speed-to-lead tracking, and database reactivation campaigns.",
+    "description": "Lillian Management LLC helps HVAC, plumbing, and electrical contractors find and recover hidden profit with a free Hidden Profit Check-Up, speed-to-lead tracking, and database reactivation campaigns.",
     "url": "https://lillianmgmt.com/",
     "breadcrumb": {
       "@type": "BreadcrumbList",
@@ -62,7 +62,7 @@ const Home: React.FC = () => {
         "position": 1,
         "name": "Hidden Profit Check-Up",
         "brand": "Lillian Management LLC",
-        "description": "A free assessment that surfaces where your service business is leaking revenue — from slow lead response to unreached past leads.",
+        "description": "A free assessment that surfaces where your service business is leaving hidden profit undiscovered — from slow lead response to unreached past leads.",
         "areaServed": "United States",
         "provider": { "@type": "Organization", "name": "Lillian Management LLC" },
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free assessment" }
@@ -72,7 +72,7 @@ const Home: React.FC = () => {
         "position": 2,
         "name": "Speed-to-Lead Tracking",
         "brand": "Lillian Management LLC",
-        "description": "Instrument your lead intake so you can see response times, drop-off points, and where revenue leaks out of your funnel.",
+        "description": "Instrument your lead intake so you can see response times, drop-off points, and where hidden profits out of your funnel.",
         "areaServed": "United States",
         "provider": { "@type": "Organization", "name": "Lillian Management LLC" }
       },
@@ -92,11 +92,11 @@ const Home: React.FC = () => {
     <div className="pb-20 md:pb-0">
       <Helmet>
         <title>Revenue Recovery for HVAC, Plumbing & Electrical Contractors | Lillian Management LLC</title>
-        <meta name="description" content="Lillian Management LLC helps HVAC, plumbing, and electrical contractors find and recover leaked revenue with a free Hidden Profit Check-Up, speed-to-lead tracking, and database reactivation campaigns." />
-        <meta name="keywords" content="revenue leak, speed to lead, database reactivation, HVAC lead recovery, plumbing lead recovery, electrical contractor revenue, revenue scorecard, missed revenue, contractor lead funnel" />
+        <meta name="description" content="Lillian Management LLC helps HVAC, plumbing, and electrical contractors find and recover hidden profit with a free Hidden Profit Check-Up, speed-to-lead tracking, and database reactivation campaigns." />
+        <meta name="keywords" content="hidden profit, speed to lead, database reactivation, HVAC lead recovery, plumbing lead recovery, electrical contractor revenue, revenue scorecard, missed revenue, contractor lead funnel" />
         <link rel="canonical" href="https://lillianmgmt.com/" />
         <meta property="og:title" content="Revenue Recovery for HVAC, Plumbing & Electrical Contractors | Lillian Management LLC" />
-        <meta property="og:description" content="Find and recover revenue your service business is leaking. Free Hidden Profit Check-Up, speed-to-lead tracking, and database reactivation campaigns." />
+        <meta property="og:description" content="Find and recover revenue your service business is leaving hidden. Free Hidden Profit Check-Up, speed-to-lead tracking, and database reactivation campaigns." />
         <meta property="og:url" content="https://lillianmgmt.com/" />
         <script type="application/ld+json">{JSON.stringify(homeSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
@@ -112,14 +112,14 @@ const Home: React.FC = () => {
               </span>
             </motion.div>
             <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
-              Find the Revenue Your Service Business Is Leaking
+              Find the Revenue Hidden Profits in Your Service Business
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-[#a5c2cf] mb-8">
-              Lillian Management helps HVAC, plumbing, and electrical contractors recover revenue from slow lead response and unreached past leads. Start with our free Hidden Profit Check-Up — no fluff, just the leaks you can actually fix.
+              Lillian Management helps HVAC, plumbing, and electrical contractors recover revenue from slow lead response and unreached past leads. Start with our free Hidden Profit Check-Up — no fluff, just the hidden profits you can actually recover.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="flex flex-col sm:flex-row gap-4">
               <Link to="/audit-checkup" className="inline-flex items-center bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl">
-                <Search className="mr-2 h-5 w-5" />Check for Leaks
+                <Search className="mr-2 h-5 w-5" />Check for Hidden Profits
               </Link>
               <Link to="/book-demo" className="inline-flex items-center bg-white text-[#032636] px-8 py-4 rounded-lg font-semibold text-lg border-2 border-[#69d4ff] hover:bg-[#69d4ff] hover:text-white transition-all duration-200">
                 <Calendar className="mr-2 h-5 w-5" />Book a Demo
@@ -129,20 +129,20 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Problem → Revenue Leaks */}
+      {/* Problem → Hidden Profits */}
       <section className="py-20 bg-[#03070a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-4">Where Service Businesses Leak Revenue</h2>
+            <h2 className="text-3xl font-bold text-white mb-4">Where Service Businesses Hide Profit</h2>
             <p className="text-xl text-[#a5c2cf] max-w-2xl mx-auto">Most contractors don't need more leads — they need to stop losing the ones they already have. Here's where the money slips through.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {problemLeaks.map((item, index) => (
+            {hiddenProfits.map((item, index) => (
               <motion.div key={index} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.1 }} className="text-center">
                 <div className="bg-[#032636] p-6 rounded-lg shadow-lg border border-[#69d4ff] h-full">
                   <item.icon className="h-12 w-12 text-[#69d4ff] mx-auto mb-4" />
                   <h3 className="text-lg font-semibold text-white mb-3">{item.problem}</h3>
-                  <p className="text-[#a5c2cf] text-sm">{item.leak}</p>
+                  <p className="text-[#a5c2cf] text-sm">{item.insight}</p>
                 </div>
               </motion.div>
             ))}
@@ -155,7 +155,7 @@ const Home: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-white mb-4">What We're Building</h2>
-            <p className="text-xl text-[#a5c2cf] max-w-2xl mx-auto">Two focused tools to help you find and recover leaked revenue. No bloated platform — just what moves the needle.</p>
+            <p className="text-xl text-[#a5c2cf] max-w-2xl mx-auto">Two focused tools to help you find and recover hidden profit. No bloated platform — just what moves the needle.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {pillars.map((pillar, index) => (
@@ -175,7 +175,7 @@ const Home: React.FC = () => {
           </div>
           <div className="text-center mt-10">
             <Link to="/audit-checkup" className="inline-flex items-center text-[#69d4ff] hover:text-white font-semibold transition-colors">
-              See where you're leaking <ArrowRight className="ml-2 h-4 w-4" />
+              Find Your Hidden Profits <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </div>
         </div>
@@ -184,13 +184,13 @@ const Home: React.FC = () => {
       {/* CTA Strip — honest, no "hundreds of clients" */}
       <section className="py-20 bg-[#03070a]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">Be Among the First to Recover Your Leaked Revenue</h2>
+          <h2 className="text-3xl font-bold text-white mb-4">Be Among the First to Recover Your Hidden Profits</h2>
           <p className="text-xl text-[#a5c2cf] mb-8">
-            We're working with a small group of HVAC, plumbing, and electrical contractors in early access. If you want help finding and fixing your revenue leaks, we'd like to hear from you.
+            We're working with a small group of HVAC, plumbing, and electrical contractors in early access. If you want help finding and fixing your hidden profits, we'd like to hear from you.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/audit-checkup" className="inline-flex items-center bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl">
-              <Search className="mr-2 h-5 w-5" />Check for Leaks
+              <Search className="mr-2 h-5 w-5" />Check for Hidden Profits
             </Link>
             <Link to="/book-demo" className="inline-flex items-center bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-[#032636] transition-all duration-200">
               <Calendar className="mr-2 h-5 w-5" />Book a Demo

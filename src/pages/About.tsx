@@ -85,7 +85,7 @@ const About: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
      <div className="text-center mb-12">
       <h2 className="text-3xl font-bold text-white mb-4">The Problem We’re Built to Solve</h2>
-      <p className="text-xl text-[#a5c2cf] max-w-3xl mx-auto">Every missed call is a job that went to someone else. Every slow follow-up is a customer who moved on. That’s the leak we exist to fix.</p>
+      <p className="text-xl text-[#a5c2cf] max-w-3xl mx-auto">Every missed call is a job that went to someone else. Every slow follow-up is a customer who moved on. That.s the hidden profit we exist to recover.</p>
      </div>
      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-[#032636] border border-[#69d4ff] p-6 rounded-lg">

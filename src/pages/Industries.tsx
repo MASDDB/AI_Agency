@@ -16,7 +16,7 @@ const Industries: React.FC = () => {
         'Complex scheduling for installations',
         'High-value jobs require quick response'
       ],
-      solution: 'We start with a revenue leak assessment to find where HVAC leads are slipping through the cracks, then build speed-to-lead follow-up so every inquiry gets a fast response. For existing customers, database reactivation reaches out to past clients due for seasonal maintenance or system upgrades.',
+      solution: 'We start with a hidden profit assessment to find where HVAC leads are slipping through the cracks, then build speed-to-lead follow-up so every inquiry gets a fast response. For existing customers, database reactivation reaches out to past clients due for seasonal maintenance or system upgrades.',
       keywords: ['HVAC contractors', 'air conditioning repair', 'heating installation', 'emergency HVAC', 'HVAC scheduling']
     },
     {
@@ -29,7 +29,7 @@ const Industries: React.FC = () => {
         'Difficult to qualify job size over phone',
         'Customers need immediate response'
       ],
-      solution: 'A revenue leak assessment identifies which plumbing inquiries never get followed up on. Speed-to-lead follow-up ensures every call and form submission gets a prompt response, and database reactivation re-engages past customers who may need repiping, water heater replacement, or annual maintenance.',
+      solution: 'A hidden profit assessment identifies which plumbing inquiries never get followed up on. Speed-to-lead follow-up ensures every call and form submission gets a prompt response, and database reactivation re-engages past customers who may need repiping, water heater replacement, or annual maintenance.',
       keywords: ['plumbing contractors', 'emergency plumber', 'pipe repair', 'water heater installation', 'plumbing scheduling']
     },
     {
@@ -42,7 +42,7 @@ const Industries: React.FC = () => {
         'Permit and inspection scheduling',
         'Residential vs. commercial needs'
       ],
-      solution: 'We run a revenue leak assessment to find untracked electrical leads and missed follow-ups. Speed-to-lead follow-up keeps residential and commercial inquiries moving, and database reactivation reconnects with past clients due for safety inspections, panel upgrades, or code-compliance work.',
+      solution: 'We run a hidden profit assessment to find untracked electrical leads and missed follow-ups. Speed-to-lead follow-up keeps residential and commercial inquiries moving, and database reactivation reconnects with past clients due for safety inspections, panel upgrades, or code-compliance work.',
       keywords: ['electrical contractors', 'emergency electrician', 'electrical installation', 'commercial electrical', 'electrical scheduling']
     },
     {
@@ -55,7 +55,7 @@ const Industries: React.FC = () => {
         'Subcontractor coordination',
         'Permit and timeline management'
       ],
-      solution: 'A revenue leak assessment surfaces where project inquiries stall or go unanswered. Speed-to-lead follow-up keeps long-cycle prospects engaged with timely check-ins, and database reactivation rekindles relationships with past clients planning renovations, additions, or commercial build-outs.',
+      solution: 'A hidden profit assessment surfaces where project inquiries stall or go unanswered. Speed-to-lead follow-up keeps long-cycle prospects engaged with timely check-ins, and database reactivation rekindles relationships with past clients planning renovations, additions, or commercial build-outs.',
       keywords: ['general contractors', 'construction scheduling', 'home renovation', 'commercial construction', 'contractor leads']
     }
   ];

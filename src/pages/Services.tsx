@@ -12,16 +12,16 @@ const Services: React.FC = () => {
    badge: 'Free',
    price: 'Free',
    sub: 'No credit card required',
-   description: 'Find the revenue your business is leaking.',
+   description: 'Find the hidden profits in your business.',
    features: [
-    'Free 2-minute Revenue Leak Scorecard',
+    'Free 2-minute Hidden Profit Scorecard',
     'Marketing & messaging score',
     'Reputation & review gap analysis',
     'SEO opportunity snapshot',
-    'Sales funnel leak report',
+    'Sales funnel hidden profit report',
     "See exactly what's costing you customers",
    ],
-   cta: 'Check for Leaks',
+   cta: 'Check for Hidden Profits',
    ctaHref: '/audit-checkup',
    external: false,
    highlight: null,
@@ -257,7 +257,7 @@ const Services: React.FC = () => {
          <div className="flex justify-between"><span className="text-[#a5c2cf]">Revenue lost per month:</span><span className="font-semibold text-white">${monthlyLost.toLocaleString()}</span></div>
          <div className="flex justify-between"><span className="text-[#a5c2cf]">Revenue lost per year:</span><span className="font-semibold text-red-400">${(monthlyLost * 12).toLocaleString()}</span></div>
          <div className="border-t border-[#69d4ff]/20 pt-4 text-sm text-[#a5c2cf]">
-          Every week you wait, you lose another ${Math.round(monthlyLost / 4).toLocaleString()} in leaked revenue.
+          Every week you wait, you lose another ${Math.round(monthlyLost / 4).toLocaleString()} in hidden profit.
          </div>
         </div>
        </div>
@@ -265,7 +265,7 @@ const Services: React.FC = () => {
 
       <div className="text-center">
        <div className="text-4xl font-bold text-[#69d4ff] mb-2">${(monthlyLost * 12).toLocaleString()}/yr</div>
-       <p className="text-[#a5c2cf] mb-6">That's how much revenue is leaking from your business right now</p>
+       <p className="text-[#a5c2cf] mb-6">That's how much profit is hiding in your business right now</p>
        <Link
         to="/book-demo"
         className="inline-flex items-center gap-2 bg-[#69d4ff] text-[#03070a] px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg"
@@ -281,12 +281,12 @@ const Services: React.FC = () => {
    <section className="py-20 bg-gradient-to-r from-[#69d4ff] to-[#032636]">
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
      <h2 className="text-3xl font-bold text-white mb-4">Not sure where to start?</h2>
-     <p className="text-xl text-white/80 mb-8">Take the free 2-minute Revenue Leak Scorecard — no credit card, no sales call required.</p>
+     <p className="text-xl text-white/80 mb-8">Take the free 2-minute Hidden Profit Scorecard — no credit card, no sales call required.</p>
      <Link
       to="/audit-checkup"
       className="inline-flex items-center gap-2 bg-white text-[#032636] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#a5c2cf] transition-colors duration-200 shadow-lg"
      >
-      Check for Leaks <ArrowRight className="h-5 w-5" />
+      Check for Hidden Profits <ArrowRight className="h-5 w-5" />
      </Link>
     </div>
    </section>

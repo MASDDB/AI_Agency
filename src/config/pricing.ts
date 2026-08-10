@@ -39,9 +39,9 @@ export const OFFERS = [
  },
  {
   slug: "fix-sprint",
-  name: "Revenue Leak Fix Sprint",
+  name: "Hidden Profit Fix Sprint",
   color: "#f39c12",
-  tagline: "Fix your top 3 revenue leaks in 30 days.",
+  tagline: "Fix your top 3 hidden profits in 30 days.",
   price: 3500,
   guarantee: "If you don't see measurable improvement in 30 days, we keep working at no charge.",
   bestFor: "Score 0-39 (D/F leaks). Businesses bleeding leads.",
@@ -156,7 +156,7 @@ export const PLANS = [
    "Predictive Optimizer (starter)",
    "Executive Scorecard (basic: CAC, payback)"
   ],
-  ctaLabel: "Check for Leaks",
+  ctaLabel: "Check for Hidden Profits",
   ctaHref: SITE.auditUrl
  },
  {
@@ -168,7 +168,7 @@ export const PLANS = [
   monthly: 497,
   annual: 4473,
   guarantee: "20% more appointments OR 10+ hours saved weekly within 60 days, or we keep working at no charge (fair-use).",
-  bestFor: "Intermediate (51–75 score). Leads in, conversions leaking.",
+  bestFor: "Intermediate (51–75 score). Leads in, conversions stalling.",
   features: [
    "Everything in Momentum",
    "AI objection handling & no-show revival cadences",
@@ -179,7 +179,7 @@ export const PLANS = [
    "Executive Scorecard (CAC, LTV, payback)"
   ],
   mostPopular: true,
-  ctaLabel: "Check for Leaks",
+  ctaLabel: "Check for Hidden Profits",
   ctaHref: SITE.auditUrl
  },
  {
@@ -199,7 +199,7 @@ export const PLANS = [
    "Executive Scorecard (CAC, LTV, cohorts & revenue roll-ups)",
    "Quarterly Growth Sprints (new channels/offers/partnerships)"
   ],
-  ctaLabel: "Check for Leaks",
+  ctaLabel: "Check for Hidden Profits",
   ctaHref: SITE.auditUrl
  }
 ];
