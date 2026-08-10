@@ -50,7 +50,7 @@ const Footer: React.FC = () => {
      <div>
       <h3 className="text-lg font-semibold mb-4">Services</h3>
       <ul className="space-y-2 text-[#a5c2cf]">
-       <li><Link to="/scorecard" className="text-[#a5c2cf] hover:text-white transition-colors">Revenue Leak Scorecard</Link></li>
+       <li><Link to="/audit-checkup" className="text-[#a5c2cf] hover:text-white transition-colors">Hidden Profit Check-Up</Link></li>
        <li><Link to="/book-demo" className="text-[#a5c2cf] hover:text-white transition-colors">Speed-to-Lead System</Link></li>
        <li><Link to="/book-demo" className="text-[#a5c2cf] hover:text-white transition-colors">Database Reactivation</Link></li>
       </ul>

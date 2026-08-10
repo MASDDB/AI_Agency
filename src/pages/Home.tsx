@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { Phone, MessageSquare, TrendingUp, CheckCircle, ArrowRight, Calendar, Gauge, Database, Search } from 'lucide-react';
 
 const Home: React.FC = () => {
-  const scorecardUrl = 'https://lillianmgmt.com/scorecard';
+  const scorecardUrl = 'https://lillianmgmt.com/audit-checkup';
 
   // Two real pillars — no fake Review Management, no fake AI Receptionist
   const pillars = [
@@ -45,7 +45,7 @@ const Home: React.FC = () => {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Revenue Recovery for HVAC, Plumbing & Electrical Contractors | Lillian Management LLC",
-    "description": "Lillian Management LLC helps HVAC, plumbing, and electrical contractors find and recover leaked revenue with a free Revenue Leak Scorecard, speed-to-lead tracking, and database reactivation campaigns.",
+    "description": "Lillian Management LLC helps HVAC, plumbing, and electrical contractors find and recover leaked revenue with a free Hidden Profit Check-Up, speed-to-lead tracking, and database reactivation campaigns.",
     "url": "https://lillianmgmt.com/",
     "breadcrumb": {
       "@type": "BreadcrumbList",
@@ -60,7 +60,7 @@ const Home: React.FC = () => {
       {
         "@type": "Service",
         "position": 1,
-        "name": "Revenue Leak Scorecard",
+        "name": "Hidden Profit Check-Up",
         "brand": "Lillian Management LLC",
         "description": "A free assessment that surfaces where your service business is leaking revenue — from slow lead response to unreached past leads.",
         "areaServed": "United States",
@@ -92,11 +92,11 @@ const Home: React.FC = () => {
     <div className="pb-20 md:pb-0">
       <Helmet>
         <title>Revenue Recovery for HVAC, Plumbing & Electrical Contractors | Lillian Management LLC</title>
-        <meta name="description" content="Lillian Management LLC helps HVAC, plumbing, and electrical contractors find and recover leaked revenue with a free Revenue Leak Scorecard, speed-to-lead tracking, and database reactivation campaigns." />
+        <meta name="description" content="Lillian Management LLC helps HVAC, plumbing, and electrical contractors find and recover leaked revenue with a free Hidden Profit Check-Up, speed-to-lead tracking, and database reactivation campaigns." />
         <meta name="keywords" content="revenue leak, speed to lead, database reactivation, HVAC lead recovery, plumbing lead recovery, electrical contractor revenue, revenue scorecard, missed revenue, contractor lead funnel" />
         <link rel="canonical" href="https://lillianmgmt.com/" />
         <meta property="og:title" content="Revenue Recovery for HVAC, Plumbing & Electrical Contractors | Lillian Management LLC" />
-        <meta property="og:description" content="Find and recover revenue your service business is leaking. Free Revenue Leak Scorecard, speed-to-lead tracking, and database reactivation campaigns." />
+        <meta property="og:description" content="Find and recover revenue your service business is leaking. Free Hidden Profit Check-Up, speed-to-lead tracking, and database reactivation campaigns." />
         <meta property="og:url" content="https://lillianmgmt.com/" />
         <script type="application/ld+json">{JSON.stringify(homeSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
@@ -108,18 +108,18 @@ const Home: React.FC = () => {
           <div className="max-w-3xl">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="inline-block mb-6">
               <span className="inline-flex items-center bg-[#032636] border border-[#69d4ff]/40 text-[#69d4ff] px-4 py-1.5 rounded-full text-sm font-medium">
-                <Search className="h-4 w-4 mr-2" /> Free Revenue Leak Scorecard
+                <Search className="h-4 w-4 mr-2" /> Free Hidden Profit Check-Up
               </span>
             </motion.div>
             <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
               Find the Revenue Your Service Business Is Leaking
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-[#a5c2cf] mb-8">
-              Lillian Management helps HVAC, plumbing, and electrical contractors recover revenue from slow lead response and unreached past leads. Start with our free Revenue Leak Scorecard — no fluff, just the leaks you can actually fix.
+              Lillian Management helps HVAC, plumbing, and electrical contractors recover revenue from slow lead response and unreached past leads. Start with our free Hidden Profit Check-Up — no fluff, just the leaks you can actually fix.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="flex flex-col sm:flex-row gap-4">
-              <Link to="/scorecard" className="inline-flex items-center bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl">
-                <Search className="mr-2 h-5 w-5" />Take the Assessment
+              <Link to="/audit-checkup" className="inline-flex items-center bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl">
+                <Search className="mr-2 h-5 w-5" />Check for Leaks
               </Link>
               <Link to="/book-demo" className="inline-flex items-center bg-white text-[#032636] px-8 py-4 rounded-lg font-semibold text-lg border-2 border-[#69d4ff] hover:bg-[#69d4ff] hover:text-white transition-all duration-200">
                 <Calendar className="mr-2 h-5 w-5" />Book a Demo
@@ -174,7 +174,7 @@ const Home: React.FC = () => {
             ))}
           </div>
           <div className="text-center mt-10">
-            <Link to="/scorecard" className="inline-flex items-center text-[#69d4ff] hover:text-white font-semibold transition-colors">
+            <Link to="/audit-checkup" className="inline-flex items-center text-[#69d4ff] hover:text-white font-semibold transition-colors">
               See where you're leaking <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </div>
@@ -189,8 +189,8 @@ const Home: React.FC = () => {
             We're working with a small group of HVAC, plumbing, and electrical contractors in early access. If you want help finding and fixing your revenue leaks, we'd like to hear from you.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/scorecard" className="inline-flex items-center bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl">
-              <Search className="mr-2 h-5 w-5" />Take the Revenue Leak Assessment
+            <Link to="/audit-checkup" className="inline-flex items-center bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl">
+              <Search className="mr-2 h-5 w-5" />Check for Leaks
             </Link>
             <Link to="/book-demo" className="inline-flex items-center bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-[#032636] transition-all duration-200">
               <Calendar className="mr-2 h-5 w-5" />Book a Demo

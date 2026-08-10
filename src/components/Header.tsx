@@ -13,11 +13,10 @@ const Header: React.FC = () => {
   { path: '/about', label: 'About' },
   { path: '/blog', label: 'Blog' },
   { path: '/resources', label: 'Resources' },
-  { path: 'https://legacy-architect-os.netlify.app/', label: 'Business Exit', external: true },
   { path: '/contact', label: 'Contact' },
  ];
 
- const assessmentUrl = '/scorecard';
+ const assessmentUrl = '/audit-checkup';
 
  return (
  <header className="bg-[#03070a] shadow-sm sticky top-0 z-50 border-b border-[#032636]">
@@ -64,7 +63,7 @@ const Header: React.FC = () => {
       to={assessmentUrl}
       className="bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-6 py-2 rounded-lg font-semibold hover:from-[#69d4ff] hover:to-[#032636] hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl"
      >
-      Take Assessment
+      Check for Leaks
      </Link>
     </div>
 
@@ -113,7 +112,7 @@ const Header: React.FC = () => {
         className="bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-6 py-2 rounded-lg font-semibold text-center"
         onClick={() => setIsMenuOpen(false)}
        >
-        Take Assessment
+        Check for Leaks
        </Link>
       </nav>
      </div>

@@ -2,7 +2,7 @@ export const SITE = {
  name: "Lillian Management LLC",
  url: "https://lillianmgmt.com",
  pricingUrl: "https://lillianmgmt.com/pricing",
- auditUrl: "/scorecard"
+ auditUrl: "/audit-checkup"
 };
 
 /* ── Offer Architecture (CEO-approved) ───────────────────────
@@ -156,7 +156,7 @@ export const PLANS = [
    "Predictive Optimizer (starter)",
    "Executive Scorecard (basic: CAC, payback)"
   ],
-  ctaLabel: "Take the 2-Minute Assessment",
+  ctaLabel: "Check for Leaks",
   ctaHref: SITE.auditUrl
  },
  {
@@ -179,7 +179,7 @@ export const PLANS = [
    "Executive Scorecard (CAC, LTV, payback)"
   ],
   mostPopular: true,
-  ctaLabel: "Take the 2-Minute Assessment",
+  ctaLabel: "Check for Leaks",
   ctaHref: SITE.auditUrl
  },
  {
@@ -199,7 +199,7 @@ export const PLANS = [
    "Executive Scorecard (CAC, LTV, cohorts & revenue roll-ups)",
    "Quarterly Growth Sprints (new channels/offers/partnerships)"
   ],
-  ctaLabel: "Take the 2-Minute Assessment",
+  ctaLabel: "Check for Leaks",
   ctaHref: SITE.auditUrl
  }
 ];

@@ -21,8 +21,8 @@ const Services: React.FC = () => {
     'Sales funnel leak report',
     "See exactly what's costing you customers",
    ],
-   cta: 'Take the Assessment',
-   ctaHref: '/scorecard',
+   cta: 'Check for Leaks',
+   ctaHref: '/audit-checkup',
    external: false,
    highlight: null,
    featured: false,
@@ -283,10 +283,10 @@ const Services: React.FC = () => {
      <h2 className="text-3xl font-bold text-white mb-4">Not sure where to start?</h2>
      <p className="text-xl text-white/80 mb-8">Take the free 2-minute Revenue Leak Scorecard — no credit card, no sales call required.</p>
      <Link
-      to="/scorecard"
+      to="/audit-checkup"
       className="inline-flex items-center gap-2 bg-white text-[#032636] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#a5c2cf] transition-colors duration-200 shadow-lg"
      >
-      Take the Assessment <ArrowRight className="h-5 w-5" />
+      Check for Leaks <ArrowRight className="h-5 w-5" />
      </Link>
     </div>
    </section>

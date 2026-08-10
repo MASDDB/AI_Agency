@@ -28,7 +28,7 @@ const PricingHero: React.FC = () => {
       rel="noopener"
       className="inline-flex items-center bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 shadow-lg hover:shadow-xl"
      >
-      Take the 2-Minute Assessment
+      Check for Leaks
      </a>
      
      <div className="flex gap-4">

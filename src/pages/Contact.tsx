@@ -169,7 +169,7 @@ const Contact: React.FC = () => {
        <div className="bg-[#03070a] border border-[#69d4ff] p-6 rounded-lg">
         <h3 className="text-lg font-semibold text-white mb-2">Want Faster Results?</h3>
         <p className="text-[#a5c2cf] mb-4">
-         Skip the form and take our 2-minute assessment to get personalized automation recommendations instantly.
+         Skip the form and check for leaks to get personalized automation recommendations instantly.
         </p>
         <a
          href="https://lillianmgmt.com"
@@ -177,7 +177,7 @@ const Contact: React.FC = () => {
          rel="noopener noreferrer"
          className="inline-flex items-center bg-[#69d4ff] text-[#03070a] px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-colors duration-200"
         >
-         Take the Assessment Instead
+         Check for Leaks Instead
          <ArrowRight className="ml-2 h-5 w-5" />
         </a>
        </div>

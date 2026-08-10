@@ -81,7 +81,7 @@ const SiteFooter: React.FC = () => {
      <div>
       <h3 className="text-lg font-semibold mb-4">Services</h3>
       <ul className="space-y-2 text-gray-300">
-       <li><Link to="/scorecard" className="text-gray-300 hover:text-white transition-colors">Revenue Leak Scorecard</Link></li>
+       <li><Link to="/audit-checkup" className="text-gray-300 hover:text-white transition-colors">Hidden Profit Check-Up</Link></li>
        <li><Link to="/book-demo" className="text-gray-300 hover:text-white transition-colors">Speed-to-Lead System</Link></li>
        <li><Link to="/book-demo" className="text-gray-300 hover:text-white transition-colors">Database Reactivation</Link></li>
       </ul>
