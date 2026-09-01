@@ -1,0 +1,179 @@
+import { createHash } from 'node:crypto';
+
+const SUBMISSION_VERSION = 'hidden-profit-v1';
+const SOURCE = 'lillianmgmt.com/hidden-profit';
+const MAX_ANSWERS_BYTES = 12_000;
+const DEFAULT_TIMEOUT_MS = 8_000;
+
+const json = (statusCode, body) => ({
+  statusCode,
+  headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+  body: JSON.stringify(body),
+});
+
+function clean(value, max = 500) {
+  return typeof value === 'string' ? value.trim().slice(0, max) : '';
+}
+
+function validEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function normalizePhone(value) {
+  if (!value) return '';
+  const raw = String(value).trim();
+  const digits = raw.replace(/\D/g, '');
+  if (digits.length === 10) return `+1${digits}`;
+  if (digits.length === 11 && digits.startsWith('1')) return `+${digits}`;
+  if (raw.startsWith('+') && digits.length >= 8 && digits.length <= 15) return `+${digits}`;
+  return null;
+}
+
+function stableValue(value) {
+  if (Array.isArray(value)) return value.map(stableValue);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.keys(value).sort().map((key) => [key, stableValue(value[key])]));
+  }
+  return value;
+}
+
+function compactAnswers(answers) {
+  if (!answers || typeof answers !== 'object' || Array.isArray(answers)) return {};
+  const result = {};
+  for (const [key, value] of Object.entries(answers)) {
+    const safeKey = clean(key, 80);
+    if (!safeKey) continue;
+    result[safeKey] = Array.isArray(value)
+      ? value.slice(0, 20).map((item) => clean(item, 120))
+      : clean(value, 300);
+  }
+  return stableValue(result);
+}
+
+function numberInRange(value, min, max) {
+  if (value === '' || value === null || value === undefined || typeof value === 'boolean') return null;
+  const number = Number(value);
+  return Number.isFinite(number) && number >= min && number <= max ? number : null;
+}
+
+function submissionId(email, answers, version) {
+  return createHash('sha256')
+    .update(`${email}\n${version}\n${JSON.stringify(stableValue(answers))}`)
+    .digest('hex');
+}
+
+function buildPayload(input) {
+  const lead = input?.leadCapture || {};
+  const firstName = clean(lead.firstName, 100);
+  const lastName = clean(lead.lastName, 100);
+  const companyName = clean(lead.companyName, 200);
+  const email = clean(lead.email, 320).toLowerCase();
+  const phone = normalizePhone(lead.phone);
+  const website = clean(lead.website, 300);
+
+  if (!firstName || !companyName || !email) {
+    return { error: 'First name, company name, and email are required' };
+  }
+  if (!validEmail(email)) return { error: 'A valid email is required' };
+  if (phone === null) return { error: 'A valid phone number is required when phone is provided' };
+
+  if (Buffer.byteLength(JSON.stringify(input?.answers || {}), 'utf8') > MAX_ANSWERS_BYTES) {
+    return { error: 'Assessment answers are too large' };
+  }
+
+  const answers = compactAnswers(input?.answers);
+  const scores = input?.scores || {};
+  const estimate = input?.hiddenProfitEstimate || {};
+  const aiReadiness = numberInRange(scores.aiReadiness, 0, 100);
+  const exitReadiness = numberInRange(scores.exitReadiness, 0, 100);
+  const estimateLow = numberInRange(estimate.annualLow, 0, 1_000_000_000);
+  const estimateHigh = numberInRange(estimate.annualHigh, 0, 1_000_000_000);
+  if ([aiReadiness, exitReadiness, estimateLow, estimateHigh].some((value) => value === null)) {
+    return { error: 'Assessment scores or estimates are invalid' };
+  }
+
+  const version = clean(input?.submissionVersion, 80) || SUBMISSION_VERSION;
+  if (version !== SUBMISSION_VERSION) return { error: 'Unsupported submission version' };
+
+  const primaryLeak = input?.primaryLeak || {};
+  const mission = input?.recommendedMission || input?.recommendedMissions?.[0] || {};
+  const attribution = input?.attribution || {};
+  const consent = input?.consent || {};
+  const answersJson = JSON.stringify(answers);
+
+  return {
+    payload: {
+      event_type: 'hidden_profit_checkup.completed',
+      submission_id: submissionId(email, answers, version),
+      submission_version: version,
+      source: SOURCE,
+      submitted_at: new Date().toISOString(),
+      first_name: firstName,
+      last_name: lastName,
+      company_name: companyName,
+      email,
+      phone: phone || '',
+      website,
+      industry: clean(answers.industry, 100),
+      revenue_range: clean(answers.revenueRange, 100),
+      ai_readiness_score: aiReadiness,
+      exit_readiness_score: exitReadiness,
+      hidden_profit_estimate_low: estimateLow,
+      hidden_profit_estimate_high: estimateHigh,
+      primary_leak: clean(primaryLeak.title || primaryLeak.id, 200),
+      recommended_mission: clean(mission.label || mission.id || mission, 200),
+      answers_json: answersJson,
+      utm_source: clean(attribution.utm_source || attribution.source, 200),
+      utm_medium: clean(attribution.utm_medium || attribution.medium, 200),
+      utm_campaign: clean(attribution.utm_campaign || attribution.campaign, 200),
+      consent_results_email: consent.resultsEmail === true,
+      consent_sms: consent.sms === true,
+      consent_call: consent.call === true,
+    },
+  };
+}
+
+export async function handler(event, options = {}) {
+  if (event.httpMethod !== 'POST') return json(405, { error: 'Method not allowed' });
+
+  let input;
+  try {
+    input = JSON.parse(event.body || '{}');
+  } catch {
+    return json(400, { error: 'Invalid JSON' });
+  }
+
+  const built = buildPayload(input);
+  if (built.error) return json(400, { error: built.error });
+
+  const webhookUrl = process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_URL;
+  const webhookToken = process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_TOKEN;
+  if (!webhookUrl) return json(503, { error: 'Assessment intake is temporarily unavailable' });
+
+  try {
+    const response = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(webhookToken ? { Authorization: `Bearer ${webhookToken}` } : {}),
+      },
+      body: JSON.stringify(built.payload),
+      signal: AbortSignal.timeout(options.timeoutMs || DEFAULT_TIMEOUT_MS),
+    });
+    if (!response.ok) throw new Error(`provider_status_${response.status}`);
+    return json(200, { ok: true, submissionId: built.payload.submission_id });
+  } catch (error) {
+    console.error('Hidden Profit intake delivery failed', {
+      reason: error?.name === 'TimeoutError' ? 'timeout' : 'provider_error',
+    });
+    return json(502, { error: 'We could not save your assessment yet. Please try again.' });
+  }
+}
+
+export default async (request) => {
+  const result = await handler({
+    httpMethod: request.method,
+    body: await request.text(),
+  });
+  return new Response(result.body, { status: result.statusCode, headers: result.headers });
+};

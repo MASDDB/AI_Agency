@@ -22,7 +22,7 @@ const Services: React.FC = () => {
     "See exactly what's costing you customers",
    ],
    cta: 'Check for Hidden Profits',
-   ctaHref: '/audit-checkup',
+   ctaHref: '/hidden-profit',
    external: false,
    highlight: null,
    featured: false,
@@ -283,7 +283,7 @@ const Services: React.FC = () => {
      <h2 className="text-3xl font-bold text-white mb-4">Not sure where to start?</h2>
      <p className="text-xl text-white/80 mb-8">Take the free 2-minute Hidden Profit Scorecard — no credit card, no sales call required.</p>
      <Link
-      to="/audit-checkup"
+      to="/hidden-profit"
       className="inline-flex items-center gap-2 bg-white text-[#032636] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#a5c2cf] transition-colors duration-200 shadow-lg"
      >
       Check for Hidden Profits <ArrowRight className="h-5 w-5" />

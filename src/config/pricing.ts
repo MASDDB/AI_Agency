@@ -2,7 +2,7 @@ export const SITE = {
  name: "Lillian Management LLC",
  url: "https://lillianmgmt.com",
  pricingUrl: "https://lillianmgmt.com/pricing",
- auditUrl: "/audit-checkup"
+ auditUrl: "/hidden-profit"
 };
 
 /* ── Offer Architecture (CEO-approved) ───────────────────────

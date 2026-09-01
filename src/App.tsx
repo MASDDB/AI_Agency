@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 
 function ScrollToTop() {
  const { pathname } = useLocation();
@@ -28,7 +28,13 @@ import ScorecardAssessmentPage from './pages/ScorecardAssessmentPage';
 import ScorecardResultsPage from './pages/ScorecardResultsPage';
 import ScorecardBookPage from './pages/ScorecardBookPage';
 import ScorecardPrivacyPage from './pages/ScorecardPrivacyPage';
-import AuditCheckup from './pages/AuditCheckup';
+import HiddenProfitLanding from './pages/HiddenProfitLanding';
+import HiddenProfitQuiz from './pages/HiddenProfitQuiz';
+import HiddenProfitResults from './pages/HiddenProfitResults';
+import HiddenProfitPrivacy from './pages/HiddenProfitPrivacy';
+import HiddenProfitApply from './pages/HiddenProfitApply';
+import HiddenProfitBook from './pages/HiddenProfitBook';
+import HiddenProfitThankYou from './pages/HiddenProfitThankYou';
 
 function App() {
  return (
@@ -57,7 +63,14 @@ function App() {
      <Route path="/scorecard/results" element={<ScorecardResultsPage />} />
      <Route path="/scorecard/book" element={<ScorecardBookPage />} />
      <Route path="/scorecard/privacy" element={<ScorecardPrivacyPage />} />
-     <Route path="/audit-checkup" element={<AuditCheckup />} />
+     <Route path="/audit-checkup" element={<Navigate to="/hidden-profit" replace />} />
+     <Route path="/hidden-profit" element={<HiddenProfitLanding />} />
+     <Route path="/hidden-profit/quiz" element={<HiddenProfitQuiz />} />
+     <Route path="/hidden-profit/results" element={<HiddenProfitResults />} />
+     <Route path="/hidden-profit/privacy" element={<HiddenProfitPrivacy />} />
+     <Route path="/hidden-profit/apply" element={<HiddenProfitApply />} />
+     <Route path="/hidden-profit/book" element={<HiddenProfitBook />} />
+     <Route path="/hidden-profit/thank-you" element={<HiddenProfitThankYou />} />
     </Routes>
    </Layout>
   </Router>

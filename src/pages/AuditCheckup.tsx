@@ -138,6 +138,7 @@ export default function AuditCheckup(): React.ReactElement {
   const navigate = useNavigate();
   const [view, setView] = useState<View>('landing');
   const [isLoading, setIsLoading] = useState(false);
+  const [submissionError, setSubmissionError] = useState<string | null>(null);
   const [openFaq, setOpenFaq] = useState<number>(0);
 
   // Quiz state
@@ -218,23 +219,44 @@ export default function AuditCheckup(): React.ReactElement {
     }
   };
 
-  const calculateResults = (): void => {
+  const calculateResults = async (): Promise<void> => {
     setIsLoading(true);
+    setSubmissionError(null);
     const aiReadiness = calculateAiReadinessScore(answers);
     const exitReadiness = calculateExitReadinessScore(answers);
     const missions = getTopMissions(answers);
     const profitEstimate = calculateHiddenProfitEstimate(answers);
     const topLeak = getPrimaryLeak(answers);
-    // missionScores is calculated inside getTopMissions; keep for parity
-    const _missionScores = getMissionScores(answers);
-    void _missionScores;
+    const missionScores = getMissionScores(answers);
 
     setScores({ aiReadiness, exitReadiness });
     setRecommendedMissions(missions);
     setHiddenProfitEstimate(profitEstimate);
     setPrimaryLeak(topLeak);
-    setView('results');
-    setIsLoading(false);
+
+    try {
+      const response = await fetch('/.netlify/functions/audit-submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          leadCapture,
+          answers,
+          scores: { aiReadiness, exitReadiness, missionScores },
+          hiddenProfitEstimate: profitEstimate,
+          primaryLeak: topLeak,
+        }),
+      });
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}));
+        throw new Error(body.error || 'Audit submission failed');
+      }
+    } catch (error) {
+      console.error('Audit submission failed:', error);
+      setSubmissionError('Your results are ready, but we could not save your audit details. Please mention this when booking your debrief.');
+    } finally {
+      setView('results');
+      setIsLoading(false);
+    }
   };
 
   const handleNext = (): void => {
@@ -282,6 +304,7 @@ export default function AuditCheckup(): React.ReactElement {
     });
     setLeadCapture({ firstName: '', companyName: '', email: '', phone: '', website: '' });
     setCurrentStep(0);
+    setSubmissionError(null);
     setScores(null);
     setRecommendedMissions([]);
     setHiddenProfitEstimate(null);
@@ -297,6 +320,7 @@ export default function AuditCheckup(): React.ReactElement {
         recommendedMissions={recommendedMissions}
         hiddenProfitEstimate={hiddenProfitEstimate}
         primaryLeak={primaryLeak}
+        submissionError={submissionError}
         onReset={startNewAudit}
         onHome={() => navigate('/')}
       />
@@ -332,12 +356,13 @@ interface ResultsViewProps {
   recommendedMissions: RecommendedMission[];
   hiddenProfitEstimate: HiddenProfitEstimate | null;
   primaryLeak: PrimaryLeak | null;
+  submissionError: string | null;
   onReset: () => void;
   onHome: () => void;
 }
 
 function ResultsView({
-  leadCapture, scores, recommendedMissions, hiddenProfitEstimate, primaryLeak, onReset, onHome,
+  leadCapture, scores, recommendedMissions, hiddenProfitEstimate, primaryLeak, submissionError, onReset, onHome,
 }: ResultsViewProps): React.ReactElement {
   const debriefHref = buildDebriefUrl({ leadCapture, primaryLeak, hiddenProfitEstimate });
 
@@ -345,6 +370,11 @@ function ResultsView({
     <div className="min-h-[80vh] bg-[#03070a] text-[#ebf4f8]">
       {/* Results summary banner */}
       <section className="mx-auto max-w-5xl px-4 pb-8 pt-12 sm:px-6 lg:px-8">
+        {submissionError && (
+          <div className="mb-6 rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-100" role="status">
+            {submissionError}
+          </div>
+        )}
         <div className="mb-8 rounded-2xl border border-[#0f4f6b] bg-[#032636] p-6">
           <div className="mb-3 inline-flex rounded-full bg-[#022e41] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#69d4ff]">
             Free during early access

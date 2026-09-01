@@ -16,7 +16,7 @@ const Header: React.FC = () => {
   { path: '/contact', label: 'Contact' },
  ];
 
- const assessmentUrl = '/audit-checkup';
+ const assessmentUrl = '/hidden-profit';
 
  return (
  <header className="bg-[#03070a] shadow-sm sticky top-0 z-50 border-b border-[#032636]">

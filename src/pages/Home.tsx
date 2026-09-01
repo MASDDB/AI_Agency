@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { Phone, MessageSquare, TrendingUp, CheckCircle, ArrowRight, Calendar, Gauge, Database, Search } from 'lucide-react';
 
 const Home: React.FC = () => {
-  const scorecardUrl = 'https://lillianmgmt.com/audit-checkup';
+  const scorecardUrl = 'https://lillianmgmt.com/hidden-profit';
 
   // Two real pillars — no fake Review Management, no fake AI Receptionist
   const pillars = [
@@ -118,7 +118,7 @@ const Home: React.FC = () => {
               Lillian Management helps HVAC, plumbing, and electrical contractors recover revenue from slow lead response and unreached past leads. Start with our free Hidden Profit Check-Up — no fluff, just the hidden profits you can actually recover.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="flex flex-col sm:flex-row gap-4">
-              <Link to="/audit-checkup" className="inline-flex items-center bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl">
+              <Link to="/hidden-profit" className="inline-flex items-center bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl">
                 <Search className="mr-2 h-5 w-5" />Check for Hidden Profits
               </Link>
               <Link to="/book-demo" className="inline-flex items-center bg-white text-[#032636] px-8 py-4 rounded-lg font-semibold text-lg border-2 border-[#69d4ff] hover:bg-[#69d4ff] hover:text-white transition-all duration-200">
@@ -174,7 +174,7 @@ const Home: React.FC = () => {
             ))}
           </div>
           <div className="text-center mt-10">
-            <Link to="/audit-checkup" className="inline-flex items-center text-[#69d4ff] hover:text-white font-semibold transition-colors">
+            <Link to="/hidden-profit" className="inline-flex items-center text-[#69d4ff] hover:text-white font-semibold transition-colors">
               Find Your Hidden Profits <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </div>
@@ -189,7 +189,7 @@ const Home: React.FC = () => {
             We're working with a small group of HVAC, plumbing, and electrical contractors in early access. If you want help finding and fixing your hidden profits, we'd like to hear from you.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/audit-checkup" className="inline-flex items-center bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl">
+            <Link to="/hidden-profit" className="inline-flex items-center bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl">
               <Search className="mr-2 h-5 w-5" />Check for Hidden Profits
             </Link>
             <Link to="/book-demo" className="inline-flex items-center bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-[#032636] transition-all duration-200">
