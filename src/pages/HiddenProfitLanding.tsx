@@ -8,7 +8,8 @@ import {
 } from '../lib/funnelAnalytics';
 import { captureUtmParams, appendUtmToUrl } from '../lib/utmUtils';
 import { EbitdaCalculator } from '../components/hiddenprofit/EbitdaCalculator';
-import { CaseStudyCard, DEFAULT_CASE_STUDIES } from '../components/hiddenprofit/CaseStudyCard';
+import { CaseStudyCard } from '../components/hiddenprofit/CaseStudyCard';
+import { DEFAULT_CASE_STUDIES } from '../data/defaultCaseStudies';
 import { FounderSection } from '../components/hiddenprofit/FounderSection';
 import { NinetyDaySection } from '../components/hiddenprofit/NinetyDaySection';
 import { ObjectionFAQSection } from '../components/hiddenprofit/ObjectionFAQSection';
