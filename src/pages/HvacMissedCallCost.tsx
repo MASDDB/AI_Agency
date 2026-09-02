@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { DollarSign, Phone, TrendingUp, AlertTriangle, ArrowRight, Calculator } from 'lucide-react';
+import { DollarSign, Phone, TrendingUp, AlertTriangle, Calculator } from 'lucide-react';
 
 const HvacMissedCallCost: React.FC = () => {
   const [avgJobValue, setAvgJobValue] = useState(450);

@@ -2,10 +2,9 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Phone, MessageSquare, TrendingUp, CheckCircle, ArrowRight, Calendar, Gauge, Database, Search } from 'lucide-react';
+import { Phone, CheckCircle, ArrowRight, Calendar, Gauge, Database, Search } from 'lucide-react';
 
 const Home: React.FC = () => {
-  const scorecardUrl = 'https://lillianmgmt.com/hidden-profit';
 
   // Two real pillars — no fake Review Management, no fake AI Receptionist
   const pillars = [

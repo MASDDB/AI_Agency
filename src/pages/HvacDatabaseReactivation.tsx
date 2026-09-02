@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Database, Phone, CheckCircle, XCircle, DollarSign, Clock, TrendingUp, Shield, Users, ArrowRight, Star, AlertTriangle, Mail, Calendar } from 'lucide-react';
+import { CheckCircle, XCircle, DollarSign, Clock, TrendingUp, Users, ArrowRight, Star, AlertTriangle } from 'lucide-react';
 
 const HvacDatabaseReactivation: React.FC = () => {
   const stats = [

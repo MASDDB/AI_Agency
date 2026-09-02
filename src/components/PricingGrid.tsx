@@ -55,7 +55,7 @@ const PricingGrid: React.FC = () => {
     </div>
 
     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-     {PLANS.map((plan, index) => (
+     {PLANS.map((plan) => (
       <div
        key={plan.slug}
        className={`relative bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-200 ${

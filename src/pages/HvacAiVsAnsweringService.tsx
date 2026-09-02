@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Phone, CheckCircle, XCircle, DollarSign, Clock, TrendingUp, Shield, Users, ArrowRight, Star, AlertTriangle } from 'lucide-react';
+import { CheckCircle, XCircle, Shield, ArrowRight, Star, AlertTriangle } from 'lucide-react';
 
 const HvacAiVsAnsweringService: React.FC = () => {
   const comparisonRows = [

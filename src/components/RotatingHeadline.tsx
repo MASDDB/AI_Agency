@@ -17,7 +17,7 @@ const RotatingHeadline: React.FC = () => {
   }, 3000);
 
   return () => clearInterval(interval);
- }, []);
+ }, [headlines.length]);
 
  return (
   <div className="h-20 flex items-center justify-center">

@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Phone, CheckCircle, ArrowRight, Star, Calendar, DollarSign, TrendingUp, Clock, Shield, Zap, Users } from 'lucide-react';
+import { Phone, CheckCircle, ArrowRight, Calendar, DollarSign, TrendingUp, Shield, Zap } from 'lucide-react';
 
 const HvacReceptionistChicago: React.FC = () => {
   const features = [

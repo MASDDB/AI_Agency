@@ -48,7 +48,7 @@ interface QuizAnswers {
   exitTimeline: string;
   businessValueClarity: string;
   mostImportant: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 interface QuizPayload {
@@ -167,7 +167,7 @@ export default function HiddenProfitQuiz() {
 
   const handleCheckboxChange = useCallback((field: string, value: string, checked: boolean) => {
     setAnswers((prev) => {
-      const current: string[] = prev[field] || [];
+      const current = Array.isArray(prev[field]) ? prev[field] as string[] : [];
       if (checked) return { ...prev, [field]: [...current, value] };
       return { ...prev, [field]: current.filter((v) => v !== value) };
     });
@@ -242,11 +242,12 @@ export default function HiddenProfitQuiz() {
 
     setIsSubmitting(true);
     setSubmissionError('');
-    const aiReadiness = calculateAiReadinessScore(answers);
-    const exitReadiness = calculateExitReadinessScore(answers);
-    const hiddenProfitEstimate = calculateHiddenProfitEstimate(answers);
-    const primaryLeak = getPrimaryLeak(answers);
-    const recommendedMission = getTopMissions(answers)[0];
+    const scoreAnswers = answers as unknown as Record<string, string>;
+    const aiReadiness = calculateAiReadinessScore(scoreAnswers);
+    const exitReadiness = calculateExitReadinessScore(scoreAnswers);
+    const hiddenProfitEstimate = calculateHiddenProfitEstimate(scoreAnswers);
+    const primaryLeak = getPrimaryLeak(scoreAnswers);
+    const recommendedMission = getTopMissions(scoreAnswers)[0];
     const attribution = getUtmForAnalytics();
 
     try {

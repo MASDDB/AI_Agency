@@ -140,7 +140,7 @@ const REACTIVATION_RATES: Record<string, [number, number]> = {
 
 // Scoring functions
 
-export function calculateAiReadinessScore(answers: Record<string, any>): number {
+export function calculateAiReadinessScore(answers: Record<string, string>): number {
   let totalPoints = 0;
   let maxPoints = 0;
 
@@ -236,7 +236,7 @@ export function calculateAiReadinessScore(answers: Record<string, any>): number 
   return Math.round((totalPoints / maxPoints) * 100);
 }
 
-export function calculateExitReadinessScore(answers: Record<string, any>): number {
+export function calculateExitReadinessScore(answers: Record<string, string>): number {
   let totalPoints = 0;
   let maxPoints = 0;
 
@@ -308,7 +308,7 @@ export function calculateExitReadinessScore(answers: Record<string, any>): numbe
   return Math.round((totalPoints / maxPoints) * 100);
 }
 
-export function scoreCashBoost(answers: Record<string, any>): number {
+export function scoreCashBoost(answers: Record<string, string>): number {
   let score = 0;
 
   if (answers.pastCustomerCount) {
@@ -361,7 +361,7 @@ export function scoreCashBoost(answers: Record<string, any>): number {
   return Math.min(score, 100);
 }
 
-export function scoreAiReception(answers: Record<string, any>): number {
+export function scoreAiReception(answers: Record<string, string>): number {
   let score = 0;
 
   if (answers.missedCallsPercent) {
@@ -407,7 +407,7 @@ export function scoreAiReception(answers: Record<string, any>): number {
   return Math.min(score, 100);
 }
 
-export function scoreReviewsReputation(answers: Record<string, any>): number {
+export function scoreReviewsReputation(answers: Record<string, string>): number {
   let score = 30;
 
   if (answers.exitTimeline) {
@@ -439,7 +439,7 @@ export function scoreReviewsReputation(answers: Record<string, any>): number {
   return Math.min(score, 100);
 }
 
-export function scoreDataRoom(answers: Record<string, any>): number {
+export function scoreDataRoom(answers: Record<string, string>): number {
   let score = 0;
 
   if (answers.documentOrganization) {
@@ -492,7 +492,7 @@ export function scoreDataRoom(answers: Record<string, any>): number {
   return Math.min(score, 100);
 }
 
-export function getMissionScores(answers: Record<string, any>): MissionScores {
+export function getMissionScores(answers: Record<string, string>): MissionScores {
   return {
     cash_boost: scoreCashBoost(answers),
     ai_reception: scoreAiReception(answers),
@@ -501,7 +501,7 @@ export function getMissionScores(answers: Record<string, any>): MissionScores {
   };
 }
 
-function buildWhyMessage(missionId: string, answers: Record<string, any>, _score: number): string {
+function buildWhyMessage(missionId: string, answers: Record<string, string>): string {
   switch (missionId) {
     case 'cash_boost':
       if (answers.pastCustomerOutreach === 'Not really' &&
@@ -546,11 +546,11 @@ function buildWhyMessage(missionId: string, answers: Record<string, any>, _score
   }
 }
 
-function getAverageTicket(answers: Record<string, any>): number {
+function getAverageTicket(answers: Record<string, string>): number {
   return AVERAGE_TICKET_BY_INDUSTRY[answers.industry] || 1000;
 }
 
-function getRevenueRangeMidpoint(answers: Record<string, any>): number {
+function getRevenueRangeMidpoint(answers: Record<string, string>): number {
   return REVENUE_RANGE_MIDPOINTS[answers.revenueRange] || 1000000;
 }
 
@@ -558,7 +558,7 @@ function roundToNearestHundred(value: number): number {
   return Math.max(0, Math.round(value / 100) * 100);
 }
 
-export function calculateHiddenProfitEstimate(answers: Record<string, any>): HiddenProfitEstimate {
+export function calculateHiddenProfitEstimate(answers: Record<string, string>): HiddenProfitEstimate {
   const averageTicket = getAverageTicket(answers);
   const annualLeads = (parseInt(answers.avgLeadsPerMonth, 10) || 0) * 12;
   const pastCustomers = PAST_CUSTOMER_MIDPOINTS[answers.pastCustomerCount] || 0;
@@ -628,7 +628,7 @@ export function calculateHiddenProfitEstimate(answers: Record<string, any>): Hid
   };
 }
 
-export function getPrimaryLeak(answers: Record<string, any>): PrimaryLeak {
+export function getPrimaryLeak(answers: Record<string, string>): PrimaryLeak {
   const estimate = calculateHiddenProfitEstimate(answers);
   const topLeak = estimate.breakdown[0];
 
@@ -641,7 +641,7 @@ export function getPrimaryLeak(answers: Record<string, any>): PrimaryLeak {
   };
 }
 
-export function getTopMissions(answers: Record<string, any>): RecommendedMission[] {
+export function getTopMissions(answers: Record<string, string>): RecommendedMission[] {
   const missionScores = getMissionScores(answers);
   const primaryLeak = getPrimaryLeak(answers);
   const primaryMissionMap: Record<string, string> = {
@@ -687,7 +687,7 @@ export function getTopMissions(answers: Record<string, any>): RecommendedMission
 
   return top3.map(([id, score]) => {
     const meta = MISSION_METADATA[id];
-    const why = buildWhyMessage(id, answers, score);
+    const why = buildWhyMessage(id, answers);
     return {
       id,
       label: meta.label,
@@ -737,7 +737,7 @@ function getRevenueMidpoint(revenueRange: string): number {
   return map[revenueRange] || 1500;
 }
 
-export function calculateDollarEstimates(answers: Record<string, any>): DollarEstimates {
+export function calculateDollarEstimates(answers: Record<string, string>): DollarEstimates {
   const revenue = getRevenueMidpoint(answers.revenueRange);
 
   /* ── Missed-call revenue leak ── */

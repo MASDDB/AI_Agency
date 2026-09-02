@@ -125,7 +125,7 @@ export default function HiddenProfitApply(): React.ReactElement {
     if (!validateForm()) return;
 
     // Build answers object for qualification scoring
-    const answers: Record<string, any> = {
+    const answers: Record<string, string> = {
       revenueRange: form.annualRevenue,
       exitTimeline: form.exitTimeline,
       pastCustomerCount: form.databaseSize,

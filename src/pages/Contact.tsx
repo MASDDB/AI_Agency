@@ -13,7 +13,6 @@ const Contact: React.FC = () => {
   message: '',
  });
 
- const assessmentUrl = 'https://lillianmgmt.com';
 
  const handleSubmit = (e: React.FormEvent) => {
   e.preventDefault();

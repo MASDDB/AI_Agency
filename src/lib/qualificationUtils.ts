@@ -34,7 +34,7 @@ const EXIT_TIMELINE_PRIORITY: Record<string, number> = {
  * Determine lead qualification tier based on quiz answers and dollar estimates.
  */
 export function calculateQualification(
-  answers: Record<string, any>,
+  answers: Record<string, string>,
   dollarEstimates: DollarEstimates
 ): QualificationResult {
   const reasons: string[] = [];

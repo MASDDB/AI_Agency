@@ -79,7 +79,7 @@ interface AuditAnswers {
   exitTimeline: string;
   businessValueClarity: string;
   mostImportant: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 interface LeadCapture {
@@ -192,7 +192,7 @@ export default function AuditCheckup(): React.ReactElement {
 
   const handleCheckboxChange = useCallback((field: string, value: string, checked: boolean): void => {
     setAnswers((prev) => {
-      const currentValues: string[] = prev[field] || [];
+      const currentValues = Array.isArray(prev[field]) ? prev[field] as string[] : [];
       if (checked) {
         return { ...prev, [field]: [...currentValues, value] };
       }
@@ -222,12 +222,13 @@ export default function AuditCheckup(): React.ReactElement {
   const calculateResults = async (): Promise<void> => {
     setIsLoading(true);
     setSubmissionError(null);
-    const aiReadiness = calculateAiReadinessScore(answers);
-    const exitReadiness = calculateExitReadinessScore(answers);
-    const missions = getTopMissions(answers);
-    const profitEstimate = calculateHiddenProfitEstimate(answers);
-    const topLeak = getPrimaryLeak(answers);
-    const missionScores = getMissionScores(answers);
+    const scoreAnswers = answers as unknown as Record<string, string>;
+    const aiReadiness = calculateAiReadinessScore(scoreAnswers);
+    const exitReadiness = calculateExitReadinessScore(scoreAnswers);
+    const missions = getTopMissions(scoreAnswers);
+    const profitEstimate = calculateHiddenProfitEstimate(scoreAnswers);
+    const topLeak = getPrimaryLeak(scoreAnswers);
+    const missionScores = getMissionScores(scoreAnswers);
 
     setScores({ aiReadiness, exitReadiness });
     setRecommendedMissions(missions);

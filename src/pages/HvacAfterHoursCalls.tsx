@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Phone, Moon, Sun, DollarSign, Clock, AlertTriangle, TrendingUp, ArrowRight, CheckCircle, XCircle } from 'lucide-react';
+import { Phone, Moon, Sun, DollarSign, Clock, AlertTriangle, ArrowRight, CheckCircle, XCircle } from 'lucide-react';
 
 const HvacAfterHoursCalls: React.FC = () => {
   const stats = [

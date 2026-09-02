@@ -57,7 +57,7 @@ interface QuizAnswers {
   exitTimeline: string;
   businessValueClarity: string;
   mostImportant: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 interface QuizPayload {
@@ -93,12 +93,13 @@ export default function HiddenProfitResults() {
     if (!payload) return null;
     const answers = payload.answers;
 
-    const aiReadiness = calculateAiReadinessScore(answers);
-    const exitReadiness = calculateExitReadinessScore(answers);
-    const missions = getTopMissions(answers);
-    const profitEstimate = calculateHiddenProfitEstimate(answers);
-    const topLeak = getPrimaryLeak(answers);
-    const dollarEstimates = calculateDollarEstimates(answers);
+    const scoreAnswers = answers as unknown as Record<string, string>;
+    const aiReadiness = calculateAiReadinessScore(scoreAnswers);
+    const exitReadiness = calculateExitReadinessScore(scoreAnswers);
+    const missions = getTopMissions(scoreAnswers);
+    const profitEstimate = calculateHiddenProfitEstimate(scoreAnswers);
+    const topLeak = getPrimaryLeak(scoreAnswers);
+    const dollarEstimates = calculateDollarEstimates(scoreAnswers);
     const qualification = calculateQualification(answers, dollarEstimates);
     const defaultRevenue = revenueRangeToNumber(answers.revenueRange);
 
