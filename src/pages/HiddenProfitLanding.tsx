@@ -31,11 +31,11 @@ const PROBLEM_POINTS = [
 ];
 
 const SCORE_BENEFITS = [
-  'Your Hidden Profit Score — how much revenue is leaking through specific gaps',
-  'Your Speed-to-Lead Score — how quickly demand is captured vs. lost',
-  'Your Owner Dependency Score — how much the business depends on you personally',
-  'Your Systems & Documentation Score — how buyer-ready your operations really are',
-  'Your Exit Readiness Score — where a buyer would discount your valuation',
+  'Your AI Readiness Score — how prepared your business is for practical automation',
+  'Your Exit Readiness Score — how prepared your business is for a future transition',
+  'Your estimated hidden-profit opportunity — a modeled annual range based on your answers',
+  'Your biggest priority gap — the area most worth investigating first',
+  'Your recommended recovery missions — prioritized actions to review next',
 ];
 
 const TRUST_BULLETS = [
@@ -71,8 +71,8 @@ export default function HiddenProfitLanding() {
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-[#a5c2cf] md:text-lg">
             Most service businesses are sitting on <span className="font-semibold text-[#69d4ff]">$50K–$250K</span> in
-            recoverable revenue they can&apos;t see. Take the free 3-minute Hidden Profit Assessment to find your biggest
-            leak, see what it&apos;s costing you, and get a prioritized action plan — no sales call required.
+            recoverable revenue they can&apos;t see. Take the free Hidden Profit Assessment to find your biggest
+            opportunity, see the modeled impact, and get a prioritized action plan — no sales call required.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
@@ -91,7 +91,7 @@ export default function HiddenProfitLanding() {
               Book a Call Instead
             </a>
           </div>
-          <p className="mt-4 text-xs text-[#7a9caa]">Free during early access · No credit card · Results in 3 minutes</p>
+          <p className="mt-4 text-xs text-[#7a9caa]">Free during early access · No credit card · Results after completion</p>
         </div>
       </section>
 
@@ -129,15 +129,15 @@ export default function HiddenProfitLanding() {
         <div className="text-center">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-[#69d4ff]">The Hidden Profit Assessment</p>
           <h2 className="text-3xl font-bold text-white md:text-4xl" style={{ fontFamily: "'Cormorant Garamond', 'Times New Roman', serif" }}>
-            3 Minutes. 5 Scores. One Clear Picture.
+            17 Questions. A Clearer Picture.
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm text-[#a5c2cf] md:text-base">
-            You answer 12 simple questions. We show you exactly where the money is leaking and what it&apos;s costing you.
+            You answer 17 business questions. We show your readiness scores, modeled hidden-profit opportunity, biggest priority gap, and recommended recovery missions.
           </p>
         </div>
 
         <div className="mx-auto mt-8 max-w-2xl rounded-2xl border border-[#0b4d66] bg-[#032636] p-6 sm:p-8">
-          <h3 className="text-sm font-semibold uppercase tracking-widest text-[#79dcff]">Your 5 Scores</h3>
+          <h3 className="text-sm font-semibold uppercase tracking-widest text-[#79dcff]">Your Assessment Results</h3>
           <ul className="mt-4 space-y-3">
             {SCORE_BENEFITS.map((item) => (
               <li key={item} className="flex items-start gap-2 text-sm text-[#d2ecf6]">
@@ -201,7 +201,7 @@ export default function HiddenProfitLanding() {
         </div>
         <div className="mx-auto mt-10 max-w-2xl space-y-4">
           {[
-            { num: '1', icon: Zap, title: 'Take the Assessment', body: 'Answer 12 questions about your business. Takes 3 minutes. Get 5 scores and a dollar estimate of your biggest leak.' },
+            { num: '1', icon: Zap, title: 'Take the Assessment', body: 'Answer 17 business questions about your leads, follow-up, systems, and exit goals.' },
             { num: '2', icon: TrendingUp, title: 'See Your Results', body: 'Your primary leak, estimated annual impact, and recommended first mission — all calculated from your answers.' },
             { num: '3', icon: Phone, title: 'Book a Strategy Call', body: 'If the numbers make sense, book a free 30-minute call. We walk through your results and map the first sprint.' },
             { num: '4', icon: CheckCircle2, title: 'Launch Your First Mission', body: 'We fix the biggest leak first. Measure the ROI. Then decide if you want to activate the next mission.' },
@@ -297,7 +297,7 @@ export default function HiddenProfitLanding() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[#0f4f6b] bg-[#022e41] px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-[#69d4ff]">
               <Clock className="h-3 w-3" />
-              Takes 3 Minutes
+              Focused Business Check-Up
             </div>
             <h2 className="mt-4 text-3xl text-white md:text-4xl" style={{ fontFamily: "'Cormorant Garamond', 'Times New Roman', serif" }}>
               Stop Guessing. Find Your Hidden Profits Today.
