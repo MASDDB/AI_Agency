@@ -24,9 +24,10 @@ export function FunnelShell({ eyebrow, title, subtitle, children }: FunnelShellP
             </span>
             Lillian Management LLC
           </Link>
-          <Link to="/hidden-profit/privacy" className="text-sm text-[#a5c2cf] transition hover:text-[#69d4ff]">
-            Privacy
-          </Link>
+          <div className="flex items-center gap-3 text-sm">
+            <Link to="/hidden-profit/privacy" className="text-[#a5c2cf] transition hover:text-[#69d4ff]">Privacy</Link>
+            <Link to="/terms" className="text-[#a5c2cf] transition hover:text-[#69d4ff]">Terms</Link>
+          </div>
         </div>
 
         <div className="mb-8 rounded-[28px] border border-[#032636] bg-[#08131a]/95 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.45)] sm:p-8">

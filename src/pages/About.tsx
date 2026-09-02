@@ -35,7 +35,7 @@ const About: React.FC = () => {
    },
    "url": "https://lillianmgmt.com",
    "telephone": "+1-888-725-8040",
-   "email": "support@lilianmgmt.com"
+   "email": "support@lillianmgmt.com"
   }
  };
 

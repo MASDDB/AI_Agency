@@ -9,7 +9,7 @@ export const SEO = {
  twitterHandle: "@lillianmgmt",
  phone: "888-725-8040",
  phoneRaw: "+1-888-725-8040",
- email: "support@lilianmgmt.com",
+ email: "support@lillianmgmt.com",
  businessHours: {
   monday: "09:00-18:00",
   tuesday: "09:00-18:00",
@@ -81,7 +81,7 @@ export const PAGES = {
  },
  contact: {
   title: "Contact Lillian Management LLC | AI Automation",
-  description: "Contact Lillian Management LLC at (888) 725-8040 or email support@lilianmgmt.com. AI automation experts serving service businesses nationwide.",
+  description: "Contact Lillian Management LLC at (888) 725-8040 or email support@lillianmgmt.com. AI automation experts serving service businesses nationwide.",
   keywords: "contact Lillian Management, AI automation consultation, service business help"
  },
  bookDemo: {

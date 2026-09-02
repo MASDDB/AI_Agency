@@ -2,101 +2,80 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 const Privacy: React.FC = () => {
- return (
-  <div className="min-h-screen bg-[#03070a] py-16">
-   <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    <motion.div
-     initial={{ opacity: 0, y: 20 }}
-     animate={{ opacity: 1, y: 0 }}
-     className="bg-[#032636] rounded-lg p-8 border border-[#69d4ff]"
-    >
-     <h1 className="text-3xl font-bold text-white mb-8">Privacy Policy</h1>
-     
-     <div className="space-y-6 text-[#a5c2cf]">
-      <section>
-       <h2 className="text-xl font-semibold text-white mb-3">Information We Collect</h2>
-       <p>
-        We collect information you provide directly to us, such as when you create an account, 
-        use our services, or contact us for support. This may include your name, email address, 
-        phone number, and business information.
-       </p>
-      </section>
+  return (
+    <div className="min-h-screen bg-[#03070a] py-16">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="rounded-lg border border-[#69d4ff] bg-[#032636] p-8"
+        >
+          <h1 className="mb-3 text-3xl font-bold text-white">Privacy Policy</h1>
+          <p className="mb-8 text-sm text-[#7a9caa]">Effective date: September 2, 2026</p>
 
-      <section>
-       <h2 className="text-xl font-semibold text-white mb-3">How We Use Your Information</h2>
-       <p>
-        We use the information we collect to provide, maintain, and improve our services, 
-        process transactions, send you technical notices and support messages, and communicate 
-        with you about products, services, and promotional offers.
-       </p>
-      </section>
+          <div className="space-y-6 text-[#a5c2cf]">
+            <section>
+              <h2 className="mb-3 text-xl font-semibold text-white">Who We Are</h2>
+              <p>Lillian Management LLC operates lillianmgmt.com and provides business-improvement, lead follow-up, appointment, and related consulting services. In this policy, “we,” “us,” and “our” mean Lillian Management LLC.</p>
+            </section>
 
-      <section>
-       <h2 className="text-xl font-semibold text-white mb-3">Information Sharing</h2>
-       <p>
-        We do not sell, trade, or otherwise transfer your personal information to third parties 
-        without your consent, except as described in this policy. We may share your information 
-        with service providers who assist us in operating our website and conducting our business.
-       </p>
-      </section>
+            <section>
+              <h2 className="mb-3 text-xl font-semibold text-white">Information We Collect</h2>
+              <p>We collect information you submit, such as your name, company name, email address, phone number, website, business information, assessment answers, booking details, and communications with us. We also collect technical information such as IP address, browser/device information, pages viewed, referral URLs, cookies, and UTM campaign parameters.</p>
+            </section>
 
-      <section>
-       <h2 className="text-xl font-semibold text-white mb-3">Data Security</h2>
-       <p>
-        We implement appropriate security measures to protect your personal information against 
-        unauthorized access, alteration, disclosure, or destruction. However, no method of 
-        transmission over the internet is 100% secure.
-       </p>
-      </section>
+            <section>
+              <h2 className="mb-3 text-xl font-semibold text-white">How We Use Information</h2>
+              <ul className="list-inside list-disc space-y-1">
+                <li>Provide assessment results, requested information, consultations, and services.</li>
+                <li>Respond to inquiries, schedule or administer appointments, and provide service messages.</li>
+                <li>With separate permission where required, send marketing email, calls, or text messages about relevant services.</li>
+                <li>Measure site and campaign performance, prevent abuse, maintain security, and improve our services.</li>
+                <li>Comply with law, enforce our terms, and protect our rights.</li>
+              </ul>
+            </section>
 
-      <section>
-       <h2 className="text-xl font-semibold text-white mb-3">Cookies</h2>
-       <p>
-        We use cookies and similar tracking technologies to enhance your experience on our website. 
-        You can choose to disable cookies through your browser settings, but this may affect 
-        the functionality of our services.
-       </p>
-      </section>
+            <section>
+              <h2 className="mb-3 text-xl font-semibold text-white">Email, Calls, and Text Messages</h2>
+              <p>We do not treat submitting a phone number as consent to marketing calls or texts. Any marketing call or text consent must be separately and clearly provided. Consent is not a condition of purchasing anything. Message frequency varies. Message and data rates may apply. You can withdraw text consent at any time by replying STOP, and request help by replying HELP. You can withdraw marketing email consent by using the unsubscribe link or contacting us. Transactional or service messages may still be sent when necessary to deliver a requested service, subject to applicable law.</p>
+              <p className="mt-3">Commercial email from us will identify the sender, use accurate routing and subject information, include our valid physical postal address, and provide a clear unsubscribe method. We process unsubscribe requests promptly and within the time required by applicable law.</p>
+            </section>
 
-      <section>
-       <h2 className="text-xl font-semibold text-white mb-3">Your Rights</h2>
-       <p>
-        You have the right to access, update, or delete your personal information. You may also 
-        opt out of certain communications from us. To exercise these rights, please contact us 
-        using the information provided below.
-       </p>
-      </section>
+            <section>
+              <h2 className="mb-3 text-xl font-semibold text-white">Sharing and Service Providers</h2>
+              <p>We do not sell personal information. We may disclose information to service providers that host our site, provide analytics, CRM, scheduling, email, messaging, security, or other business services; to professional advisers; or when necessary to comply with law, protect people or property, or complete a business transfer. Providers may process information only for the services they perform for us.</p>
+            </section>
 
-      <section>
-       <h2 className="text-xl font-semibold text-white mb-3">Changes to This Policy</h2>
-       <p>
-        We may update this privacy policy from time to time. We will notify you of any changes 
-        by posting the new policy on this page and updating the effective date.
-       </p>
-      </section>
+            <section>
+              <h2 className="mb-3 text-xl font-semibold text-white">Cookies and Analytics</h2>
+              <p>We use cookies, local/session storage, and similar technologies for site functionality, measurement, attribution, and security. You can control cookies through your browser. Disabling some technologies may affect site functionality. Do not submit sensitive financial, health, or other highly sensitive information through the assessment.</p>
+            </section>
 
-      <section>
-       <h2 className="text-xl font-semibold text-white mb-3">Contact Us</h2>
-       <p>
-        If you have any questions about this privacy policy, please contact us at:
-       </p>
-       <div className="mt-2">
-        <p className="text-[#69d4ff]">Email: info@lillianmgmt.com</p>
-        <p>Lillian Management LLC</p>
-        <p>Cook & Will County, IL</p>
-       </div>
-      </section>
-     </div>
+            <section>
+              <h2 className="mb-3 text-xl font-semibold text-white">Retention and Your Choices</h2>
+              <p>We retain information for as long as reasonably necessary for the purposes described here, legal obligations, dispute resolution, security, and legitimate business records. You may request access, correction, deletion, or restriction of your information, or withdraw consent, by emailing support@lillianmgmt.com. You may also clear locally stored assessment data through your browser. We will verify requests as reasonably necessary and respond as required by applicable law.</p>
+            </section>
 
-     <div className="mt-8 pt-6 border-t border-[#69d4ff]">
-      <p className="text-sm text-[#a5c2cf]">
-       Effective Date: January 1, 2026
-      </p>
-     </div>
-    </motion.div>
-   </div>
-  </div>
- );
+            <section>
+              <h2 className="mb-3 text-xl font-semibold text-white">Security and Children</h2>
+              <p>We use reasonable administrative, technical, and organizational safeguards, but no internet transmission or storage system is guaranteed secure. Our site is not directed to children under 13, and we do not knowingly collect their personal information.</p>
+            </section>
+
+            <section>
+              <h2 className="mb-3 text-xl font-semibold text-white">Changes and Contact</h2>
+              <p>We may update this policy by posting a revised version and effective date. Questions or privacy requests may be sent to <a className="text-[#69d4ff] hover:underline" href="mailto:support@lillianmgmt.com">support@lillianmgmt.com</a>.</p>
+              <address className="mt-3 not-italic">
+                Lillian Management LLC<br />
+                18141 Dixie Hwy, Ste 202 #162<br />
+                Homewood, IL 60430<br />
+                United States
+              </address>
+            </section>
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  );
 };
 
 export default Privacy;

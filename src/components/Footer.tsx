@@ -23,11 +23,11 @@ const Footer: React.FC = () => {
        </div>
        <div className="flex items-center space-x-2">
         <Mail className="h-4 w-4 text-[#69d4ff]" />
-        <a href="mailto:support@lilianmgmt.com" className="text-[#a5c2cf] hover:text-white transition-colors" itemprop="email">support@lilianmgmt.com</a>
+        <a href="mailto:support@lillianmgmt.com" className="text-[#a5c2cf] hover:text-white transition-colors" itemProp="email">support@lillianmgmt.com</a>
        </div>
        <div className="flex items-center space-x-2">
         <MapPin className="h-4 w-4 text-[#69d4ff]" />
-        <span className="text-[#a5c2cf]" itemprop="addressCountry">United States</span>
+        <address className="text-[#a5c2cf] not-italic" itemProp="streetAddress">18141 Dixie Hwy, Ste 202 #162, Homewood, IL 60430</address>
        </div>
       </div>
      </div>

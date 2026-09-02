@@ -54,9 +54,17 @@ interface QuizAnswers {
 interface QuizPayload {
   lead: LeadCapture;
   answers: QuizAnswers;
+  consent: CommunicationConsent;
+}
+
+interface CommunicationConsent {
+  resultsEmail: boolean;
+  sms: boolean;
+  call: boolean;
 }
 
 const emptyLead: LeadCapture = { firstName: '', companyName: '', email: '', phone: '', website: '' };
+const emptyConsent: CommunicationConsent = { resultsEmail: false, sms: false, call: false };
 const emptyAnswers: QuizAnswers = {
   industry: '', revenueRange: '', fieldTechsCount: '', yearsInBusiness: '',
   avgLeadsPerMonth: '', phoneAnswering: '', missedCallsPercent: '', leadTracking: '',
@@ -110,6 +118,7 @@ export default function HiddenProfitQuiz() {
   const [currentStep, setCurrentStep] = useState(0);
   const [lead, setLead] = useState<LeadCapture>(emptyLead);
   const [answers, setAnswers] = useState<QuizAnswers>(emptyAnswers);
+  const [consent, setConsent] = useState<CommunicationConsent>(emptyConsent);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [emailError, setEmailError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -124,6 +133,7 @@ export default function HiddenProfitQuiz() {
         const parsed = JSON.parse(stored) as Partial<QuizPayload>;
         if (parsed.lead) setLead({ ...emptyLead, ...parsed.lead });
         if (parsed.answers) setAnswers({ ...emptyAnswers, ...parsed.answers });
+        if (parsed.consent) setConsent({ ...emptyConsent, ...parsed.consent });
       }
     } catch {
       // ignore
@@ -134,15 +144,20 @@ export default function HiddenProfitQuiz() {
   // Persist to sessionStorage on change
   useEffect(() => {
     try {
-      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ lead, answers }));
+      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ lead, answers, consent }));
     } catch {
       // ignore
     }
-  }, [lead, answers]);
+  }, [lead, answers, consent]);
 
   const handleLeadChange = useCallback((field: keyof LeadCapture, value: string) => {
     setLead((prev) => ({ ...prev, [field]: value }));
     if (field === 'email') setEmailError('');
+  }, []);
+
+  const handleConsentChange = useCallback((field: keyof CommunicationConsent, checked: boolean) => {
+    setConsent((prev) => ({ ...prev, [field]: checked }));
+    setErrors((prev) => ({ ...prev, [field]: '' }));
   }, []);
 
   const handleAnswerChange = useCallback((field: string, value: string) => {
@@ -170,6 +185,7 @@ export default function HiddenProfitQuiz() {
         } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {
           newErrors.email = 'Please enter a valid email address';
         }
+        if (!consent.resultsEmail) newErrors.resultsEmail = 'Please agree to receive your assessment results by email';
         break;
       case 1:
         if (!answers.industry) newErrors.industry = 'Please select your industry';
@@ -246,11 +262,9 @@ export default function HiddenProfitQuiz() {
           primaryLeak,
           recommendedMission,
           attribution,
-          consent: {
-            resultsEmail: true,
-            sms: false,
-            call: false,
-          },
+          consent,
+          consentText: 'I agree to receive my Hidden Profit Check-Up results by email from Lillian Management LLC. Optional marketing text/call consent is separately selected. Consent is not a condition of purchase. Message frequency varies; message and data rates may apply. Reply STOP to opt out or HELP for help.',
+          consentTimestamp: new Date().toISOString(),
         }),
       });
       if (!response.ok) {
@@ -297,7 +311,7 @@ export default function HiddenProfitQuiz() {
         {submissionError && <p className="mb-4 rounded-md border border-[#ff9db8]/40 bg-[#3b1625] px-4 py-3 text-sm text-[#ffb5c8]" role="alert">{submissionError}</p>}
         <div className="mb-6 rounded-lg border border-[#193341] bg-[#050f15] p-6 sm:p-8">
           {currentStep === 0 && (
-            <LeadCaptureStep lead={lead} onChange={handleLeadChange} errors={errors} emailError={emailError} />
+            <LeadCaptureStep lead={lead} consent={consent} onChange={handleLeadChange} onConsentChange={handleConsentChange} errors={errors} emailError={emailError} />
           )}
           {currentStep === 1 && <Step1Business answers={answers} onChange={handleAnswerChange} errors={errors} />}
           {currentStep === 2 && <Step2LeadsAndCalls answers={answers} onChange={handleAnswerChange} errors={errors} />}
@@ -373,9 +387,11 @@ function ProgressStepper({ currentStep, steps }: { currentStep: number; steps: s
 // Step 0: Lead Capture
 // ─────────────────────────────────────────────────────────────────────────────
 
-function LeadCaptureStep({ lead, onChange, errors, emailError }: {
+function LeadCaptureStep({ lead, consent, onChange, onConsentChange, errors, emailError }: {
   lead: LeadCapture;
+  consent: CommunicationConsent;
   onChange: (field: keyof LeadCapture, value: string) => void;
+  onConsentChange: (field: keyof CommunicationConsent, checked: boolean) => void;
   errors: Record<string, string>;
   emailError: string;
 }) {
@@ -452,12 +468,21 @@ function LeadCaptureStep({ lead, onChange, errors, emailError }: {
         />
       </div>
 
-      <div className="rounded-xl border border-[#21424f] bg-[#00770010] p-4">
-        <p className="text-xs text-[#7a9caa]">
-          By continuing, you agree to receive your assessment results and related follow-up from Lillian Management LLC.
-          We honor opt-out requests promptly and use your information only to deliver the assessment, schedule your review,
-          and communicate about services relevant to your results.
-        </p>
+      <div className="space-y-3 rounded-xl border border-[#21424f] bg-[#00770010] p-4">
+        <label className="flex cursor-pointer items-start gap-2 text-xs text-[#cad8df]">
+          <input type="checkbox" checked={consent.resultsEmail} onChange={(e) => onConsentChange('resultsEmail', e.target.checked)} className={`${CHECKBOX_INPUT} mt-0.5`} />
+          <span>I agree to receive my Hidden Profit Check-Up results by email from Lillian Management LLC. <Link to="/privacy" className="text-[#69d4ff] underline">Privacy Policy</Link> and <Link to="/terms" className="text-[#69d4ff] underline">Terms</Link> apply.</span>
+        </label>
+        {errors.resultsEmail && <p className="text-xs text-[#ff9db8]">{errors.resultsEmail}</p>}
+        <label className="flex cursor-pointer items-start gap-2 text-xs text-[#cad8df]">
+          <input type="checkbox" checked={consent.sms} onChange={(e) => onConsentChange('sms', e.target.checked)} className={`${CHECKBOX_INPUT} mt-0.5`} />
+          <span>Optional: I agree to receive marketing text messages from Lillian Management LLC at the phone number I provide. Consent is not a condition of purchase. Message frequency varies; message and data rates may apply. Reply STOP to opt out or HELP for help.</span>
+        </label>
+        <label className="flex cursor-pointer items-start gap-2 text-xs text-[#cad8df]">
+          <input type="checkbox" checked={consent.call} onChange={(e) => onConsentChange('call', e.target.checked)} className={`${CHECKBOX_INPUT} mt-0.5`} />
+          <span>Optional: I agree to receive marketing calls from Lillian Management LLC, including calls that may use an autodialer or prerecorded/artificial voice where permitted by law. Consent is not a condition of purchase.</span>
+        </label>
+        <p className="text-xs text-[#7a9caa]">You can opt out of marketing email using its unsubscribe link, or contact support@lillianmgmt.com. We do not sell your information.</p>
       </div>
     </div>
   );

@@ -29,13 +29,13 @@ const Contact: React.FC = () => {
   "@context": "https://schema.org",
   "@type": "ContactPage",
   "name": "Contact Lillian Management LLC",
-  "description": "Contact Lillian Management LLC for AI automation services. Phone: (888) 725-8040. Email: support@lilianmgmt.com. Serving Nationwide.",
+  "description": "Contact Lillian Management LLC for AI automation services. Phone: (888) 725-8040. Email: support@lillianmgmt.com. Serving Nationwide.",
   "url": "https://lillianmgmt.com/contact",
   "mainEntity": {
    "@type": "LocalBusiness",
    "name": "Lillian Management LLC",
    "telephone": "+1-888-725-8040",
-   "email": "support@lilianmgmt.com",
+   "email": "support@lillianmgmt.com",
    "address": {
     "@type": "PostalAddress",
     "addressCountry": "US"
@@ -62,7 +62,7 @@ const Contact: React.FC = () => {
   <div className="pb-20 md:pb-0">
    <Helmet>
     <title>Contact Lillian Management LLC | AI Automation</title>
-    <meta name="description" content="Contact Lillian Management LLC at (888) 725-8040 or email support@lilianmgmt.com. AI automation experts serving service businesses nationwide." />
+    <meta name="description" content="Contact Lillian Management LLC at (888) 725-8040 or email support@lillianmgmt.com. AI automation experts serving service businesses nationwide." />
     <meta name="keywords" content="contact Lillian Management, AI automation consultation, service business help" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://lillianmgmt.com/contact" />
@@ -133,7 +133,7 @@ const Contact: React.FC = () => {
          </div>
          <div>
           <h3 className="text-lg font-semibold text-white">Email</h3>
-          <a href="mailto:support@lilianmgmt.com" className="text-[#a5c2cf] hover:text-white" itemprop="email">support@lilianmgmt.com</a>
+          <a href="mailto:support@lillianmgmt.com" className="text-[#a5c2cf] hover:text-white" itemProp="email">support@lillianmgmt.com</a>
           <p className="text-sm text-[#a5c2cf]">We respond within 24 hours</p>
          </div>
         </div>

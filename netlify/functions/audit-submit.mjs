@@ -4,6 +4,7 @@ const SUBMISSION_VERSION = 'hidden-profit-v1';
 const SOURCE = 'lillianmgmt.com/hidden-profit';
 const MAX_ANSWERS_BYTES = 12_000;
 const DEFAULT_TIMEOUT_MS = 8_000;
+const CONSENT_TEXT = 'I agree to receive my Hidden Profit Check-Up results by email from Lillian Management LLC. Optional marketing text/call consent is separately selected. Consent is not a condition of purchase. Message frequency varies; message and data rates may apply. Reply STOP to opt out or HELP for help.';
 
 const json = (statusCode, body) => ({
   statusCode,
@@ -99,6 +100,10 @@ function buildPayload(input) {
   const mission = input?.recommendedMission || input?.recommendedMissions?.[0] || {};
   const attribution = input?.attribution || {};
   const consent = input?.consent || {};
+  if (consent.resultsEmail !== true) return { error: 'Email consent is required to deliver assessment results' };
+  if ((consent.sms === true || consent.call === true) && !phone) {
+    return { error: 'A valid phone number is required for phone communication consent' };
+  }
   const answersJson = JSON.stringify(answers);
 
   return {
@@ -129,6 +134,8 @@ function buildPayload(input) {
       consent_results_email: consent.resultsEmail === true,
       consent_sms: consent.sms === true,
       consent_call: consent.call === true,
+      consent_text: clean(input?.consentText, 1_000) || CONSENT_TEXT,
+      consent_timestamp: clean(input?.consentTimestamp, 80) || new Date().toISOString(),
     },
   };
 }
