@@ -105,6 +105,7 @@ export interface ScorecardLead extends ScorecardAnswers {
   email: string;
   phone: string;
   consent: boolean;
+  smsConsent: boolean;
 }
 
 export type ScoreCategory =

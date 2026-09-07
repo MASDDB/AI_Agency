@@ -17,6 +17,7 @@ const Terms: React.FC = () => {
             <section>
               <h2 className="mb-3 text-xl font-semibold text-white">Agreement and Eligibility</h2>
               <p>These Terms and Conditions govern your use of lillianmgmt.com, the Hidden Profit Check-Up, and services provided by Lillian Management LLC. By using the site or submitting information, you agree to these terms. If you use the site for a business, you represent that you are authorized to do so. If you do not agree, do not use the site.</p>
+              <p className="mt-3">Our Privacy Policy describes how we handle SMS opt-in data and consent. SMS consent is optional, separate from acceptance of these Terms and Conditions, and is not a condition of purchase.</p>
             </section>
 
             <section>
@@ -69,7 +70,7 @@ const Terms: React.FC = () => {
               <p>These terms are governed by Illinois law, without regard to conflict-of-law rules. Subject to any legally required venue, disputes will be brought in the state or federal courts located in Illinois. Contact us at <a className="text-[#69d4ff] hover:underline" href="mailto:support@lillianmgmt.com">support@lillianmgmt.com</a>.</p>
               <address className="mt-3 not-italic">
                 Lillian Management LLC<br />
-                18141 Dixie Hwy, Ste 202 #162<br />
+                18141 Dixie Hwy, Ste 202 #258<br />
                 Homewood, IL 60430<br />
                 United States
               </address>

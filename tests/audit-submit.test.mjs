@@ -8,6 +8,9 @@ const { handler } = await import('../netlify/functions/audit-submit.mjs?test=1')
 
 const baseInput = {
   submissionVersion: 'hidden-profit-v1',
+  experiment_id: 'hidden_profit_quiz_v1',
+  variant: 'a',
+  adaptive_path: '',
   leadCapture: {
     firstName: 'QA',
     lastName: 'Hidden Profit',
@@ -26,6 +29,7 @@ const baseInput = {
   hiddenProfitEstimate: { annualLow: 50000, annualHigh: 120000 },
   primaryLeak: { id: 'missed-calls', title: 'Missed calls' },
   recommendedMission: { id: 'ai-reception', label: 'AI Reception' },
+  qualification: { tier: 'B', priorityScore: 64, reasons: ['Revenue in $1M–$3M range'] },
   attribution: { utm_source: 'verification', utm_medium: 'synthetic', utm_campaign: 'hidden-profit-v1' },
   consent: { resultsEmail: true, sms: false, call: false },
 };
@@ -65,6 +69,12 @@ test('rejects missing required contact fields', async () => {
 test('rejects malformed email', async () => {
   const response = await handler(event({ ...baseInput, leadCapture: { ...baseInput.leadCapture, email: 'not-an-email' } }));
   assert.equal(response.statusCode, 400);
+});
+
+test('requires valid assessment experiment metadata', async () => {
+  const response = await handler(event({ ...baseInput, experiment_id: undefined }));
+  assert.equal(response.statusCode, 400);
+  assert.deepEqual(responseBody(response), { error: 'Assessment experiment metadata is invalid' });
 });
 
 test('normalizes a US phone and maps assessment fields', async () => {
@@ -117,6 +127,11 @@ test('includes attribution, explicit consent, and payload version', async () => 
   const payload = JSON.parse(calls[0][1].body);
   assert.equal(payload.event_type, 'hidden_profit_checkup.completed');
   assert.equal(payload.submission_version, 'hidden-profit-v1');
+  assert.equal(payload.experiment_id, 'hidden_profit_quiz_v1');
+  assert.equal(payload.variant, 'a');
+  assert.equal(payload.adaptive_path, '');
+  assert.equal(payload.qualification_tier, 'B');
+  assert.equal(payload.priority_score, 64);
   assert.equal(payload.source, 'lillianmgmt.com/hidden-profit');
   assert.equal(payload.utm_source, 'verification');
   assert.equal(payload.utm_medium, 'synthetic');
@@ -124,6 +139,32 @@ test('includes attribution, explicit consent, and payload version', async () => 
   assert.equal(payload.consent_results_email, true);
   assert.equal(payload.consent_sms, false);
   assert.equal(payload.consent_call, false);
+});
+
+test('preserves variant B metadata and separates its idempotency key', async () => {
+  const calls = mockFetch();
+  await handler(event());
+  await handler(event({ ...baseInput, variant: 'b' }));
+  const variantA = JSON.parse(calls[0][1].body);
+  const variantB = JSON.parse(calls[1][1].body);
+  assert.equal(variantB.experiment_id, 'hidden_profit_quiz_v1');
+  assert.equal(variantB.variant, 'b');
+  assert.notEqual(variantB.submission_id, variantA.submission_id);
+});
+
+test('allows Variant B to omit an unassessed exit-readiness score', async () => {
+  const calls = mockFetch();
+  await handler(event({ ...baseInput, variant: 'b', scores: { ...baseInput.scores, exitReadiness: null } }));
+  const payload = JSON.parse(calls[0][1].body);
+  assert.equal(payload.exit_readiness_score, null);
+});
+
+test('preserves the Variant B Hidden Profit Recovery Score', async () => {
+  const calls = mockFetch();
+  await handler(event({ ...baseInput, variant: 'b', scores: { aiReadiness: null, recoveryScore: 68, exitReadiness: null } }));
+  const payload = JSON.parse(calls[0][1].body);
+  assert.equal(payload.hidden_profit_recovery_score, 68);
+  assert.equal(payload.ai_readiness_score, null);
 });
 
 test('sends the optional token only in an authorization header', async () => {
@@ -138,6 +179,20 @@ test('returns 502 when Votel returns non-2xx', async () => {
   const response = await handler(event());
   assert.equal(response.statusCode, 502);
   assert.deepEqual(responseBody(response), { error: 'We could not save your assessment yet. Please try again.' });
+});
+
+test('uses a development-only mock when no Votel webhook is configured', async () => {
+  const previousUrl = process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_URL;
+  const previousContext = process.env.CONTEXT;
+  delete process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_URL;
+  process.env.CONTEXT = 'dev';
+  const response = await handler(event());
+  assert.equal(response.statusCode, 200);
+  assert.equal(responseBody(response).mode, 'local-mock');
+  if (previousUrl === undefined) delete process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_URL;
+  else process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_URL = previousUrl;
+  if (previousContext === undefined) delete process.env.CONTEXT;
+  else process.env.CONTEXT = previousContext;
 });
 
 test('times out safely', async () => {

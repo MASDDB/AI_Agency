@@ -172,7 +172,7 @@ const BlogPost: React.FC = () => {
 
     <h2>Missed Calls Also Destroy Your Marketing ROI</h2>
 
-    <p>Here is an angle that often gets overlooked in the missed call conversation. If you are spending money on Google Ads, home service directories, or any form of lead generation, missed calls are eating your marketing budget alive.</p>
+    <p>Here is an angle that often gets overlooked in the missed call conversation. If you are spending money on Google Ads, home service directories, or any form of customer acquisition, missed calls are eating your marketing budget alive.</p>
 
     <p>Contractor keywords on Google Ads are expensive. Clicks for terms like "HVAC repair near me" or "emergency plumber" commonly run $15 to $45 per click depending on market. If you are spending $3,000 per month on Google Ads and missing 30 percent of the calls those ads generate, you are throwing away $900 per month in ad spend, or roughly $10,800 per year, on top of the revenue those jobs would have generated.</p>
 
@@ -224,7 +224,7 @@ const BlogPost: React.FC = () => {
    author: 'Derrick Barnett',
    publishDate: 'March 5, 2024',
    readTime: '10 min read',
-   category: 'Lead Generation',
+   category: 'Customer Acquisition',
    excerpt: 'Step-by-step blueprint for reactivating cold leads using AI-powered campaigns. Real case study shows how one HVAC company generated $30k in 60 days from old prospects.',
    content: `
     <p>Every contractor has a list somewhere. A spreadsheet, a CRM, a pile of business cards in a drawer, a stack of quote sheets that never turned into jobs. Contacts from people who called, got a quote, and went quiet. Past customers who used you once and never came back. Leads from advertising campaigns that did not convert the first time.</p>
@@ -571,7 +571,7 @@ const BlogPost: React.FC = () => {
 
  return (
   <div className="min-h-screen bg-[#03070a]">
-   {/* SEO Meta Tags */}
+   {/* Page Metadata */}
    <title>{post.metaTitle}</title>
    <meta name="description" content={post.metaDescription} />
    

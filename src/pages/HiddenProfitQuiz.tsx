@@ -4,6 +4,10 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { trackFunnelStart, trackQuizStepCompleted, trackQuizCompleted, trackFunnelLeadCaptured } from '../lib/funnelAnalytics';
 import { captureUtmParams, getUtmForAnalytics } from '../lib/utmUtils';
 import { calculateAiReadinessScore, calculateExitReadinessScore, calculateHiddenProfitEstimate, getPrimaryLeak, getTopMissions } from '../lib/scoreUtils';
+import { calculateDollarEstimates } from '../lib/scoreUtils';
+import { calculateQualification } from '../lib/qualificationUtils';
+import { ASSESSMENT_EXPERIMENT_ID } from '../lib/assessmentExperiment';
+import { calculateFixedHiddenProfitRecoveryScore } from '../lib/adaptiveScoring';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Constants — same question set as the existing AuditCheckup
@@ -248,6 +252,8 @@ export default function HiddenProfitQuiz() {
     const hiddenProfitEstimate = calculateHiddenProfitEstimate(scoreAnswers);
     const primaryLeak = getPrimaryLeak(scoreAnswers);
     const recommendedMission = getTopMissions(scoreAnswers)[0];
+    const qualification = calculateQualification(scoreAnswers, calculateDollarEstimates(scoreAnswers));
+    const recovery = calculateFixedHiddenProfitRecoveryScore(scoreAnswers);
     const attribution = getUtmForAnalytics();
 
     try {
@@ -256,12 +262,16 @@ export default function HiddenProfitQuiz() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           submissionVersion: 'hidden-profit-v1',
+          experiment_id: ASSESSMENT_EXPERIMENT_ID,
+          variant: 'a',
+          adaptive_path: '',
           leadCapture: lead,
           answers,
-          scores: { aiReadiness, exitReadiness },
+          scores: { aiReadiness, recoveryScore: recovery.score, exitReadiness },
           hiddenProfitEstimate,
           primaryLeak,
           recommendedMission,
+          qualification,
           attribution,
           consent,
           consentText: 'I agree to receive my Hidden Profit Check-Up results by email from Lillian Management LLC. Optional marketing text/call consent is separately selected. Consent is not a condition of purchase. Message frequency varies; message and data rates may apply. Reply STOP to opt out or HELP for help.',
@@ -272,6 +282,7 @@ export default function HiddenProfitQuiz() {
         const body = await response.json().catch(() => ({}));
         throw new Error(body.error || 'Unable to save your assessment');
       }
+      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ lead, answers, consent, assessmentVariant: 'a', recoveryScore: recovery.score }));
       navigate('/hidden-profit/results');
     } catch (error) {
       console.error('Hidden Profit funnel submission failed:', error);
@@ -477,7 +488,7 @@ function LeadCaptureStep({ lead, consent, onChange, onConsentChange, errors, ema
         {errors.resultsEmail && <p className="text-xs text-[#ff9db8]">{errors.resultsEmail}</p>}
         <label className="flex cursor-pointer items-start gap-2 text-xs text-[#cad8df]">
           <input type="checkbox" checked={consent.sms} onChange={(e) => onConsentChange('sms', e.target.checked)} className={`${CHECKBOX_INPUT} mt-0.5`} />
-          <span>Optional: I agree to receive marketing text messages from Lillian Management LLC at the phone number I provide. Consent is not a condition of purchase. Message frequency varies; message and data rates may apply. Reply STOP to opt out or HELP for help.</span>
+          <span>Optional SMS consent: By providing your phone number, you agree to receive SMS (e.g., Marketing, Customer Care) from Lillian Management LLC. Message frequency may vary. Standard Message and Data Rates may apply. Reply STOP to opt out. Reply HELP for help. <Link to="/privacy" className="text-[#69d4ff] underline">Privacy Policy</Link> and <Link to="/terms" className="text-[#69d4ff] underline">Terms of Service</Link> apply. Consent is separate and is not a condition of purchase.</span>
         </label>
         <label className="flex cursor-pointer items-start gap-2 text-xs text-[#cad8df]">
           <input type="checkbox" checked={consent.call} onChange={(e) => onConsentChange('call', e.target.checked)} className={`${CHECKBOX_INPUT} mt-0.5`} />

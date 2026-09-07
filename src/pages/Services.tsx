@@ -17,7 +17,7 @@ const Services: React.FC = () => {
     'Free 2-minute Hidden Profit Scorecard',
     'Marketing & messaging score',
     'Reputation & review gap analysis',
-    'SEO opportunity snapshot',
+    'Website ranking opportunity snapshot',
     'Sales funnel hidden profit report',
     "See exactly what's costing you customers",
    ],

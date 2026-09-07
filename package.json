@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:netlify": "npx netlify dev --no-open --port 8888 --target-port 5173",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"

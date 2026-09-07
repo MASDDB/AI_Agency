@@ -18,7 +18,7 @@ import type {
 import { calculateQualification } from '../lib/qualificationUtils';
 import { revenueRangeToNumber } from '../lib/ebitdaUtils';
 import { EbitdaCalculator } from '../components/hiddenprofit/EbitdaCalculator';
-import { QualificationBadge } from '../components/hiddenprofit/QualificationBadge';
+
 import { ObjectionFAQSection } from '../components/hiddenprofit/ObjectionFAQSection';
 import {
   trackResultsViewed,
@@ -27,6 +27,9 @@ import {
   trackMissionSelected,
 } from '../lib/funnelAnalytics';
 import { appendUtmToUrl } from '../lib/utmUtils';
+import { calculateFixedHiddenProfitRecoveryScore, calculateHiddenProfitRecoveryScore, normalizeAdaptiveAnswers, type AdaptivePath } from '../lib/adaptiveScoring';
+import { calculateEditableHiddenProfitEstimate, getEditableAssumptionDefaults } from '../lib/editableHiddenProfitModel';
+import type { HiddenProfitAssumptions } from '../lib/scoreUtils';
 
 const BOOKING_URL = 'https://cal.com/derrick-barnett-kxiqoc/30min';
 const STORAGE_KEY = 'laos-hidden-profit-quiz';
@@ -63,6 +66,8 @@ interface QuizAnswers {
 interface QuizPayload {
   lead: LeadCapture;
   answers: QuizAnswers;
+  assessmentVariant?: 'a' | 'b';
+  adaptivePath?: string;
 }
 
 function formatCurrency(value: number): string {
@@ -87,6 +92,13 @@ function getStoredPayload(): QuizPayload | null {
 export default function HiddenProfitResults() {
   const payload = getStoredPayload();
   const [bookingTracked, setBookingTracked] = useState(false);
+  const [assumptionOverrides, setAssumptionOverrides] = useState<HiddenProfitAssumptions | null>(null);
+
+  const assumptions = useMemo(() => {
+    if (!payload || !['a', 'b'].includes(payload.assessmentVariant ?? '')) return null;
+    const answers = payload.answers as unknown as Record<string, string>;
+    return assumptionOverrides ?? getEditableAssumptionDefaults(normalizeAdaptiveAnswers(answers));
+  }, [payload, assumptionOverrides]);
 
   // Calculate all scores and estimates using the existing scoreUtils
   const results = useMemo(() => {
@@ -94,23 +106,30 @@ export default function HiddenProfitResults() {
     const answers = payload.answers;
 
     const scoreAnswers = answers as unknown as Record<string, string>;
-    const aiReadiness = calculateAiReadinessScore(scoreAnswers);
-    const exitReadiness = calculateExitReadinessScore(scoreAnswers);
-    const missions = getTopMissions(scoreAnswers);
-    const profitEstimate = calculateHiddenProfitEstimate(scoreAnswers);
-    const topLeak = getPrimaryLeak(scoreAnswers);
-    const dollarEstimates = calculateDollarEstimates(scoreAnswers);
-    const qualification = calculateQualification(answers, dollarEstimates);
+    const isVariantB = payload.assessmentVariant === 'b';
+    const isVariantA = payload.assessmentVariant === 'a';
+    const canonicalAnswers = isVariantB ? normalizeAdaptiveAnswers(scoreAnswers) : scoreAnswers;
+    const recovery = isVariantB ? calculateHiddenProfitRecoveryScore(scoreAnswers, (payload.adaptivePath as AdaptivePath | undefined) ?? null) : isVariantA ? calculateFixedHiddenProfitRecoveryScore(canonicalAnswers) : null;
+    const aiReadiness = isVariantB || isVariantA ? null : calculateAiReadinessScore(canonicalAnswers);
+    const exitReadinessFields = ['yearsInBusiness', 'revenueRange', 'dashboardAccess', 'documentOrganization', 'businessValueClarity', 'exitTimeline'];
+    const exitReadinessAvailable = payload.assessmentVariant !== 'b' || exitReadinessFields.every((field) => Boolean(scoreAnswers[field]));
+    const exitReadiness = exitReadinessAvailable ? calculateExitReadinessScore(canonicalAnswers) : null;
+    const missions = getTopMissions(canonicalAnswers);
+    const profitEstimate = (isVariantB || isVariantA) && assumptions ? calculateEditableHiddenProfitEstimate(assumptions) : calculateHiddenProfitEstimate(canonicalAnswers);
+    const topLeak = getPrimaryLeak(canonicalAnswers);
+    const dollarEstimates = calculateDollarEstimates(canonicalAnswers);
+    const qualification = calculateQualification(canonicalAnswers, dollarEstimates);
     const defaultRevenue = revenueRangeToNumber(answers.revenueRange);
 
-    return { aiReadiness, exitReadiness, missions, profitEstimate, topLeak, dollarEstimates, qualification, defaultRevenue };
-  }, [payload]);
+    return { aiReadiness, recovery, exitReadiness, exitReadinessAvailable, missions, profitEstimate, topLeak, dollarEstimates, qualification, defaultRevenue };
+  }, [payload, assumptions]);
 
   // Track results viewed
   useEffect(() => {
     if (!results) return;
     trackResultsViewed({
       aiReadiness: results.aiReadiness,
+      recoveryScore: results.recovery?.score,
       exitReadiness: results.exitReadiness,
       hiddenProfitLow: results.profitEstimate.annualLow,
       hiddenProfitHigh: results.profitEstimate.annualHigh,
@@ -126,7 +145,7 @@ export default function HiddenProfitResults() {
   }
 
   const { lead } = payload;
-  const { aiReadiness, exitReadiness, missions, profitEstimate, topLeak, dollarEstimates, qualification, defaultRevenue } = results;
+  const { aiReadiness, recovery, exitReadiness, exitReadinessAvailable, missions, profitEstimate, topLeak, qualification, defaultRevenue } = results;
 
   const buildBookingUrl = (): string => {
     const params = new URLSearchParams();
@@ -155,8 +174,8 @@ export default function HiddenProfitResults() {
     trackMissionSelected(missionId);
   };
 
-  const aiStatus = getScoreStatus(aiReadiness);
-  const exitStatus = getExitScoreStatus(exitReadiness);
+  const aiStatus = aiReadiness === null ? { label: 'Not scored in this path', color: 'yellow' as const } : getScoreStatus(aiReadiness);
+  const exitStatus = exitReadinessAvailable ? getExitScoreStatus(exitReadiness ?? 0) : { label: 'Not scored yet', color: 'yellow' as const };
 
   return (
     <div className="min-h-[80vh] bg-[#03070a] text-[#ebf4f8]">
@@ -223,10 +242,6 @@ export default function HiddenProfitResults() {
           </div>
         </section>
 
-        {/* ── Qualification Badge ── */}
-        <section className="mb-8">
-          <QualificationBadge qualification={qualification} />
-        </section>
 
         {/* ── Profit Breakdown ── */}
         <section className="mb-8">
@@ -250,36 +265,24 @@ export default function HiddenProfitResults() {
         <section className="mb-8">
           <h2 className="mb-4 text-2xl font-bold text-white">Your Scores</h2>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <ScoreCard title="AI Readiness Score" score={aiReadiness} status={aiStatus} />
-            <ScoreCard title="Exit Readiness Score" score={exitReadiness} status={exitStatus} />
+            {recovery ? <ScoreCard title="Hidden Profit Recovery Score" score={recovery.score} status={{ label: recovery.label, color: recovery.score >= 50 ? 'yellow' : 'green' }} /> : <ScoreCard title="AI Readiness Score" score={aiReadiness} status={aiStatus} />}
+            <ScoreCard title="Exit Readiness Score" score={exitReadiness} status={exitStatus} unavailable={!exitReadinessAvailable} />
           </div>
-        </section>
-
-        {/* ── Dollar Leak Breakdown ── */}
-        <section className="mb-8">
-          <div className="rounded-2xl border border-[#193341] bg-[#050f15] p-6 shadow-sm sm:p-8">
-            <h2 className="mb-4 text-2xl font-bold text-white">Revenue Leak Breakdown</h2>
-            <div className="space-y-4">
-              <LeakRow label="Missed-call revenue leak" value={formatCurrency(dollarEstimates.missedCallLoss)} />
-              <LeakRow label="No follow-up on estimates" value={formatCurrency(dollarEstimates.followUpLoss)} />
-              <LeakRow
-                label="Database reactivation opportunity"
-                value={`${formatCurrency(dollarEstimates.reactivationOpp.min)}–${formatCurrency(dollarEstimates.reactivationOpp.max)}`}
-                isOpportunity
-              />
-              {dollarEstimates.exitValueHaircut > 0 && (
-                <LeakRow label="Exit-value haircut from documentation gaps" value={formatCurrency(dollarEstimates.exitValueHaircut)} />
-              )}
-            </div>
-            <div className="mt-6 rounded-xl border border-[#0f4f6b] bg-[#022e41] p-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-white">Total Hidden Profit (annual estimate)</span>
-                <span className="text-2xl font-bold text-[#69d4ff]">
-                  {formatCurrency(dollarEstimates.totalHiddenProfit.min)}–{formatCurrency(dollarEstimates.totalHiddenProfit.max)}
-                </span>
+          {assumptions && (
+            <div className="mt-6 rounded-2xl border border-[#193341] bg-[#050f15] p-6 shadow-sm sm:p-8">
+              <h2 className="text-2xl font-bold text-white">Adjust the assumptions</h2>
+              <p className="mt-2 text-sm leading-6 text-[#a5c2cf]">These are starting assumptions, not measurements. Change them to produce a more useful modeled range for your business. The result is still directional and not a guarantee of recovered revenue.</p>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <AssumptionInput label="Annual revenue" value={assumptions.annualRevenue} prefix="$" step="1000" onChange={(value) => setAssumptionOverrides({ ...assumptions, annualRevenue: value })} />
+                <AssumptionInput label="Average job value" value={assumptions.averageTicket} prefix="$" step="50" onChange={(value) => setAssumptionOverrides({ ...assumptions, averageTicket: value })} />
+                <AssumptionInput label="New leads per month" value={assumptions.avgLeadsPerMonth} step="1" onChange={(value) => setAssumptionOverrides({ ...assumptions, avgLeadsPerMonth: value })} />
+                <AssumptionInput label="Missed-call rate" value={formatAssumptionNumber(assumptions.missedCallRate * 100)} suffix="%" step="1" min="0" max="100" onChange={(value) => setAssumptionOverrides({ ...assumptions, missedCallRate: value / 100 })} />
+                <AssumptionInput label="Estimate recovery rate" value={formatAssumptionNumber(assumptions.followUpRecoveryRate * 100)} suffix="%" step="1" min="0" max="100" onChange={(value) => setAssumptionOverrides({ ...assumptions, followUpRecoveryRate: value / 100 })} />
+                <AssumptionInput label="Past customers" value={assumptions.pastCustomerCount} step="1" onChange={(value) => setAssumptionOverrides({ ...assumptions, pastCustomerCount: value })} />
+                <AssumptionInput label="Reactivation rate" value={formatAssumptionNumber(assumptions.reactivationRate * 100)} suffix="%" step="0.1" min="0" max="100" onChange={(value) => setAssumptionOverrides({ ...assumptions, reactivationRate: value / 100 })} />
               </div>
             </div>
-          </div>
+          )}
         </section>
 
         {/* ── Recommended Missions ── */}
@@ -339,7 +342,7 @@ export default function HiddenProfitResults() {
 // Helper Components
 // ─────────────────────────────────────────────────────────────────────────────
 
-function ScoreCard({ title, score, status }: { title: string; score: number; status: ScoreStatus }) {
+function ScoreCard({ title, score, status, unavailable = false }: { title: string; score: number | null; status: ScoreStatus; unavailable?: boolean }) {
   const colorClasses: Record<string, string> = {
     green: 'bg-[#0a2a1a] text-[#4ade80] border-[#14471f]',
     yellow: 'bg-[#2a2510] text-[#fbbf24] border-[#4a3f12]',
@@ -349,15 +352,15 @@ function ScoreCard({ title, score, status }: { title: string; score: number; sta
     <div className="rounded-2xl border border-[#193341] bg-[#050f15] p-6 shadow-sm">
       <h3 className="mb-4 text-lg font-semibold text-white">{title}</h3>
       <div className="mb-4 flex items-end gap-4">
-        <div className="text-5xl font-bold text-white">{score}</div>
-        <div className="pb-1 text-2xl text-[#5c8896]">/100</div>
+        <div className="text-3xl font-bold text-white">{unavailable ? 'Not scored yet' : score}</div>
+        {!unavailable && <div className="pb-1 text-2xl text-[#5c8896]">/100</div>}
       </div>
       {/* Progress bar */}
       <div className="mb-4 h-2 overflow-hidden rounded-full bg-[#0c1b24]">
         <div
           className="h-full rounded-full transition-all duration-500"
           style={{
-            width: `${score}%`,
+            width: `${unavailable ? 0 : score ?? 0}%`,
             backgroundColor: status.color === 'green' ? '#4ade80' : status.color === 'yellow' ? '#fbbf24' : '#f87171',
           }}
         />
@@ -369,12 +372,20 @@ function ScoreCard({ title, score, status }: { title: string; score: number; sta
   );
 }
 
-function LeakRow({ label, value, isOpportunity }: { label: string; value: string; isOpportunity?: boolean }) {
+function formatAssumptionNumber(value: number): number {
+  return Number(value.toFixed(1));
+}
+
+function AssumptionInput({ label, value, prefix, suffix, step, min, max, onChange }: { label: string; value: number; prefix?: string; suffix?: string; step: string; min?: string; max?: string; onChange: (value: number) => void }) {
   return (
-    <div className="flex items-center justify-between rounded-lg border border-[#16303b] bg-[#040b10] px-4 py-3">
-      <span className="text-sm text-[#a5c2cf]">{label}</span>
-      <span className={`text-lg font-bold ${isOpportunity ? 'text-[#4ade80]' : 'text-[#ff9db8]'}`}>{value}</span>
-    </div>
+    <label className="block text-sm text-[#a5c2cf]">
+      <span className="mb-2 block">{label}</span>
+      <span className="flex items-center rounded-xl border border-[#21424f] bg-[#040b10] px-3 focus-within:border-[#69d4ff]">
+        {prefix && <span className="text-[#7a9caa]">{prefix}</span>}
+        <input className="min-w-0 flex-1 bg-transparent px-2 py-3 text-white outline-none" type="number" value={Number.isFinite(value) ? value : 0} step={step} min={min} max={max} onChange={(event) => onChange(Number(event.target.value) || 0)} />
+        {suffix && <span className="text-[#7a9caa]">{suffix}</span>}
+      </span>
+    </label>
   );
 }
 

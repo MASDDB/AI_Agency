@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
-import { Phone, Mail, MapPin, Clock, ArrowRight } from 'lucide-react';
+import { Phone, Mail, Clock, ArrowRight } from 'lucide-react';
 
 const Contact: React.FC = () => {
  const [formData, setFormData] = useState({
@@ -11,13 +11,14 @@ const Contact: React.FC = () => {
   industry: '',
   monthlyRevenue: '',
   message: '',
+  smsConsent: false,
  });
 
 
  const handleSubmit = (e: React.FormEvent) => {
   e.preventDefault();
   alert('Thank you for your message! We\'ll get back to you within 24 hours.');
-  setFormData({ name: '', email: '', phone: '', industry: '', monthlyRevenue: '', message: '' });
+  setFormData({ name: '', email: '', phone: '', industry: '', monthlyRevenue: '', message: '', smsConsent: false });
  };
 
  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -90,7 +91,7 @@ const Contact: React.FC = () => {
        transition={{ delay: 0.2 }}
        className="text-xl text-[#a5c2cf] max-w-3xl mx-auto"
       >
-       Ready to transform your business with automation? We\'re here to help you get started.
+       Ready to transform your business with automation? We're here to help you get started.
       </motion.p>
      </div>
     </div>
@@ -108,9 +109,9 @@ const Contact: React.FC = () => {
        itemscope itemtype="https://schema.org/LocalBusiness"
       >
        <div>
-        <h2 className="text-3xl font-bold text-white mb-6">Let\'s Start a Conversation</h2>
+        <h2 className="text-3xl font-bold text-white mb-6">Let's Start a Conversation</h2>
         <p className="text-lg text-[#a5c2cf] mb-8">
-         We\'re excited to learn about your business and show you how automation can help you scale without stress. Reach out by phone, email, or the form below.
+         We're excited to learn about your business and show you how automation can help you scale without stress. Reach out by phone, email, or the form below.
         </p>
        </div>
 
@@ -138,18 +139,6 @@ const Contact: React.FC = () => {
         </div>
 
 
-        <div className="flex items-start space-x-4" itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
-         <div className="bg-[#032636] border border-[#69d4ff] p-3 rounded-lg">
-          <MapPin className="h-6 w-6 text-[#69d4ff]" />
-         </div>
-         <div>
-          <h3 className="text-lg font-semibold text-white">Address</h3>
-          <p className="text-[#a5c2cf]">
-           <span itemprop="addressCountry">Serving Nationwide</span>
-          </p>
-          <p className="text-sm text-[#a5c2cf]">United States</p>
-         </div>
-        </div>
 
         <div className="flex items-start space-x-4">
          <div className="bg-[#032636] border border-[#69d4ff] p-3 rounded-lg">
@@ -211,6 +200,13 @@ const Contact: React.FC = () => {
           <input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleChange} required
            className="w-full px-4 py-3 bg-[#032636] border border-[#69d4ff] text-white rounded-lg focus:ring-2 focus:ring-[#69d4ff] focus:border-transparent"
            placeholder="(312) 555-0123" autoComplete="tel" />
+         </div>
+         <div className="md:col-span-2 rounded-lg border border-[#21424f] bg-[#032636] p-4">
+          <label className="flex items-start gap-3 text-sm text-[#a5c2cf]">
+           <input type="checkbox" name="smsConsent" checked={formData.smsConsent} onChange={(e) => setFormData({ ...formData, smsConsent: e.target.checked })} className="mt-1 h-4 w-4 rounded border-[#69d4ff] bg-[#032636] text-[#69d4ff]" />
+           <span>By providing your phone number, you agree to receive SMS (e.g., Marketing, Customer Care) from Lillian Management LLC. Message frequency may vary. Standard Message and Data Rates may apply. Reply STOP to opt out. Reply HELP for help. <a href="/privacy" className="text-[#69d4ff] underline">Privacy Policy</a> and <a href="/terms" className="text-[#69d4ff] underline">Terms of Service</a>.</span>
+          </label>
+          <p className="mt-2 text-xs text-[#7a9caa]">SMS consent is optional and is separate from acceptance of our Terms of Service and Privacy Policy.</p>
          </div>
          <div>
           <label htmlFor="industry" className="block text-sm font-medium text-white mb-2">Industry *</label>

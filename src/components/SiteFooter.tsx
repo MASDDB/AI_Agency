@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail } from 'lucide-react';
 import { SITE } from '../config/pricing';
 
 const SiteFooter: React.FC = () => {
@@ -18,7 +18,7 @@ const SiteFooter: React.FC = () => {
        We build AI agents that book appointments, reactivate leads, and automate your follow-up—so you grow without burnout or adding staff.
       </p>
       
-      {/* NAP for Local SEO */}
+      {/* NAP for Local Visibility */}
       <div className="space-y-2">
        <div className="flex items-center space-x-2">
         <Phone className="h-4 w-4 text-blue-400" />
@@ -28,10 +28,7 @@ const SiteFooter: React.FC = () => {
         <Mail className="h-4 w-4 text-blue-400" />
         <span className="text-gray-300">support@lillianmgmt.com</span>
        </div>
-       <div className="flex items-center space-x-2">
-        <MapPin className="h-4 w-4 text-blue-400" />
-        <address className="text-gray-300 not-italic">18141 Dixie Hwy, Ste 202 #162, Homewood, IL 60430</address>
-       </div>
+
       </div>
      </div>
 

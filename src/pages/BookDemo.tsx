@@ -102,12 +102,14 @@ const BookDemo: React.FC = () => {
 
       <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }} className="bg-[#03070a] border border-[#69d4ff] rounded-lg shadow-lg p-6">
        <div className="text-center mb-6"><h3 className="text-2xl font-bold text-white mb-2">Schedule Your Demo</h3><p className="text-[#a5c2cf]">Choose a time that works best for you</p></div>
-       <div className="bg-[#032636] border border-[#69d4ff] rounded-lg p-8 text-center min-h-[500px] flex flex-col justify-center">
-        <Calendar className="h-16 w-16 text-[#69d4ff] mx-auto mb-4" />
-        <h4 className="text-lg font-semibold text-white mb-2">Cal.com Integration</h4>
-        <p className="text-[#a5c2cf] mb-6">The actual Cal.com booking widget would be embedded here</p>
-        <a href="https://cal.com/derrick-barnett-kxiqoc/30min" target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-all duration-200">Book Demo Now<ArrowRight className="ml-2 h-5 w-5" /></a>
-        <p className="text-sm text-[#a5c2cf] mt-4">30-minute personalized demo • No obligation • Free consultation</p>
+       <div className="bg-[#032636] border border-[#69d4ff] rounded-lg p-4 sm:p-6 text-center min-h-[500px] flex flex-col">
+        <Calendar className="h-12 w-12 text-[#69d4ff] mx-auto mb-3" />
+        <h4 className="text-lg font-semibold text-white mb-2">Hidden Profit Review</h4>
+        <p className="text-[#a5c2cf] mb-5">Choose a time for a free 30-minute 1-on-1 review with Derrick Barnett.</p>
+        <div id="booking-widget" data-slug="hidden-profit-review" data-mode="inline" data-api-url="https://app.votel.ai" />
+        <script type="module" src="https://app.votel.ai/booking-widget/booking.js" />
+        <p className="text-sm text-[#a5c2cf] mt-4">Free 30-minute review • Video meeting • No obligation</p>
+        <a href="https://app.votel.ai/book/hidden-profit-review" target="_blank" rel="noopener noreferrer" className="mt-3 text-sm font-semibold text-[#69d4ff] hover:text-white transition-colors">Open the booking page directly <ArrowRight className="inline ml-1 h-4 w-4" /></a>
        </div>
        <div className="mt-6 space-y-3">
         <div className="flex items-center text-sm text-[#a5c2cf]"><CheckCircle className="h-4 w-4 text-[#69d4ff] mr-2" /><span>Free 30-minute consultation</span></div>

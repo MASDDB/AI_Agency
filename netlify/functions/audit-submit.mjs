@@ -4,6 +4,7 @@ const SUBMISSION_VERSION = 'hidden-profit-v1';
 const SOURCE = 'lillianmgmt.com/hidden-profit';
 const MAX_ANSWERS_BYTES = 12_000;
 const DEFAULT_TIMEOUT_MS = 8_000;
+const EXPERIMENT_ID = 'hidden_profit_quiz_v1';
 const CONSENT_TEXT = 'I agree to receive my Hidden Profit Check-Up results by email from Lillian Management LLC. Optional marketing text/call consent is separately selected. Consent is not a condition of purchase. Message frequency varies; message and data rates may apply. Reply STOP to opt out or HELP for help.';
 
 const json = (statusCode, body) => ({
@@ -57,9 +58,9 @@ function numberInRange(value, min, max) {
   return Number.isFinite(number) && number >= min && number <= max ? number : null;
 }
 
-function submissionId(email, answers, version) {
+function submissionId(email, answers, version, experimentId, variant) {
   return createHash('sha256')
-    .update(`${email}\n${version}\n${JSON.stringify(stableValue(answers))}`)
+    .update(`${email}\n${version}\n${experimentId}\n${variant}\n${JSON.stringify(stableValue(answers))}`)
     .digest('hex');
 }
 
@@ -86,15 +87,19 @@ function buildPayload(input) {
   const scores = input?.scores || {};
   const estimate = input?.hiddenProfitEstimate || {};
   const aiReadiness = numberInRange(scores.aiReadiness, 0, 100);
-  const exitReadiness = numberInRange(scores.exitReadiness, 0, 100);
+  const recoveryScore = scores.recoveryScore === null || scores.recoveryScore === undefined ? null : numberInRange(scores.recoveryScore, 0, 100);
+  const exitReadiness = scores.exitReadiness === null || scores.exitReadiness === undefined ? null : numberInRange(scores.exitReadiness, 0, 100);
   const estimateLow = numberInRange(estimate.annualLow, 0, 1_000_000_000);
   const estimateHigh = numberInRange(estimate.annualHigh, 0, 1_000_000_000);
-  if ([aiReadiness, exitReadiness, estimateLow, estimateHigh].some((value) => value === null)) {
+  if ((scores.aiReadiness !== null && scores.aiReadiness !== undefined && aiReadiness === null) || (scores.recoveryScore !== null && scores.recoveryScore !== undefined && recoveryScore === null) || [estimateLow, estimateHigh].some((value) => value === null) || (scores.exitReadiness !== null && scores.exitReadiness !== undefined && exitReadiness === null)) {
     return { error: 'Assessment scores or estimates are invalid' };
   }
 
   const version = clean(input?.submissionVersion, 80) || SUBMISSION_VERSION;
   if (version !== SUBMISSION_VERSION) return { error: 'Unsupported submission version' };
+  const experimentId = clean(input?.experiment_id, 80);
+  const variant = clean(input?.variant, 1);
+  if (experimentId !== EXPERIMENT_ID || !['a', 'b'].includes(variant)) return { error: 'Assessment experiment metadata is invalid' };
 
   const primaryLeak = input?.primaryLeak || {};
   const mission = input?.recommendedMission || input?.recommendedMissions?.[0] || {};
@@ -109,8 +114,10 @@ function buildPayload(input) {
   return {
     payload: {
       event_type: 'hidden_profit_checkup.completed',
-      submission_id: submissionId(email, answers, version),
+      submission_id: submissionId(email, answers, version, experimentId, variant),
       submission_version: version,
+      experiment_id: experimentId,
+      variant,
       source: SOURCE,
       submitted_at: new Date().toISOString(),
       first_name: firstName,
@@ -119,14 +126,19 @@ function buildPayload(input) {
       email,
       phone: phone || '',
       website,
+      adaptive_path: clean(input?.adaptive_path, 100),
       industry: clean(answers.industry, 100),
       revenue_range: clean(answers.revenueRange, 100),
       ai_readiness_score: aiReadiness,
+      hidden_profit_recovery_score: recoveryScore,
       exit_readiness_score: exitReadiness,
       hidden_profit_estimate_low: estimateLow,
       hidden_profit_estimate_high: estimateHigh,
       primary_leak: clean(primaryLeak.title || primaryLeak.id, 200),
       recommended_mission: clean(mission.label || mission.id || mission, 200),
+      qualification_tier: clean(input?.qualification?.tier, 20),
+      priority_score: numberInRange(input?.qualification?.priorityScore, 0, 100),
+      qualification_reasons: Array.isArray(input?.qualification?.reasons) ? input.qualification.reasons.slice(0, 10).map((reason) => clean(reason, 300)).join(' | ') : '',
       answers_json: answersJson,
       utm_source: clean(attribution.utm_source || attribution.source, 200),
       utm_medium: clean(attribution.utm_medium || attribution.medium, 200),
@@ -155,7 +167,11 @@ export async function handler(event, options = {}) {
 
   const webhookUrl = process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_URL;
   const webhookToken = process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_TOKEN;
-  if (!webhookUrl) return json(503, { error: 'Assessment intake is temporarily unavailable' });
+  if (!webhookUrl) {
+    const isLocalDev = process.env.CONTEXT === 'dev' || process.env.NETLIFY_DEV === 'true';
+    if (isLocalDev) return json(200, { ok: true, mode: 'local-mock', submissionId: built.payload.submission_id });
+    return json(503, { error: 'Assessment intake is temporarily unavailable' });
+  }
 
   try {
     const response = await fetch(webhookUrl, {

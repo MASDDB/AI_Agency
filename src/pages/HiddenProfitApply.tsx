@@ -40,13 +40,14 @@ interface QualificationForm {
   exitTimeline: string;
   biggestObjective: string;
   buyingIntent: string;
+  smsConsent: boolean;
 }
 
 const INITIAL_FORM: QualificationForm = {
   firstName: '', lastName: '', email: '', phone: '', companyName: '',
   website: '', trade: '', cityState: '', annualRevenue: '', employeeCount: '',
   monthlyLeadVolume: '', databaseSize: '', averageTicket: '', biggestBottleneck: '',
-  ownerInvolvement: '', exitTimeline: '', biggestObjective: '', buyingIntent: '',
+  ownerInvolvement: '', exitTimeline: '', biggestObjective: '', buyingIntent: '', smsConsent: false,
 };
 
 const LABEL = 'mb-2 block text-sm font-medium text-[#a5c2cf]';
@@ -291,10 +292,12 @@ export default function HiddenProfitApply(): React.ReactElement {
                 <input id="email" type="email" className={INPUT} value={form.email} onChange={e => handleChange('email', e.target.value)} placeholder="john@company.com" aria-invalid={!!errors.email} />
                 {errors.email && <p className="mt-1 text-xs text-red-400">Valid email is required</p>}
               </div>
-              <div>
-                <label className={LABEL} htmlFor="phone">Mobile Phone *</label>
-                <input id="phone" type="tel" className={INPUT} value={form.phone} onChange={e => handleChange('phone', e.target.value)} placeholder="(312) 555-1212" aria-invalid={!!errors.phone} />
-                {errors.phone && <p className="mt-1 text-xs text-red-400">Valid phone is required</p>}
+              <div className="sm:col-span-2 rounded-lg border border-[#21424f] bg-[#032636] p-4">
+                <label className="flex items-start gap-3 text-sm text-[#a5c2cf]">
+                  <input type="checkbox" checked={form.smsConsent} onChange={(e) => setForm(prev => ({ ...prev, smsConsent: e.target.checked }))} className="mt-1 h-4 w-4 rounded border-[#69d4ff] bg-[#032636] text-[#69d4ff]" />
+                  <span>By providing your phone number, you agree to receive SMS (e.g., Marketing, Customer Care) from Lillian Management LLC. Message frequency may vary. Standard Message and Data Rates may apply. Reply STOP to opt out. Reply HELP for help. <a href="/privacy" className="text-[#69d4ff] underline">Privacy Policy</a> and <a href="/terms" className="text-[#69d4ff] underline">Terms of Service</a>.</span>
+                </label>
+                <p className="mt-2 text-xs text-[#7a9caa]">SMS consent is optional, unchecked by default, and separate from the Terms of Service and Privacy Policy.</p>
               </div>
             </div>
           </div>

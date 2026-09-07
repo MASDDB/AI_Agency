@@ -26,6 +26,16 @@ export interface HiddenProfitEstimate {
   breakdown: ProfitBreakdownItem[];
 }
 
+export interface HiddenProfitAssumptions {
+  annualRevenue: number;
+  averageTicket: number;
+  avgLeadsPerMonth: number;
+  missedCallRate: number;
+  followUpRecoveryRate: number;
+  pastCustomerCount: number;
+  reactivationRate: number;
+}
+
 export interface PrimaryLeak {
   id: string;
   title: string;

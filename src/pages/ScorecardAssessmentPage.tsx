@@ -35,7 +35,7 @@ const submitLead = async (draft: ScorecardLead) => {
   return response.json();
 };
 
-const emptyLead: DraftState = { consent: false };
+const emptyLead: DraftState = { consent: false, smsConsent: false };
 
 export default function ScorecardAssessmentPage() {
   const navigate = useNavigate();
@@ -207,9 +207,11 @@ export default function ScorecardAssessmentPage() {
             </label>
             <label className="sm:col-span-2 flex items-start gap-3 rounded-2xl border border-[#032636] bg-[#071119] p-4 text-sm leading-6 text-[#d8eef7]">
               <input type="checkbox" checked={Boolean(draft.consent)} onChange={(e) => setAnswer('consent', e.target.checked)} className="mt-1 h-4 w-4 rounded border-[#1e6f8a] bg-[#08131a] text-[#69d4ff]" />
-              <span>
-                I agree to receive my scorecard results and follow-up communication from Lillian Management. I understand this is not legal, tax, investment, or financial advice.
-              </span>
+              <span>I agree to receive my scorecard results and follow-up communication from Lillian Management. I understand this is not legal, tax, investment, or financial advice. <a href="/privacy" className="text-[#69d4ff] underline">Privacy Policy</a> and <a href="/terms" className="text-[#69d4ff] underline">Terms of Service</a> apply.</span>
+            </label>
+            <label className="sm:col-span-2 flex items-start gap-3 rounded-2xl border border-[#032636] bg-[#071119] p-4 text-sm leading-6 text-[#d8eef7]">
+              <input type="checkbox" checked={Boolean(draft.smsConsent)} onChange={(e) => setAnswer('smsConsent', e.target.checked)} className="mt-1 h-4 w-4 rounded border-[#1e6f8a] bg-[#08131a] text-[#69d4ff]" />
+              <span>By providing your phone number, you agree to receive SMS (e.g., Marketing, Customer Care) from Lillian Management LLC. Message frequency may vary. Standard Message and Data Rates may apply. Reply STOP to opt out. Reply HELP for help. <a href="/privacy" className="text-[#69d4ff] underline">Privacy Policy</a> and <a href="/terms" className="text-[#69d4ff] underline">Terms of Service</a>. SMS consent is optional and separate from the Terms of Service and Privacy Policy.</span>
             </label>
           </div>
         )}

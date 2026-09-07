@@ -111,7 +111,7 @@ const Home: React.FC = () => {
               </span>
             </motion.div>
             <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
-              Find the Revenue Hidden Profits in Your Service Business
+              Find the Hidden Profits in Your Service Business
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-[#a5c2cf] mb-8">
               Lillian Management helps HVAC, plumbing, and electrical contractors recover revenue from slow lead response and unreached past leads. Start with our free Hidden Profit Check-Up — no fluff, just the hidden profits you can actually recover.
@@ -198,7 +198,7 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Blog Links for SEO */}
+      {/* Blog Links */}
       <section className="py-16 bg-[#03070a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
@@ -212,7 +212,7 @@ const Home: React.FC = () => {
               <span className="text-sm text-[#a5c2cf]">6 min read</span>
             </Link>
             <Link to="/blog/database-reactivation-strategy-dead-leads-30k-monthly-revenue" className="bg-[#032636] border border-[#69d4ff]/30 hover:border-[#69d4ff] p-5 rounded-lg transition-all duration-300 group">
-              <span className="text-xs text-[#69d4ff] font-semibold">Lead Generation</span>
+              <span className="text-xs text-[#69d4ff] font-semibold">Customer Acquisition</span>
               <h3 className="text-white group-hover:text-[#69d4ff] font-semibold mt-1 mb-2 transition-colors">Database Reactivation: Turn Dead Leads into $30k/mo</h3>
               <span className="text-sm text-[#a5c2cf]">10 min read</span>
             </Link>

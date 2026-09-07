@@ -25,7 +25,7 @@ const Blog: React.FC = () => {
   {
    title: 'Database Reactivation Strategy: Turn Dead Leads into $30k Monthly Revenue',
    excerpt: 'Step-by-step blueprint for reactivating cold leads using AI-powered campaigns. Real case study shows $30k in 60 days from old prospects.',
-   category: 'Lead Generation',
+   category: 'Customer Acquisition',
    readTime: '10 min read',
    publishDate: 'March 5, 2024',
    slug: 'database-reactivation-strategy-dead-leads-30k-monthly-revenue'
@@ -204,7 +204,7 @@ const Blog: React.FC = () => {
     </div>
    </section>
 
-   {/* Internal Links Section for SEO */}
+   {/* Internal Links Section */}
    <section className="py-16 bg-[#032636]">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
      <div className="text-center mb-10">

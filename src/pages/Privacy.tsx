@@ -44,6 +44,7 @@ const Privacy: React.FC = () => {
             <section>
               <h2 className="mb-3 text-xl font-semibold text-white">Sharing and Service Providers</h2>
               <p>We do not sell personal information. We may disclose information to service providers that host our site, provide analytics, CRM, scheduling, email, messaging, security, or other business services; to professional advisers; or when necessary to comply with law, protect people or property, or complete a business transfer. Providers may process information only for the services they perform for us.</p>
+              <p className="mt-3">We will not share your opt-in to an SMS campaign with any third party for purposes unrelated to providing you with the services of that campaign. We may share your Personal Data, including your SMS opt-in or consent status, with third parties that help us provide our messaging services, including but not limited to platform providers, phone companies, and any other vendors who assist us in the delivery of text messages. All of the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.</p>
             </section>
 
             <section>
@@ -66,7 +67,7 @@ const Privacy: React.FC = () => {
               <p>We may update this policy by posting a revised version and effective date. Questions or privacy requests may be sent to <a className="text-[#69d4ff] hover:underline" href="mailto:support@lillianmgmt.com">support@lillianmgmt.com</a>.</p>
               <address className="mt-3 not-italic">
                 Lillian Management LLC<br />
-                18141 Dixie Hwy, Ste 202 #162<br />
+                18141 Dixie Hwy, Ste 202 #258<br />
                 Homewood, IL 60430<br />
                 United States
               </address>
