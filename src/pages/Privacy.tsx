@@ -16,7 +16,7 @@ const Privacy: React.FC = () => {
           <div className="space-y-6 text-[#a5c2cf]">
             <section>
               <h2 className="mb-3 text-xl font-semibold text-white">Who We Are</h2>
-              <p>Lillian Management LLC operates lillianmgmt.com and provides business-improvement, lead follow-up, appointment, and related consulting services. In this policy, “we,” “us,” and “our” mean Lillian Management LLC.</p>
+              <p>Lillian Management LLC operates lillianmgmt.com and provides business-improvement, customer follow-up, appointment, and related consulting services. In this policy, “we,” “us,” and “our” mean Lillian Management LLC.</p>
             </section>
 
             <section>

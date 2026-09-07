@@ -76,7 +76,7 @@ export default function HiddenProfitThankYou(): React.ReactElement {
               <div>
                 <h3 className="text-sm font-semibold text-white">Pre-Call Prep (Optional)</h3>
                 <p className="text-sm text-[#a5c2cf]">
-                  Gather your rough lead numbers, recent estimate count, and customer database size.
+                  Gather your rough customer numbers, recent estimate count, and customer database size.
                   No sensitive financial documents needed.
                 </p>
               </div>

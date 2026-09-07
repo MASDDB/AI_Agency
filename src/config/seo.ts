@@ -37,7 +37,7 @@ export const SEO = {
  ],
  keywords: [
   "AI receptionist", "HVAC automation", "plumbing automation", "electrical contractor AI",
-  "service business automation", "24/7 answering service", "lead reactivation",
+  "service business automation", "24/7 answering service", "customer reactivation",
   "database reactivation", "hidden profit fix", "business exit readiness",
   "AI for contractors", "missed call solution", "after hours answering", "service business growth"
  ],
@@ -57,7 +57,7 @@ export const PAGES = {
  home: {
   title: "AI Automation for HVAC Plumbing &amp; Electrical Contractors",
   description: "Lillian Management LLC helps service businesses grow with 24/7 AI receptionists, hidden profit fix sprints, and automated follow-up systems. Free ShadowScanner audit.",
-  keywords: "AI receptionist, HVAC automation, plumbing automation, electrical contractor AI, service business automation, 24/7 answering service, lead reactivation"
+  keywords: "AI receptionist, HVAC automation, plumbing automation, electrical contractor AI, service business automation, 24/7 answering service, customer reactivation"
  },
  services: {
   title: "AI Services for Service Businesses | 24/7 Receptionist &amp; Revenue Sprints",
@@ -71,12 +71,12 @@ export const PAGES = {
  },
  industries: {
   title: "AI Automation for HVAC Plumbing &amp; Electrical Industries",
-  description: "Industry-specific AI solutions for HVAC contractors, plumbing services, electrical contractors, and general contractors. Capture every lead 24/7.",
+  description: "Industry-specific AI solutions for HVAC contractors, plumbing services, electrical contractors, and general contractors. Capture every customer request 24/7.",
   keywords: "HVAC automation, plumbing automation, electrical contractor AI, general contractor automation, service industry AI"
  },
  about: {
   title: "About Lillian Management LLC | AI Automation Experts",
-  description: "Founded by Derrick Barnett, Lillian Management LLC helps service businesses automate lead capture, follow-up, and customer service. Serving nationwide.",
+  description: "Founded by Derrick Barnett, Lillian Management LLC helps service businesses automate customer capture, follow-up, and customer service. Serving nationwide.",
   keywords: "Lillian Management, Derrick Barnett, AI automation company, service business automation"
  },
  contact: {

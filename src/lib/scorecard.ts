@@ -76,7 +76,7 @@ export type ExitTimeline =
 
 export type PrimaryGoal =
   | 'Get more booked jobs'
-  | 'Stop missing leads'
+  | 'Stop missing customers'
   | 'Recover past customers'
   | 'Make the business less dependent on me'
   | 'Prepare to sell'
@@ -110,7 +110,7 @@ export interface ScorecardLead extends ScorecardAnswers {
 
 export type ScoreCategory =
   | 'Hidden Profit Score'
-  | 'Speed-to-Lead Score'
+  | 'Speed-to-customer Score'
   | 'Owner Dependency Score'
   | 'Systems & Documentation Score'
   | 'Exit Readiness Score';
@@ -170,7 +170,7 @@ export const SCORECARD_QUESTIONS: ScorecardQuestion[] = [
   },
   {
     key: 'leadResponseTime',
-    title: 'How quickly do you usually respond to new leads?',
+    title: 'How quickly do you usually respond to new customers?',
     options: ['Under 5 minutes', 'Within 1 hour', 'Same day', 'Next day', 'It depends / not sure'],
   },
   {
@@ -180,7 +180,7 @@ export const SCORECARD_QUESTIONS: ScorecardQuestion[] = [
   },
   {
     key: 'reactivationCadence',
-    title: 'Do you currently reactivate old leads, past customers, and unsold estimates?',
+    title: 'Do you currently reactivate old customers, past customers, and unsold estimates?',
     options: ['Yes, consistently', 'Sometimes', 'Rarely', 'No', 'Not sure'],
   },
   {
@@ -224,7 +224,7 @@ export const SCORECARD_QUESTIONS: ScorecardQuestion[] = [
     title: 'What is your biggest goal right now?',
     options: [
       'Get more booked jobs',
-      'Stop missing leads',
+      'Stop missing customers',
       'Recover past customers',
       'Make the business less dependent on me',
       'Prepare to sell',
@@ -324,7 +324,7 @@ export const getScoreInterpretation = (score: number): string => {
     return 'Your business may be leaving serious value exposed. The good news: the right systems can often create fast clarity and momentum.';
   }
   if (score <= 59) {
-    return 'You likely have a real business with real opportunity, but buyers may see avoidable risk in your lead flow, systems, owner dependence, or documentation.';
+    return 'You likely have a real business with real opportunity, but buyers may see avoidable risk in your customer flow, systems, owner dependence, or documentation.';
   }
   if (score <= 74) {
     return 'You’re building something valuable, but a few operational gaps may be limiting profit, freedom, and buyer confidence.';
@@ -338,12 +338,12 @@ export const getScoreInterpretation = (score: number): string => {
 export const getIssueCopy = (category: ScoreCategory) => {
   const base = {
     'Hidden Profit Score': {
-      issue: 'Missed calls, slow follow-up, and underused past leads can quietly reduce cash flow.',
+      issue: 'Missed calls, slow follow-up, and underused past customers can quietly reduce cash flow.',
       why: 'Buyers and operators value reliable revenue systems more than owner-driven hustle.',
       urgent: 'It becomes urgent when marketing spend grows but conversions and repeat revenue stay inconsistent.',
     },
-    'Speed-to-Lead Score': {
-      issue: 'Lead response delays and after-hours call gaps can drain booked work before your team ever gets a chance.',
+    'Speed-to-customer Score': {
+      issue: 'customer response delays and after-hours call gaps can drain booked work before your team ever gets a chance.',
       why: 'Speed often shapes conversion quality, appointment volume, and customer trust.',
       urgent: 'It becomes urgent when call volume is healthy but booked jobs still feel unpredictable.',
     },
@@ -402,7 +402,7 @@ export const calculateScorecardResults = (answers: ScorecardAnswers): ScorecardR
 
   const categoryScores: Array<{ category: ScoreCategory; score: number }> = [
     { category: 'Hidden Profit Score', score: hiddenProfitScore },
-    { category: 'Speed-to-Lead Score', score: speedToLeadScore },
+    { category: 'Speed-to-customer Score', score: speedToLeadScore },
     { category: 'Owner Dependency Score', score: ownerDependencyScore },
     { category: 'Systems & Documentation Score', score: systemsDocumentationScore },
     { category: 'Exit Readiness Score', score: exitReadinessScore },
@@ -429,7 +429,7 @@ export const calculateScorecardResults = (answers: ScorecardAnswers): ScorecardR
   } else {
     const offerMap = {
       'Hidden Profit Score': 'Revenue Leak Fix Sprint',
-      'Speed-to-Lead Score': '24/7 AI Receptionist Sprint',
+      'Speed-to-customer Score': '24/7 AI Receptionist Sprint',
       'Owner Dependency Score': 'Owner Freedom / Systems Sprint',
       'Systems & Documentation Score': 'Hardening Sprint',
       'Exit Readiness Score': 'Buyer-Ready Data Room Sprint',

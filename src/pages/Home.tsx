@@ -10,10 +10,10 @@ const Home: React.FC = () => {
   const pillars = [
     {
       icon: Gauge,
-      title: 'Speed-to-Lead Tracking',
-      description: 'See how fast your business responds to inbound leads. We instrument your intake so you know exactly where leads stall, slip, or go cold — and where revenue is hidden undiscovered.',
+      title: 'Fast Response Tracking',
+      description: 'See how fast your business responds to new customer inquiries. We instrument your intake so you know exactly where customer requests stall, slip, or go cold — and where revenue is hidden undiscovered.',
       features: [
-        'Lead response time measurement',
+        'Customer response time measurement',
         'Intake funnel instrumentation',
         'Visibility into missed opportunities',
         'Baseline you can actually improve',
@@ -22,10 +22,10 @@ const Home: React.FC = () => {
     {
       icon: Database,
       title: 'Database Reactivation',
-      description: 'Old leads in your CRM and past-customer list are unrecovered revenue. We run reactivation campaigns that reconnect with those contacts and surface jobs that are already sitting in your database.',
+      description: 'Old customer requests in your CRM and past-customer list are unrecovered revenue. We run reactivation campaigns that reconnect with those contacts and surface jobs that are already sitting in your database.',
       features: [
         'Reactivation campaign setup',
-        'SMS + email outreach to past leads',
+        'SMS + email outreach to past customer requests',
         'Re-engagement of cold contacts',
         'Campaign reporting you can verify',
       ],
@@ -35,16 +35,16 @@ const Home: React.FC = () => {
   // Real problems contractors face — reframed as hidden profits you can find and recover,
   // not oversold promises about a product that doesn't exist yet.
   const hiddenProfits = [
-    { problem: 'Slow Lead Response', insight: 'Leads contacted 5+ minutes after inquiry convert dramatically lower. Every minute past the first response hides revenue.', icon: Phone },
-    { problem: 'Dead Leads in Your Database', insight: 'Contacts who said "not now" months ago are still sitting unreached. That\'s jobs you already paid to generate.', icon: Database },
-    { problem: 'No Visibility Into What\'s Slipping', insight: 'If you can\'t see where leads stall or drop off, you can\'t fix what you can\'t see. Most contractors are flying blind on their own funnel.', icon: Search },
+    { problem: 'Fast Response', insight: 'Customers contacted 5+ minutes after inquiry convert dramatically lower. Every minute past the first response hides revenue.', icon: Phone },
+    { problem: 'Customer Requests in Your Database', insight: 'Contacts who said "not now" months ago are still sitting unreached. That\'s jobs you already paid to generate.', icon: Database },
+    { problem: 'No Visibility Into What\'s Slipping', insight: 'If you can\'t see where customer requests stall or drop off, you can\'t fix what you can\'t see. Most contractors are flying blind on their own funnel.', icon: Search },
   ];
 
   const homeSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Revenue Recovery for HVAC, Plumbing & Electrical Contractors | Lillian Management LLC",
-    "description": "Lillian Management LLC helps HVAC, plumbing, and electrical contractors find and recover hidden profit with a free Hidden Profit Check-Up, speed-to-lead tracking, and database reactivation campaigns.",
+    "description": "Lillian Management LLC helps HVAC, plumbing, and electrical contractors find and recover hidden profit with a free Hidden Profit Check-Up, Fast Response tracking, and database reactivation campaigns.",
     "url": "https://lillianmgmt.com/",
     "breadcrumb": {
       "@type": "BreadcrumbList",
@@ -61,7 +61,7 @@ const Home: React.FC = () => {
         "position": 1,
         "name": "Hidden Profit Check-Up",
         "brand": "Lillian Management LLC",
-        "description": "A free assessment that surfaces where your service business is leaving hidden profit undiscovered — from slow lead response to unreached past leads.",
+        "description": "A free assessment that surfaces where your service business is leaving hidden profit undiscovered — from slow customer requests to unreached past customer requests.",
         "areaServed": "United States",
         "provider": { "@type": "Organization", "name": "Lillian Management LLC" },
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free assessment" }
@@ -69,9 +69,9 @@ const Home: React.FC = () => {
       {
         "@type": "Service",
         "position": 2,
-        "name": "Speed-to-Lead Tracking",
+        "name": "Fast Response Tracking",
         "brand": "Lillian Management LLC",
-        "description": "Instrument your lead intake so you can see response times, drop-off points, and where hidden profits out of your funnel.",
+        "description": "Instrument your customer requests so you can see response times, drop-off points, and where hidden profits out of your funnel.",
         "areaServed": "United States",
         "provider": { "@type": "Organization", "name": "Lillian Management LLC" }
       },
@@ -80,7 +80,7 @@ const Home: React.FC = () => {
         "position": 3,
         "name": "Database Reactivation Campaigns",
         "brand": "Lillian Management LLC",
-        "description": "Reactivate old leads and past customers with targeted SMS and email campaigns that surface jobs already sitting in your database.",
+        "description": "Reactivate old customer requests and past customers with targeted SMS and email campaigns that surface jobs already sitting in your database.",
         "areaServed": "United States",
         "provider": { "@type": "Organization", "name": "Lillian Management LLC" }
       }
@@ -91,11 +91,11 @@ const Home: React.FC = () => {
     <div className="pb-20 md:pb-0">
       <Helmet>
         <title>Revenue Recovery for HVAC, Plumbing & Electrical Contractors | Lillian Management LLC</title>
-        <meta name="description" content="Lillian Management LLC helps HVAC, plumbing, and electrical contractors find and recover hidden profit with a free Hidden Profit Check-Up, speed-to-lead tracking, and database reactivation campaigns." />
-        <meta name="keywords" content="hidden profit, speed to lead, database reactivation, HVAC lead recovery, plumbing lead recovery, electrical contractor revenue, revenue scorecard, missed revenue, contractor lead funnel" />
+        <meta name="description" content="Lillian Management LLC helps HVAC, plumbing, and electrical contractors find and recover hidden profit with a free Hidden Profit Check-Up, Fast Response tracking, and database reactivation campaigns." />
+        <meta name="keywords" content="hidden profit, speed to customer, database reactivation, HVAC customer recovery, plumbing customer recovery, electrical contractor revenue, revenue scorecard, missed revenue, contractor customer funnel" />
         <link rel="canonical" href="https://lillianmgmt.com/" />
         <meta property="og:title" content="Revenue Recovery for HVAC, Plumbing & Electrical Contractors | Lillian Management LLC" />
-        <meta property="og:description" content="Find and recover revenue your service business is leaving hidden. Free Hidden Profit Check-Up, speed-to-lead tracking, and database reactivation campaigns." />
+        <meta property="og:description" content="Find and recover revenue your service business is leaving hidden. Free Hidden Profit Check-Up, Fast Response tracking, and database reactivation campaigns." />
         <meta property="og:url" content="https://lillianmgmt.com/" />
         <script type="application/ld+json">{JSON.stringify(homeSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
@@ -114,7 +114,7 @@ const Home: React.FC = () => {
               Find the Hidden Profits in Your Service Business
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-[#a5c2cf] mb-8">
-              Lillian Management helps HVAC, plumbing, and electrical contractors recover revenue from slow lead response and unreached past leads. Start with our free Hidden Profit Check-Up — no fluff, just the hidden profits you can actually recover.
+              Lillian Management helps HVAC, plumbing, and electrical contractors recover revenue from slow customer requests and unreached past customer requests. Start with our free Hidden Profit Check-Up — no fluff, just the hidden profits you can actually recover.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="flex flex-col sm:flex-row gap-4">
               <Link to="/hidden-profit" className="inline-flex items-center bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl">
@@ -133,7 +133,7 @@ const Home: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-white mb-4">Where Service Businesses Hide Profit</h2>
-            <p className="text-xl text-[#a5c2cf] max-w-2xl mx-auto">Most contractors don't need more leads — they need to stop losing the ones they already have. Here's where the money slips through.</p>
+            <p className="text-xl text-[#a5c2cf] max-w-2xl mx-auto">Most contractors don't need more customer requests — they need to stop losing the ones they already have. Here's where the money slips through.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {hiddenProfits.map((item, index) => (
@@ -211,9 +211,9 @@ const Home: React.FC = () => {
               <h3 className="text-white group-hover:text-[#69d4ff] font-semibold mt-1 mb-2 transition-colors">The $50,000 Problem: How Missed Calls Kill Revenue</h3>
               <span className="text-sm text-[#a5c2cf]">6 min read</span>
             </Link>
-            <Link to="/blog/database-reactivation-strategy-dead-leads-30k-monthly-revenue" className="bg-[#032636] border border-[#69d4ff]/30 hover:border-[#69d4ff] p-5 rounded-lg transition-all duration-300 group">
+            <Link to="/blog/database-reactivation-strategy-dead-customers-30k-monthly-revenue" className="bg-[#032636] border border-[#69d4ff]/30 hover:border-[#69d4ff] p-5 rounded-lg transition-all duration-300 group">
               <span className="text-xs text-[#69d4ff] font-semibold">Customer Acquisition</span>
-              <h3 className="text-white group-hover:text-[#69d4ff] font-semibold mt-1 mb-2 transition-colors">Database Reactivation: Turn Dead Leads into $30k/mo</h3>
+              <h3 className="text-white group-hover:text-[#69d4ff] font-semibold mt-1 mb-2 transition-colors">Database Reactivation: Turn Customer Requests into $30k/mo</h3>
               <span className="text-sm text-[#a5c2cf]">10 min read</span>
             </Link>
             <Link to="/blog" className="bg-[#032636] border border-[#69d4ff]/30 hover:border-[#69d4ff] p-5 rounded-lg transition-all duration-300 group">

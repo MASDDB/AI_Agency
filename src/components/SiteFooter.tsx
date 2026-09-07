@@ -15,7 +15,7 @@ const SiteFooter: React.FC = () => {
        <span className="text-xl font-bold">{SITE.name}</span>
       </div>
       <p className="text-gray-300 mb-4">
-       We build AI agents that book appointments, reactivate leads, and automate your follow-up—so you grow without burnout or adding staff.
+       We build AI agents that book appointments, reactivate customers, and automate your follow-up—so you grow without burnout or adding staff.
       </p>
       
       {/* NAP for Local Visibility */}
@@ -79,7 +79,7 @@ const SiteFooter: React.FC = () => {
       <h3 className="text-lg font-semibold mb-4">Services</h3>
       <ul className="space-y-2 text-gray-300">
        <li><Link to="/hidden-profit" className="text-gray-300 hover:text-white transition-colors">Hidden Profit Check-Up</Link></li>
-       <li><Link to="/book-demo" className="text-gray-300 hover:text-white transition-colors">Speed-to-Lead System</Link></li>
+       <li><Link to="/book-demo" className="text-gray-300 hover:text-white transition-colors">Fast Response System</Link></li>
        <li><Link to="/book-demo" className="text-gray-300 hover:text-white transition-colors">Database Reactivation</Link></li>
       </ul>
      </div>

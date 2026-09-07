@@ -46,10 +46,10 @@ const Pricing: React.FC = () => {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-   { "@type": "Question", "name": "Do I have to manage these systems?", "acceptedAnswer": { "@type": "Answer", "text": "No. We deploy, configure, and optimize everything. You get a weekly report showing new leads captured and revenue recovered." } },
+   { "@type": "Question", "name": "Do I have to manage these systems?", "acceptedAnswer": { "@type": "Answer", "text": "No. We deploy, configure, and optimize everything. You get a weekly report showing new customers captured and revenue recovered." } },
    { "@type": "Question", "name": "Will this replace my current marketing?", "acceptedAnswer": { "@type": "Answer", "text": "It makes it smarter—more booked calls from the same spend, without replacing your existing channels." } },
    { "@type": "Question", "name": "What if numbers don't improve?", "acceptedAnswer": { "@type": "Answer", "text": "Our plans include a results guarantee window with clear targets. If we miss, we keep working at no charge until we hit them." } },
-   { "@type": "Question", "name": "What's included in the AI Receptionist setup?", "acceptedAnswer": { "@type": "Answer", "text": "Dedicated phone number, calendar integration, custom call scripts, lead qualification logic, emergency routing rules, and SMS confirmation templates." } }
+   { "@type": "Question", "name": "What's included in the AI Receptionist setup?", "acceptedAnswer": { "@type": "Answer", "text": "Dedicated phone number, calendar integration, custom call scripts, customer qualification logic, emergency routing rules, and SMS confirmation templates." } }
   ]
  };
 

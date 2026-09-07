@@ -140,7 +140,7 @@ const HvacMissedCallCost: React.FC = () => {
               </div>
               <div className="bg-[#032636] border border-[#69d4ff] p-6 rounded-lg">
                 <div className="flex items-center mb-3"><TrendingUp className="h-6 w-6 text-[#69d4ff] mr-2" /><span className="text-white font-semibold">The Callback Delay</span></div>
-                <p>HVAC contractors who return calls within 5 minutes convert <strong className="text-white">78% of leads</strong>. At 30 minutes, conversion drops to 34%. After 2 hours, only 12% answer the callback. Speed is everything.</p>
+                <p>HVAC contractors who return calls within 5 minutes convert <strong className="text-white">78% of customers</strong>. At 30 minutes, conversion drops to 34%. After 2 hours, only 12% answer the callback. Speed is everything.</p>
               </div>
               <div className="bg-[#032636] border border-[#69d4ff] p-6 rounded-lg">
                 <div className="flex items-center mb-3"><AlertTriangle className="h-6 w-6 text-red-400 mr-2" /><span className="text-white font-semibold">The Competitor Effect</span></div>

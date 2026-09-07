@@ -8,7 +8,7 @@ const Blog: React.FC = () => {
  const blogPosts = [
   {
    title: 'How AI Receptionists Transform HVAC, Plumbing & Electrical Businesses',
-   excerpt: 'Complete guide to implementing AI phone systems that capture every lead, qualify prospects instantly, and book appointments 24/7 for service contractors.',
+   excerpt: 'Complete guide to implementing AI phone systems that capture every customer, qualify prospects instantly, and book appointments 24/7 for service contractors.',
    category: 'AI Technology',
    readTime: '8 min read',
    publishDate: 'March 15, 2024',
@@ -23,8 +23,8 @@ const Blog: React.FC = () => {
    slug: 'missed-calls-cost-service-business-revenue-analysis'
   },
   {
-   title: 'Database Reactivation Strategy: Turn Dead Leads into $30k Monthly Revenue',
-   excerpt: 'Step-by-step blueprint for reactivating cold leads using AI-powered campaigns. Real case study shows $30k in 60 days from old prospects.',
+   title: 'Database Reactivation Strategy: Turn Dead customers into $30k Monthly Revenue',
+   excerpt: 'Step-by-step blueprint for reactivating cold customers using AI-powered campaigns. Real case study shows $30k in 60 days from old prospects.',
    category: 'Customer Acquisition',
    readTime: '10 min read',
    publishDate: 'March 5, 2024',
@@ -60,7 +60,7 @@ const Blog: React.FC = () => {
   "@context": "https://schema.org",
   "@type": "Blog",
   "name": "Lillian Management Blog",
-  "description": "Expert insights on AI automation, missed call solutions, lead reactivation, and growth strategies for HVAC, plumbing, and electrical contractors.",
+  "description": "Expert insights on AI automation, missed call solutions, customer reactivation, and growth strategies for HVAC, plumbing, and electrical contractors.",
   "url": "https://lillianmgmt.com/blog",
   "publisher": {
    "@type": "Organization",

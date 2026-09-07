@@ -1,4 +1,4 @@
-// Qualification Tiering — Classifies leads as A, B, or C based on answers
+// Qualification Tiering — Classifies customers as A, B, or C based on answers
 // A-tier: High revenue, clear exit intent, large customer base, significant leaks
 // B-tier: Mid revenue, some gaps, potential buyer-readiness
 // C-tier: Lower revenue, early-stage, primarily profit-focused
@@ -31,7 +31,7 @@ const EXIT_TIMELINE_PRIORITY: Record<string, number> = {
 };
 
 /**
- * Determine lead qualification tier based on quiz answers and dollar estimates.
+ * Determine customer qualification tier based on quiz answers and dollar estimates.
  */
 export function calculateQualification(
   answers: Record<string, string>,
@@ -107,15 +107,15 @@ export function calculateQualification(
 
   if (priorityScore >= 70) {
     tier = 'A';
-    label = 'Priority Lead';
+    label = 'Priority customer';
     description = 'High-fit prospect with significant recoverable profit, clear timeline, and strong systems needs. Fast-track to booking.';
   } else if (priorityScore >= 40) {
     tier = 'B';
-    label = 'Qualified Lead';
+    label = 'Qualified customer';
     description = 'Good fit with real opportunities. Worth a conversation to explore fit and timeline.';
   } else {
     tier = 'C';
-    label = 'Nurture Lead';
+    label = 'Nurture customer';
     description = 'Early-stage or smaller opportunity. Share resources and keep in nurture sequence.';
   }
 

@@ -198,10 +198,10 @@ export default function HiddenProfitQuiz() {
         if (!answers.yearsInBusiness) newErrors.yearsInBusiness = 'Please select years in business';
         break;
       case 2:
-        if (!answers.avgLeadsPerMonth) newErrors.avgLeadsPerMonth = 'Please enter average leads per month';
+        if (!answers.avgLeadsPerMonth) newErrors.avgLeadsPerMonth = 'Please enter average customers per month';
         if (!answers.phoneAnswering) newErrors.phoneAnswering = 'Please select who answers your phones';
         if (!answers.missedCallsPercent) newErrors.missedCallsPercent = 'Please select missed call percentage';
-        if (!answers.leadTracking) newErrors.leadTracking = 'Please select lead tracking status';
+        if (!answers.leadTracking) newErrors.leadTracking = 'Please select customer tracking status';
         break;
       case 3:
         if (!answers.estimateFollowUp) newErrors.estimateFollowUp = 'Please select your follow-up process';
@@ -299,7 +299,7 @@ export default function HiddenProfitQuiz() {
     }
   };
 
-  const stepLabels = ['About You', 'Business', 'Leads & Calls', 'Follow-Up', 'Systems', 'Exit'];
+  const stepLabels = ['About You', 'Business', 'customers & Calls', 'Follow-Up', 'Systems', 'Exit'];
 
   return (
     <div className="min-h-[80vh] bg-[#03070a] text-[#ebf4f8]">
@@ -396,7 +396,7 @@ function ProgressStepper({ currentStep, steps }: { currentStep: number; steps: s
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Step 0: Lead Capture
+// Step 0: customer Capture
 // ─────────────────────────────────────────────────────────────────────────────
 
 function LeadCaptureStep({ lead, consent, onChange, onConsentChange, errors, emailError }: {
@@ -540,7 +540,7 @@ function Step1Business({ answers, onChange, errors }: {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Step 2: Leads & Calls
+// Step 2: Customer Requests & Calls
 // ─────────────────────────────────────────────────────────────────────────────
 
 function Step2LeadsAndCalls({ answers, onChange, errors }: {
@@ -551,11 +551,11 @@ function Step2LeadsAndCalls({ answers, onChange, errors }: {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="mb-2 text-2xl font-bold text-white">Leads &amp; Calls</h2>
+        <h2 className="mb-2 text-2xl font-bold text-white">customers &amp; Calls</h2>
         <p className="text-sm text-[#7a9caa]">How much revenue comes in through the phone, and how much slips through the cracks?</p>
       </div>
       <div>
-        <label htmlFor="q-leads" className={LABEL_CLASS}>Average New Leads Per Month</label>
+        <label htmlFor="q-customers" className={LABEL_CLASS}>Average New customers Per Month</label>
         <SelectInput id="q-leads" labelId="q-leads" value={answers.avgLeadsPerMonth} options={['Fewer than 10', '10–49', '50–99', '100+']} placeholder="Select range" onChange={(v) => onChange('avgLeadsPerMonth', v)} />
         {errors.avgLeadsPerMonth && <p className="mt-1 text-xs text-[#ff9db8]">{errors.avgLeadsPerMonth}</p>}
       </div>
@@ -584,7 +584,7 @@ function Step2LeadsAndCalls({ answers, onChange, errors }: {
         {errors.missedCallsPercent && <p className="mt-1 text-xs text-[#ff9db8]">{errors.missedCallsPercent}</p>}
       </div>
       <fieldset>
-        <span className={LABEL_CLASS}>Do You Consistently Track Where Leads Come From?</span>
+        <span className={LABEL_CLASS}>Do You Consistently Track Where customers Come From?</span>
         <div className="space-y-2">
           {['No', 'Sometimes / manually', 'Yes, fully tracked'].map((option) => (
             <label key={option} className={RADIO_LABEL}>
@@ -612,7 +612,7 @@ function Step3FollowUp({ answers, onChange, errors }: {
     <div className="space-y-5">
       <div>
         <h2 className="mb-2 text-2xl font-bold text-white">Follow-Up &amp; Reactivation</h2>
-        <p className="text-sm text-[#7a9caa]">Are you squeezing the full value from every lead and past customer?</p>
+        <p className="text-sm text-[#7a9caa]">Are you squeezing the full value from every customer and past customer?</p>
       </div>
       <fieldset>
         <span className={LABEL_CLASS}>Do You Have a Structured Follow-Up Process for Estimates?</span>

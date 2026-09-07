@@ -18,7 +18,7 @@ export const OFFERS = [
   slug: "receptionist",
   name: "24/7 AI Receptionist",
   color: "#e74c3c",
-  tagline: "Never miss another lead. Your AI voice agent answers every call.",
+  tagline: "Never miss another customer. Your AI voice agent answers every call.",
   setup: 750,
   monthly: 1250,
   annual: 15000, // 12 months
@@ -26,7 +26,7 @@ export const OFFERS = [
   bestFor: "All businesses. This is the anchor product.",
   features: [
    "Answers every missed call 24/7/365",
-   "Qualifies leads and books appointments",
+   "Qualifies customers and books appointments",
    "Routes emergencies to on-call staff",
    "Sends SMS confirmation within 60 seconds",
    "Monthly report: calls answered, revenue recovered",
@@ -44,7 +44,7 @@ export const OFFERS = [
   tagline: "Fix your top 3 hidden profits in 30 days.",
   price: 3500,
   guarantee: "If you don't see measurable improvement in 30 days, we keep working at no charge.",
-  bestFor: "Score 0-39 (D/F leaks). Businesses bleeding leads.",
+  bestFor: "Score 0-39 (D/F leaks). Businesses bleeding customers.",
   features: [
    "Fix #1 deployed: AI Receptionist ($750 setup + $0 first month included)",
    "Fix #2 deployed: CTA / landing page cleanup",
@@ -149,7 +149,7 @@ export const PLANS = [
   bestFor: "Foundational (0–50 score). New or under-systematized ops.",
   features: [
    "Inbound funnel (form + calendar + confirmations)",
-   "Missed-call text-back & speed-to-lead",
+   "Missed-call text-back & speed-to-customer",
    "Email/SMS nurture incl. review & referral prompts",
    "Pipeline & auto-tagging with basic dashboard",
    "Quarterly Offer Refresh",
@@ -168,7 +168,7 @@ export const PLANS = [
   monthly: 497,
   annual: 4473,
   guarantee: "20% more appointments OR 10+ hours saved weekly within 60 days, or we keep working at no charge (fair-use).",
-  bestFor: "Intermediate (51–75 score). Leads in, conversions stalling.",
+  bestFor: "Intermediate (51–75 score). customers in, conversions stalling.",
   features: [
    "Everything in Momentum",
    "AI objection handling & no-show revival cadences",
@@ -206,7 +206,7 @@ export const PLANS = [
 
 export const COMPARISON = [
  { feature: "Inbound funnel (form/calendar/confirm)", momentum: "✓", aiCloser: "✓", infinity: "✓" },
- { feature: "Missed-call text-back & speed-to-lead", momentum: "✓", aiCloser: "✓", infinity: "✓" },
+ { feature: "Missed-call text-back & speed-to-customer", momentum: "✓", aiCloser: "✓", infinity: "✓" },
  { feature: "Email/SMS nurture, reviews & referrals", momentum: "✓", aiCloser: "✓", infinity: "✓" },
  { feature: "Pipeline & auto-tagging", momentum: "✓", aiCloser: "✓", infinity: "Advanced" },
  { feature: "AI objection handling & no-show revival", momentum: "—", aiCloser: "✓", infinity: "✓" },

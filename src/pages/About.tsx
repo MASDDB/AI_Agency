@@ -7,7 +7,7 @@ import { Target, Users, ArrowRight, Brain, Heart, Wrench } from 'lucide-react';
 const About: React.FC = () => {
  const values = [
   { icon: Heart, title: 'Human-Centered', description: 'Automation should give your team time for the work that actually matters—serving customers—not replace the people behind your business.' },
-  { icon: Target, title: 'Revenue-First', description: 'We focus on the gaps that quietly cost service businesses the most: missed calls, slow follow-up, and leads that slip through the cracks.' },
+  { icon: Target, title: 'Revenue-First', description: 'We focus on the gaps that quietly cost service businesses the most: missed calls, slow follow-up, and customer requests that slip through the cracks.' },
   { icon: Brain, title: 'Practical Technology', description: 'We use proven automation and AI where it earns its keep. No hype, no tech for tech’s sake—just systems that get put to work.' },
   { icon: Users, title: 'Partnership Approach', description: 'We’re an early-stage company that treats every client as a partner. Your goals shape what we build, not the other way around.' },
  ];
@@ -56,7 +56,7 @@ const About: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
      <div className="text-center">
       <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl font-bold text-white mb-6">About Lillian Management</motion.h1>
-      <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-[#a5c2cf] max-w-3xl mx-auto">We help service businesses recover the revenue they lose to missed calls, slow follow-up, and leads that fall through the cracks.</motion.p>
+      <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-[#a5c2cf] max-w-3xl mx-auto">We help service businesses recover the revenue they lose to missed calls, slow follow-up, and customers that fall through the cracks.</motion.p>
      </div>
     </div>
    </section>
@@ -66,7 +66,7 @@ const About: React.FC = () => {
      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
       <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} className="space-y-6">
        <h2 className="text-3xl font-bold text-white">Meet Derrick, Our Founder</h2>
-       <p className="text-lg text-[#a5c2cf]">Lillian Management LLC was founded by Derrick Barnett. After seeing how often service businesses lose jobs they should have won—because a call went unanswered, a lead was never followed up, or a customer was simply forgotten—he set out to build systems that close those gaps.</p>
+       <p className="text-lg text-[#a5c2cf]">Lillian Management LLC was founded by Derrick Barnett. After seeing how often service businesses lose jobs they should have won—because a call went unanswered, a customer was never followed up, or a customer was simply forgotten—he set out to build systems that close those gaps.</p>
        <p className="text-lg text-[#a5c2cf]">We’re an early-stage company, and we own that. That means we’re not running on a playbook we inherited—we’re building it with the contractors we work with, testing what actually moves revenue, and shipping the systems that prove themselves.</p>
        <p className="text-lg text-[#a5c2cf]">No inflated credentials, no invented track record. Just a clear focus on one problem: helping home-service businesses stop losing money to the conversations they never had.</p>
       </motion.div>
@@ -91,12 +91,12 @@ const About: React.FC = () => {
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-[#032636] border border-[#69d4ff] p-6 rounded-lg">
        <div className="bg-[#69d4ff] text-[#03070a] w-12 h-12 rounded-full flex items-center justify-center mb-4"><Target className="h-6 w-6" /></div>
        <h3 className="text-xl font-semibold text-white mb-3">Missed Calls Become Missed Jobs</h3>
-       <p className="text-[#a5c2cf]">A contractor who can’t answer the phone loses the lead before the conversation ever starts. We build systems that pick up where the day gets in the way.</p>
+       <p className="text-[#a5c2cf]">A contractor who can’t answer the phone loses the customer before the conversation ever starts. We build systems that pick up where the day gets in the way.</p>
       </motion.div>
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="bg-[#032636] border border-[#69d4ff] p-6 rounded-lg">
        <div className="bg-[#69d4ff] text-[#03070a] w-12 h-12 rounded-full flex items-center justify-center mb-4"><Brain className="h-6 w-6" /></div>
        <h3 className="text-xl font-semibold text-white mb-3">Slow Follow-Up Loses Customers</h3>
-       <p className="text-[#a5c2cf]">Leads go cold fast. We focus on fast, consistent follow-up so the business that responds first is the one that gets hired.</p>
+       <p className="text-[#a5c2cf]">Customers go cold fast. We focus on fast, consistent follow-up so the business that responds first is the one that gets hired.</p>
       </motion.div>
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="bg-[#032636] border border-[#69d4ff] p-6 rounded-lg">
        <div className="bg-[#69d4ff] text-[#03070a] w-12 h-12 rounded-full flex items-center justify-center mb-4"><Users className="h-6 w-6" /></div>

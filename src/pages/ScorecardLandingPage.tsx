@@ -13,7 +13,7 @@ const trustBullets = [
 ];
 
 const discoveries = [
-  'Where speed-to-lead and after-hours handling may be draining booked work',
+  'Where speed-to-customer and after-hours handling may be draining booked work',
   'How owner dependence may be lowering freedom and buyer confidence',
   'Which system, documentation, or financial gaps may create avoidable risk',
   'What likely deserves attention first before pursuing a sale or transition',
@@ -21,7 +21,7 @@ const discoveries = [
 
 const scoreMeasures = [
   'Hidden Profit',
-  'Speed-to-Lead',
+  'Fast Response',
   'Owner Dependency',
   'Systems & Documentation',
   'Exit Readiness',
@@ -36,7 +36,7 @@ export default function ScorecardLandingPage() {
     <ScorecardShell
       eyebrow="Legacy Readiness Scorecard"
       title="Get Your Free Hidden Profit + Exit Readiness Score in Under 90 Seconds"
-      subtitle="Most business owners don’t lose value because the company is bad. They lose value because buyers see risk: missed leads, weak systems, owner dependence, messy records, and no clear exit plan."
+      subtitle="Most business owners don’t lose value because the company is bad. They lose value because buyers see risk: missed customers, weak systems, owner dependence, messy records, and no clear exit plan."
     >
       <div className="space-y-6">
         <div className="rounded-[28px] border border-[#032636] bg-[#08131a] p-6 sm:p-8">
@@ -89,7 +89,7 @@ export default function ScorecardLandingPage() {
             </div>
             <div className="space-y-4 text-sm leading-7 text-[#d8eef7]">
               <p>Built for local service business owners doing roughly $500k–$10M in annual revenue who want more profit, less chaos, less owner dependence, and a cleaner future exit.</p>
-              <p>Especially relevant for HVAC, plumbing, roofing, electrical, landscaping, driveway, and other home or professional service companies where lead response, system maturity, and transferability shape value.</p>
+              <p>Especially relevant for HVAC, plumbing, roofing, electrical, landscaping, driveway, and other home or professional service companies where customer response, system maturity, and transferability shape value.</p>
             </div>
           </section>
         </div>

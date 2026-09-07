@@ -6,8 +6,8 @@ interface CategoryScoreCardProps {
 }
 
 const descriptions: Record<ScoreCategory, string> = {
-  'Hidden Profit Score': 'Lead flow, after-hours capture, and follow-up leak detection.',
-  'Speed-to-Lead Score': 'How quickly and consistently new demand is captured.',
+  'Hidden Profit Score': 'customer flow, after-hours capture, and follow-up leak detection.',
+  'Speed-to-customer Score': 'How quickly and consistently new customer demand is captured.',
   'Owner Dependency Score': 'How strongly the business still relies on you personally.',
   'Systems & Documentation Score': 'Process clarity, documentation, and operational consistency.',
   'Exit Readiness Score': 'Financial cleanliness, due diligence posture, and buyer-readiness.',

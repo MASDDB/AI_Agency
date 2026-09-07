@@ -352,7 +352,7 @@ export default function HiddenProfitApply(): React.ReactElement {
                 {errors.employeeCount && <p className="mt-1 text-xs text-red-400">Employee count is required</p>}
               </div>
               <div>
-                <label className={LABEL} htmlFor="monthlyLeadVolume">Monthly Lead Volume</label>
+                <label className={LABEL} htmlFor="monthlyLeadVolume">Monthly customer Volume</label>
                 <input id="monthlyLeadVolume" type="number" min="0" className={INPUT} value={form.monthlyLeadVolume} onChange={e => handleChange('monthlyLeadVolume', e.target.value)} placeholder="Estimate is fine" />
               </div>
               <div>
@@ -373,7 +373,7 @@ export default function HiddenProfitApply(): React.ReactElement {
                 <label className={LABEL} htmlFor="biggestBottleneck">Biggest Operational Bottleneck</label>
                 <select id="biggestBottleneck" className={SELECT} value={form.biggestBottleneck} onChange={e => handleChange('biggestBottleneck', e.target.value)}>
                   <option value="" disabled>Select one</option>
-                  <option className="bg-[#040b10]">Slow lead response</option>
+                  <option className="bg-[#040b10]">Slow customer response</option>
                   <option className="bg-[#040b10]">Missed calls</option>
                   <option className="bg-[#040b10]">Dormant customer database</option>
                   <option className="bg-[#040b10]">Unsold estimates</option>

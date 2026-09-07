@@ -24,14 +24,14 @@ const UNIVERSAL: Answer[] = [
   { field: 'mostImportant', label: 'What matters most to you right now?', options: ['Increase profit in the next 6–12 months', 'Capture more existing opportunities', 'Reduce chaos and get my time back', 'Get the business ready to sell', 'I am not sure — show me where to look'] },
   { field: 'industry', label: 'What type of business do you run?', options: ['HVAC', 'Plumbing', 'Electrical', 'Roofing', 'Landscaping', 'Other'] },
   { field: 'revenueRange', label: 'What is your approximate annual revenue?', options: ['< $500k', '$500k – $1M', '$1M – $3M', '$3M – $5M', '$5M+'] },
-  { field: 'avgLeadsPerMonth', label: 'Approximately how many new leads do you receive each month?', options: ['Fewer than 10', '10–49', '50–99', '100+'] },
+  { field: 'avgLeadsPerMonth', label: 'Approximately how many new customers do you receive each month?', options: ['Fewer than 10', '10–49', '50–99', '100+'] },
   { field: 'missedCallsPercent', label: 'What percentage of calls go unanswered or reach voicemail during business hours?', options: ['< 10%', '10–25%', '25–40%', '40–60%', '60%+'] },
 ];
 
 const BRANCHES: Record<Path, Answer[]> = {
   lead_capture: [
     { field: 'phoneAnswering', label: 'Who usually answers your phones?', options: ['Owner / family member', 'Office staff / dispatcher', 'Call center / answering service', 'AI / virtual receptionist'] },
-    { field: 'leadTracking', label: 'Do you consistently track where leads come from?', options: ['No', 'Sometimes / manually', 'Yes, fully tracked'] },
+    { field: 'leadTracking', label: 'Do you consistently track where customers come from?', options: ['No', 'Sometimes / manually', 'Yes, fully tracked'] },
     { field: 'estimateFollowUp', label: 'What happens after an estimate is sent?', options: ['No follow-up', 'Manual follow-up', 'Automated follow-up'] },
   ],
   database_reactivation: [
@@ -67,7 +67,7 @@ function choosePath(answers: Answers): Path {
 }
 
 function pathCopy(path: Path): { title: string; description: string } {
-  if (path === 'lead_capture') return { title: 'Let’s investigate lead capture', description: 'Your answers suggest the fastest opportunity may be converting more of the demand you already receive.' };
+  if (path === 'lead_capture') return { title: 'Let’s investigate customer capture', description: 'Your answers suggest the fastest opportunity may be converting more of the demand you already receive.' };
   if (path === 'database_reactivation') return { title: 'Let’s investigate your existing customer base', description: 'Your answers suggest there may be hidden profits in past customers, unsold estimates, or follow-up.' };
   return { title: 'Let’s investigate owner independence', description: 'Your answers suggest the business may be carrying too much operational dependence on you.' };
 }

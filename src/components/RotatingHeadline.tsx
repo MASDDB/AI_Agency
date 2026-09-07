@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const RotatingHeadline: React.FC = () => {
  const headlines = [
-  'Tired of chasing leads?',
+  'Tired of chasing customers?',
   'Too busy to follow up?',
   'Missing sales while you\'re working?',
   'Need help without hiring anyone?',

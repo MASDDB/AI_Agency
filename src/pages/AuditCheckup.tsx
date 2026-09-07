@@ -44,7 +44,7 @@ const FAQ_ITEMS = [
 ];
 
 const MISSION_CARDS = [
-  { title: 'Cash-Boost', body: 'Re-activate past customers, stale quotes, and old leads into booked jobs.' },
+  { title: 'Cash-Boost', body: 'Re-activate past customers, stale quotes, and old customers into booked jobs.' },
   { title: 'AI Reception', body: 'Stop losing revenue to missed calls with 24/7 qualification and booking.' },
   { title: 'Reviews & Reputation', body: 'Trigger review requests at the right moment and improve trust at scale.' },
   { title: 'Buyer-Ready Data Room', body: 'Organize financials, SOPs, contracts, and documentation buyers expect.' },
@@ -596,7 +596,7 @@ function QuizView({
 }
 
 function ProgressStepper({ currentStep, totalSteps }: { currentStep: number; totalSteps: number }): React.ReactElement {
-  const steps = ['Business', 'Leads & Calls', 'Follow-Up', 'Systems', 'Exit'];
+  const steps = ['Business', 'customers & Calls', 'Follow-Up', 'Systems', 'Exit'];
   void totalSteps;
   return (
     <div className="mb-8">
@@ -662,7 +662,7 @@ function SelectInput(props: {
   );
 }
 
-// ── Step 0: Lead Capture ──────────────────────────────────────────────────────
+// ── Step 0: customer Capture ──────────────────────────────────────────────────────
 
 function LeadCaptureStep({
   leadCapture, onChange,
@@ -751,11 +751,11 @@ function Step2LeadsAndCalls({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="mb-2 text-2xl font-bold text-white">Leads &amp; Calls</h2>
+        <h2 className="mb-2 text-2xl font-bold text-white">customers &amp; Calls</h2>
         <p className="text-[#7a9caa]">How much money comes in the front door, and how many calls slip through the cracks?</p>
       </div>
       <div>
-        <label className={LABEL_CLASS}>Average New Leads Per Month</label>
+        <label className={LABEL_CLASS}>Average New customers Per Month</label>
         <input type="number" min="0" className={INPUT_CLASS} value={answers.avgLeadsPerMonth} onChange={(e) => onChange('avgLeadsPerMonth', e.target.value)} placeholder="Rough estimate is fine" />
       </div>
       <div>
@@ -774,7 +774,7 @@ function Step2LeadsAndCalls({
         <SelectInput value={answers.missedCallsPercent} options={MISSED_CALLS_OPTIONS} placeholder="Select percentage" onChange={(v) => onChange('missedCallsPercent', v)} />
       </div>
       <div>
-        <label className={LABEL_CLASS}>Do You Track Where Your Leads Come From (Google, Ads, Referrals, etc.) in One Place?</label>
+        <label className={LABEL_CLASS}>Do You Track Where Your customers Come From (Google, Ads, Referrals, etc.) in One Place?</label>
         <div className="space-y-2">
           {['Yes', 'Sort of', 'No'].map((option) => (
             <label key={option} className={RADIO_LABEL}>
@@ -797,7 +797,7 @@ function Step3FollowUp({
     <div className="space-y-6">
       <div>
         <h2 className="mb-2 text-2xl font-bold text-white">Follow-Up &amp; Reactivation</h2>
-        <p className="text-[#7a9caa]">We want to know if you&apos;re squeezing the juice from leads and past customers.</p>
+        <p className="text-[#7a9caa]">We want to know if you&apos;re squeezing the juice from customers and past customers.</p>
       </div>
       <div>
         <label className={LABEL_CLASS}>When You Send an Estimate, Do You Have a Structured Follow-Up Process?</label>

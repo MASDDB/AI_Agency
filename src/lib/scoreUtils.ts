@@ -518,7 +518,7 @@ function buildWhyMessage(missionId: string, answers: Record<string, string>): st
           ['2,000 – 5,000', '5,000+'].includes(answers.pastCustomerCount)) {
         return `Because you have a large base of past customers and aren't doing much to reach them, a Cash-Boost mission can turn quiet customers into booked work quickly.`;
       } else if (answers.estimateFollowUp === 'No real process') {
-        return `You already pay to generate leads, but many quotes are never followed up on. This mission is designed to pull those dollars out of your estimate pile.`;
+        return `You already pay to generate customers, but many quotes are never followed up on. This mission is designed to pull those dollars out of your estimate pile.`;
       } else if (['500 – 2,000', '2,000 – 5,000', '5,000+'].includes(answers.pastCustomerCount)) {
         return `With ${answers.pastCustomerCount} past customers on file, database reactivation can generate quick revenue wins with minimal marketing spend.`;
       }

@@ -201,7 +201,7 @@ export default function HiddenProfitLanding() {
         </div>
         <div className="mx-auto mt-10 max-w-2xl space-y-4">
           {[
-            { num: '1', icon: Zap, title: 'Take the Assessment', body: 'Answer 17 business questions about your leads, follow-up, systems, and exit goals.' },
+            { num: '1', icon: Zap, title: 'Take the Assessment', body: 'Answer 17 business questions about your customers, follow-up, systems, and exit goals.' },
             { num: '2', icon: TrendingUp, title: 'See Your Results', body: 'Your primary leak, estimated annual impact, and recommended first mission — all calculated from your answers.' },
             { num: '3', icon: Phone, title: 'Book a Strategy Call', body: 'If the numbers make sense, book a free 30-minute call. We walk through your results and map the first sprint.' },
             { num: '4', icon: CheckCircle2, title: 'Launch Your First Mission', body: 'We fix the biggest leak first. Measure the ROI. Then decide if you want to activate the next mission.' },

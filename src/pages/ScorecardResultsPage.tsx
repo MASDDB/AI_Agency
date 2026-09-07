@@ -15,7 +15,7 @@ import {
 import { bookingUrl, scorecardAssessmentPath, scorecardBookPath } from '../lib/site';
 
 interface StoredScorecardPayload {
-  lead: ScorecardLead;
+  customer: ScorecardLead;
   results: ScorecardResults;
   bookingUrl?: string;
   localFallback?: boolean;
@@ -24,7 +24,7 @@ interface StoredScorecardPayload {
 
 const resultCards: Array<{ key: keyof ScorecardResults; label: ScoreCategory }> = [
   { key: 'hiddenProfitScore', label: 'Hidden Profit Score' },
-  { key: 'speedToLeadScore', label: 'Speed-to-Lead Score' },
+  { key: 'speedToLeadScore', label: 'Speed-to-customer Score' },
   { key: 'ownerDependencyScore', label: 'Owner Dependency Score' },
   { key: 'systemsDocumentationScore', label: 'Systems & Documentation Score' },
   { key: 'exitReadinessScore', label: 'Exit Readiness Score' },

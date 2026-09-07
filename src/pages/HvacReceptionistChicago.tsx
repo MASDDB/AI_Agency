@@ -214,7 +214,7 @@ const HvacReceptionistChicago: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-[#03070a] border border-[#69d4ff] p-6 rounded-lg">
               <div className="text-3xl font-bold text-[#69d4ff] mb-2">300%</div>
-              <div className="text-[#a5c2cf] text-sm">More qualified leads captured</div>
+              <div className="text-[#a5c2cf] text-sm">More qualified customers captured</div>
               <div className="text-xs text-[#a5c2cf]/70 mt-2">Average increase in captured calls within 60 days</div>
             </div>
             <div className="bg-[#03070a] border border-[#69d4ff] p-6 rounded-lg">

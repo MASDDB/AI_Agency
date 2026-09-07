@@ -275,7 +275,7 @@ export default function HiddenProfitResults() {
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <AssumptionInput label="Annual revenue" value={assumptions.annualRevenue} prefix="$" step="1000" onChange={(value) => setAssumptionOverrides({ ...assumptions, annualRevenue: value })} />
                 <AssumptionInput label="Average job value" value={assumptions.averageTicket} prefix="$" step="50" onChange={(value) => setAssumptionOverrides({ ...assumptions, averageTicket: value })} />
-                <AssumptionInput label="New leads per month" value={assumptions.avgLeadsPerMonth} step="1" onChange={(value) => setAssumptionOverrides({ ...assumptions, avgLeadsPerMonth: value })} />
+                <AssumptionInput label="New customers per month" value={assumptions.avgLeadsPerMonth} step="1" onChange={(value) => setAssumptionOverrides({ ...assumptions, avgLeadsPerMonth: value })} />
                 <AssumptionInput label="Missed-call rate" value={formatAssumptionNumber(assumptions.missedCallRate * 100)} suffix="%" step="1" min="0" max="100" onChange={(value) => setAssumptionOverrides({ ...assumptions, missedCallRate: value / 100 })} />
                 <AssumptionInput label="Estimate recovery rate" value={formatAssumptionNumber(assumptions.followUpRecoveryRate * 100)} suffix="%" step="1" min="0" max="100" onChange={(value) => setAssumptionOverrides({ ...assumptions, followUpRecoveryRate: value / 100 })} />
                 <AssumptionInput label="Past customers" value={assumptions.pastCustomerCount} step="1" onChange={(value) => setAssumptionOverrides({ ...assumptions, pastCustomerCount: value })} />

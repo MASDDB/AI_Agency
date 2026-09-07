@@ -48,7 +48,7 @@ const CaseStudies: React.FC = () => {
    industry: 'Plumbing',
    icon: Droplets,
    location: 'Cook County, IL',
-   challenge: 'Inconsistent lead follow-up resulting in 40% lead leakage and poor customer experience',
+   challenge: 'Inconsistent customer follow-up resulting in 40% customer leakage and poor customer experience',
    solution: 'AI Receptionist + Review Management',
    timeline: '30 days',
    results: {
@@ -94,7 +94,7 @@ const CaseStudies: React.FC = () => {
    industry: 'General Contracting',
    icon: Wrench,
    location: 'Cook County, IL',
-   challenge: 'Long sales cycles with poor lead nurturing causing 50% of qualified leads to go cold',
+   challenge: 'Long sales cycles with poor customer nurturing causing 50% of qualified customers to go cold',
    solution: 'Full Infinity Stack',
    timeline: '120 days',
    results: {

@@ -31,7 +31,7 @@ export function QualificationBadge({ qualification }: { qualification: Qualifica
     <div className={`rounded-2xl border ${styles.border} ${styles.bg} p-6 shadow-sm`}>
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#7a9caa]">Lead Qualification</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#7a9caa]">customer qualification</p>
           <div className="mt-2 flex items-center gap-3">
             <span className={`inline-flex h-8 w-8 items-center justify-center rounded-full ${styles.badge} text-sm font-bold`}>
               {qualification.tier}

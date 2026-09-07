@@ -53,7 +53,7 @@ export default function HiddenProfitBook(): React.ReactElement {
         <div className="mb-8 text-center">
           {tier && (
             <div className="mb-4 inline-flex rounded-full bg-[#022e41] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#69d4ff]">
-              {tier === 'A' ? 'Priority Lead — Tier A' : `Tier ${tier}`}
+              {tier === 'A' ? 'Priority customer — Tier A' : `Tier ${tier}`}
             </div>
           )}
           <h1 className="mb-3 text-3xl font-bold text-white sm:text-4xl">
@@ -124,7 +124,7 @@ export default function HiddenProfitBook(): React.ReactElement {
           <p className="text-sm text-[#a5c2cf]">If you have these handy, it'll make the call more productive:</p>
           <ul className="mt-3 space-y-2">
             <li className="flex items-start gap-2 text-sm text-[#7a9caa]">
-              <span className="text-[#69d4ff]">•</span> CRM access or high-level lead/call numbers
+              <span className="text-[#69d4ff]">•</span> CRM access or high-level customer/call numbers
             </li>
             <li className="flex items-start gap-2 text-sm text-[#7a9caa]">
               <span className="text-[#69d4ff]">•</span> Recent estimates or quotes (count, not financials)

@@ -30,12 +30,12 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: 'I\'m not planning to sell. Is this still useful?',
-    a: 'Yes. The same systems that make a business sellable — clean financials, documented SOPs, reduced owner dependence, reliable lead capture — also reduce daily chaos and increase profit. Most owners want more freedom and profit first, and exit-readiness is a natural byproduct.',
+    a: 'Yes. The same systems that make a business sellable — clean financials, documented SOPs, reduced owner dependence, reliable customer capture — also reduce daily chaos and increase profit. Most owners want more freedom and profit first, and exit-readiness is a natural byproduct.',
     isObjection: true,
   },
   {
     q: 'What exactly is the Hidden Profit Assessment?',
-    a: 'A 12-question diagnostic that scores your business across five categories: Hidden Profit, Speed-to-Lead, Owner Dependency, Systems & Documentation, and Exit Readiness. It identifies your primary revenue leak, estimates the dollar impact, and recommends your top priority missions — all in under 3 minutes.',
+    a: 'A 12-question diagnostic that scores your business across five categories: Hidden Profit, Speed-to-customer, Owner Dependency, Systems & Documentation, and Exit Readiness. It identifies your primary revenue leak, estimates the dollar impact, and recommends your top priority missions — all in under 3 minutes.',
   },
   {
     q: 'Who is this for?',
