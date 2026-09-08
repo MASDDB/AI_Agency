@@ -31,6 +31,7 @@ import ScorecardPrivacyPage from './pages/ScorecardPrivacyPage';
 import HiddenProfitLanding from './pages/HiddenProfitLanding';
 import HiddenProfitQuizExperiment from './pages/HiddenProfitQuizExperiment';
 import HiddenProfitResults from './pages/HiddenProfitResults';
+
 import HiddenProfitPrivacy from './pages/HiddenProfitPrivacy';
 import HiddenProfitApply from './pages/HiddenProfitApply';
 import HiddenProfitBook from './pages/HiddenProfitBook';
@@ -66,6 +67,7 @@ function App() {
      <Route path="/audit-checkup" element={<Navigate to="/hidden-profit" replace />} />
      <Route path="/hidden-profit" element={<HiddenProfitLanding />} />
      <Route path="/hidden-profit/quiz" element={<HiddenProfitQuizExperiment />} />
+
      <Route path="/hidden-profit/results" element={<HiddenProfitResults />} />
      <Route path="/hidden-profit/privacy" element={<HiddenProfitPrivacy />} />
      <Route path="/hidden-profit/apply" element={<HiddenProfitApply />} />

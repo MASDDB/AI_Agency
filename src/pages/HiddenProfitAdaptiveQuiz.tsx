@@ -153,9 +153,10 @@ export default function HiddenProfitAdaptiveQuiz(): React.ReactElement {
     trackFunnelLeadCaptured({ name: lead.firstName, company: lead.companyName, email: lead.email, variant: 'b', ...attribution });
     try {
       const response = await fetch('/.netlify/functions/audit-submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ submissionVersion: 'hidden-profit-v1', experiment_id: ASSESSMENT_EXPERIMENT_ID, variant: 'b', adaptive_path: path, leadCapture: lead, answers: scoreAnswers, scores, hiddenProfitEstimate, primaryLeak, recommendedMission, qualification, attribution, consent, consentText: 'I agree to receive my Hidden Profit Check-Up results by email from Lillian Management LLC. Optional marketing text/call consent is separately selected. Consent is not a condition of purchase. Message frequency varies; message and data rates may apply. Reply STOP to opt out or HELP for help.', consentTimestamp: new Date().toISOString() }) });
-      if (!response.ok) { const body = await response.json().catch(() => ({})); throw new Error(body.error || 'Unable to save your assessment'); }
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(body.error || 'Unable to save your assessment');
       window.sessionStorage.setItem(RESULT_STORAGE_KEY, JSON.stringify({ lead, answers: scoreAnswers, consent, assessmentVariant: 'b', adaptivePath: path, recoveryScore: recovery.score, recoveryScoreLabel: recovery.label }));
-      navigate('/hidden-profit/results');
+      navigate(body.mode === 'local-mock' ? '/hidden-profit/results' : `/hidden-profit/results/${body.resultToken}`);
     } catch (submissionError) { console.error('Adaptive Hidden Profit submission failed:', submissionError); setError('We could not save your assessment yet. Please try again.'); }
     finally { setSubmitting(false); }
   };

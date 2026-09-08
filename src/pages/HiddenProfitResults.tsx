@@ -179,9 +179,8 @@ export default function HiddenProfitResults() {
 
   return (
     <div className="min-h-[80vh] bg-[#03070a] text-[#ebf4f8]">
-      <div className="mx-auto max-w-5xl px-4 pb-20 pt-6 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="mb-6 flex items-center justify-between">
+      <div className="mx-auto max-w-3xl px-4 pb-20 pt-8 sm:px-6 lg:px-8">
+        <div className="mb-8 flex items-center justify-between">
           <Link to="/hidden-profit" className="inline-flex items-center gap-3 text-sm font-semibold tracking-[0.2em] text-[#a5c2cf] uppercase">
             <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#032636] bg-[#08131a]">
               <img src="/Lillian_Head_White_192x192.png" alt="Lillian Management" className="h-6 w-6 object-contain" />
@@ -190,155 +189,21 @@ export default function HiddenProfitResults() {
           </Link>
           <Link to="/hidden-profit/privacy" className="text-sm text-[#a5c2cf] transition hover:text-[#69d4ff]">Privacy</Link>
         </div>
-
-        {/* ── Results Summary Banner ── */}
-        <section className="mb-8">
-          <div className="rounded-2xl border border-[#0f4f6b] bg-[#032636] p-6 shadow-lg sm:p-8">
-            <div className="mb-3 inline-flex rounded-full bg-[#022e41] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#69d4ff]">
-              Your Hidden Profit Assessment Results
-            </div>
-            <h1 className="mb-3 text-3xl font-bold text-white sm:text-4xl">
-              {lead.firstName ? `${lead.firstName}, ` : ''}You&apos;re Likely Sitting on{' '}
-              <span className="text-[#69d4ff]">{formatCurrency(profitEstimate.annualLow)}–{formatCurrency(profitEstimate.annualHigh)}</span>{' '}
-              in Recoverable Revenue
-            </h1>
-            <p className="text-base text-[#a5c2cf]">
-              Based on your answers, there is likely this much in annual profit recovery opportunity hiding inside the
-              business today. Here&apos;s where it&apos;s leaking and how to fix it.
-            </p>
-            <p className="mt-2 text-xs text-[#7a9caa]">{profitEstimate.confidenceLabel}</p>
-          </div>
-        </section>
-
-        {/* ── Primary Leak + First Mission + Booking CTA ── */}
-        <section className="mb-8 grid grid-cols-1 gap-6 lg:grid-layout">
-          <div className="rounded-2xl border border-[#193341] bg-[#050f15] p-6 shadow-sm lg:col-span-2">
-            <div className="flex items-center gap-2">
-              <AlertCircle className="h-5 w-5 text-[#ff9db8]" />
-              <div className="text-sm font-semibold uppercase tracking-wide text-[#5c8896]">Your Biggest Leak</div>
-            </div>
-            <h2 className="mt-2 text-2xl font-bold text-white">{topLeak?.title}</h2>
-            <p className="mt-2 text-[#a5c2cf]">{topLeak?.detail}</p>
-            <div className="mt-4 text-3xl font-bold text-[#69d4ff]">
-              {formatCurrency(topLeak?.annualLow ?? 0)}–{formatCurrency(topLeak?.annualHigh ?? 0)}
-            </div>
-            <p className="mt-1 text-sm text-[#5c8896]">Estimated annual impact if left unaddressed.</p>
-          </div>
-
-          <div className="rounded-2xl border border-[#0f4f6b] bg-[#032636] p-6 shadow-sm">
-            <div className="text-sm font-semibold uppercase tracking-wide text-[#69d4ff]">Recommended First Mission</div>
-            <h2 className="mt-2 text-xl font-bold text-white">{missions[0]?.label}</h2>
-            <p className="mt-2 text-sm text-[#a5c2cf]">{missions[0]?.why}</p>
-            <a
-              href={bookingHref}
-              target="_blank"
-              rel="noreferrer"
-              onClick={handleBookingClick}
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#69d4ff] px-4 py-3 text-sm font-semibold text-[#03131b] transition hover:bg-[#bfe8ff]"
-            >
-              Book Your Free Strategy Call <ArrowRight className="h-4 w-4" />
-            </a>
-            <p className="mt-2 text-xs text-[#79cdee]">30 minutes. We&apos;ll walk through the numbers and map the first sprint.</p>
-          </div>
-        </section>
-
-
-        {/* ── Profit Breakdown ── */}
-        <section className="mb-8">
-          <div className="rounded-2xl border border-[#193341] bg-[#050f15] p-6 shadow-sm sm:p-8">
-            <h2 className="mb-4 text-2xl font-bold text-white">Where the Profit Is Hiding</h2>
-            <div className="grid gap-4 md:grid-cols-3">
-              {(profitEstimate?.breakdown || []).map((item) => (
-                <div key={item.id} className="rounded-xl border border-[#16303b] bg-[#040b10] p-4">
-                  <div className="text-sm font-semibold uppercase tracking-wide text-[#5c8896]">{item.title}</div>
-                  <div className="mt-2 text-2xl font-bold text-white">
-                    {formatCurrency(item.amountLow)}–{formatCurrency(item.amountHigh)}
-                  </div>
-                  <p className="mt-2 text-sm text-[#7a9caa]">{item.detail}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Score Cards ── */}
-        <section className="mb-8">
-          <h2 className="mb-4 text-2xl font-bold text-white">Your Scores</h2>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {recovery ? <ScoreCard title="Hidden Profit Recovery Score" score={recovery.score} status={{ label: recovery.label, color: recovery.score >= 50 ? 'yellow' : 'green' }} /> : <ScoreCard title="AI Readiness Score" score={aiReadiness} status={aiStatus} />}
-            <ScoreCard title="Exit Readiness Score" score={exitReadiness} status={exitStatus} unavailable={!exitReadinessAvailable} />
-          </div>
-          {assumptions && (
-            <div className="mt-6 rounded-2xl border border-[#193341] bg-[#050f15] p-6 shadow-sm sm:p-8">
-              <h2 className="text-2xl font-bold text-white">Adjust the assumptions</h2>
-              <p className="mt-2 text-sm leading-6 text-[#a5c2cf]">These are starting assumptions, not measurements. Change them to produce a more useful modeled range for your business. The result is still directional and not a guarantee of recovered revenue.</p>
-              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                <AssumptionInput label="Annual revenue" value={assumptions.annualRevenue} prefix="$" step="1000" onChange={(value) => setAssumptionOverrides({ ...assumptions, annualRevenue: value })} />
-                <AssumptionInput label="Average job value" value={assumptions.averageTicket} prefix="$" step="50" onChange={(value) => setAssumptionOverrides({ ...assumptions, averageTicket: value })} />
-                <AssumptionInput label="New customers per month" value={assumptions.avgLeadsPerMonth} step="1" onChange={(value) => setAssumptionOverrides({ ...assumptions, avgLeadsPerMonth: value })} />
-                <AssumptionInput label="Missed-call rate" value={formatAssumptionNumber(assumptions.missedCallRate * 100)} suffix="%" step="1" min="0" max="100" onChange={(value) => setAssumptionOverrides({ ...assumptions, missedCallRate: value / 100 })} />
-                <AssumptionInput label="Estimate recovery rate" value={formatAssumptionNumber(assumptions.followUpRecoveryRate * 100)} suffix="%" step="1" min="0" max="100" onChange={(value) => setAssumptionOverrides({ ...assumptions, followUpRecoveryRate: value / 100 })} />
-                <AssumptionInput label="Past customers" value={assumptions.pastCustomerCount} step="1" onChange={(value) => setAssumptionOverrides({ ...assumptions, pastCustomerCount: value })} />
-                <AssumptionInput label="Reactivation rate" value={formatAssumptionNumber(assumptions.reactivationRate * 100)} suffix="%" step="0.1" min="0" max="100" onChange={(value) => setAssumptionOverrides({ ...assumptions, reactivationRate: value / 100 })} />
-              </div>
-            </div>
-          )}
-        </section>
-
-        {/* ── Recommended Missions ── */}
-        <section className="mb-8">
-          <h2 className="mb-4 text-2xl font-bold text-white">Top Recommended Missions</h2>
-          <div className="space-y-4">
-            {missions.map((mission, index) => (
-              <MissionRow key={mission.id} mission={mission} rank={index + 1} onSelect={handleMissionClick} />
-            ))}
-          </div>
-        </section>
-
-        {/* ── EBITDA Calculator ── */}
-        <section className="mb-8">
-          <div className="mb-4">
-            <h2 className="text-2xl font-bold text-white">Your Enterprise Value Calculator</h2>
-            <p className="mt-1 text-sm text-[#a5c2cf]">
-              See what your business is worth today vs. what it could be worth after fixing these leaks.
-            </p>
-          </div>
-          <EbitdaCalculator defaultRevenue={defaultRevenue} />
-        </section>
-
-        {/* ── FAQ / Objection Handling ── */}
-        <ObjectionFAQSection />
-
-        {/* ── Final CTA ── */}
-        <section className="rounded-2xl border border-[#0f4f6b] bg-gradient-to-r from-[#022736] via-[#05384b] to-[#012733] p-6 text-center sm:p-8">
-          <h2 className="text-2xl font-bold text-white sm:text-3xl">Ready to Stop the Leaks?</h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-[#a5c2cf] md:text-base">
-            Book a free 30-minute strategy call. We&apos;ll walk through your results and map the first sprint — no pressure, no pitch deck.
-          </p>
-          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a
-              href={bookingHref}
-              target="_blank"
-              rel="noreferrer"
-              onClick={handleBookingClick}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 text-sm font-bold text-[#03131b] transition hover:bg-[#bfe8ff]"
-            >
-              <Phone className="h-4 w-4" /> Book Your Free Strategy Call
-            </a>
-            <Link
-              to="/hidden-profit/quiz"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#21424f] px-8 py-3.5 text-sm font-medium text-[#9fc5d6] transition hover:border-[#69d4ff] hover:text-white"
-            >
-              <RefreshCw className="h-4 w-4" /> Retake Assessment
-            </Link>
-          </div>
+        <section className="rounded-2xl border border-[#0f4f6b] bg-[#032636] p-6 text-center shadow-lg sm:p-10">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-[#69d4ff]">Preliminary result</p>
+          <h1 className="text-3xl font-bold text-white sm:text-4xl">Your Hidden Profit Recovery Score</h1>
+          <div className="mx-auto mt-8 flex h-32 w-32 items-center justify-center rounded-full border-8 border-[#69d4ff]/30 bg-[#050f15]"><span className="text-4xl font-bold text-[#69d4ff]">{recovery?.score ?? '—'}</span></div>
+          <p className="mt-4 text-lg font-semibold text-[#fbbf24]">{recovery?.label}</p>
+          <p className="mt-5 text-[#a5c2cf]">Your answers indicate a modeled annual hidden-profit opportunity of <strong className="text-white">{formatCurrency(profitEstimate.annualLow)}–{formatCurrency(profitEstimate.annualHigh)}</strong>. This is an estimate, not verified revenue or a guarantee.</p>
+          <div className="mt-8 rounded-xl border border-[#21424f] bg-[#050f15] p-5 text-left"><h2 className="text-lg font-semibold text-white">Your full report is ready</h2><p className="mt-2 text-sm leading-6 text-[#a5c2cf]">Check your email for instructions and the link to book your private Hidden Profit Review. We’ll walk through the full findings, assumptions, and recommended first mission together.</p></div>
+          <a href={bookingHref} target="_blank" rel="noreferrer" onClick={handleBookingClick} className="mt-8 inline-flex items-center justify-center rounded-full bg-[#69d4ff] px-7 py-3.5 text-sm font-bold text-[#03131b] transition hover:bg-[#bfe8ff]">Book Your Hidden Profit Review</a>
+          <p className="mt-4 text-xs text-[#7a9caa]">Your detailed report is reviewed privately during the appointment.</p>
         </section>
       </div>
     </div>
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
 // Helper Components
 // ─────────────────────────────────────────────────────────────────────────────
 
