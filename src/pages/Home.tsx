@@ -35,7 +35,7 @@ const Home: React.FC = () => {
   // Real problems contractors face — reframed as hidden profits you can find and recover,
   // not oversold promises about a product that doesn't exist yet.
   const hiddenProfits = [
-    { problem: 'Fast Response', insight: 'Customers contacted 5+ minutes after inquiry convert dramatically lower. Every minute past the first response hides revenue.', icon: Phone },
+    { problem: 'Slow Customer Response', insight: 'Customers contacted 5+ minutes after inquiry convert dramatically lower. Every minute past the first response hides revenue.', icon: Phone },
     { problem: 'Customer Requests in Your Database', insight: 'Contacts who said "not now" months ago are still sitting unreached. That\'s jobs you already paid to generate.', icon: Database },
     { problem: 'No Visibility Into What\'s Slipping', insight: 'If you can\'t see where customer requests stall or drop off, you can\'t fix what you can\'t see. Most contractors are flying blind on their own funnel.', icon: Search },
   ];
