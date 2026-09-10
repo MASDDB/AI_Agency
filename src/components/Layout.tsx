@@ -2,6 +2,7 @@ import React from 'react';
 import Header from './Header';
 import Footer from './Footer';
 import StickyMobileCTA from './StickyMobileCTA';
+import VotelSharonWidget from './VotelSharonWidget';
 
 interface LayoutProps {
  children: React.ReactNode;
@@ -14,6 +15,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
    <main>{children}</main>
    <Footer />
    <StickyMobileCTA />
+   <VotelSharonWidget />
   </div>
  );
 };
