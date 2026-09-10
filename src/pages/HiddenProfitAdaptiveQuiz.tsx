@@ -156,7 +156,7 @@ export default function HiddenProfitAdaptiveQuiz(): React.ReactElement {
       const body = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(body.error || 'Unable to save your assessment');
       window.sessionStorage.setItem(RESULT_STORAGE_KEY, JSON.stringify({ lead, answers: scoreAnswers, consent, assessmentVariant: 'b', adaptivePath: path, recoveryScore: recovery.score, recoveryScoreLabel: recovery.label }));
-      navigate(body.mode === 'local-mock' ? '/hidden-profit/results' : `/hidden-profit/results/${body.resultToken}`);
+      navigate('/hidden-profit/results');
     } catch (submissionError) { console.error('Adaptive Hidden Profit submission failed:', submissionError); setError('We could not save your assessment yet. Please try again.'); }
     finally { setSubmitting(false); }
   };

@@ -281,7 +281,7 @@ export default function HiddenProfitQuiz() {
       const body = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(body.error || 'Unable to save your assessment');
       window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ lead, answers, consent, assessmentVariant: 'a', recoveryScore: recovery.score }));
-      navigate(body.mode === 'local-mock' ? '/hidden-profit/results' : `/hidden-profit/results/${body.resultToken}`);
+      navigate('/hidden-profit/results');
     } catch (error) {
       console.error('Hidden Profit funnel submission failed:', error);
       setSubmissionError('We could not save your assessment yet. Please try again.');
