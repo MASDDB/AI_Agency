@@ -31,7 +31,7 @@ import { calculateFixedHiddenProfitRecoveryScore, calculateHiddenProfitRecoveryS
 import { calculateEditableHiddenProfitEstimate, getEditableAssumptionDefaults } from '../lib/editableHiddenProfitModel';
 import type { HiddenProfitAssumptions } from '../lib/scoreUtils';
 
-const BOOKING_URL = 'https://cal.com/derrick-barnett-kxiqoc/30min';
+const BOOKING_URL = 'https://app.votel.ai/book/hidden-profit-review';
 const STORAGE_KEY = 'laos-hidden-profit-quiz';
 
 interface LeadCapture {
