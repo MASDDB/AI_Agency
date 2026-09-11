@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 
 const SUBMISSION_VERSION = 'hidden-profit-v1';
+const GOAL_SUBMISSION_VERSION = 'hidden-profit-v2';
 const SOURCE = 'lillianmgmt.com/hidden-profit';
 const MAX_ANSWERS_BYTES = 12_000;
 const DEFAULT_TIMEOUT_MS = 8_000;
@@ -90,17 +91,23 @@ function buildPayload(input) {
   const aiReadiness = numberInRange(scores.aiReadiness, 0, 100);
   const recoveryScore = scores.recoveryScore === null || scores.recoveryScore === undefined ? null : numberInRange(scores.recoveryScore, 0, 100);
   const exitReadiness = scores.exitReadiness === null || scores.exitReadiness === undefined ? null : numberInRange(scores.exitReadiness, 0, 100);
+  const primaryScore = scores.primaryScore === null || scores.primaryScore === undefined ? null : numberInRange(scores.primaryScore, 0, 100);
+  const businessFreedomScore = scores.businessFreedomScore === null || scores.businessFreedomScore === undefined ? null : numberInRange(scores.businessFreedomScore, 0, 100);
+  const scoreType = clean(scores.scoreType, 80);
+  const assessmentGoal = clean(input?.adaptive_path, 80);
   const estimateLow = numberInRange(estimate.annualLow, 0, 1_000_000_000);
   const estimateHigh = numberInRange(estimate.annualHigh, 0, 1_000_000_000);
-  if ((scores.aiReadiness !== null && scores.aiReadiness !== undefined && aiReadiness === null) || (scores.recoveryScore !== null && scores.recoveryScore !== undefined && recoveryScore === null) || [estimateLow, estimateHigh].some((value) => value === null) || (scores.exitReadiness !== null && scores.exitReadiness !== undefined && exitReadiness === null)) {
+  if ((scores.aiReadiness !== null && scores.aiReadiness !== undefined && aiReadiness === null) || (scores.recoveryScore !== null && scores.recoveryScore !== undefined && recoveryScore === null) || (scores.primaryScore !== null && scores.primaryScore !== undefined && primaryScore === null) || (scores.businessFreedomScore !== null && scores.businessFreedomScore !== undefined && businessFreedomScore === null) || [estimateLow, estimateHigh].some((value) => value === null) || (scores.exitReadiness !== null && scores.exitReadiness !== undefined && exitReadiness === null)) {
     return { error: 'Assessment scores or estimates are invalid' };
   }
 
   const version = clean(input?.submissionVersion, 80) || SUBMISSION_VERSION;
-  if (version !== SUBMISSION_VERSION) return { error: 'Unsupported submission version' };
+  if (![SUBMISSION_VERSION, GOAL_SUBMISSION_VERSION].includes(version)) return { error: 'Unsupported submission version' };
   const experimentId = clean(input?.experiment_id, 80);
-  const variant = clean(input?.variant, 1);
-  if (experimentId !== EXPERIMENT_ID || !['a', 'b'].includes(variant)) return { error: 'Assessment experiment metadata is invalid' };
+  const variant = clean(input?.variant, 10);
+  const validVariant = version === GOAL_SUBMISSION_VERSION ? variant === 'goal' : ['a', 'b'].includes(variant);
+  if (experimentId !== EXPERIMENT_ID && experimentId !== 'hidden_profit_quiz_v2_goal_routed') return { error: 'Assessment experiment metadata is invalid' };
+  if (!validVariant) return { error: 'Assessment experiment metadata is invalid' };
 
   const primaryLeak = input?.primaryLeak || {};
   const mission = input?.recommendedMission || input?.recommendedMissions?.[0] || {};
@@ -127,9 +134,13 @@ function buildPayload(input) {
       email,
       phone: phone || '',
       website,
-      adaptive_path: clean(input?.adaptive_path, 100),
+      adaptive_path: assessmentGoal,
+      assessment_goal: assessmentGoal,
+      score_type: scoreType,
+      primary_score: primaryScore,
+      business_freedom_score: businessFreedomScore,
       industry: clean(answers.industry, 100),
-      revenue_range: clean(answers.revenueRange, 100),
+      revenue_range: clean(answers.revenueRange || answers.annualRevenue, 100),
       ai_readiness_score: aiReadiness,
       hidden_profit_recovery_score: recoveryScore,
       exit_readiness_score: exitReadiness,

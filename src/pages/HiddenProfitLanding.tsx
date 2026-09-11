@@ -31,11 +31,11 @@ const PROBLEM_POINTS = [
 ];
 
 const SCORE_BENEFITS = [
-  'Your AI Readiness Score — how prepared your business is for practical automation',
-  'Your Exit Readiness Score — how prepared your business is for a future transition',
-  'Your estimated hidden-profit opportunity — a modeled annual range based on your answers',
+  'One goal-specific score based on the path you choose',
+  'A modeled hidden-profit opportunity range when relevant',
   'Your biggest priority gap — the area most worth investigating first',
-  'Your recommended recovery missions — prioritized actions to review next',
+  'One recommended first mission for the next step',
+  'A private review to connect immediate profit with long-term business freedom',
 ];
 
 const TRUST_BULLETS = [
@@ -129,10 +129,10 @@ export default function HiddenProfitLanding() {
         <div className="text-center">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-[#69d4ff]">The Hidden Profit Assessment</p>
           <h2 className="text-3xl font-bold text-white md:text-4xl" style={{ fontFamily: "'Cormorant Garamond', 'Times New Roman', serif" }}>
-            17 Questions. A Clearer Picture.
+            2 goal-based paths. One clear result.
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm text-[#a5c2cf] md:text-base">
-            You answer 17 business questions. We show your readiness scores, modeled hidden-profit opportunity, biggest priority gap, and recommended recovery missions.
+            You choose what matters most, answer a focused set of business questions, and receive one score, one modeled opportunity direction, and one recommended first mission.
           </p>
         </div>
 

@@ -167,6 +167,28 @@ test('preserves the Variant B Hidden Profit Recovery Score', async () => {
   assert.equal(payload.ai_readiness_score, null);
 });
 
+test('accepts the goal-routed one-score submission and preserves Business Freedom metadata', async () => {
+  const calls = mockFetch();
+  const response = await handler(event({
+    ...baseInput,
+    submissionVersion: 'hidden-profit-v2',
+    experiment_id: 'hidden_profit_quiz_v2_goal_routed',
+    variant: 'goal',
+    adaptive_path: 'business_freedom',
+    answers: { ...baseInput.answers, annualRevenue: '$1M–$3M', ownerInvolvement: 'I mainly oversee managers' },
+    scores: { aiReadiness: null, recoveryScore: null, exitReadiness: null, primaryScore: 54, businessFreedomScore: 54, scoreType: 'Business Freedom Score' },
+  }));
+  assert.equal(response.statusCode, 200);
+  const payload = JSON.parse(calls[0][1].body);
+  assert.equal(payload.submission_version, 'hidden-profit-v2');
+  assert.equal(payload.variant, 'goal');
+  assert.equal(payload.assessment_goal, 'business_freedom');
+  assert.equal(payload.score_type, 'Business Freedom Score');
+  assert.equal(payload.primary_score, 54);
+  assert.equal(payload.business_freedom_score, 54);
+  assert.equal(payload.hidden_profit_recovery_score, null);
+  assert.equal(payload.exit_readiness_score, null);
+});
 test('sends the optional token only in an authorization header', async () => {
   const calls = mockFetch();
   await handler(event());
