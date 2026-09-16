@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Clock, Database, FileCheck, Phone, TrendingUp, Zap } from 'lucide-react';
 import { trackFunnelPageView, trackFunnelStart } from '../lib/funnelAnalytics';
 import { captureUtmParams } from '../lib/utmUtils';
+import RouteMetadata from '../components/RouteMetadata';
 
 const RESULT_BENEFITS = [
   'The part of the business that deserves a closer look',
@@ -84,6 +86,24 @@ const FAQS = [
   },
 ];
 
+const checkUpSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Hidden Profit Check-Up for Chicagoland HVAC Owners',
+  description: 'A free Check-Up that helps Chicagoland HVAC owners identify the part of their business most worth investigating before buying more leads.',
+  provider: { '@type': 'Organization', name: 'Lillian Management LLC', url: 'https://lillianmgmt.com/' },
+  areaServed: { '@type': 'AdministrativeArea', name: 'Chicagoland, Illinois' },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Free Hidden Profit Check-Up during early access' },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map(({ q, a }) => ({
+    '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+
 export default function HiddenProfitLanding() {
   useEffect(() => {
     captureUtmParams();
@@ -102,6 +122,29 @@ export default function HiddenProfitLanding() {
 
   return (
     <div className="bg-[#03070a] text-[#ebf4f8]">
+      <Helmet>
+        <title>Hidden Profit Check-Up for Chicagoland HVAC Owners | Lillian Management</title>
+        <meta name="description" content="Take the free Hidden Profit Check-Up to identify where missed calls, follow-up, open estimates, past customers, or owner dependence may deserve a closer look." />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://lillianmgmt.com/hidden-profit" />
+        <meta property="og:title" content="Hidden Profit Check-Up for Chicagoland HVAC Owners | Lillian Management" />
+        <meta property="og:description" content="Before you buy more leads, find out what happens to the ones you already have." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://lillianmgmt.com/hidden-profit" />
+        <meta name="twitter:card" content="summary" />
+        <script type="application/ld+json">{JSON.stringify(checkUpSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+      </Helmet>
+      <RouteMetadata
+        title="Hidden Profit Check-Up for Chicagoland HVAC Owners | Lillian Management"
+        description="Take the free Hidden Profit Check-Up to identify where missed calls, follow-up, open estimates, past customers, or owner dependence may deserve a closer look."
+        robots="index, follow"
+        canonical="https://lillianmgmt.com/hidden-profit"
+        ogTitle="Hidden Profit Check-Up for Chicagoland HVAC Owners | Lillian Management"
+        ogDescription="Before you buy more leads, find out what happens to the ones you already have."
+        ogUrl="https://lillianmgmt.com/hidden-profit"
+        jsonLd={[checkUpSchema, faqSchema]}
+      />
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(105,212,255,0.15),_transparent_40%),radial-gradient(circle_at_bottom_right,_rgba(3,38,54,0.6),_transparent_35%)]" />
         <div className="relative mx-auto max-w-4xl px-6 pb-16 pt-20 text-center md:pb-24 md:pt-28">

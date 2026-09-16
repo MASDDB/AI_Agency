@@ -1,5 +1,4 @@
 User-agent: *
-Disallow: /
+Allow: /
 
-# Temporarily blocking all crawlers during site updates.
-# Sitemap: https://lillianmgmt.com/sitemap.xml
+Sitemap: https://lillianmgmt.com/sitemap.xml

@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Phone, CheckCircle, ArrowRight, Calendar, Gauge, Database, Search } from 'lucide-react';
+import RouteMetadata from '../components/RouteMetadata';
 
 const Home: React.FC = () => {
 
@@ -43,8 +44,8 @@ const Home: React.FC = () => {
   const homeSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Revenue Recovery for HVAC, Plumbing & Electrical Contractors | Lillian Management LLC",
-    "description": "Lillian Management LLC helps HVAC, plumbing, and electrical contractors find and recover hidden profit with a free Hidden Profit Check-Up, Fast Response tracking, and database reactivation campaigns.",
+    "name": "Hidden Profit Check-Up for Chicagoland HVAC Owners | Lillian Management",
+    "description": "A free Check-Up that helps Chicagoland HVAC owners identify the part of their business most worth investigating before buying more leads.",
     "url": "https://lillianmgmt.com/",
     "breadcrumb": {
       "@type": "BreadcrumbList",
@@ -52,54 +53,42 @@ const Home: React.FC = () => {
     }
   };
 
-  const serviceSchema = {
+  const organizationSchema = {
     "@context": "https://schema.org",
-    "@type": "ItemList",
-    "itemListElement": [
-      {
-        "@type": "Service",
-        "position": 1,
-        "name": "Hidden Profit Check-Up",
-        "brand": "Lillian Management LLC",
-        "description": "A free assessment that surfaces where your service business is leaving hidden profit undiscovered — from slow customer requests to unreached past customer requests.",
-        "areaServed": "United States",
-        "provider": { "@type": "Organization", "name": "Lillian Management LLC" },
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free assessment" }
-      },
-      {
-        "@type": "Service",
-        "position": 2,
-        "name": "Fast Response Tracking",
-        "brand": "Lillian Management LLC",
-        "description": "Instrument your customer requests so you can see response times, drop-off points, and where hidden profits out of your funnel.",
-        "areaServed": "United States",
-        "provider": { "@type": "Organization", "name": "Lillian Management LLC" }
-      },
-      {
-        "@type": "Service",
-        "position": 3,
-        "name": "Database Reactivation Campaigns",
-        "brand": "Lillian Management LLC",
-        "description": "Reactivate old customer requests and past customers with targeted SMS and email campaigns that surface jobs already sitting in your database.",
-        "areaServed": "United States",
-        "provider": { "@type": "Organization", "name": "Lillian Management LLC" }
-      }
-    ]
+    "@type": "Organization",
+    "name": "Lillian Management LLC",
+    "url": "https://lillianmgmt.com/",
+    "telephone": "+1-888-725-8040",
+    "email": "support@lillianmgmt.com",
+    "areaServed": { "@type": "AdministrativeArea", "name": "Chicagoland, Illinois" },
+    "description": "Lillian Management helps Chicagoland HVAC owners identify hidden profits and reduce owner dependence."
   };
 
   return (
     <div className="pb-20 md:pb-0">
       <Helmet>
-        <title>Revenue Recovery for HVAC, Plumbing & Electrical Contractors | Lillian Management LLC</title>
-        <meta name="description" content="Lillian Management LLC helps HVAC, plumbing, and electrical contractors find and recover hidden profit with a free Hidden Profit Check-Up, Fast Response tracking, and database reactivation campaigns." />
-        <meta name="keywords" content="hidden profit, speed to customer, database reactivation, HVAC customer recovery, plumbing customer recovery, electrical contractor revenue, revenue scorecard, missed revenue, contractor customer funnel" />
+        <title>Hidden Profit Check-Up for Chicagoland HVAC Owners | Lillian Management</title>
+        <meta name="description" content="Lillian Management helps Chicagoland HVAC owners identify hidden profits in missed calls, follow-up, open estimates, past customers, and owner dependence." />
+        <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://lillianmgmt.com/" />
-        <meta property="og:title" content="Revenue Recovery for HVAC, Plumbing & Electrical Contractors | Lillian Management LLC" />
-        <meta property="og:description" content="Find and recover revenue your service business is leaving hidden. Free Hidden Profit Check-Up, Fast Response tracking, and database reactivation campaigns." />
+        <meta property="og:title" content="Hidden Profit Check-Up for Chicagoland HVAC Owners | Lillian Management" />
+        <meta property="og:description" content="Find the part of your HVAC business most worth investigating before you buy more leads." />
         <meta property="og:url" content="https://lillianmgmt.com/" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary" />
         <script type="application/ld+json">{JSON.stringify(homeSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
       </Helmet>
+      <RouteMetadata
+        title="Hidden Profit Check-Up for Chicagoland HVAC Owners | Lillian Management"
+        description="Lillian Management helps Chicagoland HVAC owners identify hidden profits in missed calls, follow-up, open estimates, past customers, and owner dependence."
+        robots="index, follow"
+        canonical="https://lillianmgmt.com/"
+        ogTitle="Hidden Profit Check-Up for Chicagoland HVAC Owners | Lillian Management"
+        ogDescription="Find the part of your HVAC business most worth investigating before you buy more leads."
+        ogUrl="https://lillianmgmt.com/"
+        jsonLd={[homeSchema, organizationSchema]}
+      />
 
       {/* Hero */}
       <section className="bg-[#03070a] py-16 relative overflow-hidden">
