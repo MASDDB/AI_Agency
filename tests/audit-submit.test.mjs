@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
+process.env.CONTEXT = 'test';
 process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_URL = 'https://hooks.example.test/hidden-profit-secret';
 process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_TOKEN = 'test-token-secret';
 

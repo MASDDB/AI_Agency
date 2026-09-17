@@ -7,6 +7,7 @@ const MAX_ANSWERS_BYTES = 12_000;
 const DEFAULT_TIMEOUT_MS = 8_000;
 const EXPERIMENT_ID = 'hidden_profit_quiz_v1';
 const RESULT_STORE_NAME = 'hidden-profit-results';
+const EMAIL_INDEX_STORE_NAME = 'hidden-profit-email-index';
 const CONSENT_TEXT = 'I agree to receive my Hidden Profit Check-Up results by email from Lillian Management LLC. Optional marketing text/call consent is separately selected. Consent is not a condition of purchase. Message frequency varies; message and data rates may apply. Reply STOP to opt out or HELP for help.';
 
 const json = (statusCode, body) => ({
@@ -25,11 +26,8 @@ function validEmail(value) {
 
 function normalizePhone(value) {
   if (!value) return '';
-  const raw = String(value).trim();
-  const digits = raw.replace(/\D/g, '');
-  if (digits.length === 10) return `+1${digits}`;
-  if (digits.length === 11 && digits.startsWith('1')) return `+${digits}`;
-  if (raw.startsWith('+') && digits.length >= 8 && digits.length <= 15) return `+${digits}`;
+  const digits = String(value).replace(/\D/g, '');
+  if (/^[2-9][0-9]{2}[2-9][0-9]{6}$/.test(digits)) return `+1${digits}`;
   return null;
 }
 
@@ -79,7 +77,7 @@ function buildPayload(input) {
     return { error: 'First name, company name, and email are required' };
   }
   if (!validEmail(email)) return { error: 'A valid email is required' };
-  if (phone === null) return { error: 'A valid phone number is required when phone is provided' };
+  if (phone === null || !phone) return { error: 'A valid 10-digit US phone number is required' };
 
   if (Buffer.byteLength(JSON.stringify(input?.answers || {}), 'utf8') > MAX_ANSWERS_BYTES) {
     return { error: 'Assessment answers are too large' };
@@ -165,7 +163,7 @@ function buildPayload(input) {
 }
 
 async function persistResultRecord(input, payload) {
-  const isLocalDev = process.env.CONTEXT !== 'production' || process.env.NETLIFY_DEV === 'true';
+  const isLocalDev = process.env.CONTEXT === 'dev' || process.env.CONTEXT === 'test' || process.env.NETLIFY_DEV === 'true';
   if (isLocalDev) return { status: 'local-mock' };
 
   try {
@@ -185,8 +183,28 @@ async function persistResultRecord(input, payload) {
       consent: input?.consent || {},
       assessmentVariant: payload.variant,
       adaptivePath: payload.adaptive_path || '',
+      assessmentGoal: payload.assessment_goal || payload.adaptive_path || '',
+      scoreType: payload.score_type || '',
+      primaryScore: payload.primary_score,
+      recoveryScore: payload.hidden_profit_recovery_score,
+      businessFreedomScore: payload.business_freedom_score,
+      scoreLabel: payload.score_type || '',
+      recommendedMission: payload.recommended_mission,
+      primaryOpportunity: payload.primary_leak,
+      modeledOpportunityLow: payload.hidden_profit_estimate_low,
+      modeledOpportunityHigh: payload.hidden_profit_estimate_high,
+      industry: payload.industry,
+      revenueRange: payload.revenue_range,
+      qualificationTier: payload.qualification_tier,
+      qualificationReasons: payload.qualification_reasons,
+      submissionVersion: payload.submission_version,
       submissionId: payload.submission_id,
       submittedAt: payload.submitted_at,
+    });
+    const emailIndex = getStore(EMAIL_INDEX_STORE_NAME);
+    await emailIndex.setJSON(payload.email, {
+      submissionId: payload.submission_id,
+      updatedAt: payload.submitted_at,
     });
     return { status: 'stored' };
   } catch (error) {
@@ -214,7 +232,7 @@ export async function handler(event, options = {}) {
   const webhookUrl = process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_URL;
   const webhookToken = process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_TOKEN;
   if (!webhookUrl) {
-    const isLocalDev = process.env.CONTEXT === 'dev' || process.env.NETLIFY_DEV === 'true';
+    const isLocalDev = process.env.CONTEXT === 'dev' || process.env.CONTEXT === 'test' || process.env.NETLIFY_DEV === 'true';
     if (isLocalDev) return json(200, { ok: true, mode: 'local-mock', submissionId: built.payload.submission_id });
     return json(503, { error: 'Assessment intake is temporarily unavailable' });
   }

@@ -1,0 +1,81 @@
+import { getStore } from '@netlify/blobs';
+
+const RESULT_STORE_NAME = 'hidden-profit-results';
+const EMAIL_INDEX_STORE_NAME = 'hidden-profit-email-index';
+
+const json = (statusCode, body) => ({
+  statusCode,
+  headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+  body: JSON.stringify(body),
+});
+
+function normalizeEmail(value) {
+  return typeof value === 'string' ? value.trim().toLowerCase() : '';
+}
+
+function authorized(request) {
+  const expected = process.env.VOTEL_APPOINTMENT_LOOKUP_TOKEN;
+  if (!expected) return false;
+  const header = request.headers?.authorization || request.headers?.Authorization || '';
+  return header === `Bearer ${expected}`;
+}
+
+export async function handler(event) {
+  if (event.httpMethod !== 'POST') return json(405, { error: 'Method not allowed' });
+  if (!authorized(event)) return json(401, { error: 'Unauthorized' });
+
+  let input;
+  try {
+    input = JSON.parse(event.body || '{}');
+  } catch {
+    return json(400, { error: 'Invalid JSON' });
+  }
+
+  const email = normalizeEmail(input.email || input.contact_email || input.contactEmail);
+  if (!email) return json(400, { error: 'Email is required' });
+
+  try {
+    const index = getStore(EMAIL_INDEX_STORE_NAME);
+    const pointer = await index.get(email, { type: 'json' });
+    if (!pointer?.submissionId) return json(404, { found: false, error: 'No completed assessment found for this email' });
+
+    const results = getStore(RESULT_STORE_NAME);
+    const record = await results.get(pointer.submissionId, { type: 'json' });
+    if (!record) return json(404, { found: false, error: 'Assessment record is unavailable' });
+
+    return json(200, {
+      found: true,
+      email,
+      submissionId: record.submissionId,
+      submittedAt: record.submittedAt,
+      lead: record.lead,
+      answers: record.answers,
+      assessmentGoal: record.assessmentGoal,
+      scoreType: record.scoreType,
+      primaryScore: record.primaryScore,
+      recoveryScore: record.recoveryScore,
+      businessFreedomScore: record.businessFreedomScore,
+      recommendedMission: record.recommendedMission,
+      primaryOpportunity: record.primaryOpportunity,
+      modeledOpportunityLow: record.modeledOpportunityLow,
+      modeledOpportunityHigh: record.modeledOpportunityHigh,
+      industry: record.industry,
+      revenueRange: record.revenueRange,
+      qualificationTier: record.qualificationTier,
+      qualificationReasons: record.qualificationReasons,
+      submissionVersion: record.submissionVersion,
+    });
+  } catch (error) {
+    console.error('Appointment assessment lookup failed', { reason: error?.message || 'lookup_error' });
+    return json(503, { error: 'Assessment lookup unavailable' });
+  }
+}
+
+export default async (request) => {
+  const result = await handler({
+    httpMethod: request.method,
+    headers: Object.fromEntries(request.headers.entries()),
+    body: await request.text(),
+  });
+  return new Response(result.body, { status: result.statusCode, headers: result.headers });
+};
