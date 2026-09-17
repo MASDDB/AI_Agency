@@ -81,6 +81,37 @@ Synthetic contact: `Synthetic Freedom` / `synthetic-business-freedom-repair-2026
 
 Four confirmed synthetic bookings remain attached to contact `f4bcbd64-6809-48af-b58f-64da4b0dcee3` for support inspection. Do not clean them up until Chairman approval.
 
+## Follow-on fail-safe repair — 2026-09-17
+
+The original decision routed every non-Business-Freedom result to Recovery. That was unsafe: a missing lookup could generate a blank Recovery report.
+
+Final appointment topology:
+
+```text
+appointment scheduled
+  -> lookup webhook
+  -> decision on the intake-persisted contact goal
+     -> business_freedom: Business Freedom report
+     -> recover_hidden_profits: Recovery report
+     -> no_match: internal manual-review alert only
+```
+
+- Removed the appointment LLM classifier that had overwritten `custom_hidden_profit_assessment_goal` and could coerce an empty lookup into Recovery.
+- Added `send_missing_assessment_alert`, addressed only to `derrick@lillianmgmt.com`. Its instructions explicitly prohibit a client report when no valid completed Check-Up exists.
+- Both report generators now have a persisted-contact fallback: explicit goal, primary score, answer JSON, mission, opportunity, industry, revenue range, and Recovery modeled opportunity fields.
+- Added deployment commit `4e00f0a fix: accept Votel booking webhook email payloads` and production deployment `6aac6014edda629dee35abd4`. The lookup now accepts Votel top-level, nested, and `{key:"email",value:"…"}` data-array request shapes. 24 automated tests, build, lint, and diff checks passed.
+- The production lookup was directly verified with Votel's key/value data-array shape and returned the complete synthetic Recovery assessment.
+
+Branch evidence:
+
+- Business Freedom public-widget run previously reached `Business Freedom → LLM → Send Business Freedom Report` and produced a substantive internal verification message.
+- Recovery public-widget run `2c837a50-965e-458b-9d2c-c168db3553a5` reached `Webhook → Decision → Recovery LLM → Send Profit Recovery Report → END` without overwriting the contact's authoritative `recover_hidden_profits` field.
+- Missing-assessment public-widget run set no goal and reached the no-match path; the workflow completed without a client-report branch.
+
+Remaining blocker:
+
+Votel did not create a durable Messages activity row for the final Recovery email run, despite the run reaching its Email step. Under the delivery-verification standard, this is unresolved provider-side delivery/message-index evidence. Keep the appointment workflow paused; do not reactivate until Votel supplies or creates the expected report and internal-alert Message records for the final synthetic runs.
+
 ## Remaining decision
 
-The repaired workflow is ready but paused. Reactivation requires separate Chairman approval.
+The repaired workflow is configured but paused. Reactivation requires separate Chairman approval after the Votel message-record blocker is resolved.
