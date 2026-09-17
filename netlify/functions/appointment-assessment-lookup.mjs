@@ -13,6 +13,36 @@ function normalizeEmail(value) {
   return typeof value === 'string' ? value.trim().toLowerCase() : '';
 }
 
+export function extractEmail(input) {
+  const queue = [input];
+  const visited = new Set();
+
+  while (queue.length) {
+    const candidate = queue.shift();
+    if (!candidate || typeof candidate !== 'object' || visited.has(candidate)) continue;
+    visited.add(candidate);
+
+    if (Array.isArray(candidate)) {
+      queue.push(...candidate);
+      continue;
+    }
+
+    const direct = normalizeEmail(candidate.email || candidate.contact_email || candidate.contactEmail);
+    if (direct) return direct;
+
+    if (String(candidate.key || '').toLowerCase() === 'email') {
+      const mapped = normalizeEmail(candidate.value || candidate.valueOrVariable);
+      if (mapped) return mapped;
+    }
+
+    for (const key of ['data', 'contact', 'payload', 'body', 'fields', 'values']) {
+      if (candidate[key]) queue.push(candidate[key]);
+    }
+  }
+
+  return '';
+}
+
 function authorized(request) {
   const expected = process.env.VOTEL_APPOINTMENT_LOOKUP_TOKEN;
   if (!expected) return false;
@@ -31,7 +61,7 @@ export async function handler(event) {
     return json(400, { error: 'Invalid JSON' });
   }
 
-  const email = normalizeEmail(input.email || input.contact_email || input.contactEmail);
+  const email = extractEmail(input);
   if (!email) return json(400, { error: 'Email is required' });
 
   try {
