@@ -47,7 +47,7 @@ export default function HiddenProfitPrivacy() {
 
         <section>
           <h2 className="mb-2 text-lg font-bold text-white">Contact</h2>
-          <address className="not-italic">Lillian Management LLC<br />18141 Dixie Hwy, Ste 202 #162<br />Homewood, IL 60430<br />United States</address>
+          <address className="not-italic">Lillian Management LLC<br />18141 Dixie Hwy, Ste 202 #258<br />Homewood, IL 60430<br />United States</address>
         </section>
 
         <div className="mt-8 border-t border-[#032636] pt-5">
