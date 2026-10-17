@@ -6,9 +6,9 @@ import { Phone, CheckCircle, ArrowRight, Calendar, DollarSign, TrendingUp, Shiel
 
 const HvacReceptionistChicago: React.FC = () => {
   const features = [
-    { icon: Phone, title: 'Answers Every Missed Call', desc: 'Calls that hit voicemail, after-hours, or busy signals get answered instantly by your AI voice agent.' },
+    { icon: Phone, title: 'Answers Every Missed Call', desc: 'Calls that hit voicemail, after-hours, or busy signals get answered instantly by your after-hours call answering.' },
     { icon: Calendar, title: 'Books Appointments Directly', desc: 'Integrates with your calendar to schedule service calls while the customer is still on the line.' },
-    { icon: Zap, title: 'Qualifies Emergency vs. Routine', desc: 'The AI asks the right questions to triage urgent calls and dispatch on-call technicians automatically.' },
+    { icon: Zap, title: 'Qualifies Emergency vs. Routine', desc: 'The system asks the right questions to triage urgent calls and dispatch on-call technicians automatically.' },
     { icon: DollarSign, title: 'Captures Revenue 24/7', desc: 'Never lose a $450 service call because your office closed at 5 PM or your receptionist was on break.' },
     { icon: Shield, title: 'Sends SMS Confirmations', desc: 'Every booked appointment triggers an instant text confirmation with date, time window, and technician name.' },
     { icon: TrendingUp, title: 'Monthly Revenue Report', desc: 'See exactly how many calls were answered, how many turned into bookings, and revenue recovered.' },
@@ -22,9 +22,9 @@ const HvacReceptionistChicago: React.FC = () => {
   ];
 
   const objections = [
-    { q: 'Will this replace my dispatcher?', a: 'No. Your AI receptionist handles overflow, after-hours, and missed calls. Your dispatcher focuses on scheduling and team coordination during business hours.' },
-    { q: 'How does it know my service area?', a: 'We configure your exact service territory (Cook County, Will County, DuPage, etc.) during setup. The AI only books appointments inside your zone.' },
-    { q: 'What about emergency calls at 2 AM?', a: 'The AI identifies emergency keywords ("no heat," "AC broken," "water leak") and routes directly to your on-call technician via SMS with customer details.' },
+    { q: 'Will this replace my dispatcher?', a: 'No. Your after-hours call coverage handles overflow, after-hours, and missed calls. Your dispatcher focuses on scheduling and team coordination during business hours.' },
+    { q: 'How does it know my service area?', a: 'We configure your exact service territory (Cook County, Will County, DuPage, etc.) during setup. The system only books appointments inside your zone.' },
+    { q: 'What about emergency calls at 2 AM?', a: 'The system identifies emergency keywords ("no heat," "AC broken," "water leak") and routes directly to your on-call technician via SMS with customer details.' },
     { q: 'Do customers know they are talking to AI?', a: 'The voice is natural and conversational. Most callers assume it is a professional answering service. Transparency is optional — we can add "This is Lillian, your scheduling assistant" if you prefer.' },
     { q: 'How much does it cost?', a: '$750 one-time setup + $1,250/month. No hidden fees. No per-minute charges. Unlimited calls. If the agent misses 3+ calls in 30 days, the next month is free.' },
   ];
@@ -32,7 +32,7 @@ const HvacReceptionistChicago: React.FC = () => {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    "name": "AI Receptionist for HVAC Companies in Chicagoland",
+    "name": "Call Answering Coverage for HVAC Companies in Chicagoland",
     "provider": {
       "@type": "Organization",
       "name": "Lillian Management LLC",
@@ -48,7 +48,7 @@ const HvacReceptionistChicago: React.FC = () => {
       "name": "Chicago",
       "containedInPlace": { "@type": "State", "name": "Illinois" }
     },
-    "description": "24/7 AI voice receptionist for HVAC contractors in Chicago and Chicagoland. Answers missed calls, books appointments, and routes emergencies.",
+    "description": "24/7 after-hours call answering for HVAC contractors in Chicago and Chicagoland. Answers missed calls, books appointments, and routes emergencies.",
     "offers": [
       { "@type": "Offer", "price": "750", "priceCurrency": "USD", "description": "One-time setup" },
       { "@type": "Offer", "price": "1250", "priceCurrency": "USD", "priceFrequency": "P1M", "description": "Monthly service" }
@@ -70,19 +70,19 @@ const HvacReceptionistChicago: React.FC = () => {
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://lillianmgmt.com/" },
-      { "@type": "ListItem", "position": 2, "name": "AI Receptionist for HVAC Chicago", "item": "https://lillianmgmt.com/hvac-receptionist-chicago" }
+      { "@type": "ListItem", "position": 2, "name": "Call Answering Coverage for HVAC Chicago", "item": "https://lillianmgmt.com/hvac-receptionist-chicago" }
     ]
   };
 
   return (
     <div className="pb-20 md:pb-0">
       <Helmet>
-        <title>AI Receptionist for HVAC Companies in Chicagoland | Lillian Management LLC</title>
-        <meta name="description" content="24/7 AI voice receptionist for HVAC contractors in Chicago, Cook County, and Will County. Answers missed calls, books appointments, routes emergencies. $750 setup + $1,250/mo." />
-        <meta name="keywords" content="AI receptionist HVAC Chicago, HVAC answering service Chicago, 24/7 HVAC call answering, AI phone answering HVAC, Chicagoland HVAC automation, HVAC appointment booking AI, missed call recovery HVAC" />
+        <title>Call Answering Coverage for HVAC Companies in Chicagoland | Lillian Management LLC</title>
+        <meta name="description" content="24/7 after-hours call answering for HVAC contractors in Chicago, Cook County, and Will County. Answers missed calls, books appointments, routes emergencies. Scoped and priced from your own numbers." />
+        <meta name="keywords" content="after-hours call coverage HVAC Chicago, HVAC answering service Chicago, 24/7 HVAC call answering, after hours HVAC call answering, Chicagoland HVAC revenue recovery, HVAC appointment booking AI, missed call recovery HVAC" />
         <link rel="canonical" href="https://lillianmgmt.com/hvac-receptionist-chicago" />
-        <meta property="og:title" content="AI Receptionist for HVAC Companies in Chicagoland" />
-        <meta property="og:description" content="Never miss another HVAC service call. AI answers 24/7, books appointments, and routes emergencies." />
+        <meta property="og:title" content="Call Answering Coverage for HVAC Companies in Chicagoland" />
+        <meta property="og:description" content="Never miss another HVAC service call. Calls get answered around the clock, books appointments, and routes emergencies." />
         <meta property="og:url" content="https://lillianmgmt.com/hvac-receptionist-chicago" />
         <meta name="geo.region" content="US-IL" />
         <meta name="geo.placename" content="Chicago" />
@@ -98,10 +98,10 @@ const HvacReceptionistChicago: React.FC = () => {
             <div>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-accent font-semibold mb-4">For HVAC Contractors in Chicago, Cook County &amp; Will County</motion.div>
               <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl lg:text-6xl font-bold text-ink mb-6">
-                Your 24/7 AI Receptionist That Books HVAC Jobs While You Sleep
+                Your After-Hours Call Coverage That Books HVAC Jobs While You Sleep
               </motion.h1>
               <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-ink-soft mb-8">
-                Never lose a $450 emergency call to voicemail again. Our AI voice agent answers every missed call, qualifies the job, checks your calendar, and books the appointment — 24 hours a day, 365 days a year. Built specifically for Chicagoland HVAC companies.
+                Never lose a $450 emergency call to voicemail again. Our after-hours call answering answers every missed call, qualifies the job, checks your calendar, and books the appointment — 24 hours a day, 365 days a year. Built specifically for Chicagoland HVAC companies.
               </motion.p>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="flex flex-col sm:flex-row gap-4">
                 <Link to="/book-demo" className="inline-flex items-center btn btn-primary btn-sheen text-accent-ink px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all shadow-lg">
@@ -119,7 +119,7 @@ const HvacReceptionistChicago: React.FC = () => {
                 <p className="text-ink-soft mb-4">"Hi, this is Lillian from ABC HVAC. I can schedule your emergency service call right now. Is this a heating or cooling issue?"</p>
                 <div className="flex items-center justify-center space-x-2">
                   <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
-                  <span className="text-sm">AI Agent Active — 0 Calls Missed Today</span>
+                  <span className="text-sm">Every call answered today</span>
                 </div>
               </div>
             </motion.div>
@@ -162,7 +162,7 @@ const HvacReceptionistChicago: React.FC = () => {
       <section className="py-20 bg-surface">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-ink mb-4">What Your AI Receptionist Does</h2>
+            <h2 className="text-3xl font-bold text-ink mb-4">What Your Call Answering Coverage Does</h2>
             <p className="text-xl text-ink-soft">Built from the ground up for HVAC, plumbing, and electrical contractors</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -180,13 +180,13 @@ const HvacReceptionistChicago: React.FC = () => {
       {/* vs Answering Service */}
       <section className="py-20 bg-page">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-ink mb-8 text-center">AI Receptionist vs. Traditional HVAC Answering Service</h2>
+          <h2 className="text-3xl font-bold text-ink mb-8 text-center">Call Answering Coverage vs. Traditional HVAC Answering Service</h2>
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
                 <tr className="border-b border-accent">
                   <th className="py-4 text-ink-soft font-semibold">Feature</th>
-                  <th className="py-4 text-accent font-semibold">Lillian AI Receptionist</th>
+                  <th className="py-4 text-accent font-semibold">Lillian Call Answering Coverage</th>
                   <th className="py-4 text-ink-soft font-semibold">Traditional Answering Service</th>
                 </tr>
               </thead>
@@ -210,7 +210,7 @@ const HvacReceptionistChicago: React.FC = () => {
       <section className="py-20 bg-surface">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-ink mb-8">Typical Results for HVAC Contractors</h2>
-          <p className="text-lg text-ink-soft mb-8">Based on aggregated data from HVAC contractors using the Lillian AI Receptionist across Chicagoland.</p>
+          <p className="text-lg text-ink-soft mb-8">Based on aggregated data from HVAC contractors using the Lillian Call Answering Coverage across Chicagoland.</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-page border border-accent p-6 rounded-lg">
               <div className="text-3xl font-bold text-accent mb-2">300%</div>
@@ -220,7 +220,7 @@ const HvacReceptionistChicago: React.FC = () => {
             <div className="bg-page border border-accent p-6 rounded-lg">
               <div className="text-3xl font-bold text-accent mb-2">85%</div>
               <div className="text-ink-soft text-sm">Call answer rate</div>
-              <div className="text-xs text-ink-soft/70 mt-2">Up from avg. 45% before AI receptionist</div>
+              <div className="text-xs text-ink-soft/70 mt-2">Up from avg. 45% before after-hours call coverage</div>
             </div>
             <div className="bg-page border border-accent p-6 rounded-lg">
               <div className="text-3xl font-bold text-accent mb-2">$37k</div>
@@ -237,7 +237,7 @@ const HvacReceptionistChicago: React.FC = () => {
           <h2 className="text-3xl font-bold text-ink mb-4">Simple, Transparent Pricing</h2>
           <p className="text-xl text-ink-soft mb-8">No per-minute charges. No hidden fees. One flat rate for unlimited calls.</p>
           <div className="bg-surface border-2 border-accent rounded-lg p-8 inline-block w-full max-w-md">
-            <div className="text-accent font-semibold mb-2">AI Receptionist for HVAC</div>
+            <div className="text-accent font-semibold mb-2">Call Answering Coverage for HVAC</div>
             <div className="text-5xl font-bold text-ink mb-2">$1,250<span className="text-xl text-ink-soft">/mo</span></div>
             <div className="text-ink-soft mb-4">+ $750 one-time setup</div>
             <ul className="text-left space-y-2 mb-6 text-ink-soft">
@@ -259,7 +259,7 @@ const HvacReceptionistChicago: React.FC = () => {
       {/* FAQ */}
       <section className="py-20 bg-surface">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-ink mb-8 text-center">HVAC AI Receptionist FAQ</h2>
+          <h2 className="text-3xl font-bold text-ink mb-8 text-center">HVAC Call Answering Coverage FAQ</h2>
           <div className="space-y-4">
             {objections.map((o, i) => (
               <div key={i} className="bg-page border border-accent p-6 rounded-lg">
@@ -281,7 +281,7 @@ const HvacReceptionistChicago: React.FC = () => {
               <div className="text-ink-soft text-sm">Calculate your exact revenue hidden with our interactive calculator.</div>
             </Link>
             <Link to="/hvac-ai-vs-answering-service" className="bg-surface border border-accent p-4 rounded-lg hover:bg-surface/80 transition-colors">
-              <div className="text-accent font-semibold">AI Receptionist vs HVAC Answering Service</div>
+              <div className="text-accent font-semibold">Answering Service vs Someone Who Actually Answers</div>
               <div className="text-ink-soft text-sm">Side-by-side comparison of cost, features, and ROI.</div>
             </Link>
             <Link to="/hvac-after-hours-calls" className="bg-surface border border-accent p-4 rounded-lg hover:bg-surface/80 transition-colors">
@@ -301,7 +301,7 @@ const HvacReceptionistChicago: React.FC = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-ink mb-4">Stop Losing HVAC Jobs to Voicemail</h2>
           <p className="text-xl text-ink-soft mb-8">
-            Join 200+ Chicagoland contractors who never miss another call. Book your free 30-minute demo and see the AI handle a live HVAC scenario.
+            Join 200+ Chicagoland contractors who never miss another call. Book your free 30-minute demo and see the system handle a live HVAC scenario.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/book-demo" className="inline-flex items-center bg-raise text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-accent hover:text-accent-ink transition-colors shadow-lg">

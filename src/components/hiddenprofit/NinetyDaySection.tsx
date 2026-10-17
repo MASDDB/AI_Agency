@@ -12,7 +12,7 @@ const PHASES: TimelinePhase[] = [
   {
     phase: 'Days 1–30',
     title: 'Find the Leaks',
-    description: 'Run the Hidden Profit Assessment, identify your primary leak, and launch your first mission — usually Cash-Boost or AI Reception.',
+    description: 'Run the Hidden Profit Assessment, identify your primary leak, and launch your first mission — usually database reactivation or call answering coverage.',
     outcomes: [
       'Hidden Profit + Exit Readiness scores documented',
       'Primary revenue leak quantified in dollars',
@@ -22,11 +22,11 @@ const PHASES: TimelinePhase[] = [
   {
     phase: 'Days 31–60',
     title: 'Fix the Leaks',
-    description: 'Your first mission is producing results. We add the second mission based on your scores — typically follow-up automation or data room preparation.',
+    description: 'Your first mission is producing results. We add the second mission based on your scores — typically follow-up recovery work or data room preparation.',
     outcomes: [
-      'Reactivation campaign or AI receptionist live',
+      'Reactivation campaign or after-hours call coverage live',
       'Follow-up sequences running on every new estimate',
-      'Weekly KPI dashboard showing booked jobs and recovered revenue',
+      'Weekly KPI scoreboard showing booked jobs and recovered revenue',
     ],
   },
   {

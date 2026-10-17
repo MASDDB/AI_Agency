@@ -15,7 +15,7 @@ const SiteFooter: React.FC = () => {
        <span className="text-xl font-bold">{SITE.name}</span>
       </div>
       <p className="text-gray-300 mb-4">
-       We build AI agents that book appointments, reactivate customers, and automate your follow-up—so you grow without burnout or adding staff.
+       We build follow-up systems that book appointments, reactivate customers, and follow up with every customer—so you grow without burnout or adding staff.
       </p>
       
       {/* NAP for Local Visibility */}

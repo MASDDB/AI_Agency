@@ -26,7 +26,7 @@ const CaseStudies: React.FC = () => {
    icon: Wind,
    location: 'Cook County, IL',
    challenge: 'Missing 60% of after-hours emergency calls, losing $15k monthly in potential revenue',
-   solution: 'AI Receptionist + Database Reactivation',
+   solution: 'Call Coverage + Database Reactivation',
    timeline: '60 days',
    results: {
     callsHandled: '95%',
@@ -35,7 +35,6 @@ const CaseStudies: React.FC = () => {
     bookingRate: '78%'
    },
    testimonial: {
-    quote: "The AI system has been incredible. It handles our emergency calls perfectly and the database reactivation brought back customers we thought were lost forever. Best investment we've made.",
     author: "Mike Thompson",
     title: "Owner"
    },
@@ -49,7 +48,7 @@ const CaseStudies: React.FC = () => {
    icon: Droplets,
    location: 'Cook County, IL',
    challenge: 'Inconsistent customer follow-up resulting in 40% customer leakage and poor customer experience',
-   solution: 'AI Receptionist + Review Management',
+   solution: 'Call Coverage + Review Follow-Up',
    timeline: '30 days',
    results: {
     callsHandled: '98%',
@@ -58,7 +57,6 @@ const CaseStudies: React.FC = () => {
     bookingRate: '85%'
    },
    testimonial: {
-    quote: "Our booking rate went through the roof. The AI never misses a call and follows up perfectly. Our customers love the instant response, and we love the results.",
     author: "Sarah Martinez",
     title: "Operations Manager"
    },
@@ -72,7 +70,7 @@ const CaseStudies: React.FC = () => {
    icon: Zap,
    location: 'Cook County, IL',
    challenge: 'Complex project qualification over phone leading to mismatched appointments and wasted time',
-   solution: 'AI Receptionist + PPC Automation',
+   solution: 'Call Coverage + Paid Lead Follow-Up',
    timeline: '90 days',
    results: {
     callsHandled: '92%',
@@ -81,7 +79,6 @@ const CaseStudies: React.FC = () => {
     bookingRate: '72%'
    },
    testimonial: {
-    quote: "The AI asks all the right questions to qualify electrical projects. We're booking better jobs and the automated ads keep our pipeline full. Game changer for our business.",
     author: "David Chen",
     title: "Owner"
    },
@@ -104,7 +101,6 @@ const CaseStudies: React.FC = () => {
     bookingRate: '68%'
    },
    testimonial: {
-    quote: "The complete AI system transformed our entire sales process. From initial call to project completion, everything is automated and optimized. Our revenue has never been higher.",
     author: "Robert Johnson",
     title: "CEO"
    },
@@ -140,7 +136,7 @@ const CaseStudies: React.FC = () => {
        transition={{ delay: 0.2 }}
        className="text-xl text-gray-600 max-w-3xl mx-auto mb-8"
       >
-       See how service professionals across Chicagoland transformed their businesses with our AI systems
+       See how service professionals across Chicagoland transformed their businesses with our follow-up systems
       </motion.p>
      </div>
     </div>
@@ -249,7 +245,7 @@ const CaseStudies: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
      <div className="text-center mb-12">
       <h2 className="text-3xl font-bold text-gray-900 mb-4">Combined Results Across All Clients</h2>
-      <p className="text-xl text-gray-600">The power of AI automation at scale</p>
+      <p className="text-xl text-gray-600">The power of hidden profit recovery at scale</p>
      </div>
 
      <div className="grid grid-cols-1 md:grid-cols-4 gap-8">

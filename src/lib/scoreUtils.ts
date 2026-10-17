@@ -85,8 +85,8 @@ export const MISSION_METADATA: MissionMetadataMap = {
   },
   ai_reception: {
     id: 'ai_reception',
-    label: '24/7 AI Reception Mission (Missed Calls)',
-    description: 'Stop leaking money on missed calls by installing an AI-powered receptionist that answers, qualifies, and books around the clock.',
+    label: 'Missed Call Recovery Mission',
+    description: 'Stop losing jobs to voicemail. Every call gets answered, qualified, and booked, including the ones that arrive after hours.',
     route: '#'
   },
   reviews_reputation: {
@@ -170,7 +170,7 @@ export function calculateAiReadinessScore(answers: Record<string, string>): numb
 
   if (answers.phoneAnswering) {
     const scores: Record<string, number> = {
-      'AI / virtual receptionist': 4,
+      'Answering service': 4,
       'Call center / answering service': 3,
       'Office staff / dispatcher': 2,
       'Owner / family member': 1
@@ -232,13 +232,13 @@ export function calculateAiReadinessScore(answers: Record<string, string>): numb
     maxPoints += 4;
   }
 
-  if (answers.dashboardAccess) {
+  if (answers.scoreboardAccess) {
     const scores: Record<string, number> = {
       'Yes': 4,
       'Kind of': 2,
       'No': 0
     };
-    totalPoints += scores[answers.dashboardAccess] || 0;
+    totalPoints += scores[answers.scoreboardAccess] || 0;
     maxPoints += 4;
   }
 
@@ -273,13 +273,13 @@ export function calculateExitReadinessScore(answers: Record<string, string>): nu
     maxPoints += 4;
   }
 
-  if (answers.dashboardAccess) {
+  if (answers.scoreboardAccess) {
     const scores: Record<string, number> = {
       'Yes': 4,
       'Kind of': 2,
       'No': 0
     };
-    totalPoints += scores[answers.dashboardAccess] || 0;
+    totalPoints += scores[answers.scoreboardAccess] || 0;
     maxPoints += 4;
   }
 
@@ -390,7 +390,7 @@ export function scoreAiReception(answers: Record<string, string>): number {
       'Owner / family member': 20,
       'Office staff / dispatcher': 10,
       'Call center / answering service': 5,
-      'AI / virtual receptionist': 0
+      'Answering service': 0
     };
     score += answeringScores[answers.phoneAnswering] || 0;
   }
@@ -461,13 +461,13 @@ export function scoreDataRoom(answers: Record<string, string>): number {
     score += docsScores[answers.documentOrganization] || 0;
   }
 
-  if (answers.dashboardAccess) {
-    const dashboardScores: Record<string, number> = {
+  if (answers.scoreboardAccess) {
+    const scoreboardScores: Record<string, number> = {
       'Yes': 0,
       'Kind of': 10,
       'No': 20
     };
-    score += dashboardScores[answers.dashboardAccess] || 0;
+    score += scoreboardScores[answers.scoreboardAccess] || 0;
   }
 
   if (answers.businessValueClarity) {
@@ -526,11 +526,11 @@ function buildWhyMessage(missionId: string, answers: Record<string, string>): st
 
     case 'ai_reception':
       if (['25–40%', '40–60%', '60%+'].includes(answers.missedCallsPercent)) {
-        return `You reported missing a significant percentage of calls (${answers.missedCallsPercent}). A 24/7 AI receptionist helps you stop losing jobs to voicemail.`;
+        return `You reported missing a significant percentage of calls (${answers.missedCallsPercent}). A after-hours call coverage helps you stop losing jobs to voicemail.`;
       } else if (answers.phoneAnswering === 'Owner / family member') {
-        return `Because the owner is answering phones, you're either missing calls during busy times or the owner can't focus on higher-value work. An AI receptionist solves both problems.`;
+        return `Because the owner is answering phones, you're either missing calls during busy times or the owner can't focus on higher-value work. An after-hours call coverage solves both problems.`;
       }
-      return 'An AI receptionist ensures you never miss an opportunity, even when your team is busy with current jobs.';
+      return 'An after-hours call coverage ensures you never miss an opportunity, even when your team is busy with current jobs.';
 
     case 'reviews_reputation':
       if (['Within 1 year', '1–3 years'].includes(answers.exitTimeline)) {
@@ -541,7 +541,7 @@ function buildWhyMessage(missionId: string, answers: Record<string, string>): st
       return 'Consistent 5-star reviews attract more customers and increase the perceived value of your business.';
 
     case 'data_room':
-      if ((answers.documentOrganization === "It's a mess" || answers.dashboardAccess === 'No') &&
+      if ((answers.documentOrganization === "It's a mess" || answers.scoreboardAccess === 'No') &&
           ['Within 1 year', '1–3 years'].includes(answers.exitTimeline)) {
         return `Your documents and key numbers are hard to find, and you're looking to exit soon. Buyers and banks see this as risk, which drags down valuation.`;
       } else if (answers.documentOrganization === "It's a mess") {
@@ -610,7 +610,7 @@ export function calculateHiddenProfitEstimate(answers: Record<string, string>): 
       title: 'Ops visibility leak',
       amountLow: roundToNearestHundred(opsLeverageLow),
       amountHigh: roundToNearestHundred(opsLeverageHigh),
-      detail: 'Weak dashboards and scattered documentation slow execution and suppress valuation readiness.',
+      detail: 'Weak scoreboards and scattered documentation slow execution and suppress valuation readiness.',
     },
   ].sort((a, b) => b.amountHigh - a.amountHigh);
 
@@ -623,7 +623,7 @@ export function calculateHiddenProfitEstimate(answers: Record<string, string>): 
     answers.pastCustomerOutreach,
     answers.pastCustomerCount,
     answers.revenueRange,
-    answers.dashboardAccess,
+    answers.scoreboardAccess,
   ].filter(Boolean).length;
 
   const confidenceLabel = answeredFields >= 6
@@ -785,12 +785,12 @@ export function calculateDollarEstimates(answers: Record<string, string>): Dolla
     reactivationOpp = { min: Math.round(reactivationOpp.min * 0.5), max: Math.round(reactivationOpp.max * 0.5) };
   }
 
-  /* ── Exit-value haircut from poor documentation / no dashboard ── */
+  /* ── Exit-value haircut from poor documentation / no scoreboard ── */
   let exitValueHaircut = 0;
   if (answers.documentOrganization === "It's a mess") exitValueHaircut += Math.round(revenue * 0.15);
   else if (answers.documentOrganization === "We can find most things, but it's scattered") exitValueHaircut += Math.round(revenue * 0.06);
-  if (answers.dashboardAccess === 'No') exitValueHaircut += Math.round(revenue * 0.08);
-  else if (answers.dashboardAccess === 'Kind of') exitValueHaircut += Math.round(revenue * 0.03);
+  if (answers.scoreboardAccess === 'No') exitValueHaircut += Math.round(revenue * 0.08);
+  else if (answers.scoreboardAccess === 'Kind of') exitValueHaircut += Math.round(revenue * 0.03);
 
   /* ── Total hidden profit ── */
   const totalLow = missedCallLoss + followUpLoss + reactivationOpp.min;

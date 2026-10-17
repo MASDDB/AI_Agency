@@ -29,7 +29,7 @@ const Contact: React.FC = () => {
   "@context": "https://schema.org",
   "@type": "ContactPage",
   "name": "Contact Lillian Management LLC",
-  "description": "Contact Lillian Management LLC for AI automation services. Phone: (888) 725-8040. Email: support@lillianmgmt.com. Serving Nationwide.",
+  "description": "Contact Lillian Management LLC for hidden profit recovery services. Phone: (888) 725-8040. Email: support@lillianmgmt.com. Serving Nationwide.",
   "url": "https://lillianmgmt.com/contact",
   "mainEntity": {
    "@type": "LocalBusiness",
@@ -61,13 +61,13 @@ const Contact: React.FC = () => {
  return (
   <div className="pb-20 md:pb-0">
    <Helmet>
-    <title>Contact Lillian Management LLC | AI Automation</title>
-    <meta name="description" content="Contact Lillian Management LLC at (888) 725-8040 or email support@lillianmgmt.com. AI automation experts serving service businesses nationwide." />
-    <meta name="keywords" content="contact Lillian Management, AI automation consultation, service business help" />
+    <title>Contact Lillian Management LLC | Hidden Profit Recovery</title>
+    <meta name="description" content="Contact Lillian Management LLC at (888) 725-8040 or email support@lillianmgmt.com. hidden profit recovery experts serving service businesses nationwide." />
+    <meta name="keywords" content="contact Lillian Management, hidden profit recovery consultation, service business help" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://lillianmgmt.com/contact" />
-    <meta property="og:title" content="Contact Lillian Management LLC | AI Automation" />
-    <meta property="og:description" content="Contact Lillian Management LLC at (888) 725-8040. AI automation experts for HVAC, plumbing, electrical contractors." />
+    <meta property="og:title" content="Contact Lillian Management LLC | Hidden Profit Recovery" />
+    <meta property="og:description" content="Contact Lillian Management LLC at (888) 725-8040. hidden profit recovery experts for HVAC, plumbing, electrical contractors." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://lillianmgmt.com/contact" />
     <script type="application/ld+json">{JSON.stringify(contactSchema)}</script>

@@ -172,7 +172,7 @@ export function EbitdaCalculator({ defaultRevenue = 2000000 }: EbitdaCalculatorP
           +{formatCurrency(result.valueUplift)}
         </p>
         <p className="mt-1 text-xs text-ink-faint">
-          Based on recovering {result.improvedEbitdaMargin - currentMargin} additional EBITDA margin points from leak fixes, follow-up automation, and customer reactivation.
+          Based on recovering {result.improvedEbitdaMargin - currentMargin} additional EBITDA margin points from leak fixes, follow-up recovery work, and customer reactivation.
         </p>
       </div>
 

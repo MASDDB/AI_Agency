@@ -47,7 +47,7 @@ interface QuizAnswers {
   pastCustomerOutreach: string;
   pastCustomerCount: string;
   toolsUsed: string[];
-  dashboardAccess: string;
+  scoreboardAccess: string;
   documentOrganization: string;
   exitTimeline: string;
   businessValueClarity: string;
@@ -73,7 +73,7 @@ const emptyAnswers: QuizAnswers = {
   industry: '', revenueRange: '', fieldTechsCount: '', yearsInBusiness: '',
   avgLeadsPerMonth: '', phoneAnswering: '', missedCallsPercent: '', leadTracking: '',
   estimateFollowUp: '', pastCustomerOutreach: '', pastCustomerCount: '', toolsUsed: [],
-  dashboardAccess: '', documentOrganization: '', exitTimeline: '', businessValueClarity: '',
+  scoreboardAccess: '', documentOrganization: '', exitTimeline: '', businessValueClarity: '',
   mostImportant: '',
 };
 
@@ -210,7 +210,7 @@ export default function HiddenProfitQuiz() {
         break;
       case 4:
         if (answers.toolsUsed.length === 0) newErrors.toolsUsed = 'Please select at least one tool';
-        if (!answers.dashboardAccess) newErrors.dashboardAccess = 'Please select dashboard access';
+        if (!answers.scoreboardAccess) newErrors.scoreboardAccess = 'Please select scoreboard access';
         if (!answers.documentOrganization) newErrors.documentOrganization = 'Please select document organization';
         break;
       case 5:
@@ -560,7 +560,7 @@ function Step2LeadsAndCalls({ answers, onChange, errors }: {
       <fieldset>
         <span className={LABEL_CLASS}>Who Usually Answers Your Phones?</span>
         <div className="space-y-2">
-          {['Owner / family member', 'Office staff / dispatcher', 'Call center / answering service', 'AI / virtual receptionist'].map((option) => (
+          {['Owner / family member', 'Office staff / dispatcher', 'Call center / answering service', 'Answering service'].map((option) => (
             <label key={option} className={RADIO_LABEL}>
               <input type="radio" name="phoneAnswering" value={option} checked={answers.phoneAnswering === option} onChange={(e) => onChange('phoneAnswering', e.target.value)} className={RADIO_INPUT} />
               <span>{option}</span>
@@ -615,7 +615,7 @@ function Step3FollowUp({ answers, onChange, errors }: {
       <fieldset>
         <span className={LABEL_CLASS}>Do You Have a Structured Follow-Up Process for Estimates?</span>
         <div className="space-y-2">
-          {['No follow-up', 'Manual follow-up', 'Automated follow-up'].map((option) => (
+          {['No follow-up', 'Manual follow-up', 'Follow-up on a schedule'].map((option) => (
             <label key={option} className={RADIO_LABEL}>
               <input type="radio" name="estimateFollowUp" value={option} checked={answers.estimateFollowUp === option} onChange={(e) => onChange('estimateFollowUp', e.target.value)} className={RADIO_INPUT} />
               <span>{option}</span>
@@ -682,16 +682,16 @@ function Step4Systems({ answers, onChange, onCheckboxChange, errors }: {
         {errors.toolsUsed && <p className="mt-1 text-xs text-danger">{errors.toolsUsed}</p>}
       </fieldset>
       <fieldset>
-        <span className={LABEL_CLASS}>Can You See Key Numbers in One Dashboard Today?</span>
+        <span className={LABEL_CLASS}>Can You See Key Numbers in One Scoreboard Today?</span>
         <div className="space-y-2">
           {['No', 'Kind of', 'Yes'].map((option) => (
             <label key={option} className={RADIO_LABEL}>
-              <input type="radio" name="dashboardAccess" value={option} checked={answers.dashboardAccess === option} onChange={(e) => onChange('dashboardAccess', e.target.value)} className={RADIO_INPUT} />
+              <input type="radio" name="scoreboardAccess" value={option} checked={answers.scoreboardAccess === option} onChange={(e) => onChange('scoreboardAccess', e.target.value)} className={RADIO_INPUT} />
               <span>{option}</span>
             </label>
           ))}
         </div>
-        {errors.dashboardAccess && <p className="mt-1 text-xs text-danger">{errors.dashboardAccess}</p>}
+        {errors.scoreboardAccess && <p className="mt-1 text-xs text-danger">{errors.scoreboardAccess}</p>}
       </fieldset>
       <div>
         <span className={LABEL_CLASS}>How Organized Are Your Key Documents?</span>

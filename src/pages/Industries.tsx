@@ -72,12 +72,12 @@ const Industries: React.FC = () => {
   return (
     <div className="pb-20 md:pb-0">
       <Helmet>
-        <title>AI Automation for HVAC, Plumbing &amp; Electrical Industries | Lillian Management LLC</title>
-        <meta name="description" content="Industry-specific automation solutions for HVAC contractors, plumbing services, electrical contractors, and general contractors. Find and recover lost revenue with Lillian Management LLC." />
-        <meta name="keywords" content="HVAC automation, plumbing automation, electrical contractor AI, general contractor automation, service industry automation" />
+        <title>Hidden Profit Recovery for HVAC, Plumbing &amp; Electrical | Lillian Management LLC</title>
+        <meta name="description" content="Industry-specific recovery systems for HVAC contractors, plumbing services, electrical contractors, and general contractors. Find and recover lost revenue with Lillian Management LLC." />
+        <meta name="keywords" content="HVAC revenue recovery, plumbing revenue recovery, electrical contractor revenue recovery, general contractor revenue recovery, service industry recovery work" />
         <link rel="canonical" href="https://lillianmgmt.com/industries" />
-        <meta property="og:title" content="AI Automation for HVAC, Plumbing &amp; Electrical Industries" />
-        <meta property="og:description" content="Industry-specific automation solutions for service contractors. Find and recover lost revenue." />
+        <meta property="og:title" content="Hidden Profit Recovery for HVAC, Plumbing &amp; Electrical" />
+        <meta property="og:description" content="Industry-specific recovery systems for service contractors. Find and recover lost revenue." />
         <meta property="og:url" content="https://lillianmgmt.com/industries" />
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
@@ -121,7 +121,7 @@ const Industries: React.FC = () => {
           <p className="text-xl text-ink-soft mb-8">See exactly how our systems work for businesses like yours</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/book-demo" className="inline-flex items-center bg-raise text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-accent hover:text-accent-ink transition-colors duration-200 shadow-lg hover:shadow-xl">Book Industry Demo<ArrowRight className="ml-2 h-5 w-5" /></Link>
-            <Link to="/case-studies" className="inline-flex items-center bg-transparent border-2 border-ink text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-raise hover:text-accent-ink transition-all duration-200">View Success Stories</Link>
+            <Link to="/blog" className="inline-flex items-center bg-transparent border-2 border-ink text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-raise hover:text-accent-ink transition-all duration-200">Read the Articles</Link>
           </div>
         </div>
       </section>

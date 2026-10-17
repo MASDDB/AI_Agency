@@ -28,18 +28,18 @@ function weightedScore(answers: Answers, questions: WeightedQuestion[]): Adaptiv
 const PATH_QUESTIONS: Record<AdaptivePath, WeightedQuestion[]> = {
   lead_capture: [
     { field: 'missedCallsPercent', weight: 35, values: { '< 10%': 0, '10–25%': 25, '25–40%': 60, '40–60%': 80, '60%+': 100 } },
-    { field: 'phoneAnswering', weight: 25, values: { 'Owner / family member': 100, 'Office staff / dispatcher': 50, 'Call center / answering service': 25, 'AI / virtual receptionist': 0 } },
+    { field: 'phoneAnswering', weight: 25, values: { 'Owner / family member': 100, 'Office staff / dispatcher': 50, 'Call center / answering service': 25, 'Answering service': 0 } },
     { field: 'leadTracking', weight: 15, values: { No: 100, 'Sometimes / manually': 50, 'Yes, fully tracked': 0 } },
-    { field: 'estimateFollowUp', weight: 25, values: { 'No follow-up': 100, 'Manual follow-up': 50, 'Automated follow-up': 0 } },
+    { field: 'estimateFollowUp', weight: 25, values: { 'No follow-up': 100, 'Manual follow-up': 50, 'Follow-up on a schedule': 0 } },
   ],
   database_reactivation: [
     { field: 'pastCustomerCount', weight: 40, values: { '< 500': 20, '500 – 2,000': 50, '2,000 – 5,000': 80, '5,000+': 100 } },
     { field: 'pastCustomerOutreach', weight: 35, values: { Never: 100, 'Once per year': 55, 'Multiple times per year': 0 } },
-    { field: 'estimateFollowUp', weight: 25, values: { 'No follow-up': 100, 'Manual follow-up': 50, 'Automated follow-up': 0 } },
+    { field: 'estimateFollowUp', weight: 25, values: { 'No follow-up': 100, 'Manual follow-up': 50, 'Follow-up on a schedule': 0 } },
   ],
   owner_independence: [
     { field: 'ownerDependence', weight: 40, values: { 'The business would keep running': 0, 'Some decisions would wait for me': 35, 'Operations would slow significantly': 70, 'The business would largely stop': 100 } },
-    { field: 'dashboardAccess', weight: 25, values: { No: 100, 'Kind of': 50, Yes: 0 } },
+    { field: 'scoreboardAccess', weight: 25, values: { No: 100, 'Kind of': 50, Yes: 0 } },
     { field: 'documentOrganization', weight: 35, values: { "Everything is easy to find": 0, "We can find most things, but it's scattered": 50, "It's a mess": 100 } },
   ],
 };
@@ -58,7 +58,7 @@ export function normalizeAdaptiveAnswers(answers: Answers): Answers {
   const normalized = { ...answers };
   const replacements: Record<string, Record<string, string>> = {
     leadTracking: { 'Sometimes / manually': 'Sort of', 'Yes, fully tracked': 'Yes' },
-    estimateFollowUp: { 'No follow-up': 'No real process', 'Manual follow-up': 'Sometimes, but not consistent', 'Automated follow-up': 'Yes, every quote gets multiple follow-ups' },
+    estimateFollowUp: { 'No follow-up': 'No real process', 'Manual follow-up': 'Sometimes, but not consistent', 'Follow-up on a schedule': 'Yes, every quote gets multiple follow-ups' },
     pastCustomerOutreach: { Never: 'Not really', 'Once per year': 'Yes, once a year or less', 'Multiple times per year': 'Yes, multiple times a year' },
     yearsInBusiness: { 'Less than 3 years': '<3' },
   };

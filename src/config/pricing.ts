@@ -6,19 +6,19 @@ export const SITE = {
 };
 
 /* ── Offer Architecture (CEO-approved) ───────────────────────
-  Score 0-39 → Fix Sprint ($3,500) → Anchor: AI Receptionist
+  Score 0-39 → Fix Sprint ($3,500) → Anchor: After-Hours Call Coverage
   Score 40-54 → Fix Sprint + Exit Readiness ($5,500)
-  Score 55-69 → Hardening Sprint ($5,500) + AI Receptionist
-  Score 70-84 → Scale Retainer ($2,500/mo) + AI Receptionist
-  Score 85-100→ Exit Retainer ($4,500/mo) + AI Receptionist
+  Score 55-69 → Hardening Sprint ($5,500) + After-Hours Call Coverage
+  Score 70-84 → Scale Retainer ($2,500/mo) + After-Hours Call Coverage
+  Score 85-100→ Exit Retainer ($4,500/mo) + After-Hours Call Coverage
 ───────────────────────────────────────────────────────────────*/
 
 export const OFFERS = [
  {
   slug: "receptionist",
-  name: "24/7 AI Receptionist",
+  name: "After-Hours Call Coverage",
   color: "#e74c3c",
-  tagline: "Never miss another customer. Your AI voice agent answers every call.",
+  tagline: "Never miss another customer. Every call gets answered and the appointment gets booked.",
   setup: 750,
   monthly: 1250,
   annual: 15000, // 12 months
@@ -46,7 +46,7 @@ export const OFFERS = [
   guarantee: "If you don't see measurable improvement in 30 days, we keep working at no charge.",
   bestFor: "Score 0-39 (D/F leaks). Businesses bleeding customers.",
   features: [
-   "Fix #1 deployed: AI Receptionist ($750 setup + $0 first month included)",
+   "Fix #1 deployed: after-hours call coverage ($750 setup + $0 first month included)",
    "Fix #2 deployed: CTA / landing page cleanup",
    "Fix #3 deployed: Quote follow-up sequence (24h/72h/7d)",
    "SOP documentation for all 3 fixes",
@@ -85,7 +85,7 @@ export const OFFERS = [
   guarantee: "KPI dashboard live within 60 days or we work free until it is.",
   bestFor: "Score 55-69 (B). Solid foundation, ready to scale.",
   features: [
-   "Everything in Fix Sprint (AI Receptionist included)",
+   "Everything in the Fix Sprint (call coverage included)",
    "Live KPI dashboard (5 core metrics, updated hourly)",
    "5 core SOPs documented in Canopy",
    "Review auto-solicitation system deployed",
@@ -97,16 +97,16 @@ export const OFFERS = [
  },
  {
   slug: "retainer",
-  name: "AI Partnership Retainer",
+  name: "Recovery Retainer",
   color: "#27ae60",
-  tagline: "AI agents running your ops. You focus on growth.",
+  tagline: "follow-up systems running the routine work. You focus on growth.",
   monthly: 2500,
   annual: 30000,
   monthlyExit: 4500,
   guarantee: "90-day ROI plan. Miss a milestone, extend free.",
-  bestFor: "Score 70+ (A/A+). Systems proven, ready for AI scale.",
+  bestFor: "Score 70+ (A/A+). Systems proven, ready for scale.",
   features: [
-   "AI Receptionist (always included)",
+   "After-Hours Call Coverage (always included)",
    "Weekly profit pulse call (15 min, templated)",
    "Monthly improvement deployment",
    "Quarterly strategic review deck",
@@ -161,7 +161,7 @@ export const PLANS = [
  },
  {
   slug: "ai-closer",
-  name: "AI Closer",
+  name: "Follow-Up System",
   color: "#f39c12",
   tagline: "Fix follow-up gaps. Lift show & close rates without extra ad spend.",
   setup: 497,
@@ -171,8 +171,8 @@ export const PLANS = [
   bestFor: "Intermediate (51–75 score). customers in, conversions stalling.",
   features: [
    "Everything in Momentum",
-   "AI objection handling & no-show revival cadences",
-   "Stage-based automations & SLA alerts",
+   "objection-handling scripts & no-show revival cadences",
+   "Stage-based follow-up & SLA alerts",
    "Live KPI board (contact→booking→show→close)",
    "Offer testing monthly",
    "Predictive Optimizer (budget & offer tests)",
@@ -186,15 +186,15 @@ export const PLANS = [
   slug: "infinity",
   name: "Infinity Stack",
   color: "#2ecc71",
-  tagline: "Scale with omni-channel AI agents, advanced optimization & exec dashboards.",
+  tagline: "Scale with omni-channel follow-up, advanced optimization & exec dashboards.",
   setup: 997,
   monthly: 997,
   annual: 8973,
   guarantee: "90-day ROI plan with milestone KPIs; miss a milestone and we extend service at no charge (fair-use).",
   bestFor: "Advanced (76–100 score). Ready to scale systems and channels.",
   features: [
-   "Everything in AI Closer",
-   "Omni-channel AI agents (voice/chat/inbox) with human handoff",
+   "Everything in Follow-Up System",
+   "Voice, chat and inbox handled with a clean human handoff",
    "Predictive Optimizer (full: budget shifts & anomaly alerts)",
    "Executive Scorecard (CAC, LTV, cohorts & revenue roll-ups)",
    "Quarterly Growth Sprints (new channels/offers/partnerships)"
@@ -209,8 +209,8 @@ export const COMPARISON = [
  { feature: "Missed-call text-back & speed-to-customer", momentum: "✓", aiCloser: "✓", infinity: "✓" },
  { feature: "Email/SMS nurture, reviews & referrals", momentum: "✓", aiCloser: "✓", infinity: "✓" },
  { feature: "Pipeline & auto-tagging", momentum: "✓", aiCloser: "✓", infinity: "Advanced" },
- { feature: "AI objection handling & no-show revival", momentum: "—", aiCloser: "✓", infinity: "✓" },
- { feature: "Stage automations & SLA alerts", momentum: "—", aiCloser: "✓", infinity: "✓" },
+ { feature: "objection-handling scripts & no-show revival", momentum: "—", aiCloser: "✓", infinity: "✓" },
+ { feature: "Stage-based follow-up & SLA alerts", momentum: "—", aiCloser: "✓", infinity: "✓" },
  { feature: "Live KPI dashboard (contact→close)", momentum: "Basic", aiCloser: "Pro", infinity: "Executive" },
  { feature: "Predictive Optimizer (budget & offer tests)", momentum: "Starter", aiCloser: "Full", infinity: "Full + alerts" },
  { feature: "Executive Scorecard (CAC, LTV, cohorts)", momentum: "Basic (CAC, payback)", aiCloser: "CAC, LTV, payback", infinity: "CAC, LTV, payback, cohorts" }

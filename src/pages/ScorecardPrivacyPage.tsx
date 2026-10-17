@@ -16,7 +16,7 @@ export default function ScorecardPrivacyPage() {
             We do not represent this score as legal, tax, financial, lending, investment, or valuation advice. It is an educational diagnostic based on the information you provided.
           </p>
           <p>
-            Your responses may be stored in internal systems or workflow tools configured by Lillian Management, including webhook, CRM, scheduling, email, SMS, or automation platforms used to deliver scorecard results and review invitations.
+            Your responses may be stored in internal systems or workflow tools configured by Lillian Management, including webhook, CRM, scheduling, email, SMS, or recovery work platforms used to deliver scorecard results and review invitations.
           </p>
           <p>
             If you need broader website privacy terms, you can also review the main Lillian Management privacy policy on the primary site.

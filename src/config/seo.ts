@@ -3,9 +3,9 @@ export const SEO = {
  siteUrl: "https://lillianmgmt.com",
  siteNameShort: "Lillian Management",
  titleTemplate: "%s | Lillian Management LLC",
- defaultTitle: "AI Automation for HVAC Plumbing &amp; Electrical Contractors | Lillian Management LLC",
- defaultDescription: "Lillian Management LLC helps service businesses grow with 24/7 AI receptionists, hidden profit fix sprints, database reactivation, and automated follow-up systems..",
- defaultImage: "https://lillianmgmt.com/og-image.jpg",
+ defaultTitle: "Hidden Profit Recovery for HVAC Contractors | Lillian Management LLC",
+ defaultDescription: "Lillian Management helps service business owners recover revenue already inside the business - missed calls, quiet estimates, past customers, owner dependence - and prove it with numbers they can check.",
+ defaultImage: "https://lillianmgmt.com/og-image.png",
  twitterHandle: "@lillianmgmt",
  phone: "888-725-8040",
  phoneRaw: "+1-888-725-8040",
@@ -36,62 +36,57 @@ export const SEO = {
   "https://twitter.com/lillianmgmt"
  ],
  keywords: [
-  "AI receptionist", "HVAC automation", "plumbing automation", "electrical contractor AI",
-  "service business automation", "24/7 answering service", "customer reactivation",
-  "database reactivation", "hidden profit fix", "business exit readiness",
-  "AI for contractors", "missed call solution", "after hours answering", "service business growth"
+  "hidden profit recovery", "missed call recovery", "recovered revenue",
+  "speed to lead", "estimate follow up", "database reactivation",
+  "past customer reactivation", "owner dependence", "HVAC contractor growth",
+  "Chicagoland HVAC", "after hours calls", "service business systems"
  ],
  services: [
-  "24/7 AI Receptionist",
-  "Hidden Profit Fix Sprint",
-  "Exit Readiness Check",
-  "Hardening Sprint",
-  "AI Partnership Retainer",
-  "Database Reactivation",
-  "Review Management",
-  "Business Exit Planning"
+  "Hidden Profit Check-Up",
+  "Fast Response System",
+  "Database Reactivation"
  ]
 };
 
 export const PAGES = {
  home: {
-  title: "AI Automation for HVAC Plumbing &amp; Electrical Contractors",
-  description: "Lillian Management LLC helps service businesses grow with 24/7 AI receptionists, hidden profit fix sprints, and automated follow-up systems. Free ShadowScanner audit.",
-  keywords: "AI receptionist, HVAC automation, plumbing automation, electrical contractor AI, service business automation, 24/7 answering service, customer reactivation"
+  title: "Hidden Profit Recovery for HVAC Contractors",
+  description: "Lillian Management helps Chicagoland HVAC owners identify hidden profits in missed calls, follow-up, open estimates, past customers, and owner dependence. Start with the free Hidden Profit Check-Up.",
+  keywords: "hidden profit recovery, missed call recovery, HVAC contractor growth, Chicagoland HVAC, recovered revenue, open estimates, database reactivation"
  },
  services: {
-  title: "AI Services for Service Businesses | 24/7 Receptionist &amp; Revenue Sprints",
-  description: "AI-powered receptionist ($750 setup + $1,250/mo), hidden profit fix sprints ($3,500), exit readiness checks ($2,000), and hardening sprints ($5,500).",
-  keywords: "AI receptionist pricing, hidden profit fix, business automation services, HVAC AI, plumbing AI, electrical AI"
+  title: "What We Do &amp; What It Costs",
+  description: "Start free with the Hidden Profit Check-Up, then fix the first problem worth fixing. Fast Response System and Database Reactivation are scoped and priced from your own numbers.",
+  keywords: "hidden profit check-up, revenue recovery pricing, missed call recovery cost, HVAC follow-up system"
  },
  pricing: {
-  title: "Hidden Profit Fix Plans &amp; AI Receptionist Pricing",
-  description: "Transparent pricing for AI-powered receptionist, fix sprints, hardening, and retainers. All plans include setup, training, and ongoing support.",
-  keywords: "AI receptionist pricing, automation service pricing, HVAC automation cost, business automation ROI"
+  title: "Recovery Plans Built From Your Numbers",
+  description: "We scope and price from your own operating numbers, after the diagnosis. No packages, no annual contracts, no paying for tools you will not use.",
+  keywords: "revenue recovery pricing, hidden profit cost, HVAC revenue recovery pricing"
  },
  industries: {
-  title: "AI Automation for HVAC Plumbing &amp; Electrical Industries",
-  description: "Industry-specific AI solutions for HVAC contractors, plumbing services, electrical contractors, and general contractors. Capture every customer request 24/7.",
-  keywords: "HVAC automation, plumbing automation, electrical contractor AI, general contractor automation, service industry AI"
+  title: "Hidden Profit Recovery for HVAC, Plumbing &amp; Electrical",
+  description: "Industry-specific recovery work for HVAC, plumbing, and electrical contractors. Find what the business is losing to missed calls, quiet estimates, and forgotten customers.",
+  keywords: "HVAC revenue recovery, plumbing revenue recovery, electrical contractor growth, service contractor hidden profit"
  },
  about: {
-  title: "About Lillian Management LLC | AI Automation Experts",
-  description: "Founded by Derrick Barnett, Lillian Management LLC helps service businesses automate customer capture, follow-up, and customer service. Serving nationwide.",
-  keywords: "Lillian Management, Derrick Barnett, AI automation company, service business automation"
+  title: "About Lillian Management LLC",
+  description: "Founded by Derrick Barnett, Lillian Management helps service business owners recover revenue they have already paid to create, then reduce how much the business depends on them.",
+  keywords: "Lillian Management, Derrick Barnett, hidden profit recovery, service business owner dependence"
  },
  contact: {
-  title: "Contact Lillian Management LLC | AI Automation",
-  description: "Contact Lillian Management LLC at (888) 725-8040 or email support@lillianmgmt.com. AI automation experts serving service businesses nationwide.",
-  keywords: "contact Lillian Management, AI automation consultation, service business help"
+  title: "Contact Lillian Management LLC",
+  description: "Call (888) 725-8040 or email support@lillianmgmt.com. Start with the free Hidden Profit Check-Up and we will show you where the money is most likely going missing.",
+  keywords: "contact Lillian Management, HVAC contractor revenue recovery, hidden profit check-up"
  },
  bookDemo: {
-  title: "Book a Free AI Demo | Lillian Management LLC",
-  description: "Book a free 30-minute demo to see how our AI receptionist and automation systems work for your HVAC, plumbing, or electrical business.",
-  keywords: "free AI demo, automation demo, HVAC demo, plumbing demo, AI receptionist demo"
+  title: "Book a Hidden Profit Review | Lillian Management LLC",
+  description: "Book a 30-minute review. We look at how your business handles the demand it already has and tell you plainly whether there is money worth recovering.",
+  keywords: "book a review, HVAC profit review, hidden profit review, Chicagoland HVAC"
  },
  resources: {
   title: "Free Resources for Service Professionals | Lillian Management",
-  description: "Free guides, ROI calculators, and industry insights for HVAC, plumbing, and electrical contractors looking to automate their business.",
-  keywords: "free business guides, HVAC resources, plumbing resources, automation guides, service business growth"
+  description: "Guides and calculators for HVAC, plumbing, and electrical contractors who want to check the numbers inside their own business.",
+  keywords: "service business guides, HVAC resources, revenue recovery guides"
  }
 };

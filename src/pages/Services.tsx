@@ -38,7 +38,7 @@ const Services: React.FC = () => {
     'customer response time tracking',
     'Automatic contact attempt logging',
     'Booked appointment attribution',
-    'Operator dashboard with HVAC focus',
+    'Operator scoreboard with HVAC focus',
     'Weekly ROI report with real numbers',
     'Recovery plan per customer',
    ],
@@ -89,8 +89,8 @@ const Services: React.FC = () => {
  return (
   <div className="pb-20 md:pb-0">
    <Helmet>
-    <title>Pricing | AI Receptionist &amp; Business Automation | Lillian Management LLC</title>
-    <meta name="description" content="Simple, transparent pricing. Start free with our 30-second audit, then choose the AI system that fits your business." />
+    <title>Pricing | Call Answering Coverage &amp; Business Recovery | Lillian Management LLC</title>
+    <meta name="description" content="Simple, transparent pricing. Start free with our 30-second audit, then choose the follow-up system that fits your business." />
     <link rel="canonical" href="https://lillianmgmt.com/services" />
     <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
    </Helmet>
@@ -208,7 +208,7 @@ const Services: React.FC = () => {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
      <div className="text-center mb-12">
       <h2 className="text-3xl font-bold text-ink mb-4">Calculate Your ROI</h2>
-      <p className="text-xl text-ink-soft">See how much the 24/7 AI Receptionist earns back each month</p>
+      <p className="text-xl text-ink-soft">See how much the After-Hours Call Coverage earns back each month</p>
      </div>
      <div className="bg-surface border border-accent/30 p-8 rounded-2xl">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">

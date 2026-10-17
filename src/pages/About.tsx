@@ -6,9 +6,9 @@ import { Target, Users, ArrowRight, Brain, Heart, Wrench } from 'lucide-react';
 
 const About: React.FC = () => {
  const values = [
-  { icon: Heart, title: 'Human-Centered', description: 'Automation should give your team time for the work that actually matters—serving customers—not replace the people behind your business.' },
+  { icon: Heart, title: 'Human-Centered', description: 'Fixing the leak should give your team time for the work that actually matters—serving customers—not replace the people behind your business.' },
   { icon: Target, title: 'Revenue-First', description: 'We focus on the gaps that quietly cost service businesses the most: missed calls, slow follow-up, and customer requests that slip through the cracks.' },
-  { icon: Brain, title: 'Practical Technology', description: 'We use proven automation and AI where it earns its keep. No hype, no tech for tech’s sake—just systems that get put to work.' },
+  { icon: Brain, title: 'Measured, Not Impressive', description: 'We use technology where it earns its keep and we measure everything. The recovered revenue is the point; the tool that found it is not.' },
   { icon: Users, title: 'Partnership Approach', description: 'We’re an early-stage company that treats every client as a partner. Your goals shape what we build, not the other way around.' },
  ];
 
@@ -44,7 +44,7 @@ const About: React.FC = () => {
    <Helmet>
     <title>About Lillian Management LLC | Revenue Recovery for Service Businesses</title>
     <meta name="description" content="Lillian Management LLC is an early-stage company building focused revenue recovery systems for HVAC, plumbing, and electrical contractors. Founded by Derrick Barnett." />
-    <meta name="keywords" content="Lillian Management, Derrick Barnett, revenue recovery, service business automation, HVAC, plumbing, electrical contractors" />
+    <meta name="keywords" content="Lillian Management, Derrick Barnett, revenue recovery, service revenue recovery, HVAC, plumbing, electrical contractors" />
     <link rel="canonical" href="https://lillianmgmt.com/about" />
     <meta property="og:title" content="About Lillian Management LLC | Revenue Recovery for Service Businesses" />
     <meta property="og:description" content="An early-stage company helping service businesses recover lost revenue from missed calls and slow follow-up. Founded by Derrick Barnett." />

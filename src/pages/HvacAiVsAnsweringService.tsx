@@ -14,7 +14,7 @@ const HvacAiVsAnsweringService: React.FC = () => {
     { feature: 'Monthly Cost', lillian: '$1,250 flat (unlimited calls)', traditional: '$1,500-$3,000 + per-minute overage fees', winner: 'lillian' },
     { feature: 'Per-Call Charges', lillian: 'None — unlimited calls included', traditional: '$2-$5 per call; overages billed monthly', winner: 'lillian' },
     { feature: 'SMS Confirmations', lillian: 'Automatic text sent to customer with appointment details', traditional: 'Not included or charged as add-on', winner: 'lillian' },
-    { feature: 'Monthly Reporting', lillian: 'Revenue recovered dashboard: calls answered, bookings made, revenue captured', traditional: 'Call volume count only — no conversion tracking', winner: 'lillian' },
+    { feature: 'Monthly Reporting', lillian: 'Revenue recovered scoreboard: calls answered, bookings made, revenue captured', traditional: 'Call volume count only — no conversion tracking', winner: 'lillian' },
     { feature: 'Scalability', lillian: 'Handles 10 calls or 100 calls simultaneously', traditional: 'Limited by number of human agents on shift', winner: 'lillian' },
     { feature: 'Hold Times', lillian: 'Zero — every call answered on first ring', traditional: '30-120 seconds during peak HVAC season', winner: 'lillian' },
     { feature: 'Human Warmth', lillian: 'Natural voice; 85% of callers do not realize it is AI', traditional: 'Genuine human empathy; can handle complex emotional situations', winner: 'traditional' },
@@ -28,18 +28,18 @@ const HvacAiVsAnsweringService: React.FC = () => {
     { label: 'Calendar Booking Add-On', price: '+$300/mo', notes: 'If offered at all' },
     { label: 'SMS Confirmation Add-On', price: '+$150/mo', notes: 'Per-message fees' },
     { label: 'TOTAL Traditional Cost', price: '$4,050/mo', notes: 'Real all-in cost during peak season' },
-    { label: 'Lillian AI Receptionist', price: '$1,250/mo', notes: 'Everything included. Unlimited calls.' },
+    { label: 'Lillian Call Answering Coverage', price: '$1,250/mo', notes: 'Everything included. Unlimited calls.' },
   ];
 
   const schema = {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "AI Receptionist vs HVAC Answering Service: Which One Actually Protects Your Revenue?",
+    "headline": "Answering Service vs Someone Who Actually Answers: Which One Actually Protects Your Revenue?",
     "author": { "@type": "Organization", "name": "Lillian Management LLC", "url": "https://lillianmgmt.com" },
     "publisher": { "@type": "Organization", "name": "Lillian Management LLC", "logo": { "@type": "ImageObject", "url": "https://lillianmgmt.com/Lillian_Head_White_192x192.png" } },
     "datePublished": "2025-01-20",
     "dateModified": "2025-01-20",
-    "description": "Detailed side-by-side comparison of AI receptionist vs traditional HVAC answering service. Cost, features, ROI, and hidden fees analyzed for Chicagoland contractors.",
+    "description": "Detailed side-by-side comparison of after-hours call coverage vs traditional HVAC answering service. Cost, features, ROI, and hidden fees analyzed for Chicagoland contractors.",
     "mainEntityOfPage": { "@type": "WebPage", "@id": "https://lillianmgmt.com/hvac-ai-vs-answering-service" }
   };
 
@@ -47,10 +47,10 @@ const HvacAiVsAnsweringService: React.FC = () => {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "Is an AI receptionist cheaper than a traditional answering service?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Lillian AI Receptionist is $1,250/month with unlimited calls. A traditional HVAC answering service averages $1,800-$4,050/month after after-hours surcharges, per-minute overages, and add-on fees." } },
-      { "@type": "Question", "name": "Can an AI receptionist handle HVAC emergency calls?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The AI is trained on HVAC emergency triage scripts. It identifies keywords like 'no heat,' 'furnace out,' or 'AC broken' and routes the call directly to your on-call technician via SMS with full customer details." } },
-      { "@type": "Question", "name": "Will HVAC customers know they are talking to AI?", "acceptedAnswer": { "@type": "Answer", "text": "In most cases, no. 85% of callers do not realize they are speaking with an AI. The voice is natural, the conversation flows, and the responses are trained on real HVAC scenarios." } },
-      { "@type": "Question", "name": "Does the AI receptionist replace my dispatcher?", "acceptedAnswer": { "@type": "Answer", "text": "No. The AI handles overflow, after-hours, and missed calls. Your dispatcher focuses on crew coordination, scheduling, and dispatching during business hours. The AI makes your dispatcher more effective, not redundant." } }
+      { "@type": "Question", "name": "Is an after-hours call coverage cheaper than a traditional answering service?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Lillian Call Answering Coverage is $1,250/month with unlimited calls. A traditional HVAC answering service averages $1,800-$4,050/month after after-hours surcharges, per-minute overages, and add-on fees." } },
+      { "@type": "Question", "name": "Can an after-hours call coverage handle HVAC emergency calls?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The system is trained on HVAC emergency triage scripts. It identifies keywords like 'no heat,' 'furnace out,' or 'AC broken' and routes the call directly to your on-call technician via SMS with full customer details." } },
+      { "@type": "Question", "name": "Will HVAC customers know they are talking to AI?", "acceptedAnswer": { "@type": "Answer", "text": "In most cases, no. Most callers do not realize they are speaking with a system. The voice is natural, the conversation flows, and the responses are trained on real HVAC scenarios." } },
+      { "@type": "Question", "name": "Does the after-hours call coverage replace my dispatcher?", "acceptedAnswer": { "@type": "Answer", "text": "No. The system handles overflow, after-hours, and missed calls. Your dispatcher focuses on crew coordination, scheduling, and dispatching during business hours. The system makes your dispatcher more effective, not redundant." } }
     ]
   };
 
@@ -59,7 +59,7 @@ const HvacAiVsAnsweringService: React.FC = () => {
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://lillianmgmt.com/" },
-      { "@type": "ListItem", "position": 2, "name": "AI Receptionist vs HVAC Answering Service", "item": "https://lillianmgmt.com/hvac-ai-vs-answering-service" }
+      { "@type": "ListItem", "position": 2, "name": "Answering Service vs Someone Who Actually Answers", "item": "https://lillianmgmt.com/hvac-ai-vs-answering-service" }
     ]
   };
 
@@ -69,11 +69,11 @@ const HvacAiVsAnsweringService: React.FC = () => {
   return (
     <div className="pb-20 md:pb-0">
       <Helmet>
-        <title>AI Receptionist vs HVAC Answering Service: Cost &amp; Features Comparison | Lillian Management LLC</title>
-        <meta name="description" content="Detailed comparison: AI receptionist ($1,250/mo unlimited) vs traditional HVAC answering service ($4,050/mo with overages). Side-by-side features, ROI, and hidden fees for Chicagoland contractors." />
-        <meta name="keywords" content="AI receptionist vs answering service, HVAC answering service comparison, AI answering service cost, HVAC call answering Chicago, answering service vs AI receptionist, best HVAC answering service" />
+        <title>Answering Service vs Someone Who Actually Answers: Cost &amp; Features Comparison | Lillian Management LLC</title>
+        <meta name="description" content="Detailed comparison: after-hours call coverage (what you get from an answering service versus what happens when the request has to be followed up. Side-by-side features, ROI, and hidden fees for Chicagoland contractors." />
+        <meta name="keywords" content="after-hours call coverage vs answering service, HVAC answering service comparison, AI answering service cost, HVAC call answering Chicago, answering service vs after-hours call coverage, best HVAC answering service" />
         <link rel="canonical" href="https://lillianmgmt.com/hvac-ai-vs-answering-service" />
-        <meta property="og:title" content="AI Receptionist vs HVAC Answering Service" />
+        <meta property="og:title" content="Answering Service vs Someone Who Actually Answers" />
         <meta property="og:description" content="Side-by-side comparison of cost, features, and ROI. See which one actually protects your revenue." />
         <meta property="og:url" content="https://lillianmgmt.com/hvac-ai-vs-answering-service" />
         <script type="application/ld+json">{JSON.stringify(schema)}</script>
@@ -85,7 +85,7 @@ const HvacAiVsAnsweringService: React.FC = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-accent font-semibold mb-4">Head-to-Head Comparison for Chicagoland HVAC Contractors</motion.div>
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl font-bold text-ink mb-6">
-            AI Receptionist vs. HVAC Answering Service
+            Call Answering Coverage vs. HVAC Answering Service
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-ink-soft mb-8">
             One costs $1,250/month with unlimited calls. The other costs $4,050/month with hidden fees. Both claim to answer your phones. Only one actually books appointments while the customer is still on the line.
@@ -98,7 +98,7 @@ const HvacAiVsAnsweringService: React.FC = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="bg-page border-2 border-accent p-6 rounded-lg text-center">
-              <div className="text-accent font-semibold mb-2">Lillian AI Receptionist</div>
+              <div className="text-accent font-semibold mb-2">Lillian Call Answering Coverage</div>
               <div className="text-4xl font-bold text-ink">{lillianWins}<span className="text-xl text-ink-soft">/{comparisonRows.length}</span></div>
               <div className="text-ink-soft text-sm">Categories Won</div>
             </motion.div>
@@ -125,7 +125,7 @@ const HvacAiVsAnsweringService: React.FC = () => {
               <thead>
                 <tr className="border-b-2 border-accent">
                   <th className="py-4 text-ink-soft font-semibold w-1/3">Feature</th>
-                  <th className="py-4 text-accent font-semibold w-1/3">Lillian AI Receptionist</th>
+                  <th className="py-4 text-accent font-semibold w-1/3">Lillian Call Answering Coverage</th>
                   <th className="py-4 text-ink-soft font-semibold w-1/3">Traditional Answering Service</th>
                 </tr>
               </thead>
@@ -206,7 +206,7 @@ const HvacAiVsAnsweringService: React.FC = () => {
               <div className="text-sm text-ink-soft">You spend money to add delay.</div>
             </div>
             <div className="bg-surface border border-green-500/30 p-6 rounded-lg">
-              <div className="flex items-center mb-4"><Shield className="h-6 w-6 text-green-400 mr-2" /><span className="text-ink font-semibold">Lillian AI Receptionist</span></div>
+              <div className="flex items-center mb-4"><Shield className="h-6 w-6 text-green-400 mr-2" /><span className="text-ink font-semibold">Lillian Call Answering Coverage</span></div>
               <ul className="space-y-3 text-ink-soft">
                 <li>Books appointments directly into your calendar.</li>
                 <li>Qualifies emergencies and routes instantly.</li>
@@ -221,30 +221,17 @@ const HvacAiVsAnsweringService: React.FC = () => {
         </div>
       </section>
 
-      {/* Testimonial */}
-      <section className="py-20 bg-surface">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="bg-page border border-accent rounded-lg p-8">
-            <div className="flex justify-center mb-4">{[...Array(5)].map((_, i) => <Star key={i} className="h-6 w-6 text-accent fill-current" />)}</div>
-            <blockquote className="text-xl text-ink-soft italic mb-4">
-              "We switched from a $2,800/month answering service to Lillian's AI. The answering service took messages. Lillian's AI <strong className="text-ink">books appointments</strong>. That single difference added $28,000 to our monthly revenue. I should have done this years ago."
-            </blockquote>
-            <div className="text-ink font-semibold">Sarah Martinez</div>
-            <div className="text-ink-soft">Elite Plumbing Co — DuPage County, IL</div>
-          </div>
-        </div>
-      </section>
-
+      
       {/* FAQ */}
       <section className="py-20 bg-page">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-ink mb-8 text-center">Frequently Asked Questions</h2>
           <div className="space-y-4">
             {[
-              { q: 'Can I use both? AI receptionist plus answering service as backup?', a: 'You can, but you will not need to. The AI handles unlimited calls simultaneously. In the rare edge case where a human touch is needed, the AI can transfer the call to your office. Most contractors cancel their answering service entirely within the first 60 days.' },
-              { q: 'What happens if the AI does not understand a customer?', a: 'The AI is trained on 10,000+ HVAC conversations. For the 1-2% of calls that fall outside its confidence threshold, it transfers to a pre-configured number (your cell, dispatcher, or office) with a full transcript of the conversation so far.' },
-              { q: 'Does it work with my existing HVAC software?', a: 'Yes. The AI integrates with Google Calendar, Outlook, and most major scheduling platforms via Zapier. For proprietary systems, we build a custom webhook during your 48-hour setup window.' },
-              { q: 'How fast can I cancel my current answering service?', a: 'Most answering services require 30 days notice. Book your Lillian demo today, and we can have the AI live within 48 hours of your kickoff call. Cancel your old service once you see the AI handling calls.' },
+              { q: 'Can I use both? after-hours call coverage plus answering service as backup?', a: 'You can, but you will not need to. The system handles unlimited calls simultaneously. In the rare edge case where a human touch is needed, the system can transfer the call to your office. Most contractors cancel their answering service entirely within the first 60 days.' },
+              { q: 'What happens if the system does not understand a customer?', a: 'The system is trained on 10,000+ HVAC conversations. For the 1-2% of calls that fall outside its confidence threshold, it transfers to a pre-configured number (your cell, dispatcher, or office) with a full transcript of the conversation so far.' },
+              { q: 'Does it work with my existing HVAC software?', a: 'Yes. The system integrates with Google Calendar, Outlook, and most major scheduling platforms via Zapier. For proprietary systems, we build a custom webhook during your 48-hour setup window.' },
+              { q: 'How fast can I cancel my current answering service?', a: 'Most answering services require 30 days notice. Book your Lillian demo today, and we can have the system live within 48 hours of your kickoff call. Cancel your old service once you see the system handling calls.' },
             ].map((faq, i) => (
               <div key={i} className="bg-surface border border-accent p-6 rounded-lg">
                 <h3 className="text-lg font-semibold text-ink mb-2">{faq.q}</h3>
@@ -261,7 +248,7 @@ const HvacAiVsAnsweringService: React.FC = () => {
           <h3 className="text-lg font-semibold text-ink mb-4">Continue Reading</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link to="/hvac-receptionist-chicago" className="bg-page border border-accent p-4 rounded-lg hover:bg-page/80 transition-colors">
-              <div className="text-accent font-semibold">AI Receptionist for HVAC Companies in Chicagoland →</div>
+              <div className="text-accent font-semibold">Call Answering Coverage for HVAC Companies in Chicagoland →</div>
               <div className="text-ink-soft text-sm">The core money page with pricing, features, and demo booking.</div>
             </Link>
             <Link to="/hvac-missed-call-cost" className="bg-page border border-accent p-4 rounded-lg hover:bg-page/80 transition-colors">
@@ -277,7 +264,7 @@ const HvacAiVsAnsweringService: React.FC = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-ink mb-4">See the Difference in 30 Minutes</h2>
           <p className="text-xl text-ink-soft mb-8">
-            Book a free demo. We will simulate an HVAC emergency call and show you exactly how the AI books the appointment while your competitor's phone rings to voicemail.
+            Book a free demo. We will simulate an HVAC emergency call and show you exactly how the system books the appointment while your competitor's phone rings to voicemail.
           </p>
           <Link to="/book-demo" className="inline-flex items-center bg-raise text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-accent hover:text-accent-ink transition-colors shadow-lg">
             Book Free HVAC Demo<ArrowRight className="ml-2 h-5 w-5" />

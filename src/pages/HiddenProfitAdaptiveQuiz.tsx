@@ -30,18 +30,18 @@ const UNIVERSAL: Answer[] = [
 
 const BRANCHES: Record<Path, Answer[]> = {
   lead_capture: [
-    { field: 'phoneAnswering', label: 'Who usually answers your phones?', options: ['Owner / family member', 'Office staff / dispatcher', 'Call center / answering service', 'AI / virtual receptionist'] },
+    { field: 'phoneAnswering', label: 'Who usually answers your phones?', options: ['Owner / family member', 'Office staff / dispatcher', 'Call center / answering service', 'Answering service'] },
     { field: 'leadTracking', label: 'Do you consistently track where customers come from?', options: ['No', 'Sometimes / manually', 'Yes, fully tracked'] },
-    { field: 'estimateFollowUp', label: 'What happens after an estimate is sent?', options: ['No follow-up', 'Manual follow-up', 'Automated follow-up'] },
+    { field: 'estimateFollowUp', label: 'What happens after an estimate is sent?', options: ['No follow-up', 'Manual follow-up', 'Follow-up on a schedule'] },
   ],
   database_reactivation: [
     { field: 'pastCustomerOutreach', label: 'How often do you reach out to past customers?', options: ['Never', 'Once per year', 'Multiple times per year'] },
     { field: 'pastCustomerCount', label: 'How many past customers do you have on file?', options: ['< 500', '500 – 2,000', '2,000 – 5,000', '5,000+'] },
-    { field: 'estimateFollowUp', label: 'How consistently do you follow up with unsold estimates?', options: ['No follow-up', 'Manual follow-up', 'Automated follow-up'] },
+    { field: 'estimateFollowUp', label: 'How consistently do you follow up with unsold estimates?', options: ['No follow-up', 'Manual follow-up', 'Follow-up on a schedule'] },
   ],
   owner_independence: [
     { field: 'ownerDependence', label: 'What would happen if you stopped answering calls, texts, and employee questions for two weeks?', options: ['The business would keep running', 'Some decisions would wait for me', 'Operations would slow significantly', 'The business would largely stop'] },
-    { field: 'dashboardAccess', label: 'Can you see key numbers in one dashboard today?', options: ['No', 'Kind of', 'Yes'] },
+    { field: 'scoreboardAccess', label: 'Can you see key numbers in one scoreboard today?', options: ['No', 'Kind of', 'Yes'] },
     { field: 'documentOrganization', label: 'How organized are your key documents?', options: ['Everything is easy to find', "We can find most things, but it's scattered", "It's a mess"] },
   ],
 };
@@ -49,7 +49,7 @@ const BRANCHES: Record<Path, Answer[]> = {
 const DEPTH: Answer[] = [
   { field: 'yearsInBusiness', label: 'How long has the business been operating?', options: ['Less than 3 years', '3–7 years', '7–15 years', '15+ years'] },
   { field: 'ownerDependence', label: 'What would happen if you stopped answering calls, texts, and employee questions for two weeks?', options: ['The business would keep running', 'Some decisions would wait for me', 'Operations would slow significantly', 'The business would largely stop'] },
-  { field: 'dashboardAccess', label: 'Can you see key numbers in one dashboard today?', options: ['No', 'Kind of', 'Yes'] },
+  { field: 'scoreboardAccess', label: 'Can you see key numbers in one scoreboard today?', options: ['No', 'Kind of', 'Yes'] },
   { field: 'documentOrganization', label: 'How organized are your key documents?', options: ['Everything is easy to find', "We can find most things, but it's scattered", "It's a mess"] },
   { field: 'businessValueClarity', label: 'How clear are you on what your business is worth today?', options: ['No idea', 'Rough estimate', 'Very clear'] },
   { field: 'exitTimeline', label: 'When would you ideally like to step back or sell?', options: ['Within 1 year', '1–3 years', '3–5 years', '5+ years / not sure'] },
@@ -141,7 +141,7 @@ export default function HiddenProfitAdaptiveQuiz(): React.ReactElement {
     setSubmitting(true); setError('');
     const scoreAnswers = { ...answers } as Record<string, string>;
     const canonicalAnswers = normalizeAdaptiveAnswers(scoreAnswers);
-    const exitFields = ['yearsInBusiness', 'revenueRange', 'dashboardAccess', 'documentOrganization', 'businessValueClarity', 'exitTimeline'];
+    const exitFields = ['yearsInBusiness', 'revenueRange', 'scoreboardAccess', 'documentOrganization', 'businessValueClarity', 'exitTimeline'];
     const recovery = calculateHiddenProfitRecoveryScore(scoreAnswers, path);
     const scores = { aiReadiness: null, recoveryScore: recovery.score, exitReadiness: exitFields.every((field) => Boolean(canonicalAnswers[field])) ? calculateExitReadinessScore(canonicalAnswers) : null };
     const hiddenProfitEstimate = calculateHiddenProfitEstimate(canonicalAnswers);

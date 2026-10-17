@@ -7,24 +7,24 @@ import { Link } from 'react-router-dom';
 const Blog: React.FC = () => {
  const blogPosts = [
   {
-   title: 'How AI Receptionists Transform HVAC, Plumbing & Electrical Businesses',
-   excerpt: 'Complete guide to implementing AI phone systems that capture every customer, qualify prospects instantly, and book appointments 24/7 for service contractors.',
-   category: 'AI Technology',
+   title: 'How Missed Calls Quietly Cost HVAC, Plumbing & Electrical Businesses',
+   excerpt: 'What actually happens to a call your office cannot pick up, what it costs over a year, and how to tell whether your own numbers hide the same problem.',
+   category: 'Revenue Recovery',
    readTime: '8 min read',
    publishDate: 'March 15, 2024',
    slug: 'ai-receptionists-transform-hvac-plumbing-electrical-businesses'
   },
   {
    title: 'The $50,000 Problem: How Missed Calls Kill Service Business Revenue',
-   excerpt: 'Shocking analysis reveals service contractors lose $50,000+ annually from missed calls. Learn the exact cost calculation and proven solutions.',
+   excerpt: 'How missed calls translate into lost jobs, how to work out your own number, and why buying more leads first usually makes it worse.',
    category: 'Business Growth',
    readTime: '6 min read',
    publishDate: 'March 10, 2024',
    slug: 'missed-calls-cost-service-business-revenue-analysis'
   },
   {
-   title: 'Database Reactivation Strategy: Turn Dead customers into $30k Monthly Revenue',
-   excerpt: 'Step-by-step blueprint for reactivating cold customers using AI-powered campaigns. Real case study shows $30k in 60 days from old prospects.',
+   title: 'Database Reactivation: Turning Past Customers into Booked Jobs',
+   excerpt: 'A practical sequence for contacting past customers, with the arithmetic for estimating what your own list is worth before you spend anything.',
    category: 'Customer Acquisition',
    readTime: '10 min read',
    publishDate: 'March 5, 2024',
@@ -32,27 +32,19 @@ const Blog: React.FC = () => {
   },
   {
    title: 'Why Traditional Answering Services Fail HVAC & Plumbing Contractors',
-   excerpt: 'Detailed comparison of human vs AI answering services for contractors. Discover why 73% of service pros are switching to AI and the 5 critical limitations of traditional services.',
+   excerpt: 'Where a traditional answering service stops short for a contractor, and the five questions to ask before you pay another monthly bill.',
    category: 'Industry Insights',
    readTime: '7 min read',
    publishDate: 'February 28, 2024',
    slug: 'traditional-answering-services-fail-hvac-plumbing-contractors'
   },
   {
-   title: 'AI vs Hiring Staff: Complete Cost Analysis for Service Contractors',
-   excerpt: 'Comprehensive ROI analysis comparing AI automation vs hiring for HVAC, plumbing, and electrical businesses. Includes salary, benefits, training costs, and productivity metrics.',
+   title: 'Another Hire or Better Follow-Up: A Cost Comparison for Service Contractors',
+   excerpt: 'What it really costs to add a person, versus fixing the follow-up you already paid to create: salary, benefits, training, ramp time, and the work nobody owns.',
    category: 'Cost Analysis',
    readTime: '12 min read',
    publishDate: 'February 20, 2024',
    slug: 'ai-vs-hiring-staff-cost-analysis-service-contractors'
-  },
-  {
-   title: 'Case Study: How Chicago HVAC Company Added $47k Monthly Revenue with AI',
-   excerpt: 'Complete breakdown of how Comfort Masters HVAC increased monthly revenue by $47,000 in 90 days. Includes exact strategies, costs, and results.',
-   category: 'Case Study',
-   readTime: '15 min read',
-   publishDate: 'February 15, 2024',
-   slug: 'chicago-hvac-company-47k-monthly-revenue-ai-case-study'
   }
  ];
 
@@ -60,7 +52,7 @@ const Blog: React.FC = () => {
   "@context": "https://schema.org",
   "@type": "Blog",
   "name": "Lillian Management Blog",
-  "description": "Expert insights on AI automation, missed call solutions, customer reactivation, and growth strategies for HVAC, plumbing, and electrical contractors.",
+  "description": "Expert insights on hidden profit recovery, missed call solutions, customer reactivation, and growth strategies for HVAC, plumbing, and electrical contractors.",
   "url": "https://lillianmgmt.com/blog",
   "publisher": {
    "@type": "Organization",
@@ -89,12 +81,12 @@ const Blog: React.FC = () => {
  return (
   <div className="pb-20 md:pb-0">
    <Helmet>
-    <title>Blog | AI Automation Insights for Service Contractors | Lillian Management LLC</title>
-    <meta name="description" content="Expert articles on AI receptionists, missed call solutions, database reactivation, and growth strategies for HVAC, plumbing, and electrical contractors." />
-    <meta name="keywords" content="AI receptionist blog, HVAC automation tips, plumbing business growth, contractor AI, service business blog, missed call solutions" />
+    <title>Blog | Revenue Recovery Notes for Service Contractors | Lillian Management LLC</title>
+    <meta name="description" content="Expert articles on after-hours call coverages, missed call solutions, database reactivation, and growth strategies for HVAC, plumbing, and electrical contractors." />
+    <meta name="keywords" content="HVAC revenue recovery, missed call recovery, plumbing business growth, service business blog, estimate follow-up" />
     <link rel="canonical" href="https://lillianmgmt.com/blog" />
-    <meta property="og:title" content="Blog | AI Automation Insights for Service Contractors" />
-    <meta property="og:description" content="Expert articles on AI automation, missed call solutions, and growth strategies for service contractors." />
+    <meta property="og:title" content="Blog | Revenue Recovery Notes for Service Contractors" />
+    <meta property="og:description" content="Expert articles on hidden profit recovery, missed call solutions, and growth strategies for service contractors." />
     <meta property="og:url" content="https://lillianmgmt.com/blog" />
     <meta property="og:type" content="blog" />
     <meta name="robots" content="index, follow" />
@@ -119,7 +111,7 @@ const Blog: React.FC = () => {
        transition={{ delay: 0.2 }}
        className="text-xl text-ink-soft max-w-3xl mx-auto"
       >
-       Actionable strategies, industry insights, and case studies to help HVAC, plumbing, and electrical contractors grow with AI automation.
+       Practical reading for HVAC, plumbing, and electrical contractors who want to check the math inside their own business.
       </motion.p>
      </div>
     </div>
@@ -209,20 +201,20 @@ const Blog: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
      <div className="text-center mb-10">
       <h2 className="text-2xl font-bold text-ink mb-3">Explore Our Services</h2>
-      <p className="text-ink-soft">See how our AI solutions solve the problems discussed in these articles</p>
+      <p className="text-ink-soft">See how our recovery systems solve the problems discussed in these articles</p>
      </div>
      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
       <Link to="/services" className="bg-page border border-accent/30 hover:border-accent p-6 rounded-lg transition-all duration-300 group">
        <h3 className="text-lg font-semibold text-ink group-hover:text-accent transition-colors mb-2">Our Services</h3>
-       <p className="text-sm text-ink-soft">24/7 AI Receptionist, Cash Boost campaigns, and Review Management for contractors.</p>
+       <p className="text-sm text-ink-soft">Hidden Profit Check-Up, Fast Response System, and Database Reactivation.</p>
       </Link>
       <Link to="/industries" className="bg-page border border-accent/30 hover:border-accent p-6 rounded-lg transition-all duration-300 group">
        <h3 className="text-lg font-semibold text-ink group-hover:text-accent transition-colors mb-2">Industries We Serve</h3>
-       <p className="text-sm text-ink-soft">HVAC, plumbing, electrical, and general contractor automation solutions.</p>
+       <p className="text-sm text-ink-soft">HVAC, plumbing, and electrical contractors in Chicagoland.</p>
       </Link>
       <Link to="/book-demo" className="bg-page border border-accent/30 hover:border-accent p-6 rounded-lg transition-all duration-300 group">
        <h3 className="text-lg font-semibold text-ink group-hover:text-accent transition-colors mb-2">Book a Demo</h3>
-       <p className="text-sm text-ink-soft">See our AI receptionist in action with your company name and services.</p>
+       <p className="text-sm text-ink-soft">See what happens to a request in your business today, start to finish.</p>
       </Link>
      </div>
     </div>
@@ -232,7 +224,7 @@ const Blog: React.FC = () => {
    <section className="cta-band py-16">
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
      <h2 className="text-3xl font-bold text-ink mb-4">Ready to Stop Losing Revenue?</h2>
-     <p className="text-xl text-ink/80 mb-8">Book a free consultation to see how AI automation applies to your business.</p>
+     <p className="text-xl text-ink/80 mb-8">Book a 30-minute review and we will tell you plainly whether there is money worth recovering.</p>
      <Link
       to="/book-demo"
       className="inline-flex items-center bg-raise text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-accent hover:text-accent-ink transition-colors duration-200 shadow-lg hover:shadow-xl"

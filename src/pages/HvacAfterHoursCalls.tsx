@@ -9,7 +9,7 @@ const HvacAfterHoursCalls: React.FC = () => {
     { icon: Moon, number: '68%', label: 'of emergency HVAC calls happen after 6 PM', color: '#69d4ff' },
     { icon: DollarSign, number: '1.8x', label: 'Emergency rate multiplier over standard service', color: '#27ae60' },
     { icon: XCircle, number: '89%', label: 'After-hours calls that hit voicemail go unanswered', color: '#e74c3c' },
-    { icon: Clock, number: '2 min', label: 'Average hold time before AI answers', color: '#f39c12' },
+    { icon: Clock, number: '2 min', label: 'Average wait before a call is answered', color: '#f39c12' },
   ];
 
   const hourBreakdown = [
@@ -28,7 +28,7 @@ const HvacAfterHoursCalls: React.FC = () => {
     "publisher": { "@type": "Organization", "name": "Lillian Management LLC", "logo": { "@type": "ImageObject", "url": "https://lillianmgmt.com/Lillian_Head_White_192x192.png" } },
     "datePublished": "2025-01-25",
     "dateModified": "2025-01-25",
-    "description": "68% of emergency HVAC calls happen after 6 PM. After-hours calls pay emergency rates (1.5-2x standard). AI receptionist captures every overnight call that would otherwise go to voicemail.",
+    "description": "68% of emergency HVAC calls happen after 6 PM. After-hours calls pay emergency rates (1.5-2x standard). after-hours call coverage captures every overnight call that would otherwise go to voicemail.",
     "mainEntityOfPage": { "@type": "WebPage", "@id": "https://lillianmgmt.com/hvac-after-hours-calls" }
   };
 
@@ -37,9 +37,9 @@ const HvacAfterHoursCalls: React.FC = () => {
     "@type": "FAQPage",
     "mainEntity": [
       { "@type": "Question", "name": "Why do 68% of HVAC emergency calls happen after hours?", "acceptedAnswer": { "@type": "Answer", "text": "HVAC emergencies compound overnight. A furnace struggling at 4 PM is completely out by 10 PM. A weak AC during the afternoon becomes an unbearable home by 8 PM. By the time a homeowner is freezing or sweating enough to call, your office is closed." } },
-      { "@type": "Question", "name": "Does the AI receptionist charge more for after-hours calls?", "acceptedAnswer": { "@type": "Answer", "text": "No. The flat $1,250/mo rate includes unlimited 24/7/365 call answering. Unlike traditional answering services, there are no after-hours surcharges, no weekend premiums, and no per-minute overages." } },
-      { "@type": "Question", "name": "How does the AI handle a call at 2 AM?", "acceptedAnswer": { "@type": "Answer", "text": "The AI identifies emergency keywords, qualifies the exact issue (furnace out, AC failure, frozen pipes), and routes directly to the on-call technician via SMS with full customer details. The technician sees the message before the customer hangs up." } },
-      { "@type": "Question", "name": "Will the AI wake me up for routine calls?", "acceptedAnswer": { "@type": "Answer", "text": "No. The AI triages every call against pre-configured rules. True emergencies route to your on-call cell. Routine calls (maintenance scheduling, billing questions) are logged for your morning report. You sleep. The AI works." } }
+      { "@type": "Question", "name": "Does the after-hours call coverage charge more for after-hours calls?", "acceptedAnswer": { "@type": "Answer", "text": "No. The flat $1,250/mo rate includes unlimited 24/7/365 call answering. Unlike traditional answering services, there are no after-hours surcharges, no weekend premiums, and no per-minute overages." } },
+      { "@type": "Question", "name": "How does the system handle a call at 2 AM?", "acceptedAnswer": { "@type": "Answer", "text": "The system identifies emergency keywords, qualifies the exact issue (furnace out, AC failure, frozen pipes), and routes directly to the on-call technician via SMS with full customer details. The technician sees the message before the customer hangs up." } },
+      { "@type": "Question", "name": "Will the system wake me up for routine calls?", "acceptedAnswer": { "@type": "Answer", "text": "No. The system triages every call against pre-configured rules. True emergencies route to your on-call cell. Routine calls (maintenance scheduling, billing questions) are logged for your morning report. You sleep. The system works." } }
     ]
   };
 
@@ -56,7 +56,7 @@ const HvacAfterHoursCalls: React.FC = () => {
     <div className="pb-20 md:pb-0">
       <Helmet>
         <title>After-Hours HVAC Call Answering for Contractors | Lillian Management LLC</title>
-        <meta name="description" content="68% of emergency HVAC calls happen after 6 PM. After-hours calls pay 1.5-2x emergency rates. Our AI receptionist answers every overnight call, routes emergencies, and books appointments 24/7." />
+        <meta name="description" content="68% of emergency HVAC calls happen after 6 PM. After-hours calls pay 1.5-2x emergency rates. Our after-hours call coverage answers every overnight call, routes emergencies, and books appointments 24/7." />
         <meta name="keywords" content="after hours HVAC call answering, emergency HVAC answering service, 24/7 HVAC call answering, HVAC after hours calls, overnight HVAC call answering, HVAC emergency calls Chicago" />
         <link rel="canonical" href="https://lillianmgmt.com/hvac-after-hours-calls" />
         <meta property="og:title" content="After-Hours HVAC Call Answering for Contractors" />
@@ -74,7 +74,7 @@ const HvacAfterHoursCalls: React.FC = () => {
             The 2 AM Problem
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-ink-soft mb-8">
-            <strong className="text-ink">68% of emergency HVAC calls</strong> in Chicagoland happen between 6 PM and 8 AM. These calls carry emergency rates \u2014 <strong className="text-ink">1.5 to 2 times your standard pricing</strong>. But your customers reach voicemail. Your competitor answers with AI. And the $800 job walks away forever.
+            A large share of emergency HVAC calls arrive outside business hours. These calls carry emergency rates \u2014 <strong className="text-ink">1.5 to 2 times your standard pricing</strong>. But your customers reach voicemail. Your competitor answers with AI. And the $800 job walks away forever.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/book-demo" className="inline-flex items-center btn btn-primary btn-sheen text-accent-ink px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all shadow-lg">
@@ -145,10 +145,10 @@ const HvacAfterHoursCalls: React.FC = () => {
 
       <section className="py-20 bg-page">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-ink mb-8 text-center">How the AI Handles Your 2 AM Call</h2>
+          <h2 className="text-3xl font-bold text-ink mb-8 text-center">How the system Handles Your 2 AM Call</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
-              { step: '1', title: 'First Ring', desc: 'The AI answers before the customer hangs up. No hold. No voicemail. Human voice. Immediate "This is Lillian from [Your Company Name]. What is the issue you are dealing with?"' },
+              { step: '1', title: 'First Ring', desc: 'The system answers before the customer hangs up. No hold. No voicemail. Human voice. Immediate "This is Lillian from [Your Company Name]. What is the issue you are dealing with?"' },
               { step: '2', title: 'Emergency Triage', desc: '"Furnace" \u2192 "Heat. Can you hear the unit running? Is the thermostat lit?" Three diagnostic questions qualify the severity. A true emergency is escalated. A slow leak gets scheduled for morning.' },
               { step: '3', title: 'Instant Dispatch', desc: 'If true emergency: SMS + phone alert to your on-call technician within 10 seconds. Message includes customer name, address, phone, issue summary, and photo-ready notes.' },
             ].map((s, i) => (
@@ -166,7 +166,7 @@ const HvacAfterHoursCalls: React.FC = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-ink mb-4 text-center">Sleep Through It</h2>
           <p className="text-lg text-ink-soft mb-8 text-center">
-            With a traditional answering service, you wake up to a column of vague messages. With the AI receptionist, you wake up to booked appointments.
+            With a traditional answering service, you wake up to a column of vague messages. With the after-hours call coverage, you wake up to booked appointments.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-page border border-red-500/30 p-6 rounded-lg">
@@ -178,7 +178,7 @@ const HvacAfterHoursCalls: React.FC = () => {
               </div>
             </div>
             <div className="bg-page border border-green-500/30 p-6 rounded-lg">
-              <div className="flex items-center mb-3"><CheckCircle className="h-5 w-5 text-green-400 mr-2" /><span className="text-ink font-semibold">Lillian AI Receptionist (2 AM)</span></div>
+              <div className="flex items-center mb-3"><CheckCircle className="h-5 w-5 text-green-400 mr-2" /><span className="text-ink font-semibold">Lillian Call Answering Coverage (2 AM)</span></div>
               <div className="text-ink-soft text-sm space-y-1">
                 <p>"Furnace failure at 18142 Dixie. Booked emergency for 7 AM. Tech Mike dispatched via SMS."</p>
                 <p>Time: 2:14 AM. Job: Secured. Calendar: Updated. Your action: Keep sleeping.</p>
@@ -194,10 +194,10 @@ const HvacAfterHoursCalls: React.FC = () => {
           <h2 className="text-3xl font-bold text-ink mb-8 text-center">FAQ: After-Hours HVAC Calls</h2>
           <div className="space-y-4">
             {[
-              { q: 'Does my technician need to wake up for every call?', a: 'No. The AI triages every call. True emergencies ONLY route to your on-call person. Maintenance calls, quote requests, and billing questions get logged for your morning dashboard. You define the rules. The AI enforces them.' },
-              { q: 'Can the AI handle a confused, upset customer at 2 AM?', a: 'Yes. The AI remains calm, asks diagnostic questions, and never shows frustration. It confirms the customer\u2019s concern, books the appointment, sends a confirmation, and routes the issue. The human tech arrives prepared.' },
-              { q: 'What if the issue is not an emergency?', a: 'The AI qualifies the issue. If it is a non-urgent maintenance call, it offers next-day slots and books directly into your calendar. The customer gets a confirmation text. No technician is disturbed.' },
-              { q: 'How do I see what happened overnight?', a: 'Every morning you get a single email summary: total calls, emergencies dispatched, appointments booked, revenue captured. Full call transcripts are available in your dashboard if you want to review any conversation.' },
+              { q: 'Does my technician need to wake up for every call?', a: 'No. The system triages every call. True emergencies ONLY route to your on-call person. Maintenance calls, quote requests, and billing questions get logged for your morning scoreboard. You define the rules. The system enforces them.' },
+              { q: 'Can the system handle a confused, upset customer at 2 AM?', a: 'Yes. The system remains calm, asks diagnostic questions, and never shows frustration. It confirms the customer\u2019s concern, books the appointment, sends a confirmation, and routes the issue. The human tech arrives prepared.' },
+              { q: 'What if the issue is not an emergency?', a: 'The system qualifies the issue. If it is a non-urgent maintenance call, it offers next-day slots and books directly into your calendar. The customer gets a confirmation text. No technician is disturbed.' },
+              { q: 'How do I see what happened overnight?', a: 'Every morning you get a single email summary: total calls, emergencies dispatched, appointments booked, revenue captured. Full call transcripts are available in your scoreboard if you want to review any conversation.' },
             ].map((faq, i) => (
               <div key={i} className="bg-surface border border-accent p-6 rounded-lg">
                 <h3 className="text-lg font-semibold text-ink mb-2">{faq.q}</h3>
@@ -213,7 +213,7 @@ const HvacAfterHoursCalls: React.FC = () => {
           <h3 className="text-lg font-semibold text-ink mb-4">Continue Reading</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link to="/hvac-receptionist-chicago" className="bg-page border border-accent p-4 rounded-lg hover:bg-page/80 transition-colors">
-              <div className="text-accent font-semibold">AI Receptionist for HVAC Companies in Chicagoland \u2192</div>
+              <div className="text-accent font-semibold">Call Answering Coverage for HVAC Companies in Chicagoland \u2192</div>
               <div className="text-ink-soft text-sm">The core money page with pricing, features, and demo booking.</div>
             </Link>
             <Link to="/hvac-missed-call-cost" className="bg-page border border-accent p-4 rounded-lg hover:bg-page/80 transition-colors">

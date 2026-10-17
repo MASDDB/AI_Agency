@@ -15,7 +15,7 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: 'How much does this cost?',
-    a: 'The Hidden Profit Assessment is free. If we find recoverable revenue and you want us to fix it, engagements start at $3,500 for a Revenue Leak Fix Sprint. Ongoing partnerships range from $1,250/mo for AI receptionist to custom retainers. You see the dollar opportunity before you pay anything.',
+    a: 'The Hidden Profit Assessment is free. If we find recoverable revenue and you want us to fix it, engagements start at $3,500 for a Revenue Leak Fix Sprint. Ongoing partnerships range from $1,250/mo for after-hours call coverage to custom retainers. You see the dollar opportunity before you pay anything.',
     isObjection: true,
   },
   {

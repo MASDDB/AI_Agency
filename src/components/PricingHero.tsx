@@ -13,11 +13,11 @@ const PricingHero: React.FC = () => {
   <section className="bg-raise py-16">
    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
     <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
-     Get the Right AI System Based on Your Business Needs
+     Find Out Where the Money Is Actually Going
     </h1>
     
     <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-     Like a doctor before a prescription—take the 2-minute AI Readiness Assessment. 
+     Like a doctor before a prescription—take the 2-minute Hidden Profit Check-Up. 
      We recommend a plan after your results.
     </p>
     

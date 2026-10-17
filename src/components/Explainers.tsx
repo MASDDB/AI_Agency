@@ -37,7 +37,7 @@ const Explainers: React.FC = () => {
        </h3>
       </div>
       <p className="text-green-800">
-       Your profit dashboard. One page shows: CAC (cost to win a customer), LTV (value over time), 
+       Your profit scoreboard. One page shows: CAC (cost to win a customer), LTV (value over time), 
        Payback (months to earn CAC back), and Cohorts (which months/channels retain better). 
        Scale what's profitable and fix leaks—without spreadsheets.
       </p>

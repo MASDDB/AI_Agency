@@ -26,7 +26,7 @@ const FeatureComparisonTable: React.FC = () => {
           Momentum Engine
          </th>
          <th className="px-6 py-4 text-center text-sm font-semibold text-gray-900">
-          AI Closer
+          Follow-Up System
          </th>
          <th className="px-6 py-4 text-center text-sm font-semibold text-gray-900">
           Infinity Stack

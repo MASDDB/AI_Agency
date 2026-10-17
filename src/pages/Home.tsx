@@ -93,7 +93,7 @@ const Home: React.FC = () => {
   const notDoing = [
     'We do not sell you more leads before your own requests are handled properly.',
     'We do not promise a fixed dollar figure before we have seen your data.',
-    'We do not hand over dashboards you will not open.',
+    'We do not hand over scoreboards you will not open.',
     'We do not publish testimonials or case studies we cannot prove.',
   ];
 
@@ -367,7 +367,7 @@ const Home: React.FC = () => {
             <BlogCard
               to="/blog/ai-vs-hiring-staff-cost-analysis-service-contractors"
               readTime="8 min read"
-              title="AI versus another hire: the honest cost comparison"
+              title="Another hire or better follow-up: the honest cost comparison"
             />
           </div>
         </div>

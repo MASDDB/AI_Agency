@@ -31,11 +31,11 @@ const PAST_CUSTOMER_COUNTS = ['< 500', '500 – 2,000', '2,000 – 5,000', '5,00
 const EXIT_TIMELINE_OPTIONS = ['Within 1 year', '1–3 years', '3–5 years', '5+ years / not sure'];
 
 const FAQ_ITEMS = [
-  { q: 'What exactly is Legacy Architect OS?', a: 'Legacy Architect OS is an AI-powered operating system for service businesses. It combines the Hidden Profit + Exit Audit, mission-based automations, and a practical dashboard to plug profit leaks and build a business that is easier to run and easier to transfer or sell.' },
+  { q: 'What exactly is Legacy Architect OS?', a: 'Legacy Architect OS is a measured operating system for service businesses. It combines the Hidden Profit + Exit Audit, mission-based follow-up systems, and a practical scoreboard to plug profit leaks and build a business that is easier to run and easier to transfer or sell.' },
   { q: 'Who is Legacy Architect OS for?', a: 'It is built for local service owners in HVAC, plumbing, electrical, roofing, and similar trades who are busy and profitable but still too owner-dependent.' },
   { q: 'Do I need to be technical to use it?', a: 'No. The experience is plain-English and guided. If you can manage texts, emails, and a calendar, you can run missions successfully.' },
   { q: 'How fast will I see results?', a: 'Most owners see early wins in 30 to 60 days from Cash-Boost or AI Reception. Exit-readiness and data-room gains generally compound over 3 to 12 months.' },
-  { q: 'What is the Hidden Profit + Exit Audit?', a: 'A 15 to 20 minute check-up that scores AI Readiness and Exit Readiness, highlights major leaks, and recommends your top missions in priority order.' },
+  { q: 'What is the Hidden Profit + Exit Audit?', a: 'A 15 to 20 minute check-up that scores Hidden Profit and Exit Readiness, highlights major leaks, and recommends your top missions in priority order.' },
   { q: 'Can I start with one mission only?', a: 'Yes. Many owners start with a single mission, prove ROI, then activate the second mission once operations are ready.' },
   { q: 'Is this compliant for outreach?', a: 'The workflows are designed to support compliant outreach patterns and opt-out handling. You still need to follow local laws and only contact people you are allowed to contact.' },
   { q: 'Does this replace my CPA, lawyer, or broker?', a: 'No. It makes their job easier by organizing your numbers, documentation, and operating story.' },
@@ -51,7 +51,7 @@ const MISSION_CARDS = [
 ];
 
 const SCORE_BULLETS = [
-  'AI Readiness baseline with your fastest automation opportunities',
+  'Hidden Profit baseline with your fastest recovery work opportunities',
   'Exit Readiness baseline with top de-risking priorities',
   'Mission order ranked by expected speed-to-impact',
   'A practical 90-day action sequence to execute with your team',
@@ -74,7 +74,7 @@ interface AuditAnswers {
   pastCustomerOutreach: string;
   pastCustomerCount: string;
   toolsUsed: string[];
-  dashboardAccess: string;
+  scoreboardAccess: string;
   documentOrganization: string;
   exitTimeline: string;
   businessValueClarity: string;
@@ -163,7 +163,7 @@ export default function AuditCheckup(): React.ReactElement {
     pastCustomerOutreach: '',
     pastCustomerCount: '',
     toolsUsed: [],
-    dashboardAccess: '',
+    scoreboardAccess: '',
     documentOrganization: '',
     exitTimeline: '',
     businessValueClarity: '',
@@ -211,7 +211,7 @@ export default function AuditCheckup(): React.ReactElement {
       case 3:
         return Boolean(answers.estimateFollowUp && answers.pastCustomerOutreach && answers.pastCustomerCount);
       case 4:
-        return answers.toolsUsed.length > 0 && Boolean(answers.dashboardAccess && answers.documentOrganization);
+        return answers.toolsUsed.length > 0 && Boolean(answers.scoreboardAccess && answers.documentOrganization);
       case 5:
         return Boolean(answers.exitTimeline && answers.businessValueClarity && answers.mostImportant);
       default:
@@ -297,7 +297,7 @@ export default function AuditCheckup(): React.ReactElement {
       pastCustomerOutreach: '',
       pastCustomerCount: '',
       toolsUsed: [],
-      dashboardAccess: '',
+      scoreboardAccess: '',
       documentOrganization: '',
       exitTimeline: '',
       businessValueClarity: '',
@@ -435,7 +435,7 @@ function ResultsView({
 
         {/* Score cards */}
         <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <ScoreCard title="AI Readiness Score" score={scores?.aiReadiness ?? 0} status={getScoreStatus(scores?.aiReadiness ?? 0)} />
+          <ScoreCard title="Hidden Profit Score" score={scores?.aiReadiness ?? 0} status={getScoreStatus(scores?.aiReadiness ?? 0)} />
           <ScoreCard title="Exit Readiness Score" score={scores?.exitReadiness ?? 0} status={getExitScoreStatus(scores?.exitReadiness ?? 0)} />
         </div>
 
@@ -761,7 +761,7 @@ function Step2LeadsAndCalls({
       <div>
         <label className={LABEL_CLASS}>Who Usually Answers Your Phones?</label>
         <div className="space-y-2">
-          {['Owner / family member', 'Office staff / dispatcher', 'Call center / answering service', 'AI / virtual receptionist'].map((option) => (
+          {['Owner / family member', 'Office staff / dispatcher', 'Call center / answering service', 'Answering service'].map((option) => (
             <label key={option} className={RADIO_LABEL}>
               <input type="radio" name="phoneAnswering" value={option} checked={answers.phoneAnswering === option} onChange={(e) => onChange('phoneAnswering', e.target.value)} className={RADIO_INPUT} />
               <span>{option}</span>
@@ -857,11 +857,11 @@ function Step4Systems({
         </div>
       </div>
       <div>
-        <label className={LABEL_CLASS}>Can You See Your Key Numbers (Revenue, Average Ticket, Close Rate) in One Dashboard Today?</label>
+        <label className={LABEL_CLASS}>Can You See Your Key Numbers (Revenue, Average Ticket, Close Rate) in One Scoreboard Today?</label>
         <div className="space-y-2">
           {['Yes', 'Kind of', 'No'].map((option) => (
             <label key={option} className={RADIO_LABEL}>
-              <input type="radio" name="dashboardAccess" value={option} checked={answers.dashboardAccess === option} onChange={(e) => onChange('dashboardAccess', e.target.value)} className={RADIO_INPUT} />
+              <input type="radio" name="scoreboardAccess" value={option} checked={answers.scoreboardAccess === option} onChange={(e) => onChange('scoreboardAccess', e.target.value)} className={RADIO_INPUT} />
               <span>{option}</span>
             </label>
           ))}

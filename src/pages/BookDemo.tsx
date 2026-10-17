@@ -6,10 +6,10 @@ import { Calendar, CheckCircle, Clock, Users, ArrowRight, Phone, MessageSquare, 
 const BookDemo: React.FC = () => {
  const [timeLeft, setTimeLeft] = useState({ days: 2, hours: 14, minutes: 32 });
  const demoTakeaways = [
-  { icon: Phone, title: 'See Your 24/7 Receptionist in Action', description: 'Watch a live demo of how your receptionist will handle real customer calls' },
-  { icon: MessageSquare, title: 'Custom Industry Setup', description: 'We\'ll configure the demo specifically for your type of business' },
-  { icon: TrendingUp, title: 'ROI Calculation', description: 'Get exact numbers on how much revenue you\'ll gain and costs you\'ll save' },
-  { icon: Calendar, title: 'Implementation Timeline', description: 'Learn exactly how quickly we can get your AI system up and running' }
+  { icon: Phone, title: 'See Where Calls Are Going', description: 'We walk through how a real customer request is handled today, start to finish' },
+  { icon: MessageSquare, title: 'Your Actual Numbers', description: 'We use your call volume, job value and follow-up habits, not a generic example' },
+  { icon: TrendingUp, title: 'ROI Calculation', description: 'We work the math with your numbers, and you keep the sheet either way' },
+  { icon: Calendar, title: 'Implementation Timeline', description: 'Learn exactly how quickly we can get your follow-up system up and running' }
  ];
 
  React.useEffect(() => {
@@ -36,8 +36,8 @@ const BookDemo: React.FC = () => {
  const eventSchema = {
   "@context": "https://schema.org",
   "@type": "Event",
-  "name": "Free AI Demo - Lillian Management LLC",
-  "description": "Free 30-minute demo of our AI Receptionist and automation systems for your business.",
+  "name": "Book a Hidden Profit Review - Lillian Management LLC",
+  "description": "A 30-minute review of how your business handles the demand it already has, and whether there is money worth recovering.",
   "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
   "eventStatus": "https://schema.org/EventScheduled",
   "organizer": { "@type": "Organization", "name": "Lillian Management LLC", "url": "https://lillianmgmt.com" },
@@ -47,12 +47,12 @@ const BookDemo: React.FC = () => {
  return (
   <div className="pb-20 md:pb-0">
    <Helmet>
-    <title>Book a Free AI Demo | Lillian Management LLC</title>
-    <meta name="description" content="Book a free 30-minute demo to see how our AI receptionist and automation systems work for your HVAC, plumbing, or electrical business. No obligation." />
-    <meta name="keywords" content="free AI demo, automation demo, HVAC demo, plumbing demo, AI receptionist demo" />
+    <title>Book a Hidden Profit Review | Lillian Management LLC</title>
+    <meta name="description" content="Book a 30-minute review of how your business handles the requests it already has, and whether there is money worth recovering. No obligation." />
+    <meta name="keywords" content="book a review, HVAC profit review, hidden profit review, Chicagoland HVAC" />
     <link rel="canonical" href="https://lillianmgmt.com/book-demo" />
-    <meta property="og:title" content="Book a Free AI Demo | Lillian Management LLC" />
-    <meta property="og:description" content="See how our AI receptionist and automation systems work for your business. Free 30-minute demo." />
+    <meta property="og:title" content="Book a Hidden Profit Review | Lillian Management LLC" />
+    <meta property="og:description" content="A 30-minute review of the demand your business already has. Free, and no pitch." />
     <meta property="og:url" content="https://lillianmgmt.com/book-demo" />
     <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
     <script type="application/ld+json">{JSON.stringify(eventSchema)}</script>
@@ -61,7 +61,7 @@ const BookDemo: React.FC = () => {
    <section className="bg-page py-16">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
      <div className="text-center">
-      <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl font-bold text-ink mb-6">Book Your Free AI Demo</motion.h1>
+      <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl font-bold text-ink mb-6">Book Your Hidden Profit Review</motion.h1>
       <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-ink-soft max-w-3xl mx-auto mb-8">See exactly how our systems will work for your business. Get a personalized demo tailored to your industry and specific needs.</motion.p>
      </div>
     </div>

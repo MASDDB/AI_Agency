@@ -170,7 +170,7 @@ export default function HiddenProfitLanding() {
             <p className="mb-3 text-xs font-semibold  text-accent">The Question Worth Asking</p>
             <h2 className="mx-auto max-w-2xl text-3xl font-bold text-ink md:text-4xl">Are You Getting Full Value From the Demand You Already Have?</h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm text-ink-soft md:text-base">
-              Most HVAC owners do not need more dashboards or another list of marketing ideas. They need clear answers to practical questions.
+              Most HVAC owners do not need more scoreboards or another list of marketing ideas. They need clear answers to practical questions.
             </p>
           </div>
           <ul className="mx-auto mt-10 max-w-3xl space-y-3">

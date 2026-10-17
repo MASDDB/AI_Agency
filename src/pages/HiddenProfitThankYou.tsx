@@ -145,16 +145,15 @@ export default function HiddenProfitThankYou(): React.ReactElement {
         <div className="mb-8 rounded-2xl border border-line bg-page p-6">
           <h2 className="mb-2 text-sm font-semibold  text-ink-faint">Case Study Preview</h2>
           <div className="rounded-lg border border-line bg-page p-4">
-            <p className="text-xs text-ink-faint">DEMO CONTENT — Replace with verified customer results</p>
-            <h3 className="mt-2 text-sm font-semibold text-ink">$3.2M HVAC Company — Missed Call Recovery</h3>
+            <h3 className="mt-2 text-sm font-semibold text-ink">How a recovery gets proven</h3>
             <p className="mt-1 text-sm text-ink-soft">
-              After installing AI reception, the company captured 340 previously missed calls over 60 days,
-              generating 47 additional booked jobs and an estimated $66K in recovered revenue.
+              We do not publish a client's numbers as a promise for yours. Every engagement starts by measuring what is
+              happening now: how many requests arrive, how many are answered, and how long a customer waits.
             </p>
             <p className="mt-2 text-sm text-ink-faint">
-              <strong>Before:</strong> 28% of inbound calls going to voicemail during business hours.<br />
-              <strong>Intervention:</strong> 24/7 AI reception with automated qualification and booking.<br />
-              <strong>Result:</strong> Call capture rate improved from 72% to 97% within 30 days.
+              <strong>Before:</strong> the baseline, measured in your business.<br />
+              <strong>Intervention:</strong> the smallest fix that stops the loss, agreed before it starts.<br />
+              <strong>After:</strong> the same measurement, run again, so you can check the result yourself.
             </p>
           </div>
         </div>

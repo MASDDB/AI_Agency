@@ -30,16 +30,16 @@ const HvacDatabaseReactivation: React.FC = () => {
     { label: 'Booking Rate from Replies', value: '30%', notes: '58 appointments booked' },
     { label: 'Average Ticket (React. Customer)', value: '$680', notes: 'Tune-up + small repair, OR diagnostic + customer to full system' },
     { label: 'Reactivation Revenue (Run)', value: '$39,440', notes: 'One campaign, one month' },
-    { label: 'Campaign Cost (AI, flat fee)', value: 'Included in $1,250/mo', notes: 'Unlimited reactivation sequences' },
+    { label: 'Campaign Cost', value: 'Scoped from your list size', notes: 'Agreed before anything is sent' },
     { label: 'Reactivation Profit', value: '~$38,190', notes: 'Recurring quarterly runs compound this' },
   ];
 
   const timeline = [
-    { day: 'Day 0', step: 'AI scans dormant list', detail: 'Pulls every customer no-contact 12+ months. Filters by last service type, equipment age, and neighborhood.' },
-    { day: 'Day 1', step: 'Personalized voice outreach', detail: 'AI calls: "Hi [Name], this is [Your Company]. It has been 18 months since your last tune-up. We have a $49 pre-season special..."' },
+    { day: 'Day 0', step: 'We build the list from your records', detail: 'Pulls every customer no-contact 12+ months. Filters by last service type, equipment age, and neighborhood.' },
+    { day: 'Day 1', step: 'Personal outreach begins', detail: 'A call goes out, in your company name: "Hi [Name], this is [Your Company]. It has been 18 months since your last tune-up. We have a $49 pre-season special..."' },
     { day: 'Day 2', step: 'SMS/email follow-up', detail: 'Non-responders get a text with a calendar link and a photo of their actual unit from the last visit.',' _flag': 'use real data reminder' },
-    { day: 'Day 7', step: 'Second wave (different angle)', detail: 'AI shifts message: "Your [Brand] system is now [X] years old. Most units in [Neighborhood] need inspection after 10 years. Book a free assessment."' },
-    { day: 'Day 14', step: 'Final touch + transfer', detail: 'AI offers live transfer to dispatcher for high-value customers. Logs all outcomes in your CRM.' },
+    { day: 'Day 7', step: 'Second wave, different angle', detail: 'The message shifts: "Your [Brand] system is now [X] years old. Most units in [Neighborhood] need inspection after 10 years. Book a free assessment."' },
+    { day: 'Day 14', step: 'Final touch + transfer', detail: 'A live transfer to your dispatcher is offered for high-value customers. Logs all outcomes in your CRM.' },
   ];
 
   const schema = {
@@ -50,7 +50,7 @@ const HvacDatabaseReactivation: React.FC = () => {
     "publisher": { "@type": "Organization", "name": "Lillian Management LLC", "logo": { "@type": "ImageObject", "url": "https://lillianmgmt.com/Lillian_Head_White_192x192.png" } },
     "datePublished": "2025-01-20",
     "dateModified": "2025-01-20",
-    "description": "Reactivate dormant HVAC customers with AI voice and SMS. Reactivated customers convert 5x better than customers and cost 1/10th to reach. See the exact revenue math and 14-day sequence.",
+    "description": "Reactivate dormant HVAC customers with voice and SMS outreach. Reactivated customers convert 5x better than customers and cost 1/10th to reach. See the exact revenue math and 14-day sequence.",
     "mainEntityOfPage": { "@type": "WebPage", "@id": "https://lillianmgmt.com/hvac-database-reactivation" }
   };
 
@@ -59,10 +59,10 @@ const HvacDatabaseReactivation: React.FC = () => {
     "@type": "FAQPage",
     "mainEntity": [
       { "@type": "Question", "name": "Does database reactivation work for small HVAC companies under 500 past customers?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Even a list of 200 dormant customers can yield 10-25 reactivation appointments at an average ticket of $450-$680. That is $4,500-$17,000 in recovered revenue from a database most owners ignore. The ROI is even stronger for small businesses because the list is intimate and well-known locally." } },
-      { "@type": "Question", "name": "Is it legal to call past customers without new opt-in?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, if you have an existing business relationship (within 18 months of the last transaction) and you scrub against the National Do Not Call list. The AI includes built-in TCPA compliance checks, auto opt-out handling, and time-of-day restriction logic. We do not recommend calling without a prior business relationship or without DNC scrubbing." } },
-      { "@type": "Question", "name": "How often should we run a database reactivation campaign?", "acceptedAnswer": { "@type": "Answer", "text": "Quarterly is ideal for most HVAC contractors — once before heating season, once before cooling season, and twice for tune-up and indoor-air-quality promotions. The AI runs these on autopilot; you simply approve the seasonal script and customer segment." } },
-      { "@type": "Question", "name": "What happens if the reactivated customer needs a full system replacement?", "acceptedAnswer": { "@type": "Answer", "text": "That is the best-case scenario. A database reactivation often starts as a $49 tune-up special and surfaces a 15-year-old unit with a cracked heat exchanger. The AI books the diagnostic, sends confirmation, and flags the customer as 'high-value follow-up' in your CRM so your closer can prioritize it." } },
-      { "@type": "Question", "name": "Can the AI use my actual customer data — last service date, equipment model, neighborhood?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The AI is trained on your CRM or exported CSV. It references exact last-service dates, equipment brands, and even neighborhood-specific references (\"We have replaced 11 units on your block this year\") to increase relevance and trust." } }
+      { "@type": "Question", "name": "Is it legal to call past customers without new opt-in?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, if you have an existing business relationship (within 18 months of the last transaction) and you scrub against the National Do Not Call list. The system includes built-in TCPA compliance checks, auto opt-out handling, and time-of-day restriction logic. We do not recommend calling without a prior business relationship or without DNC scrubbing." } },
+      { "@type": "Question", "name": "How often should we run a database reactivation campaign?", "acceptedAnswer": { "@type": "Answer", "text": "Quarterly is ideal for most HVAC contractors — once before heating season, once before cooling season, and twice for tune-up and indoor-air-quality promotions. The system runs these on autopilot; you simply approve the seasonal script and customer segment." } },
+      { "@type": "Question", "name": "What happens if the reactivated customer needs a full system replacement?", "acceptedAnswer": { "@type": "Answer", "text": "That is the best-case scenario. A database reactivation often starts as a $49 tune-up special and surfaces a 15-year-old unit with a cracked heat exchanger. The system books the diagnostic, sends confirmation, and flags the customer as 'high-value follow-up' in your CRM so your closer can prioritize it." } },
+      { "@type": "Question", "name": "Can the system use my actual customer data — last service date, equipment model, neighborhood?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The system is trained on your CRM or exported CSV. It references exact last-service dates, equipment brands, and even neighborhood-specific references (\"We have replaced 11 units on your block this year\") to increase relevance and trust." } }
     ]
   };
 
@@ -79,11 +79,11 @@ const HvacDatabaseReactivation: React.FC = () => {
     <div className="pb-20 md:pb-0">
       <Helmet>
         <title>Database Reactivation for HVAC Contractors: Recover Dormant Revenue | Lillian Management LLC</title>
-        <meta name="description" content="Reactivate dormant HVAC customers with AI. Reactivated customers convert 5x better than cold customers. See the revenue math, the 14-day sequence, and how it works." />
-        <meta name="keywords" content="HVAC database reactivation, customer reactivation HVAC, dormant customer outreach, AI customer reactivation, HVAC customer revival, reactivation campaign contractor" />
+        <meta name="description" content="Reactivate the HVAC customers you already paid to acquire. Reactivated customers convert 5x better than cold customers. See the revenue math, the 14-day sequence, and how it works." />
+        <meta name="keywords" content="HVAC database reactivation, customer reactivation HVAC, dormant customer outreach, HVAC customer reactivation, HVAC customer revival, reactivation campaign contractor" />
         <link rel="canonical" href="https://lillianmgmt.com/hvac-database-reactivation" />
         <meta property="og:title" content="Database Reactivation for HVAC Contractors" />
-        <meta property="og:description" content="Your old customer list is worth $38K+ per campaign. See how AI reactivates dormant HVAC customers in 14 days." />
+        <meta property="og:description" content="Your old customer list is an asset you already paid for. A 14-day sequence for contacting the customers nobody has called." />
         <meta property="og:url" content="https://lillianmgmt.com/hvac-database-reactivation" />
         <script type="application/ld+json">{JSON.stringify(schema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
@@ -97,7 +97,7 @@ const HvacDatabaseReactivation: React.FC = () => {
             The $38,190 Lying Dormant in Your Customer Database
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-ink-soft mb-8">
-            You already paid to acquire every name on that list. Most are not gone — they are just waiting for the right reminder. An AI reactivation campaign turns dormant contacts into booked appointments cheaper and faster than buying a single cold customer.
+            You already paid to acquire every name on that list. Most are not gone — they are just waiting for the right reminder. A system reactivation campaign turns dormant contacts into booked appointments cheaper and faster than buying a single cold customer.
           </motion.p>
         </div>
       </section>
@@ -138,7 +138,7 @@ const HvacDatabaseReactivation: React.FC = () => {
             <div className="bg-surface border border-line p-6 rounded-lg">
               <XCircle className="h-8 w-8 text-red-400 mx-auto mb-3" />
               <div className="text-ink font-semibold mb-2">"We do not have time to call old lists."</div>
-              <div className="text-sm text-ink-soft">Reality: Neither does your dispatcher. That is why the AI does it — simultaneously, 24/7, with your exact customer history loaded.</div>
+              <div className="text-sm text-ink-soft">Reality: Neither does your dispatcher. That is why the system does it — simultaneously, 24/7, with your exact customer history loaded.</div>
             </div>
           </div>
         </div>
@@ -147,13 +147,13 @@ const HvacDatabaseReactivation: React.FC = () => {
       {/* Comparison Table */}
       <section className="py-20 bg-surface">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-ink mb-8 text-center">AI Reactivation vs. Buying Cold customers</h2>
+          <h2 className="text-3xl font-bold text-ink mb-8 text-center">Reactivating your own list vs. buying cold names</h2>
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
                 <tr className="border-b-2 border-accent">
                   <th className="py-4 text-ink-soft font-semibold w-1/3">Metric</th>
-                  <th className="py-4 text-accent font-semibold w-1/3">AI Database Reactivation</th>
+                  <th className="py-4 text-accent font-semibold w-1/3">Reactivating your own list</th>
                   <th className="py-4 text-ink-soft font-semibold w-1/3">Cold customer / Paid Ads</th>
                 </tr>
               </thead>
@@ -210,7 +210,7 @@ const HvacDatabaseReactivation: React.FC = () => {
             ))}
           </div>
           <p className="text-center text-ink-soft mt-6 text-sm">
-            Run this quarterly and the annual reactivation revenue approaches <strong className="text-ink">$150,000+</strong> on a flat AI fee.
+            Run it quarterly and the number is set by your own list size, your job value, and your booking rate — we work it out with you before anyone commits.
           </p>
         </div>
       </section>
@@ -261,10 +261,10 @@ const HvacDatabaseReactivation: React.FC = () => {
           <div className="space-y-4">
             {[
               { q: 'Does database reactivation work for small HVAC companies under 500 past customers?', a: 'Yes. Even a list of 200 dormant customers can yield 10-25 reactivation appointments at an average ticket of $450-$680. That is $4,500-$17,000 in recovered revenue from a database most owners ignore. The ROI is even stronger for small businesses because the list is intimate and well-known locally.' },
-              { q: 'Is it legal to call past customers without new opt-in?', a: 'Yes, if you have an existing business relationship (within 18 months of the last transaction) and you scrub against the National Do Not Call list. The AI includes built-in TCPA compliance checks, auto opt-out handling, and time-of-day restriction logic. We do not recommend calling without a prior business relationship or without DNC scrubbing.' },
-              { q: 'How often should we run a database reactivation campaign?', a: 'Quarterly is ideal for most HVAC contractors — once before heating season, once before cooling season, and twice for tune-up and indoor-air-quality promotions. The AI runs these on autopilot; you simply approve the seasonal script and customer segment.' },
-              { q: 'What happens if the reactivated customer needs a full system replacement?', a: 'That is the best-case scenario. A database reactivation often starts as a $49 tune-up special and surfaces a 15-year-old unit with a cracked heat exchanger. The AI books the diagnostic, sends confirmation, and flags the customer as "high-value follow-up" in your CRM so your closer can prioritize it.' },
-              { q: 'Can the AI use my actual customer data — last service date, equipment model, neighborhood?', a: 'Yes. The AI is trained on your CRM or exported CSV. It references exact last-service dates, equipment brands, and even neighborhood-specific references ("We have replaced 11 units on your block this year") to increase relevance and trust.' },
+              { q: 'Is it legal to call past customers without new opt-in?', a: 'Yes, if you have an existing business relationship (within 18 months of the last transaction) and you scrub against the National Do Not Call list. The system includes built-in TCPA compliance checks, auto opt-out handling, and time-of-day restriction logic. We do not recommend calling without a prior business relationship or without DNC scrubbing.' },
+              { q: 'How often should we run a database reactivation campaign?', a: 'Quarterly is ideal for most HVAC contractors — once before heating season, once before cooling season, and twice for tune-up and indoor-air-quality promotions. The system runs these on autopilot; you simply approve the seasonal script and customer segment.' },
+              { q: 'What happens if the reactivated customer needs a full system replacement?', a: 'That is the best-case scenario. A database reactivation often starts as a $49 tune-up special and surfaces a 15-year-old unit with a cracked heat exchanger. The system books the diagnostic, sends confirmation, and flags the customer as "high-value follow-up" in your CRM so your closer can prioritize it.' },
+              { q: 'Can the system use my actual customer data — last service date, equipment model, neighborhood?', a: 'Yes. The system is trained on your CRM or exported CSV. It references exact last-service dates, equipment brands, and even neighborhood-specific references ("We have replaced 11 units on your block this year") to increase relevance and trust.' },
             ].map((faq, i) => (
               <div key={i} className="bg-page border border-accent p-6 rounded-lg">
                 <h3 className="text-lg font-semibold text-ink mb-2">{faq.q}</h3>
@@ -281,7 +281,7 @@ const HvacDatabaseReactivation: React.FC = () => {
           <h3 className="text-lg font-semibold text-ink mb-4">Continue Reading</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link to="/hvac-receptionist-chicago" className="bg-surface border border-accent p-4 rounded-lg hover:bg-surface/80 transition-colors">
-              <div className="text-accent font-semibold">AI Receptionist for HVAC Companies in Chicagoland →</div>
+              <div className="text-accent font-semibold">Call Answering Coverage for HVAC Companies in Chicagoland →</div>
               <div className="text-ink-soft text-sm">The core money page with pricing, features, and demo booking.</div>
             </Link>
             <Link to="/hvac-missed-call-cost" className="bg-surface border border-accent p-4 rounded-lg hover:bg-surface/80 transition-colors">
@@ -289,7 +289,7 @@ const HvacDatabaseReactivation: React.FC = () => {
               <div className="text-ink-soft text-sm">Interactive calculator showing your exact revenue loss.</div>
             </Link>
             <Link to="/hvac-ai-vs-answering-service" className="bg-surface border border-accent p-4 rounded-lg hover:bg-surface/80 transition-colors">
-              <div className="text-accent font-semibold">AI Receptionist vs. HVAC Answering Service →</div>
+              <div className="text-accent font-semibold">Call Answering Coverage vs. HVAC Answering Service →</div>
               <div className="text-ink-soft text-sm">Side-by-side cost and feature comparison.</div>
             </Link>
             <Link to="/hvac-after-hours-calls" className="bg-surface border border-accent p-4 rounded-lg hover:bg-surface/80 transition-colors">

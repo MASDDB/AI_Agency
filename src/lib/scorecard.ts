@@ -133,7 +133,7 @@ export interface ScorecardResults {
   lowestScoreCategory: ScoreCategory;
   recommendedOffer:
     | 'Revenue Leak Fix Sprint'
-    | '24/7 AI Receptionist Sprint'
+    | 'After-Hours Call Coverage Sprint'
     | 'Owner Freedom / Systems Sprint'
     | 'Hardening Sprint'
     | 'Buyer-Ready Data Room Sprint'
@@ -429,7 +429,7 @@ export const calculateScorecardResults = (answers: ScorecardAnswers): ScorecardR
   } else {
     const offerMap = {
       'Hidden Profit Score': 'Revenue Leak Fix Sprint',
-      'Speed-to-customer Score': '24/7 AI Receptionist Sprint',
+      'Speed-to-customer Score': 'After-Hours Call Coverage Sprint',
       'Owner Dependency Score': 'Owner Freedom / Systems Sprint',
       'Systems & Documentation Score': 'Hardening Sprint',
       'Exit Readiness Score': 'Buyer-Ready Data Room Sprint',

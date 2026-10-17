@@ -6,13 +6,13 @@ import { Link } from 'react-router-dom';
 
 const Resources: React.FC = () => {
  const leadMagnets = [
-  { icon: FileText, title: 'The Service Pro\'s Guide to AI Automation', description: 'Complete 25-page guide showing how HVAC, plumbing, and electrical contractors can use automation to double their bookings', type: 'PDF Guide', downloadUrl: '#' },
-  { icon: FileText, title: 'ROI Calculator Worksheet', description: 'Calculate exactly how much money you\'re losing on missed calls and how automation can fix it', type: 'Excel Template', downloadUrl: '#' },
-  { icon: FileText, title: 'AI Implementation Checklist', description: 'Step-by-step checklist to prepare your business for automation success', type: 'PDF Checklist', downloadUrl: '#' }
+  { icon: FileText, title: 'The Service Pro\'s Guide to Recovering Hidden Profit', description: 'A plain guide to finding hidden profit in HVAC, plumbing and electrical businesses, with the arithmetic shown', type: 'PDF Guide', downloadUrl: '#' },
+  { icon: FileText, title: 'ROI Calculator Worksheet', description: 'Work out what unanswered calls cost you a year, using your own job value and call volume', type: 'Excel Template', downloadUrl: '#' },
+  { icon: FileText, title: 'First 30 Days Checklist', description: 'What to gather before you fix the first leak, so the result can be measured', type: 'PDF Checklist', downloadUrl: '#' }
  ];
 
  const mediaResources = [
-  { icon: Video, title: 'AI Receptionist Demo Video', description: 'Watch a live demonstration of how our 24/7 Receptionist handles real customer calls', type: 'Video', duration: '12 min' },
+  { icon: Video, title: 'Call Answering Coverage Demo Video', description: 'Watch a live demonstration of how our 24/7 Receptionist handles real customer calls', type: 'Video', duration: '12 min' },
   { icon: Headphones, title: 'Service Pro Success Podcast', description: 'Weekly podcast featuring successful service professionals and their growth strategies', type: 'Podcast', duration: 'Weekly' }
  ];
 
@@ -29,8 +29,8 @@ const Resources: React.FC = () => {
   <div className="pb-20 md:pb-0">
    <Helmet>
     <title>Free Resources for Service Professionals | Lillian Management LLC</title>
-    <meta name="description" content="Free guides, ROI calculators, and industry insights for HVAC, plumbing, and electrical contractors looking to automate their business with AI." />
-    <meta name="keywords" content="free business guides, HVAC resources, plumbing resources, automation guides, service business growth" />
+    <meta name="description" content="Free guides, ROI calculators, and industry insights for HVAC, plumbing, and electrical contractors looking to recover the revenue they are losing with AI." />
+    <meta name="keywords" content="service business guides, HVAC resources, hidden profit guides" />
     <link rel="canonical" href="https://lillianmgmt.com/resources" />
     <meta property="og:title" content="Free Resources for Service Professionals | Lillian Management LLC" />
     <meta property="og:description" content="Free guides, ROI calculators, and industry insights for service contractors." />
@@ -43,14 +43,14 @@ const Resources: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
      <div className="text-center">
       <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl font-bold text-ink mb-6">Free Resources for Service Professionals</motion.h1>
-      <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-ink-soft max-w-3xl mx-auto mb-8">Guides, tools, and insights to help you grow your service business with automation</motion.p>
+      <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-ink-soft max-w-3xl mx-auto mb-8">Guides, tools, and insights to help you grow your service business with recovery work</motion.p>
      </div>
     </div>
    </section>
 
    <section className="py-20 bg-surface">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-     <div className="text-center mb-12"><h2 className="text-3xl font-bold text-ink mb-4">Free Downloads</h2><p className="text-xl text-ink-soft">Essential resources to get you started with automation</p></div>
+     <div className="text-center mb-12"><h2 className="text-3xl font-bold text-ink mb-4">Free Downloads</h2><p className="text-xl text-ink-soft">Essential resources to get you started with recovery work</p></div>
      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
       {leadMagnets.map((resource, index) => (
        <motion.div key={index} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.1 }} className="bg-page border border-accent p-6 rounded-lg hover:shadow-lg transition-shadow duration-200">
@@ -71,7 +71,7 @@ const Resources: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
      <div className="text-center mb-12">
       <h2 className="text-3xl font-bold text-ink mb-4">Looking for Articles?</h2>
-      <p className="text-xl text-ink-soft mb-6">Check out our blog for expert insights on AI automation and service business growth</p>
+      <p className="text-xl text-ink-soft mb-6">Check out our blog for expert insights on hidden profit recovery and service business growth</p>
       <Link to="/blog" className="inline-flex items-center btn btn-primary btn-sheen text-accent-ink px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl">
        Visit Our Blog <ArrowRight className="ml-2 h-5 w-5" />
       </Link>
@@ -103,7 +103,7 @@ const Resources: React.FC = () => {
    <section className="cta-band py-20">
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
      <h2 className="text-3xl font-bold text-ink mb-4">Stay Updated</h2>
-     <p className="text-xl text-ink-soft mb-8">Get weekly insights on AI automation and service business growth</p>
+     <p className="text-xl text-ink-soft mb-8">Get weekly insights on hidden profit recovery and service business growth</p>
      <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
       <input type="email" placeholder="Enter your email" className="flex-1 px-4 py-3 rounded-lg border-0" />
       <button className="bg-raise text-ink px-6 py-3 rounded-lg font-semibold hover:bg-accent hover:text-accent-ink transition-colors duration-200">Subscribe</button>
@@ -115,7 +115,7 @@ const Resources: React.FC = () => {
    <section className="py-20 bg-page">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
      <h2 className="text-3xl font-bold text-ink mb-4">Ready to Implement What You've Learned?</h2>
-     <p className="text-xl text-ink-soft mb-8">Book a free consultation to see how automation can transform your business</p>
+     <p className="text-xl text-ink-soft mb-8">Book a 30-minute review and we will show you where the money is most likely going missing</p>
      <Link to="/book-demo" className="inline-flex items-center btn btn-primary btn-sheen text-accent-ink px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl">
       <Calendar className="mr-2 h-5 w-5" />Book Free Consultation
      </Link>
