@@ -111,7 +111,7 @@ const Contact: React.FC = () => {
        <div>
         <h2 className="text-3xl font-bold text-ink mb-6">Let's Start a Conversation</h2>
         <p className="text-lg text-ink-soft mb-8">
-         We're excited to learn about your business and show you how automation can help you scale without stress. Reach out by phone, email, or the form below.
+         We're excited to learn about your business and show you how we can help you scale without stress. Reach out by phone, email, or the form below.
         </p>
        </div>
 
@@ -157,7 +157,7 @@ const Contact: React.FC = () => {
        <div className="bg-page border border-accent p-6 rounded-lg">
         <h3 className="text-lg font-semibold text-ink mb-2">Want Faster Results?</h3>
         <p className="text-ink-soft mb-4">
-         Skip the form and check for hidden profits to get personalized automation recommendations instantly.
+         Skip the form and check for hidden profits to get personalized recommendations instantly.
         </p>
         <a
          href="https://lillianmgmt.com"
