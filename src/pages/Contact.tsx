@@ -91,7 +91,7 @@ const Contact: React.FC = () => {
        transition={{ delay: 0.2 }}
        className="text-xl text-ink-soft max-w-3xl mx-auto"
       >
-       Ready to transform your business with automation? We're here to help you get started.
+       Ready to transform your business? We're here to help you get started.
       </motion.p>
      </div>
     </div>
@@ -138,8 +138,6 @@ const Contact: React.FC = () => {
          </div>
         </div>
 
-
-
         <div className="flex items-start space-x-4">
          <div className="bg-surface border border-accent p-3 rounded-lg">
           <Clock className="h-6 w-6 text-accent" />
@@ -148,7 +146,6 @@ const Contact: React.FC = () => {
           <h3 className="text-lg font-semibold text-ink">Business Hours</h3>
           <p className="text-ink-soft">Monday - Friday: 9 AM - 6 PM CT</p>
           <p className="text-ink-soft">Saturday: 10 AM - 2 PM CT</p>
-          <p className="text-sm text-ink-soft">Emergency support available 24/7</p>
          </div>
         </div>
        </div>
@@ -242,7 +239,7 @@ const Contact: React.FC = () => {
          <label htmlFor="message" className="block text-sm font-medium text-ink mb-2">Message *</label>
          <textarea id="message" name="message" value={formData.message} onChange={handleChange} required rows={4}
           className="w-full px-4 py-3 bg-surface border border-accent text-ink rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
-          placeholder="Tell us about your business and automation goals..." />
+          placeholder="Tell us about your business goals." />
         </div>
 
         <button type="submit"
