@@ -7,8 +7,8 @@ export default function ScorecardPrivacyPage() {
       title="Scorecard privacy and communication notice"
       subtitle="We only ask for the information needed to deliver your score, your personalized roadmap, and follow-up communication you explicitly consent to receive."
     >
-      <div className="rounded-[28px] border border-[#032636] bg-[#08131a] p-6 sm:p-8">
-        <div className="space-y-5 text-sm leading-7 text-[#d8eef7]">
+      <div className="rounded-[28px] border border-line bg-surface p-6 sm:p-8">
+        <div className="space-y-5 text-sm leading-7 text-ink">
           <p>
             By submitting the Legacy Readiness Scorecard, you agree that Lillian Management may use the information you provide to calculate your score, send your results, and follow up regarding related services or review options.
           </p>

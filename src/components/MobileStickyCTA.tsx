@@ -1,17 +1,31 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 
+/**
+ * One bar, two actions, sits above the thumb-safe area.
+ * Replaces the old pair of duplicate sticky CTAs.
+ */
 const MobileStickyCTA: React.FC = () => {
- return (
-  <div className="md:hidden fixed bottom-0 left-0 right-0 bg-gradient-to-r from-[#69d4ff] to-[#032636] p-4 shadow-lg z-50">
-   <Link
-    to="/hidden-profit"
-    className="w-full bg-white text-[#03131b] font-bold py-3 px-6 rounded-lg text-center block hover:bg-[#a5c2cf] transition-colors duration-200"
-   >
-    Check for Hidden Profits
-   </Link>
-  </div>
- );
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-page/95 px-3 pb-[env(safe-area-inset-bottom)] pt-3 md:hidden"
+      style={{ backdropFilter: 'blur(10px)' }}
+    >
+      <div className="flex items-center gap-2">
+        <Link to="/hidden-profit" className="btn btn-primary btn-sheen flex-1 whitespace-nowrap py-3 text-sm text-accent-ink">
+          Check for hidden profits
+          <ArrowRight className="h-4 w-4" />
+        </Link>
+        <Link
+          to="/book-demo"
+          className="btn btn-secondary shrink-0 px-4 py-3 text-sm"
+          aria-label="Book a review"
+        >
+          Book
+        </Link>
+      </div>
+    </div>
+  );
 };
 
 export default MobileStickyCTA;

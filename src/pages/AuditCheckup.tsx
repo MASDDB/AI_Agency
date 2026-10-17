@@ -126,7 +126,7 @@ function buildDebriefUrl({ leadCapture, primaryLeak, hiddenProfitEstimate }: Deb
   return query ? `${BOOKING_URL}?${query}` : BOOKING_URL;
 }
 
-const SERIF_STYLE: React.CSSProperties = { fontFamily: "'Cormorant Garamond', 'Times New Roman', serif" };
+const SERIF_STYLE: React.CSSProperties = { fontFamily: "'Inter var', Inter, system-ui, sans-serif", letterSpacing: '-0.03em' };
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Main Component
@@ -368,7 +368,7 @@ function ResultsView({
   const debriefHref = buildDebriefUrl({ leadCapture, primaryLeak, hiddenProfitEstimate });
 
   return (
-    <div className="min-h-[80vh] bg-[#03070a] text-[#ebf4f8]">
+    <div className="min-h-[80vh] bg-page text-ink">
       {/* Results summary banner */}
       <section className="mx-auto max-w-5xl px-4 pb-8 pt-12 sm:px-6 lg:px-8">
         {submissionError && (
@@ -376,58 +376,58 @@ function ResultsView({
             {submissionError}
           </div>
         )}
-        <div className="mb-8 rounded-2xl border border-[#0f4f6b] bg-[#032636] p-6">
-          <div className="mb-3 inline-flex rounded-full bg-[#022e41] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#69d4ff]">
+        <div className="mb-8 rounded-2xl border border-line bg-surface p-6">
+          <div className="mb-3 inline-flex rounded-full bg-raise px-3 py-1 text-xs font-semibold  text-accent">
             Free during early access
           </div>
-          <h1 className="mb-2 text-3xl font-bold text-white">Your Hidden Profit + Exit Audit Results</h1>
-          <p className="text-lg text-[#a5c2cf]">
+          <h1 className="mb-2 text-3xl font-bold text-ink">Your Hidden Profit + Exit Audit Results</h1>
+          <p className="text-lg text-ink-soft">
             {leadCapture.firstName ? `${leadCapture.firstName}, ` : ''}based on your answers, there is likely
-            <span className="font-semibold text-[#69d4ff]"> {formatCurrency(hiddenProfitEstimate?.annualLow ?? 0)}–{formatCurrency(hiddenProfitEstimate?.annualHigh ?? 0)} </span>
+            <span className="font-semibold text-accent"> {formatCurrency(hiddenProfitEstimate?.annualLow ?? 0)}–{formatCurrency(hiddenProfitEstimate?.annualHigh ?? 0)} </span>
             in annual profit recovery opportunity sitting inside the business today.
           </p>
-          <p className="mt-2 text-sm text-[#7a9caa]">{hiddenProfitEstimate?.confidenceLabel}</p>
+          <p className="mt-2 text-sm text-ink-faint">{hiddenProfitEstimate?.confidenceLabel}</p>
         </div>
 
         {/* Primary leak + Recommended first mission */}
         <div className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="rounded-2xl border border-[#193341] bg-[#050f15] p-6 shadow-sm lg:col-span-2">
-            <div className="text-sm font-semibold uppercase tracking-wide text-[#5c8896]">Primary leak</div>
-            <h2 className="mt-2 text-2xl font-bold text-white">{primaryLeak?.title}</h2>
-            <p className="mt-2 text-[#a5c2cf]">{primaryLeak?.detail}</p>
-            <div className="mt-4 text-3xl font-bold text-[#69d4ff]">
+          <div className="rounded-2xl border border-line bg-page p-6 shadow-sm lg:col-span-2">
+            <div className="text-sm font-semibold  text-ink-faint">Primary leak</div>
+            <h2 className="mt-2 text-2xl font-bold text-ink">{primaryLeak?.title}</h2>
+            <p className="mt-2 text-ink-soft">{primaryLeak?.detail}</p>
+            <div className="mt-4 text-3xl font-bold text-accent">
               {formatCurrency(primaryLeak?.annualLow ?? 0)}–{formatCurrency(primaryLeak?.annualHigh ?? 0)}
             </div>
-            <p className="mt-1 text-sm text-[#5c8896]">Estimated annual impact if left unaddressed.</p>
+            <p className="mt-1 text-sm text-ink-faint">Estimated annual impact if left unaddressed.</p>
           </div>
 
-          <div className="rounded-2xl border border-[#0f4f6b] bg-[#032636] p-6 shadow-sm">
-            <div className="text-sm font-semibold uppercase tracking-wide text-[#69d4ff]">Recommended first mission</div>
-            <h2 className="mt-2 text-xl font-bold text-white">{recommendedMissions[0]?.label}</h2>
-            <p className="mt-2 text-sm text-[#a5c2cf]">{recommendedMissions[0]?.why}</p>
+          <div className="rounded-2xl border border-line bg-surface p-6 shadow-sm">
+            <div className="text-sm font-semibold  text-accent">Recommended first mission</div>
+            <h2 className="mt-2 text-xl font-bold text-ink">{recommendedMissions[0]?.label}</h2>
+            <p className="mt-2 text-sm text-ink-soft">{recommendedMissions[0]?.why}</p>
             <a
               href={debriefHref}
               target="_blank"
               rel="noreferrer"
-              className="mt-5 inline-flex w-full items-center justify-center rounded-lg bg-[#69d4ff] px-4 py-3 text-sm font-semibold text-[#03131b] transition hover:bg-[#bfe8ff]"
+              className="mt-5 inline-flex w-full items-center justify-center rounded-lg bg-accent px-4 py-3 text-sm font-semibold text-ink transition hover:bg-accent"
             >
               Book Your Free 15-Min Audit Debrief
             </a>
-            <p className="mt-2 text-xs text-[#79cdee]">We&apos;ll walk through the numbers and map the first sprint.</p>
+            <p className="mt-2 text-xs text-accent">We&apos;ll walk through the numbers and map the first sprint.</p>
           </div>
         </div>
 
         {/* Profit breakdown */}
-        <div className="mb-8 rounded-2xl border border-[#193341] bg-[#050f15] p-6 shadow-sm">
-          <h2 className="mb-4 text-2xl font-bold text-white">Where the profit is hiding</h2>
+        <div className="mb-8 rounded-2xl border border-line bg-page p-6 shadow-sm">
+          <h2 className="mb-4 text-2xl font-bold text-ink">Where the profit is hiding</h2>
           <div className="grid gap-4 md:grid-cols-3">
             {(hiddenProfitEstimate?.breakdown || []).map((item) => (
-              <div key={item.id} className="rounded-xl border border-[#16303b] bg-[#040b10] p-4">
-                <div className="text-sm font-semibold uppercase tracking-wide text-[#5c8896]">{item.title}</div>
-                <div className="mt-2 text-2xl font-bold text-white">
+              <div key={item.id} className="rounded-xl border border-line bg-page p-4">
+                <div className="text-sm font-semibold  text-ink-faint">{item.title}</div>
+                <div className="mt-2 text-2xl font-bold text-ink">
                   {formatCurrency(item.amountLow)}–{formatCurrency(item.amountHigh)}
                 </div>
-                <p className="mt-2 text-sm text-[#7a9caa]">{item.detail}</p>
+                <p className="mt-2 text-sm text-ink-faint">{item.detail}</p>
               </div>
             ))}
           </div>
@@ -441,7 +441,7 @@ function ResultsView({
 
         {/* Recommended missions */}
         <div className="mb-8">
-          <h2 className="mb-4 text-2xl font-bold text-white">Top Recommended Missions</h2>
+          <h2 className="mb-4 text-2xl font-bold text-ink">Top Recommended Missions</h2>
           <div className="space-y-4">
             {recommendedMissions.map((mission, index) => (
               <MissionCard key={mission.id} mission={mission} rank={index + 1} />
@@ -453,7 +453,7 @@ function ResultsView({
         <div className="flex flex-wrap gap-4">
           <button
             onClick={onReset}
-            className="inline-flex items-center justify-center rounded-md border border-[#21424f] px-4 py-2 text-sm font-medium text-[#9fc5d6] transition hover:border-[#69d4ff] hover:text-white"
+            className="inline-flex items-center justify-center rounded-md border border-line px-4 py-2 text-sm font-medium text-ink-soft transition hover:border-accent hover:text-ink"
           >
             Run New Audit
           </button>
@@ -461,13 +461,13 @@ function ResultsView({
             href={debriefHref}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center justify-center rounded-md bg-[#69d4ff] px-4 py-2 text-sm font-medium text-[#03131b] transition hover:bg-[#bfe8ff]"
+            className="inline-flex items-center justify-center rounded-md bg-accent px-4 py-2 text-sm font-medium text-ink transition hover:bg-accent"
           >
             Book Your Free 15-Min Audit Debrief
           </a>
           <button
             onClick={onHome}
-            className="inline-flex items-center justify-center rounded-md border border-[#21424f] px-4 py-2 text-sm font-medium text-[#9fc5d6] transition hover:border-[#69d4ff] hover:text-white"
+            className="inline-flex items-center justify-center rounded-md border border-line px-4 py-2 text-sm font-medium text-ink-soft transition hover:border-accent hover:text-ink"
           >
             Back to Homepage
           </button>
@@ -479,16 +479,16 @@ function ResultsView({
 
 function ScoreCard({ title, score, status }: { title: string; score: number; status: ScoreStatus }): React.ReactElement {
   const colorClasses: Record<string, string> = {
-    green: 'bg-[#0a2a1a] text-[#4ade80] border-[#14471f]',
-    yellow: 'bg-[#2a2510] text-[#fbbf24] border-[#4a3f12]',
-    red: 'bg-[#2a1010] text-[#f87171] border-[#4a1818]',
+    green: 'bg-good/10 text-good border-good/40',
+    yellow: 'bg-warn/10 text-warn border-warn/40',
+    red: 'bg-danger/10 text-danger border-danger/25',
   };
   return (
-    <div className="rounded-2xl border border-[#193341] bg-[#050f15] p-6 shadow-sm">
-      <h3 className="mb-4 text-lg font-semibold text-white">{title}</h3>
+    <div className="rounded-2xl border border-line bg-page p-6 shadow-sm">
+      <h3 className="mb-4 text-lg font-semibold text-ink">{title}</h3>
       <div className="mb-4 flex items-end gap-4">
-        <div className="text-5xl font-bold text-white">{score}</div>
-        <div className="pb-1 text-2xl text-[#5c8896]">/100</div>
+        <div className="text-5xl font-bold text-ink">{score}</div>
+        <div className="pb-1 text-2xl text-ink-faint">/100</div>
       </div>
       <div className={`inline-block rounded-lg border px-4 py-2 ${colorClasses[status.color]}`}>
         {status.label}
@@ -499,22 +499,22 @@ function ScoreCard({ title, score, status }: { title: string; score: number; sta
 
 function MissionCard({ mission, rank }: { mission: RecommendedMission; rank: number }): React.ReactElement {
   return (
-    <div className="rounded-2xl border border-[#193341] bg-[#050f15] p-6 shadow-sm">
+    <div className="rounded-2xl border border-line bg-page p-6 shadow-sm">
       <div className="flex items-start gap-4">
-        <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[#69d4ff] font-bold text-[#03131b]">
+        <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-accent font-bold text-ink">
           {rank}
         </div>
         <div className="flex-1">
           <div className="mb-2 flex items-start justify-between">
-            <h3 className="text-xl font-bold text-white">{mission.label}</h3>
+            <h3 className="text-xl font-bold text-ink">{mission.label}</h3>
             <div className="text-right">
-              <div className="text-2xl font-bold text-[#69d4ff]">{mission.score}</div>
-              <div className="text-xs text-[#5c8896]">Mission Score</div>
+              <div className="text-2xl font-bold text-accent">{mission.score}</div>
+              <div className="text-xs text-ink-faint">Mission Score</div>
             </div>
           </div>
-          <p className="mb-3 text-[#a5c2cf]">{mission.description}</p>
-          <div className="rounded-lg border border-[#0f4f6b] bg-[#032636] p-4">
-            <p className="text-sm font-medium text-[#d2ecf6]">
+          <p className="mb-3 text-ink-soft">{mission.description}</p>
+          <div className="rounded-lg border border-line bg-surface p-4">
+            <p className="text-sm font-medium text-ink">
               <span className="font-bold">Why this mission:</span> {mission.why}
             </p>
           </div>
@@ -545,17 +545,17 @@ function QuizView({
   onInputChange, onLeadCaptureChange, onCheckboxChange, onNext, onBack,
 }: QuizViewProps): React.ReactElement {
   return (
-    <div className="min-h-[80vh] bg-[#03070a] text-[#ebf4f8]">
+    <div className="min-h-[80vh] bg-page text-ink">
       <div className="mx-auto max-w-3xl px-4 pb-16 pt-12 sm:px-6 lg:px-8">
         {/* Early access notice */}
-        <div className="mb-6 rounded-2xl border border-[#0f4f6b] bg-[#032636] p-4 text-sm text-[#79cdee]">
+        <div className="mb-6 rounded-2xl border border-line bg-surface p-4 text-sm text-accent">
           Free during early access while we finalize benchmark models for service businesses.
         </div>
 
         {/* Title */}
         <div className="mb-8">
-          <h1 className="mb-2 text-3xl font-bold text-white">Hidden Profit + Exit Audit</h1>
-          <p className="text-lg text-[#7a9caa]">
+          <h1 className="mb-2 text-3xl font-bold text-ink">Hidden Profit + Exit Audit</h1>
+          <p className="text-lg text-ink-faint">
             Answer a few questions and we&apos;ll show you where the leaks are, how ready you are to step back, and which missions to turn on first.
           </p>
         </div>
@@ -564,7 +564,7 @@ function QuizView({
         {currentStep > 0 && <ProgressStepper currentStep={currentStep} totalSteps={5} />}
 
         {/* Card */}
-        <div className="mb-6 rounded-lg border border-[#193341] bg-[#050f15] p-8">
+        <div className="mb-6 rounded-lg border border-line bg-page p-8">
           {currentStep === 0 && <LeadCaptureStep leadCapture={leadCapture} onChange={onLeadCaptureChange} />}
           {currentStep === 1 && <Step1BusinessSnapshot answers={answers} onChange={onInputChange} />}
           {currentStep === 2 && <Step2LeadsAndCalls answers={answers} onChange={onInputChange} />}
@@ -578,14 +578,14 @@ function QuizView({
           <button
             onClick={onBack}
             disabled={currentStep === 0}
-            className="inline-flex items-center justify-center rounded-md border border-[#21424f] px-4 py-2 text-sm font-medium text-[#9fc5d6] transition hover:border-[#69d4ff] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center justify-center rounded-md border border-line px-4 py-2 text-sm font-medium text-ink-soft transition hover:border-accent hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
           >
             Back
           </button>
           <button
             onClick={onNext}
             disabled={isLoading}
-            className="inline-flex items-center justify-center rounded-md bg-[#69d4ff] px-6 py-2 text-sm font-semibold text-[#03131b] transition hover:bg-[#bfe8ff] disabled:opacity-60"
+            className="inline-flex items-center justify-center rounded-md bg-accent px-6 py-2 text-sm font-semibold text-ink transition hover:bg-accent disabled:opacity-60"
           >
             {currentStep === 0 ? 'Start My Check Up' : currentStep === 5 ? 'See Results' : 'Next'}
           </button>
@@ -611,18 +611,18 @@ function ProgressStepper({ currentStep, totalSteps }: { currentStep: number; tot
                 <div
                   className={`flex h-10 w-10 items-center justify-center rounded-full font-semibold ${
                     isActive
-                      ? 'bg-[#69d4ff] text-[#03131b]'
+                      ? 'bg-accent text-ink'
                       : isCompleted
-                        ? 'bg-[#0a7d3e] text-white'
-                        : 'bg-[#0d1e26] text-[#5c8896]'
+                        ? 'bg-good text-ink'
+                        : 'bg-surface text-ink-faint'
                   }`}
                 >
                   {isCompleted ? '✓' : stepNumber}
                 </div>
-                <span className="mt-2 max-w-[80px] text-center text-xs text-[#7a9caa]">{step}</span>
+                <span className="mt-2 max-w-[80px] text-center text-xs text-ink-faint">{step}</span>
               </div>
               {index < steps.length - 1 && (
-                <div className={`mx-2 h-1 flex-1 ${isCompleted ? 'bg-[#0a7d3e]' : 'bg-[#0d1e26]'}`} />
+                <div className={`mx-2 h-1 flex-1 ${isCompleted ? 'bg-good' : 'bg-surface'}`} />
               )}
             </React.Fragment>
           );
@@ -634,11 +634,11 @@ function ProgressStepper({ currentStep, totalSteps }: { currentStep: number; tot
 
 // ── Input primitives ──────────────────────────────────────────────────────────
 
-const LABEL_CLASS = 'mb-2 block text-sm font-medium text-[#a5c2cf]';
-const INPUT_CLASS = 'w-full rounded-md border border-[#21424f] bg-[#040b10] px-3 py-2 text-white placeholder-[#4a6776] outline-none transition focus:border-[#69d4ff]';
+const LABEL_CLASS = 'mb-2 block text-sm font-medium text-ink-soft';
+const INPUT_CLASS = 'w-full rounded-md border border-line bg-page px-3 py-2 text-ink placeholder-ink-faint outline-none transition focus:border-accent';
 const SELECT_CLASS = INPUT_CLASS;
-const RADIO_LABEL = 'flex items-center text-[#cad8df]';
-const RADIO_INPUT = 'mr-2 accent-[#69d4ff]';
+const RADIO_LABEL = 'flex items-center text-ink-soft';
+const RADIO_INPUT = 'mr-2 accent-accent';
 const CHECKBOX_INPUT = RADIO_INPUT;
 
 function SelectInput(props: {
@@ -656,7 +656,7 @@ function SelectInput(props: {
     >
       <option value="" disabled>{placeholder}</option>
       {options.map((opt) => (
-        <option key={opt} value={opt} className="bg-[#040b10] text-white">{opt}</option>
+        <option key={opt} value={opt} className="bg-page text-ink">{opt}</option>
       ))}
     </select>
   );
@@ -670,8 +670,8 @@ function LeadCaptureStep({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="mb-2 text-2xl font-bold text-white">Get Your Free Check-Up</h2>
-        <p className="text-[#7a9caa]">
+        <h2 className="mb-2 text-2xl font-bold text-ink">Get Your Free Check-Up</h2>
+        <p className="text-ink-faint">
           Tell us where to send the results summary and we&apos;ll personalize the debrief link for your business.
         </p>
       </div>
@@ -700,9 +700,9 @@ function LeadCaptureStep({
         <input className={INPUT_CLASS} value={leadCapture.website} onChange={(e) => onChange('website', e.target.value)} placeholder="yourcompany.com" />
       </div>
 
-      <div className="rounded-xl border border-[#21424f] bg-[#040b10] p-4">
-        <div className="text-sm font-semibold text-[#a5c2cf]">CAN-SPAM notice</div>
-        <p className="mt-2 text-sm leading-relaxed text-[#7a9caa]">
+      <div className="rounded-xl border border-line bg-page p-4">
+        <div className="text-sm font-semibold text-ink-soft">CAN-SPAM notice</div>
+        <p className="mt-2 text-sm leading-relaxed text-ink-faint">
           By continuing, you agree to receive your audit results and related follow-up from Legacy Architect OS.
           We honor opt-out requests promptly and use your information only to deliver the check-up, schedule your review,
           and communicate about services relevant to your audit.
@@ -720,8 +720,8 @@ function Step1BusinessSnapshot({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="mb-2 text-2xl font-bold text-white">Business Snapshot</h2>
-        <p className="text-[#7a9caa]">This helps us compare you to peers and scale our recommendations.</p>
+        <h2 className="mb-2 text-2xl font-bold text-ink">Business Snapshot</h2>
+        <p className="text-ink-faint">This helps us compare you to peers and scale our recommendations.</p>
       </div>
       <div>
         <label className={LABEL_CLASS}>Industry</label>
@@ -751,8 +751,8 @@ function Step2LeadsAndCalls({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="mb-2 text-2xl font-bold text-white">customers &amp; Calls</h2>
-        <p className="text-[#7a9caa]">How much money comes in the front door, and how many calls slip through the cracks?</p>
+        <h2 className="mb-2 text-2xl font-bold text-ink">customers &amp; Calls</h2>
+        <p className="text-ink-faint">How much money comes in the front door, and how many calls slip through the cracks?</p>
       </div>
       <div>
         <label className={LABEL_CLASS}>Average New customers Per Month</label>
@@ -796,8 +796,8 @@ function Step3FollowUp({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="mb-2 text-2xl font-bold text-white">Follow-Up &amp; Reactivation</h2>
-        <p className="text-[#7a9caa]">We want to know if you&apos;re squeezing the juice from customers and past customers.</p>
+        <h2 className="mb-2 text-2xl font-bold text-ink">Follow-Up &amp; Reactivation</h2>
+        <p className="text-ink-faint">We want to know if you&apos;re squeezing the juice from customers and past customers.</p>
       </div>
       <div>
         <label className={LABEL_CLASS}>When You Send an Estimate, Do You Have a Structured Follow-Up Process?</label>
@@ -842,8 +842,8 @@ function Step4Systems({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="mb-2 text-2xl font-bold text-white">Systems &amp; Data</h2>
-        <p className="text-[#7a9caa]">This tells us how much cleanup is needed before a buyer or partner will take you seriously.</p>
+        <h2 className="mb-2 text-2xl font-bold text-ink">Systems &amp; Data</h2>
+        <p className="text-ink-faint">This tells us how much cleanup is needed before a buyer or partner will take you seriously.</p>
       </div>
       <div>
         <label className={LABEL_CLASS}>Which Tools Do You Use to Manage Jobs and Customers?</label>
@@ -888,8 +888,8 @@ function Step5Exit({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="mb-2 text-2xl font-bold text-white">Exit &amp; Timeline</h2>
-        <p className="text-[#7a9caa]">This helps us prioritize missions that match your timeline and goals.</p>
+        <h2 className="mb-2 text-2xl font-bold text-ink">Exit &amp; Timeline</h2>
+        <p className="text-ink-faint">This helps us prioritize missions that match your timeline and goals.</p>
       </div>
       <div>
         <label className={LABEL_CLASS}>When Would You Ideally Like to Step Back or Sell the Business?</label>
@@ -933,23 +933,23 @@ function LandingView({
   setOpenFaq: (n: number) => void;
 }): React.ReactElement {
   return (
-    <div className="bg-[#03070a] text-[#ebf4f8]">
+    <div className="bg-page text-ink">
       {/* 1. Hero */}
       <section className="mx-auto max-w-4xl px-6 pb-16 pt-20 text-center md:pb-24 md:pt-28">
-        <div className="mx-auto mb-6 inline-flex rounded-full border border-[#0f4f6b] bg-[#022e41] px-4 py-1 text-xs font-semibold uppercase tracking-widest text-[#69d4ff]">
+        <div className="mx-auto mb-6 inline-flex rounded-full border border-line bg-raise px-4 py-1 text-xs font-semibold  text-accent">
           Built for Main Street Owners
         </div>
-        <h1 className="mx-auto max-w-3xl text-4xl leading-tight text-white md:text-6xl" style={SERIF_STYLE}>
+        <h1 className="mx-auto max-w-3xl text-4xl leading-tight text-ink md:text-6xl" style={SERIF_STYLE}>
           Exit Readiness for Business Owners Who Want Options
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-[#a5c2cf] md:text-base">
+        <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-ink-soft md:text-base">
           Legacy Architect OS helps you identify hidden profit leaks, reduce owner dependence, and build buyer-ready
           infrastructure without adding chaos. Start with one check-up, then launch one mission at a time.
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <button
             onClick={onStart}
-            className="rounded-full bg-white px-7 py-3 text-sm font-semibold text-[#03131b] transition hover:bg-[#bfe8ff]"
+            className="rounded-full bg-raise px-7 py-3 text-sm font-semibold text-ink transition hover:bg-accent"
           >
             Start Hidden Profit + Exit Readiness Check-Up
           </button>
@@ -957,7 +957,7 @@ function LandingView({
             href={BOOKING_URL}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full border border-[#21424f] px-7 py-3 text-sm font-medium text-[#9fc5d6] transition hover:border-[#69d4ff] hover:text-white"
+            className="rounded-full border border-line px-7 py-3 text-sm font-medium text-ink-soft transition hover:border-accent hover:text-ink"
           >
             Book a Call
           </a>
@@ -965,13 +965,13 @@ function LandingView({
       </section>
 
       {/* 2. Mission cards */}
-      <section className="border-y border-[#0e1f28] bg-[#040b10]">
+      <section className="border-y border-line bg-page">
         <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-2 md:py-20">
           <div>
-            <h2 className="text-3xl text-white md:text-4xl" style={SERIF_STYLE}>
+            <h2 className="text-3xl text-ink md:text-4xl" style={SERIF_STYLE}>
               Hidden Profits and Owner Dependence
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#a3bfcc] md:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-ink-soft md:text-base">
               Most service businesses are profitable, but fragile. Revenue depends on the owner, follow-up is
               inconsistent, and documentation is scattered. This platform turns those weak points into structured
               systems you can measure.
@@ -979,9 +979,9 @@ function LandingView({
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {MISSION_CARDS.map((card) => (
-              <article key={card.title} className="border border-[#193341] bg-[#050f15] p-4">
-                <h3 className="text-sm font-semibold text-white">{card.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#93b4c2]">{card.body}</p>
+              <article key={card.title} className="border border-line bg-page p-4">
+                <h3 className="text-sm font-semibold text-ink">{card.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-ink-faint">{card.body}</p>
               </article>
             ))}
           </div>
@@ -990,18 +990,18 @@ function LandingView({
 
       {/* 3. How it works */}
       <section className="mx-auto max-w-4xl px-6 py-16 md:py-20">
-        <h2 className="text-center text-3xl text-white md:text-4xl" style={SERIF_STYLE}>
+        <h2 className="text-center text-3xl text-ink md:text-4xl" style={SERIF_STYLE}>
           Start with the Hidden Profits + Exit Readiness Check-Up
         </h2>
-        <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-[#9dbecd] md:text-base">
+        <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-ink-soft md:text-base">
           In 15-20 minutes you get a baseline score, top priorities, and mission recommendations.
         </p>
-        <div className="mx-auto mt-8 max-w-2xl border border-[#0b4d66] bg-[#032636] p-6">
-          <h3 className="text-sm font-semibold uppercase tracking-widest text-[#79dcff]">You Receive</h3>
-          <ul className="mt-4 space-y-3 text-sm text-[#d2ecf6]">
+        <div className="mx-auto mt-8 max-w-2xl border border-line bg-surface p-6">
+          <h3 className="text-sm font-semibold  text-accent">You Receive</h3>
+          <ul className="mt-4 space-y-3 text-sm text-ink">
             {SCORE_BULLETS.map((item) => (
               <li key={item} className="flex items-start gap-2">
-                <span className="mt-1 text-[#51d4ff]">●</span>
+                <span className="mt-1 text-accent">●</span>
                 <span>{item}</span>
               </li>
             ))}
@@ -1010,16 +1010,16 @@ function LandingView({
         <div className="mt-8 text-center">
           <button
             onClick={onStart}
-            className="rounded-full bg-white px-7 py-3 text-sm font-semibold text-[#03131b] transition hover:bg-[#bfe8ff]"
+            className="rounded-full bg-raise px-7 py-3 text-sm font-semibold text-ink transition hover:bg-accent"
           >
             Start My Check-Up Now
           </button>
         </div>
       </section>
 
-      <section className="border-y border-[#0e1f28] bg-[#050d12]">
+      <section className="border-y border-line bg-page">
         <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
-          <h2 className="text-center text-3xl text-white md:text-4xl" style={SERIF_STYLE}>
+          <h2 className="text-center text-3xl text-ink md:text-4xl" style={SERIF_STYLE}>
             How It Works
           </h2>
           <div className="mx-auto mt-10 grid max-w-4xl gap-4">
@@ -1028,13 +1028,13 @@ function LandingView({
               ['2', 'Activate One Mission', 'Launch Cash-Boost, AI Reception, Reviews, or Data Room based on priority.'],
               ['3', 'Track Progress', 'Measure booked jobs, response rates, and readiness score improvements over time.'],
             ].map(([step, title, body]) => (
-              <div key={step} className="flex gap-4 border border-[#1a3442] bg-[#07131a] p-5">
-                <div className="h-8 w-8 rounded-full bg-[#0f5675] text-center text-sm font-bold leading-8 text-[#8be2ff]">
+              <div key={step} className="flex gap-4 border border-line bg-surface p-5">
+                <div className="h-8 w-8 rounded-full bg-raise text-center text-sm font-bold leading-8 text-accent">
                   {step}
                 </div>
                 <div>
-                  <h3 className="text-lg text-white">{title}</h3>
-                  <p className="mt-1 text-sm text-[#9ab8c6]">{body}</p>
+                  <h3 className="text-lg text-ink">{title}</h3>
+                  <p className="mt-1 text-sm text-ink-soft">{body}</p>
                 </div>
               </div>
             ))}
@@ -1044,22 +1044,22 @@ function LandingView({
 
       {/* 6. FAQ */}
       <section className="mx-auto max-w-4xl px-6 py-16 md:py-20">
-        <h2 className="text-center text-3xl text-white md:text-4xl" style={SERIF_STYLE}>
+        <h2 className="text-center text-3xl text-ink md:text-4xl" style={SERIF_STYLE}>
           Frequently Asked Questions
         </h2>
-        <div className="mt-8 divide-y divide-[#1b3642] border border-[#17313d] bg-[#050d12]">
+        <div className="mt-8 divide-y divide-line border border-line bg-page">
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openFaq === idx;
             return (
               <div key={item.q}>
                 <button
                   onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                  className="flex w-full items-center justify-between px-5 py-4 text-left text-sm font-medium text-white"
+                  className="flex w-full items-center justify-between px-5 py-4 text-left text-sm font-medium text-ink"
                 >
                   <span>{item.q}</span>
-                  <span className="ml-4 text-[#7edaff]">{isOpen ? '−' : '+'}</span>
+                  <span className="ml-4 text-accent">{isOpen ? '−' : '+'}</span>
                 </button>
-                {isOpen && <p className="px-5 pb-5 text-sm leading-relaxed text-[#9dbbc8]">{item.a}</p>}
+                {isOpen && <p className="px-5 pb-5 text-sm leading-relaxed text-ink-soft">{item.a}</p>}
               </div>
             );
           })}
@@ -1067,16 +1067,16 @@ function LandingView({
       </section>
 
       {/* 7. Final CTA */}
-      <section className="bg-gradient-to-r from-[#022736] via-[#05384b] to-[#012733]">
+      <section className="cta-band">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-6 py-12 text-center md:flex-row md:text-left">
           <div>
-            <h2 className="text-3xl text-white md:text-4xl" style={SERIF_STYLE}>
+            <h2 className="text-3xl text-ink md:text-4xl" style={SERIF_STYLE}>
               Stop Guessing. Start Building a Business That Can Exit Clean.
             </h2>
           </div>
           <button
             onClick={onStart}
-            className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#03131b] transition hover:bg-[#bfe8ff]"
+            className="rounded-full bg-raise px-6 py-3 text-sm font-semibold text-ink transition hover:bg-accent"
           >
             Run Check-Up
           </button>

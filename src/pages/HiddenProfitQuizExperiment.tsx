@@ -13,6 +13,6 @@ export default function HiddenProfitQuizExperiment(): React.ReactElement {
     trackEvent('assessment_experiment_viewed', { experiment: 'hidden_profit_quiz_v2_goal_routed', variant: assigned });
   }, []);
 
-  if (!variant) return <div className="min-h-[80vh] bg-[#03070a]" aria-label="Loading assessment" />;
+  if (!variant) return <div className="min-h-[80vh] bg-page" aria-label="Loading assessment" />;
   return <HiddenProfitGoalQuiz />;
 }

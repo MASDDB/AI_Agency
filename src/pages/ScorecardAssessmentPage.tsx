@@ -158,7 +158,7 @@ export default function ScorecardAssessmentPage() {
           : 'Answer a few fast questions to reveal where hidden profit, owner dependence, and buyer-readiness risk may be sitting.'
       }
     >
-      <div className="rounded-[28px] border border-[#032636] bg-[#08131a] p-6 sm:p-8">
+      <div className="rounded-[28px] border border-line bg-surface p-6 sm:p-8">
         <ProgressBar current={progressCurrent} total={totalSteps} />
 
         {!isContactStep && currentQuestion ? (
@@ -173,8 +173,8 @@ export default function ScorecardAssessmentPage() {
                     onClick={() => setAnswer(currentQuestion.key, option)}
                     className={`rounded-2xl border px-5 py-4 text-left text-sm leading-6 transition sm:text-base ${
                       active
-                        ? 'border-[#69d4ff] bg-[#0a2230] text-white shadow-[0_0_0_1px_rgba(105,212,255,0.25)]'
-                        : 'border-[#032636] bg-[#071119] text-[#d8eef7] hover:border-[#69d4ff] hover:text-white'
+                        ? 'border-accent bg-surface text-ink shadow-[0_0_0_1px_rgba(105,212,255,0.25)]'
+                        : 'border-line bg-page text-ink hover:border-accent hover:text-ink'
                     }`}
                   >
                     {option}
@@ -185,33 +185,33 @@ export default function ScorecardAssessmentPage() {
           </div>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="space-y-2 text-sm text-[#d8eef7]">
+            <label className="space-y-2 text-sm text-ink">
               <span>First name</span>
-              <input value={draft.firstName || ''} onChange={(e) => setAnswer('firstName', e.target.value)} className="w-full rounded-2xl border border-[#032636] bg-[#071119] px-4 py-3 text-white outline-none transition focus:border-[#69d4ff]" />
+              <input value={draft.firstName || ''} onChange={(e) => setAnswer('firstName', e.target.value)} className="w-full rounded-2xl border border-line bg-page px-4 py-3 text-ink outline-none transition focus:border-accent" />
             </label>
-            <label className="space-y-2 text-sm text-[#d8eef7]">
+            <label className="space-y-2 text-sm text-ink">
               <span>Last name</span>
-              <input value={draft.lastName || ''} onChange={(e) => setAnswer('lastName', e.target.value)} className="w-full rounded-2xl border border-[#032636] bg-[#071119] px-4 py-3 text-white outline-none transition focus:border-[#69d4ff]" />
+              <input value={draft.lastName || ''} onChange={(e) => setAnswer('lastName', e.target.value)} className="w-full rounded-2xl border border-line bg-page px-4 py-3 text-ink outline-none transition focus:border-accent" />
             </label>
-            <label className="space-y-2 text-sm text-[#d8eef7] sm:col-span-2">
+            <label className="space-y-2 text-sm text-ink sm:col-span-2">
               <span>Business name</span>
-              <input value={draft.businessName || ''} onChange={(e) => setAnswer('businessName', e.target.value)} className="w-full rounded-2xl border border-[#032636] bg-[#071119] px-4 py-3 text-white outline-none transition focus:border-[#69d4ff]" />
+              <input value={draft.businessName || ''} onChange={(e) => setAnswer('businessName', e.target.value)} className="w-full rounded-2xl border border-line bg-page px-4 py-3 text-ink outline-none transition focus:border-accent" />
             </label>
-            <label className="space-y-2 text-sm text-[#d8eef7]">
+            <label className="space-y-2 text-sm text-ink">
               <span>Email</span>
-              <input type="email" value={draft.email || ''} onChange={(e) => setAnswer('email', e.target.value)} className="w-full rounded-2xl border border-[#032636] bg-[#071119] px-4 py-3 text-white outline-none transition focus:border-[#69d4ff]" />
+              <input type="email" value={draft.email || ''} onChange={(e) => setAnswer('email', e.target.value)} className="w-full rounded-2xl border border-line bg-page px-4 py-3 text-ink outline-none transition focus:border-accent" />
             </label>
-            <label className="space-y-2 text-sm text-[#d8eef7]">
+            <label className="space-y-2 text-sm text-ink">
               <span>Phone number</span>
-              <input value={draft.phone || ''} onChange={(e) => setAnswer('phone', e.target.value)} className="w-full rounded-2xl border border-[#032636] bg-[#071119] px-4 py-3 text-white outline-none transition focus:border-[#69d4ff]" />
+              <input value={draft.phone || ''} onChange={(e) => setAnswer('phone', e.target.value)} className="w-full rounded-2xl border border-line bg-page px-4 py-3 text-ink outline-none transition focus:border-accent" />
             </label>
-            <label className="sm:col-span-2 flex items-start gap-3 rounded-2xl border border-[#032636] bg-[#071119] p-4 text-sm leading-6 text-[#d8eef7]">
-              <input type="checkbox" checked={Boolean(draft.consent)} onChange={(e) => setAnswer('consent', e.target.checked)} className="mt-1 h-4 w-4 rounded border-[#1e6f8a] bg-[#08131a] text-[#69d4ff]" />
-              <span>I agree to receive my scorecard results and follow-up communication from Lillian Management. I understand this is not legal, tax, investment, or financial advice. <a href="/privacy" className="text-[#69d4ff] underline">Privacy Policy</a> and <a href="/terms" className="text-[#69d4ff] underline">Terms of Service</a> apply.</span>
+            <label className="sm:col-span-2 flex items-start gap-3 rounded-2xl border border-line bg-page p-4 text-sm leading-6 text-ink">
+              <input type="checkbox" checked={Boolean(draft.consent)} onChange={(e) => setAnswer('consent', e.target.checked)} className="mt-1 h-4 w-4 rounded border-line bg-surface text-accent" />
+              <span>I agree to receive my scorecard results and follow-up communication from Lillian Management. I understand this is not legal, tax, investment, or financial advice. <a href="/privacy" className="text-accent underline">Privacy Policy</a> and <a href="/terms" className="text-accent underline">Terms of Service</a> apply.</span>
             </label>
-            <label className="sm:col-span-2 flex items-start gap-3 rounded-2xl border border-[#032636] bg-[#071119] p-4 text-sm leading-6 text-[#d8eef7]">
-              <input type="checkbox" checked={Boolean(draft.smsConsent)} onChange={(e) => setAnswer('smsConsent', e.target.checked)} className="mt-1 h-4 w-4 rounded border-[#1e6f8a] bg-[#08131a] text-[#69d4ff]" />
-              <span>By providing your phone number, you agree to receive SMS (e.g., Marketing, Customer Care) from Lillian Management LLC. Message frequency may vary. Standard Message and Data Rates may apply. Reply STOP to opt out. Reply HELP for help. <a href="/privacy" className="text-[#69d4ff] underline">Privacy Policy</a> and <a href="/terms" className="text-[#69d4ff] underline">Terms of Service</a>. SMS consent is optional and separate from the Terms of Service and Privacy Policy.</span>
+            <label className="sm:col-span-2 flex items-start gap-3 rounded-2xl border border-line bg-page p-4 text-sm leading-6 text-ink">
+              <input type="checkbox" checked={Boolean(draft.smsConsent)} onChange={(e) => setAnswer('smsConsent', e.target.checked)} className="mt-1 h-4 w-4 rounded border-line bg-surface text-accent" />
+              <span>By providing your phone number, you agree to receive SMS (e.g., Marketing, Customer Care) from Lillian Management LLC. Message frequency may vary. Standard Message and Data Rates may apply. Reply STOP to opt out. Reply HELP for help. <a href="/privacy" className="text-accent underline">Privacy Policy</a> and <a href="/terms" className="text-accent underline">Terms of Service</a>. SMS consent is optional and separate from the Terms of Service and Privacy Policy.</span>
             </label>
           </div>
         )}
@@ -223,7 +223,7 @@ export default function ScorecardAssessmentPage() {
             type="button"
             onClick={handleBack}
             disabled={stepIndex === 0 || submitting}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-[#1e6f8a] px-5 py-3 text-sm font-semibold text-white transition hover:border-[#69d4ff] disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-semibold text-ink transition hover:border-accent disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ArrowLeft className="h-4 w-4" />
             Back
@@ -235,7 +235,7 @@ export default function ScorecardAssessmentPage() {
                 type="button"
                 disabled={!canContinue || submitting}
                 onClick={handleSubmit}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#69d4ff] to-[#032636] px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 rounded-full btn btn-primary btn-sheen px-6 py-3 text-sm font-semibold text-accent-ink transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {submitting ? 'Generating your score…' : 'Unlock My Score'}
                 <CheckCircle2 className="h-4 w-4" />
@@ -245,13 +245,13 @@ export default function ScorecardAssessmentPage() {
                 type="button"
                 disabled={!canContinue}
                 onClick={handleNext}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#69d4ff] to-[#032636] px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 rounded-full btn btn-primary btn-sheen px-6 py-3 text-sm font-semibold text-accent-ink transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Continue
                 <ArrowRight className="h-4 w-4" />
               </button>
             )}
-            {!isContactStep ? <button type="button" onClick={() => navigate(scorecardBookPath)} className="text-sm text-[#a5c2cf] transition hover:text-[#69d4ff]">Prefer to talk now? Book a free review.</button> : null}
+            {!isContactStep ? <button type="button" onClick={() => navigate(scorecardBookPath)} className="text-sm text-ink-soft transition hover:text-accent">Prefer to talk now? Book a free review.</button> : null}
           </div>
         </div>
       </div>

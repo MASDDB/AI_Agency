@@ -62,11 +62,11 @@ export function NinetyDaySection() {
   return (
     <section ref={sectionRef} className="mx-auto max-w-4xl px-6 py-16 md:py-24">
       <div className="text-center">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-[#69d4ff]">The 90-Day Transformation</p>
-        <h2 className="text-3xl font-bold text-white md:text-4xl" style={{ fontFamily: "'Cormorant Garamond', 'Times New Roman', serif" }}>
+        <p className="mb-3 text-xs font-semibold  text-accent">The 90-Day Transformation</p>
+        <h2 className="text-3xl font-bold text-ink md:text-4xl">
           From Leaking to Profitable in 90 Days
         </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-sm text-[#a5c2cf] md:text-base">
+        <p className="mx-auto mt-4 max-w-2xl text-sm text-ink-soft md:text-base">
           You don&apos;t need a 12-month transformation. You need to find the biggest leak, fix it fast, and compound from there.
           Here&apos;s what the first 90 days look like.
         </p>
@@ -74,24 +74,24 @@ export function NinetyDaySection() {
 
       <div className="mt-12 space-y-6">
         {PHASES.map((phase, idx) => (
-          <div key={phase.phase} className="relative rounded-2xl border border-[#193341] bg-[#050f15] p-6 shadow-sm">
+          <div key={phase.phase} className="relative rounded-2xl border border-line bg-page p-6 shadow-sm">
             {/* Timeline connector */}
             {idx < PHASES.length - 1 && (
-              <div className="absolute left-8 top-full h-6 w-0.5 bg-[#0f4f6b]" aria-hidden="true" />
+              <div className="absolute left-8 top-full h-6 w-0.5 bg-line" aria-hidden="true" />
             )}
 
             <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#69d4ff] to-[#032636] font-bold text-white">
+              <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full btn btn-primary btn-sheen font-bold text-accent-ink">
                 {idx + 1}
               </div>
               <div className="flex-1">
-                <p className="text-xs font-semibold uppercase tracking-wide text-[#69d4ff]">{phase.phase}</p>
-                <h3 className="mt-1 text-xl font-bold text-white">{phase.title}</h3>
-                <p className="mt-2 text-sm text-[#a5c2cf]">{phase.description}</p>
+                <p className="text-xs font-semibold  text-accent">{phase.phase}</p>
+                <h3 className="mt-1 text-xl font-bold text-ink">{phase.title}</h3>
+                <p className="mt-2 text-sm text-ink-soft">{phase.description}</p>
                 <ul className="mt-4 space-y-2">
                   {phase.outcomes.map((outcome) => (
-                    <li key={outcome} className="flex items-start gap-2 text-sm text-[#d2ecf6]">
-                      <span className="mt-0.5 text-[#4ade80]">✓</span>
+                    <li key={outcome} className="flex items-start gap-2 text-sm text-ink">
+                      <span className="mt-0.5 text-good">✓</span>
                       <span>{outcome}</span>
                     </li>
                   ))}

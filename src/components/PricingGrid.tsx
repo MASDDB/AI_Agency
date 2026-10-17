@@ -15,7 +15,7 @@ const PricingGrid: React.FC = () => {
  };
 
  return (
-  <section className="py-20 bg-white">
+  <section className="py-20 bg-raise">
    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div className="text-center mb-12">
      <h2 className="text-3xl font-bold text-gray-900 mb-4">
@@ -38,7 +38,7 @@ const PricingGrid: React.FC = () => {
        aria-label="Toggle annual billing"
       >
        <span
-        className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+        className={`inline-block h-4 w-4 transform rounded-full bg-raise transition-transform ${
          isAnnual ? 'translate-x-6' : 'translate-x-1'
         }`}
        />
@@ -58,7 +58,7 @@ const PricingGrid: React.FC = () => {
      {PLANS.map((plan) => (
       <div
        key={plan.slug}
-       className={`relative bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-200 ${
+       className={`relative bg-raise rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-200 ${
         plan.mostPopular ? 'ring-2 scale-105' : 'border border-gray-200'
        }`}
        style={{
@@ -69,7 +69,7 @@ const PricingGrid: React.FC = () => {
        {plan.mostPopular && (
         <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
          <div 
-          className="text-white px-4 py-1 rounded-full text-sm font-semibold flex items-center"
+          className="text-ink px-4 py-1 rounded-full text-sm font-semibold flex items-center"
           style={{ backgroundColor: plan.color }}
          >
           <Star className="h-4 w-4 mr-1" />
@@ -134,7 +134,7 @@ const PricingGrid: React.FC = () => {
          rel="noopener"
          className={`w-full inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-200 ${
           plan.mostPopular
-           ? 'text-white hover:opacity-90'
+           ? 'text-ink hover:opacity-90'
            : 'bg-gray-100 text-gray-900 hover:bg-gray-200'
          }`}
          style={{

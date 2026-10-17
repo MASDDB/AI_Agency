@@ -75,13 +75,13 @@ const Contact: React.FC = () => {
    </Helmet>
 
    {/* Hero Section */}
-   <section className="bg-[#03070a] py-16">
+   <section className="bg-page py-16">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
      <div className="text-center">
       <motion.h1
        initial={{ opacity: 0, y: 20 }}
        animate={{ opacity: 1, y: 0 }}
-       className="text-4xl sm:text-5xl font-bold text-white mb-6"
+       className="text-4xl sm:text-5xl font-bold text-ink mb-6"
       >
        Get in Touch
       </motion.h1>
@@ -89,7 +89,7 @@ const Contact: React.FC = () => {
        initial={{ opacity: 0, y: 20 }}
        animate={{ opacity: 1, y: 0 }}
        transition={{ delay: 0.2 }}
-       className="text-xl text-[#a5c2cf] max-w-3xl mx-auto"
+       className="text-xl text-ink-soft max-w-3xl mx-auto"
       >
        Ready to transform your business with automation? We're here to help you get started.
       </motion.p>
@@ -98,7 +98,7 @@ const Contact: React.FC = () => {
    </section>
 
    {/* Contact Information & Form */}
-   <section className="py-20 bg-[#032636]">
+   <section className="py-20 bg-surface">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
       {/* Contact Information */}
@@ -109,61 +109,61 @@ const Contact: React.FC = () => {
        itemscope itemtype="https://schema.org/LocalBusiness"
       >
        <div>
-        <h2 className="text-3xl font-bold text-white mb-6">Let's Start a Conversation</h2>
-        <p className="text-lg text-[#a5c2cf] mb-8">
+        <h2 className="text-3xl font-bold text-ink mb-6">Let's Start a Conversation</h2>
+        <p className="text-lg text-ink-soft mb-8">
          We're excited to learn about your business and show you how automation can help you scale without stress. Reach out by phone, email, or the form below.
         </p>
        </div>
 
        <div className="space-y-6">
         <div className="flex items-start space-x-4">
-         <div className="bg-[#69d4ff] p-3 rounded-lg">
-          <Phone className="h-6 w-6 text-[#03070a]" />
+         <div className="bg-accent p-3 rounded-lg">
+          <Phone className="h-6 w-6 text-page" />
          </div>
          <div>
-          <h3 className="text-lg font-semibold text-white">Phone</h3>
-          <a href="tel:+18887258040" className="text-[#a5c2cf] hover:text-white" itemprop="telephone">(888) 725-8040</a>
-          <p className="text-sm text-[#a5c2cf]">Monday - Friday, 9 AM - 6 PM CT</p>
+          <h3 className="text-lg font-semibold text-ink">Phone</h3>
+          <a href="tel:+18887258040" className="text-ink-soft hover:text-ink" itemprop="telephone">(888) 725-8040</a>
+          <p className="text-sm text-ink-soft">Monday - Friday, 9 AM - 6 PM CT</p>
          </div>
         </div>
 
         <div className="flex items-start space-x-4">
-         <div className="bg-[#032636] border border-[#69d4ff] p-3 rounded-lg">
-          <Mail className="h-6 w-6 text-[#69d4ff]" />
+         <div className="bg-surface border border-accent p-3 rounded-lg">
+          <Mail className="h-6 w-6 text-accent" />
          </div>
          <div>
-          <h3 className="text-lg font-semibold text-white">Email</h3>
-          <a href="mailto:support@lillianmgmt.com" className="text-[#a5c2cf] hover:text-white" itemProp="email">support@lillianmgmt.com</a>
-          <p className="text-sm text-[#a5c2cf]">We respond within 24 hours</p>
+          <h3 className="text-lg font-semibold text-ink">Email</h3>
+          <a href="mailto:support@lillianmgmt.com" className="text-ink-soft hover:text-ink" itemProp="email">support@lillianmgmt.com</a>
+          <p className="text-sm text-ink-soft">We respond within 24 hours</p>
          </div>
         </div>
 
 
 
         <div className="flex items-start space-x-4">
-         <div className="bg-[#032636] border border-[#69d4ff] p-3 rounded-lg">
-          <Clock className="h-6 w-6 text-[#69d4ff]" />
+         <div className="bg-surface border border-accent p-3 rounded-lg">
+          <Clock className="h-6 w-6 text-accent" />
          </div>
          <div>
-          <h3 className="text-lg font-semibold text-white">Business Hours</h3>
-          <p className="text-[#a5c2cf]">Monday - Friday: 9 AM - 6 PM CT</p>
-          <p className="text-[#a5c2cf]">Saturday: 10 AM - 2 PM CT</p>
-          <p className="text-sm text-[#a5c2cf]">Emergency support available 24/7</p>
+          <h3 className="text-lg font-semibold text-ink">Business Hours</h3>
+          <p className="text-ink-soft">Monday - Friday: 9 AM - 6 PM CT</p>
+          <p className="text-ink-soft">Saturday: 10 AM - 2 PM CT</p>
+          <p className="text-sm text-ink-soft">Emergency support available 24/7</p>
          </div>
         </div>
        </div>
 
        {/* Quick Assessment CTA */}
-       <div className="bg-[#03070a] border border-[#69d4ff] p-6 rounded-lg">
-        <h3 className="text-lg font-semibold text-white mb-2">Want Faster Results?</h3>
-        <p className="text-[#a5c2cf] mb-4">
+       <div className="bg-page border border-accent p-6 rounded-lg">
+        <h3 className="text-lg font-semibold text-ink mb-2">Want Faster Results?</h3>
+        <p className="text-ink-soft mb-4">
          Skip the form and check for hidden profits to get personalized automation recommendations instantly.
         </p>
         <a
          href="https://lillianmgmt.com"
          target="_blank"
          rel="noopener noreferrer"
-         className="inline-flex items-center bg-[#69d4ff] text-[#03070a] px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-colors duration-200"
+         className="inline-flex items-center bg-accent text-page px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-colors duration-200"
         >
          Check for Hidden Profits Instead
          <ArrowRight className="ml-2 h-5 w-5" />
@@ -175,43 +175,43 @@ const Contact: React.FC = () => {
       <motion.div
        initial={{ opacity: 0, x: 20 }}
        whileInView={{ opacity: 1, x: 0 }}
-       className="bg-[#03070a] border border-[#69d4ff] p-8 rounded-lg"
+       className="bg-page border border-accent p-8 rounded-lg"
       >
-       <h3 className="text-2xl font-bold text-white mb-6">Send Us a Message</h3>
+       <h3 className="text-2xl font-bold text-ink mb-6">Send Us a Message</h3>
        <form onSubmit={handleSubmit} className="space-y-6" aria-label="Contact form">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
          <div>
-          <label htmlFor="name" className="block text-sm font-medium text-white mb-2">Name *</label>
+          <label htmlFor="name" className="block text-sm font-medium text-ink mb-2">Name *</label>
           <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} required
-           className="w-full px-4 py-3 bg-[#032636] border border-[#69d4ff] text-white rounded-lg focus:ring-2 focus:ring-[#69d4ff] focus:border-transparent"
+           className="w-full px-4 py-3 bg-surface border border-accent text-ink rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
            placeholder="Your full name" autoComplete="name" />
          </div>
          <div>
-          <label htmlFor="email" className="block text-sm font-medium text-white mb-2">Email *</label>
+          <label htmlFor="email" className="block text-sm font-medium text-ink mb-2">Email *</label>
           <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} required
-           className="w-full px-4 py-3 bg-[#032636] border border-[#69d4ff] text-white rounded-lg focus:ring-2 focus:ring-[#69d4ff] focus:border-transparent"
+           className="w-full px-4 py-3 bg-surface border border-accent text-ink rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
            placeholder="your@email.com" autoComplete="email" />
          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
          <div>
-          <label htmlFor="phone" className="block text-sm font-medium text-white mb-2">Phone *</label>
+          <label htmlFor="phone" className="block text-sm font-medium text-ink mb-2">Phone *</label>
           <input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleChange} required
-           className="w-full px-4 py-3 bg-[#032636] border border-[#69d4ff] text-white rounded-lg focus:ring-2 focus:ring-[#69d4ff] focus:border-transparent"
+           className="w-full px-4 py-3 bg-surface border border-accent text-ink rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
            placeholder="(312) 555-0123" autoComplete="tel" />
          </div>
-         <div className="md:col-span-2 rounded-lg border border-[#21424f] bg-[#032636] p-4">
-          <label className="flex items-start gap-3 text-sm text-[#a5c2cf]">
-           <input type="checkbox" name="smsConsent" checked={formData.smsConsent} onChange={(e) => setFormData({ ...formData, smsConsent: e.target.checked })} className="mt-1 h-4 w-4 rounded border-[#69d4ff] bg-[#032636] text-[#69d4ff]" />
-           <span>By providing your phone number, you agree to receive SMS (e.g., Marketing, Customer Care) from Lillian Management LLC. Message frequency may vary. Standard Message and Data Rates may apply. Reply STOP to opt out. Reply HELP for help. <a href="/privacy" className="text-[#69d4ff] underline">Privacy Policy</a> and <a href="/terms" className="text-[#69d4ff] underline">Terms of Service</a>.</span>
+         <div className="md:col-span-2 rounded-lg border border-line bg-surface p-4">
+          <label className="flex items-start gap-3 text-sm text-ink-soft">
+           <input type="checkbox" name="smsConsent" checked={formData.smsConsent} onChange={(e) => setFormData({ ...formData, smsConsent: e.target.checked })} className="mt-1 h-4 w-4 rounded border-accent bg-surface text-accent" />
+           <span>By providing your phone number, you agree to receive SMS (e.g., Marketing, Customer Care) from Lillian Management LLC. Message frequency may vary. Standard Message and Data Rates may apply. Reply STOP to opt out. Reply HELP for help. <a href="/privacy" className="text-accent underline">Privacy Policy</a> and <a href="/terms" className="text-accent underline">Terms of Service</a>.</span>
           </label>
-          <p className="mt-2 text-xs text-[#7a9caa]">SMS consent is optional and is separate from acceptance of our Terms of Service and Privacy Policy.</p>
+          <p className="mt-2 text-xs text-ink-faint">SMS consent is optional and is separate from acceptance of our Terms of Service and Privacy Policy.</p>
          </div>
          <div>
-          <label htmlFor="industry" className="block text-sm font-medium text-white mb-2">Industry *</label>
+          <label htmlFor="industry" className="block text-sm font-medium text-ink mb-2">Industry *</label>
           <select id="industry" name="industry" value={formData.industry} onChange={handleChange} required
-           className="w-full px-4 py-3 bg-[#032636] border border-[#69d4ff] text-white rounded-lg focus:ring-2 focus:ring-[#69d4ff] focus:border-transparent">
+           className="w-full px-4 py-3 bg-surface border border-accent text-ink rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent">
            <option value="">Select your industry</option>
            <option value="hvac">HVAC</option>
            <option value="plumbing">Plumbing</option>
@@ -226,9 +226,9 @@ const Contact: React.FC = () => {
         </div>
 
         <div>
-         <label htmlFor="monthlyRevenue" className="block text-sm font-medium text-white mb-2">Monthly Revenue (Optional)</label>
+         <label htmlFor="monthlyRevenue" className="block text-sm font-medium text-ink mb-2">Monthly Revenue (Optional)</label>
          <select id="monthlyRevenue" name="monthlyRevenue" value={formData.monthlyRevenue} onChange={handleChange}
-          className="w-full px-4 py-3 bg-[#032636] border border-[#69d4ff] text-white rounded-lg focus:ring-2 focus:ring-[#69d4ff] focus:border-transparent">
+          className="w-full px-4 py-3 bg-surface border border-accent text-ink rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent">
           <option value="">Select revenue range</option>
           <option value="0-10k">$0 - $10,000</option>
           <option value="10k-25k">$10,000 - $25,000</option>
@@ -239,14 +239,14 @@ const Contact: React.FC = () => {
         </div>
 
         <div>
-         <label htmlFor="message" className="block text-sm font-medium text-white mb-2">Message *</label>
+         <label htmlFor="message" className="block text-sm font-medium text-ink mb-2">Message *</label>
          <textarea id="message" name="message" value={formData.message} onChange={handleChange} required rows={4}
-          className="w-full px-4 py-3 bg-[#032636] border border-[#69d4ff] text-white rounded-lg focus:ring-2 focus:ring-[#69d4ff] focus:border-transparent"
+          className="w-full px-4 py-3 bg-surface border border-accent text-ink rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
           placeholder="Tell us about your business and automation goals..." />
         </div>
 
         <button type="submit"
-         className="w-full bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white py-3 px-6 rounded-lg font-semibold hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl">
+         className="w-full btn btn-primary btn-sheen text-accent-ink py-3 px-6 rounded-lg font-semibold hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl">
          Send Message
         </button>
        </form>

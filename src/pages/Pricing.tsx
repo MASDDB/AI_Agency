@@ -54,7 +54,7 @@ const Pricing: React.FC = () => {
  };
 
  return (
-  <div className="min-h-screen bg-white">
+  <div className="min-h-screen bg-raise">
    <Helmet>
     <title>Hidden Profit Fix Plans &amp; AI Receptionist Pricing | Lillian Management LLC</title>
     <meta name="description" content="Transparent pricing for AI-powered receptionist, fix sprints, hardening, and retainers. All plans include setup, training, and ongoing support. Free ShadowScanner audit." />

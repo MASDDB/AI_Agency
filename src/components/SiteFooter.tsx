@@ -5,7 +5,7 @@ import { SITE } from '../config/pricing';
 
 const SiteFooter: React.FC = () => {
  return (
-  <footer className="bg-gray-900 text-white">
+  <footer className="bg-gray-900 text-ink">
    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
      {/* Company Info */}
@@ -37,37 +37,37 @@ const SiteFooter: React.FC = () => {
       <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
       <ul className="space-y-2">
        <li>
-        <Link to="/" className="text-gray-300 hover:text-white transition-colors">
+        <Link to="/" className="text-gray-300 hover:text-ink transition-colors">
          Home
         </Link>
        </li>
        <li>
-        <Link to="/services" className="text-gray-300 hover:text-white transition-colors">
+        <Link to="/services" className="text-gray-300 hover:text-ink transition-colors">
          Pricing
         </Link>
        </li>
        <li>
-        <Link to="/industries" className="text-gray-300 hover:text-white transition-colors">
+        <Link to="/industries" className="text-gray-300 hover:text-ink transition-colors">
          Industries
         </Link>
        </li>
        <li>
-        <Link to="/about" className="text-gray-300 hover:text-white transition-colors">
+        <Link to="/about" className="text-gray-300 hover:text-ink transition-colors">
          About
         </Link>
        </li>
        <li>
-        <Link to="/blog" className="text-gray-300 hover:text-white transition-colors">
+        <Link to="/blog" className="text-gray-300 hover:text-ink transition-colors">
          Blog
         </Link>
        </li>
        <li>
-        {/* <Link to="/resources" className="text-gray-300 hover:text-white transition-colors">
+        {/* <Link to="/resources" className="text-gray-300 hover:text-ink transition-colors">
          Resources
         </Link> */}
        </li>
        <li>
-        <Link to="/contact" className="text-gray-300 hover:text-white transition-colors">
+        <Link to="/contact" className="text-gray-300 hover:text-ink transition-colors">
          Contact
         </Link>
        </li>
@@ -78,9 +78,9 @@ const SiteFooter: React.FC = () => {
      <div>
       <h3 className="text-lg font-semibold mb-4">Services</h3>
       <ul className="space-y-2 text-gray-300">
-       <li><Link to="/hidden-profit" className="text-gray-300 hover:text-white transition-colors">Hidden Profit Check-Up</Link></li>
-       <li><Link to="/book-demo" className="text-gray-300 hover:text-white transition-colors">Fast Response System</Link></li>
-       <li><Link to="/book-demo" className="text-gray-300 hover:text-white transition-colors">Database Reactivation</Link></li>
+       <li><Link to="/hidden-profit" className="text-gray-300 hover:text-ink transition-colors">Hidden Profit Check-Up</Link></li>
+       <li><Link to="/book-demo" className="text-gray-300 hover:text-ink transition-colors">Fast Response System</Link></li>
+       <li><Link to="/book-demo" className="text-gray-300 hover:text-ink transition-colors">Database Reactivation</Link></li>
       </ul>
      </div>
     </div>
@@ -90,10 +90,10 @@ const SiteFooter: React.FC = () => {
       © 2026 {SITE.name}. All rights reserved.
      </div>
      <div className="flex space-x-6 mt-4 md:mt-0">
-      <Link to="/privacy" className="text-gray-400 hover:text-white text-sm transition-colors">
+      <Link to="/privacy" className="text-gray-400 hover:text-ink text-sm transition-colors">
        Privacy Policy
       </Link>
-      <Link to="/terms" className="text-gray-400 hover:text-white text-sm transition-colors">
+      <Link to="/terms" className="text-gray-400 hover:text-ink text-sm transition-colors">
        Terms
       </Link>
       <div className="text-gray-400 text-xs">

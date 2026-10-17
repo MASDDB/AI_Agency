@@ -103,13 +103,13 @@ const Blog: React.FC = () => {
    </Helmet>
 
    {/* Hero */}
-   <section className="bg-[#03070a] py-16">
+   <section className="bg-page py-16">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
      <div className="text-center">
       <motion.h1
        initial={{ opacity: 0, y: 20 }}
        animate={{ opacity: 1, y: 0 }}
-       className="text-4xl sm:text-5xl font-bold text-white mb-6"
+       className="text-4xl sm:text-5xl font-bold text-ink mb-6"
       >
        The Lillian Management Blog
       </motion.h1>
@@ -117,7 +117,7 @@ const Blog: React.FC = () => {
        initial={{ opacity: 0, y: 20 }}
        animate={{ opacity: 1, y: 0 }}
        transition={{ delay: 0.2 }}
-       className="text-xl text-[#a5c2cf] max-w-3xl mx-auto"
+       className="text-xl text-ink-soft max-w-3xl mx-auto"
       >
        Actionable strategies, industry insights, and case studies to help HVAC, plumbing, and electrical contractors grow with AI automation.
       </motion.p>
@@ -126,31 +126,31 @@ const Blog: React.FC = () => {
    </section>
 
    {/* Featured Article */}
-   <section className="py-12 bg-[#032636]">
+   <section className="py-12 bg-surface">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
      <motion.article
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      className="bg-[#03070a] border border-[#69d4ff] rounded-lg overflow-hidden"
+      className="bg-page border border-accent rounded-lg overflow-hidden"
      >
       <div className="p-8 md:p-12">
        <div className="flex items-center gap-4 mb-4">
-        <span className="bg-[#69d4ff] text-[#03070a] px-3 py-1 rounded-full text-sm font-semibold">Featured</span>
-        <span className="text-sm text-[#a5c2cf]">{blogPosts[0].category}</span>
+        <span className="bg-accent text-page px-3 py-1 rounded-full text-sm font-semibold">Featured</span>
+        <span className="text-sm text-ink-soft">{blogPosts[0].category}</span>
        </div>
-       <h2 className="text-2xl md:text-3xl font-bold text-white mb-4 hover:text-[#69d4ff] transition-colors">
+       <h2 className="text-2xl md:text-3xl font-bold text-ink mb-4 hover:text-accent transition-colors">
         <Link to={`/blog/${blogPosts[0].slug}`}>{blogPosts[0].title}</Link>
        </h2>
-       <p className="text-lg text-[#a5c2cf] mb-6 max-w-3xl">{blogPosts[0].excerpt}</p>
+       <p className="text-lg text-ink-soft mb-6 max-w-3xl">{blogPosts[0].excerpt}</p>
        <div className="flex items-center gap-6">
-        <div className="flex items-center text-sm text-[#a5c2cf]">
+        <div className="flex items-center text-sm text-ink-soft">
          <Clock className="h-4 w-4 mr-1" />
          {blogPosts[0].readTime}
         </div>
-        <span className="text-sm text-[#a5c2cf]">{blogPosts[0].publishDate}</span>
+        <span className="text-sm text-ink-soft">{blogPosts[0].publishDate}</span>
         <Link
          to={`/blog/${blogPosts[0].slug}`}
-         className="inline-flex items-center text-[#69d4ff] hover:text-white font-semibold ml-auto"
+         className="inline-flex items-center text-accent hover:text-ink font-semibold ml-auto"
         >
          Read Article <ArrowRight className="ml-2 h-4 w-4" />
         </Link>
@@ -161,9 +161,9 @@ const Blog: React.FC = () => {
    </section>
 
    {/* All Articles */}
-   <section className="py-16 bg-[#03070a]">
+   <section className="py-16 bg-page">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-     <h2 className="text-2xl font-bold text-white mb-8">All Articles</h2>
+     <h2 className="text-2xl font-bold text-ink mb-8">All Articles</h2>
      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
       {blogPosts.map((post, index) => (
        <motion.article
@@ -171,28 +171,28 @@ const Blog: React.FC = () => {
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ delay: index * 0.05 }}
-        className="bg-[#032636] border border-[#69d4ff]/30 rounded-lg overflow-hidden hover:border-[#69d4ff] transition-all duration-300 group"
+        className="bg-surface border border-accent/30 rounded-lg overflow-hidden hover:border-accent transition-all duration-300 group"
        >
         <div className="p-6">
          <div className="flex items-center justify-between mb-3">
-          <span className="inline-flex items-center text-sm text-[#69d4ff] font-semibold">
+          <span className="inline-flex items-center text-sm text-accent font-semibold">
            <Tag className="h-3 w-3 mr-1" />
            {post.category}
           </span>
-          <span className="inline-flex items-center text-sm text-[#a5c2cf]">
+          <span className="inline-flex items-center text-sm text-ink-soft">
            <Clock className="h-3 w-3 mr-1" />
            {post.readTime}
           </span>
          </div>
-         <h3 className="text-lg font-semibold text-white mb-3 group-hover:text-[#69d4ff] transition-colors leading-tight">
+         <h3 className="text-lg font-semibold text-ink mb-3 group-hover:text-accent transition-colors leading-tight">
           <Link to={`/blog/${post.slug}`}>{post.title}</Link>
          </h3>
-         <p className="text-[#a5c2cf] text-sm mb-4 line-clamp-3">{post.excerpt}</p>
-         <div className="flex items-center justify-between pt-4 border-t border-[#03070a]">
-          <span className="text-sm text-[#a5c2cf]">{post.publishDate}</span>
+         <p className="text-ink-soft text-sm mb-4 line-clamp-3">{post.excerpt}</p>
+         <div className="flex items-center justify-between pt-4 border-t border-line">
+          <span className="text-sm text-ink-soft">{post.publishDate}</span>
           <Link
            to={`/blog/${post.slug}`}
-           className="inline-flex items-center text-[#69d4ff] hover:text-white text-sm font-semibold transition-colors"
+           className="inline-flex items-center text-accent hover:text-ink text-sm font-semibold transition-colors"
           >
            Read <ArrowRight className="ml-1 h-3 w-3" />
           </Link>
@@ -205,37 +205,37 @@ const Blog: React.FC = () => {
    </section>
 
    {/* Internal Links Section */}
-   <section className="py-16 bg-[#032636]">
+   <section className="py-16 bg-surface">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
      <div className="text-center mb-10">
-      <h2 className="text-2xl font-bold text-white mb-3">Explore Our Services</h2>
-      <p className="text-[#a5c2cf]">See how our AI solutions solve the problems discussed in these articles</p>
+      <h2 className="text-2xl font-bold text-ink mb-3">Explore Our Services</h2>
+      <p className="text-ink-soft">See how our AI solutions solve the problems discussed in these articles</p>
      </div>
      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <Link to="/services" className="bg-[#03070a] border border-[#69d4ff]/30 hover:border-[#69d4ff] p-6 rounded-lg transition-all duration-300 group">
-       <h3 className="text-lg font-semibold text-white group-hover:text-[#69d4ff] transition-colors mb-2">Our Services</h3>
-       <p className="text-sm text-[#a5c2cf]">24/7 AI Receptionist, Cash Boost campaigns, and Review Management for contractors.</p>
+      <Link to="/services" className="bg-page border border-accent/30 hover:border-accent p-6 rounded-lg transition-all duration-300 group">
+       <h3 className="text-lg font-semibold text-ink group-hover:text-accent transition-colors mb-2">Our Services</h3>
+       <p className="text-sm text-ink-soft">24/7 AI Receptionist, Cash Boost campaigns, and Review Management for contractors.</p>
       </Link>
-      <Link to="/industries" className="bg-[#03070a] border border-[#69d4ff]/30 hover:border-[#69d4ff] p-6 rounded-lg transition-all duration-300 group">
-       <h3 className="text-lg font-semibold text-white group-hover:text-[#69d4ff] transition-colors mb-2">Industries We Serve</h3>
-       <p className="text-sm text-[#a5c2cf]">HVAC, plumbing, electrical, and general contractor automation solutions.</p>
+      <Link to="/industries" className="bg-page border border-accent/30 hover:border-accent p-6 rounded-lg transition-all duration-300 group">
+       <h3 className="text-lg font-semibold text-ink group-hover:text-accent transition-colors mb-2">Industries We Serve</h3>
+       <p className="text-sm text-ink-soft">HVAC, plumbing, electrical, and general contractor automation solutions.</p>
       </Link>
-      <Link to="/book-demo" className="bg-[#03070a] border border-[#69d4ff]/30 hover:border-[#69d4ff] p-6 rounded-lg transition-all duration-300 group">
-       <h3 className="text-lg font-semibold text-white group-hover:text-[#69d4ff] transition-colors mb-2">Book a Demo</h3>
-       <p className="text-sm text-[#a5c2cf]">See our AI receptionist in action with your company name and services.</p>
+      <Link to="/book-demo" className="bg-page border border-accent/30 hover:border-accent p-6 rounded-lg transition-all duration-300 group">
+       <h3 className="text-lg font-semibold text-ink group-hover:text-accent transition-colors mb-2">Book a Demo</h3>
+       <p className="text-sm text-ink-soft">See our AI receptionist in action with your company name and services.</p>
       </Link>
      </div>
     </div>
    </section>
 
    {/* CTA */}
-   <section className="py-16 bg-gradient-to-r from-[#69d4ff] to-[#032636]">
+   <section className="cta-band py-16">
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-     <h2 className="text-3xl font-bold text-white mb-4">Ready to Stop Losing Revenue?</h2>
-     <p className="text-xl text-white/80 mb-8">Book a free consultation to see how AI automation applies to your business.</p>
+     <h2 className="text-3xl font-bold text-ink mb-4">Ready to Stop Losing Revenue?</h2>
+     <p className="text-xl text-ink/80 mb-8">Book a free consultation to see how AI automation applies to your business.</p>
      <Link
       to="/book-demo"
-      className="inline-flex items-center bg-white text-[#032636] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#a5c2cf] transition-colors duration-200 shadow-lg hover:shadow-xl"
+      className="inline-flex items-center bg-raise text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-accent hover:text-accent-ink transition-colors duration-200 shadow-lg hover:shadow-xl"
      >
       Book Free Consultation <ArrowRight className="ml-2 h-5 w-5" />
      </Link>

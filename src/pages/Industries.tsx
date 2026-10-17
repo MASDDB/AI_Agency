@@ -82,32 +82,32 @@ const Industries: React.FC = () => {
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
 
-      <section className="bg-[#03070a] py-16">
+      <section className="bg-page py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl font-bold text-white mb-6">We Specialize in Blue-Collar Industries</motion.h1>
-            <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-[#a5c2cf] max-w-3xl mx-auto mb-8">Where time = money, and every missed call is lost revenue. Our systems are built specifically for the unique challenges of service-based businesses.</motion.p>
+            <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl font-bold text-ink mb-6">We Specialize in Blue-Collar Industries</motion.h1>
+            <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-ink-soft max-w-3xl mx-auto mb-8">Where time = money, and every missed call is lost revenue. Our systems are built specifically for the unique challenges of service-based businesses.</motion.p>
           </div>
         </div>
       </section>
 
       {industries.map((industry, index) => (
-        <section key={index} className={`py-20 ${index % 2 === 0 ? 'bg-[#032636]' : 'bg-[#03070a]'}`}>
+        <section key={index} className={`py-20 ${index % 2 === 0 ? 'bg-surface' : 'bg-page'}`}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? 'lg:grid-flow-col-dense' : ''}`}>
               <motion.div initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }} whileInView={{ opacity: 1, x: 0 }} className={index % 2 === 1 ? 'lg:col-start-2' : ''}>
-                <div className="flex items-center mb-6"><industry.icon className="h-12 w-12 text-[#69d4ff] mr-4" /><h2 className="text-3xl font-bold text-white">{industry.title}</h2></div>
+                <div className="flex items-center mb-6"><industry.icon className="h-12 w-12 text-accent mr-4" /><h2 className="text-3xl font-bold text-ink">{industry.title}</h2></div>
                 <div className="mb-8">
                   <h3 className="text-xl font-semibold text-red-400 mb-4">Common Challenges:</h3>
-                  <ul className="space-y-2">{industry.painPoints.map((point, idx) => (<li key={idx} className="flex items-start"><div className="w-2 h-2 bg-red-500 rounded-full mr-3 mt-2 flex-shrink-0"></div><span className="text-[#a5c2cf]">{point}</span></li>))}</ul>
+                  <ul className="space-y-2">{industry.painPoints.map((point, idx) => (<li key={idx} className="flex items-start"><div className="w-2 h-2 bg-red-500 rounded-full mr-3 mt-2 flex-shrink-0"></div><span className="text-ink-soft">{point}</span></li>))}</ul>
                 </div>
-                <div className="mb-8"><h3 className="text-xl font-semibold text-[#69d4ff] mb-4">Our Approach:</h3><p className="text-[#a5c2cf] leading-relaxed">{industry.solution}</p></div>
+                <div className="mb-8"><h3 className="text-xl font-semibold text-accent mb-4">Our Approach:</h3><p className="text-ink-soft leading-relaxed">{industry.solution}</p></div>
               </motion.div>
               <motion.div initial={{ opacity: 0, x: index % 2 === 0 ? 20 : -20 }} whileInView={{ opacity: 1, x: 0 }} className={index % 2 === 1 ? 'lg:col-start-1' : ''}>
                 <div className="relative">
                   <img src={industry.heroImage} alt={`${industry.title} professional at work`} className="w-full h-64 sm:h-80 object-cover rounded-lg shadow-lg" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-lg"></div>
-                  <div className="absolute bottom-4 left-4 text-white"><industry.icon className="h-8 w-8 mb-2" /><div className="text-lg font-semibold">{industry.title}</div></div>
+                  <div className="absolute inset-0 bg-sunken/50 rounded-lg"></div>
+                  <div className="absolute bottom-4 left-4 text-ink"><industry.icon className="h-8 w-8 mb-2" /><div className="text-lg font-semibold">{industry.title}</div></div>
                 </div>
               </motion.div>
             </div>
@@ -115,13 +115,13 @@ const Industries: React.FC = () => {
         </section>
       ))}
 
-      <section className="py-20 bg-gradient-to-r from-[#69d4ff] to-[#032636]">
+      <section className="cta-band py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">Ready to Dominate Your Industry?</h2>
-          <p className="text-xl text-[#a5c2cf] mb-8">See exactly how our systems work for businesses like yours</p>
+          <h2 className="text-3xl font-bold text-ink mb-4">Ready to Dominate Your Industry?</h2>
+          <p className="text-xl text-ink-soft mb-8">See exactly how our systems work for businesses like yours</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/book-demo" className="inline-flex items-center bg-white text-[#032636] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#a5c2cf] transition-colors duration-200 shadow-lg hover:shadow-xl">Book Industry Demo<ArrowRight className="ml-2 h-5 w-5" /></Link>
-            <Link to="/case-studies" className="inline-flex items-center bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-[#032636] transition-all duration-200">View Success Stories</Link>
+            <Link to="/book-demo" className="inline-flex items-center bg-raise text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-accent hover:text-accent-ink transition-colors duration-200 shadow-lg hover:shadow-xl">Book Industry Demo<ArrowRight className="ml-2 h-5 w-5" /></Link>
+            <Link to="/case-studies" className="inline-flex items-center bg-transparent border-2 border-ink text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-raise hover:text-accent-ink transition-all duration-200">View Success Stories</Link>
           </div>
         </div>
       </section>

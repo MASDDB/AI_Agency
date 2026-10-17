@@ -119,7 +119,7 @@ const BlogPost: React.FC = () => {
 
     <p>The contractors seeing the biggest results are not in markets where there is no competition. They are in markets where every contractor is essentially identical in terms of skills and pricing. Being the one that always answers the phone is a real differentiator, and it is one that is surprisingly cheap to maintain.</p>
 
-    <p><strong>If you want to see exactly how an AI receptionist would work for your specific business, <a href="/book-demo" class="text-[#69d4ff] hover:underline">book a free demo here</a>. We will show you a live walkthrough with your company name, your services, and your actual call scenarios.</strong></p>
+    <p><strong>If you want to see exactly how an AI receptionist would work for your specific business, <a href="/book-demo" class="text-accent hover:underline">book a free demo here</a>. We will show you a live walkthrough with your company name, your services, and your actual call scenarios.</strong></p>
    `
   },
   'missed-calls-cost-service-business-revenue-analysis': {
@@ -214,7 +214,7 @@ const BlogPost: React.FC = () => {
 
     <p>For most contractors, the math is not even close. The question is not whether you can afford to fix the missed call problem. It is whether you can afford to keep letting it drain your business.</p>
 
-    <p><strong>Want to see exactly how many calls you are currently missing and what they are costing you? <a href="/book-demo" class="text-[#69d4ff] hover:underline">Book a free consultation here</a> and we will walk through your specific numbers together.</strong></p>
+    <p><strong>Want to see exactly how many calls you are currently missing and what they are costing you? <a href="/book-demo" class="text-accent hover:underline">Book a free consultation here</a> and we will walk through your specific numbers together.</strong></p>
    `
   },
   'database-reactivation-strategy-dead-customers-30k-monthly-revenue': {
@@ -305,7 +305,7 @@ const BlogPost: React.FC = () => {
 
     <p>The contractors who understand this are growing their revenue without proportionally growing their advertising budgets. They are compounding returns on marketing dollars already spent, which is structurally more efficient than constantly spending on new customer acquisition.</p>
 
-    <p><strong>If you want to see how many reactivatable contacts are in your current database and what they are realistically worth, <a href="/book-demo" class="text-[#69d4ff] hover:underline">book a free consultation here</a>. We will walk through your specific numbers and show you what a campaign would look like for your business.</strong></p>
+    <p><strong>If you want to see how many reactivatable contacts are in your current database and what they are realistically worth, <a href="/book-demo" class="text-accent hover:underline">book a free consultation here</a>. We will walk through your specific numbers and show you what a campaign would look like for your business.</strong></p>
    `
   },
   'traditional-answering-services-fail-hvac-plumbing-contractors': {
@@ -376,7 +376,7 @@ const BlogPost: React.FC = () => {
 
     <p>If you are currently using a traditional answering service and you have wondered whether the callbacks, the qualification gaps, and the inconsistent handling are just the cost of doing business, the answer is that they are not. They are the cost of using a tool that was not built for your industry.</p>
 
-    <p><strong>If you want to see how AI call handling compares to your current setup in concrete terms, <a href="/book-demo" class="text-[#69d4ff] hover:underline">book a free consultation here</a>. We will walk through your call volume and show you exactly what the difference looks like for a business like yours.</strong></p>
+    <p><strong>If you want to see how AI call handling compares to your current setup in concrete terms, <a href="/book-demo" class="text-accent hover:underline">book a free consultation here</a>. We will walk through your call volume and show you exactly what the difference looks like for a business like yours.</strong></p>
    `
   },
   'ai-vs-hiring-staff-cost-analysis-service-contractors': {
@@ -453,7 +453,7 @@ const BlogPost: React.FC = () => {
 
     <p>If you are considering replacing a strong, experienced front-office person with AI entirely, the calculus is more nuanced. The cost savings are real, but so is the loss of judgment and relationship capability that a good hire provides. The better approach is often to use AI to expand coverage and handle volume while keeping experienced human staff focused on the calls that actually require them.</p>
 
-    <p><strong>If you want to run the numbers for your specific business, including your current call volume, after-hours percentage, and average job value, <a href="/book-demo" class="text-[#69d4ff] hover:underline">book a free consultation here</a>. We will work through the actual figures rather than hypothetical projections.</strong></p>
+    <p><strong>If you want to run the numbers for your specific business, including your current call volume, after-hours percentage, and average job value, <a href="/book-demo" class="text-accent hover:underline">book a free consultation here</a>. We will work through the actual figures rather than hypothetical projections.</strong></p>
    `
   },
   'chicago-hvac-company-47k-monthly-revenue-ai-case-study': {
@@ -548,7 +548,7 @@ const BlogPost: React.FC = () => {
 
     <p>That is what the AI solved. Not magic. Just consistent execution of the basics, at every hour of the day, for every caller, without variation.</p>
 
-    <p><strong>If you want to see what a 90-day rollout would look like for your business — including what your specific call volume and job values suggest about potential impact — <a href="/book-demo" class="text-[#69d4ff] hover:underline">book a free consultation here</a>. We will map out the exact implementation plan and show you what the numbers look like before you commit to anything.</strong></p>
+    <p><strong>If you want to see what a 90-day rollout would look like for your business — including what your specific call volume and job values suggest about potential impact — <a href="/book-demo" class="text-accent hover:underline">book a free consultation here</a>. We will map out the exact implementation plan and show you what the numbers look like before you commit to anything.</strong></p>
    `
   }
  };
@@ -557,11 +557,11 @@ const BlogPost: React.FC = () => {
 
  if (!post) {
   return (
-   <div className="min-h-screen bg-[#03070a] py-16">
+   <div className="min-h-screen bg-page py-16">
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-     <h1 className="text-3xl font-bold text-white mb-4">Article Not Found</h1>
-     <p className="text-[#a5c2cf] mb-8">The article you're looking for doesn't exist.</p>
-     <Link to="/blog" className="text-[#69d4ff] hover:underline">
+     <h1 className="text-3xl font-bold text-ink mb-4">Article Not Found</h1>
+     <p className="text-ink-soft mb-8">The article you're looking for doesn't exist.</p>
+     <Link to="/blog" className="text-accent hover:underline">
       Back to Blog
      </Link>
     </div>
@@ -570,13 +570,13 @@ const BlogPost: React.FC = () => {
  }
 
  return (
-  <div className="min-h-screen bg-[#03070a]">
+  <div className="min-h-screen bg-page">
    {/* Page Metadata */}
    <title>{post.metaTitle}</title>
    <meta name="description" content={post.metaDescription} />
    
    {/* Article Header */}
-   <section className="py-16 bg-[#032636] border-b border-[#69d4ff]">
+   <section className="py-16 bg-surface border-b border-accent">
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
      <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -584,23 +584,23 @@ const BlogPost: React.FC = () => {
      >
       <Link
        to="/blog"
-       className="inline-flex items-center text-[#69d4ff] hover:text-white mb-6 transition-colors"
+       className="inline-flex items-center text-accent hover:text-ink mb-6 transition-colors"
       >
        <ArrowLeft className="h-4 w-4 mr-2" />
        Back to Blog
       </Link>
       
       <div className="mb-6">
-       <span className="inline-block bg-[#69d4ff] text-[#03070a] px-3 py-1 rounded-full text-sm font-semibold mb-4">
+       <span className="inline-block bg-accent text-page px-3 py-1 rounded-full text-sm font-semibold mb-4">
         {post.category}
        </span>
       </div>
       
-      <h1 className="text-4xl sm:text-5xl font-bold text-white mb-6 leading-tight">
+      <h1 className="text-4xl sm:text-5xl font-bold text-ink mb-6 leading-tight">
        {post.title}
       </h1>
       
-      <div className="flex flex-wrap items-center gap-6 text-[#a5c2cf] mb-6">
+      <div className="flex flex-wrap items-center gap-6 text-ink-soft mb-6">
        <div className="flex items-center">
         <User className="h-4 w-4 mr-2" />
         <span>{post.author}</span>
@@ -615,7 +615,7 @@ const BlogPost: React.FC = () => {
        </div>
       </div>
       
-      <p className="text-xl text-[#a5c2cf] leading-relaxed">
+      <p className="text-xl text-ink-soft leading-relaxed">
        {post.excerpt}
       </p>
      </motion.div>
@@ -636,14 +636,14 @@ const BlogPost: React.FC = () => {
    </article>
 
    {/* Share Section */}
-   <section className="py-12 bg-[#032636] border-t border-[#69d4ff]">
+   <section className="py-12 bg-surface border-t border-accent">
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
      <div className="flex items-center justify-between">
       <div>
-       <h3 className="text-lg font-semibold text-white mb-2">Found this helpful?</h3>
-       <p className="text-[#a5c2cf]">Share it with other contractors</p>
+       <h3 className="text-lg font-semibold text-ink mb-2">Found this helpful?</h3>
+       <p className="text-ink-soft">Share it with other contractors</p>
       </div>
-      <button className="inline-flex items-center bg-[#69d4ff] text-[#03070a] px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity">
+      <button className="inline-flex items-center bg-accent text-page px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity">
        <Share2 className="h-4 w-4 mr-2" />
        Share Article
       </button>
@@ -652,9 +652,9 @@ const BlogPost: React.FC = () => {
    </section>
 
    {/* Related Articles */}
-   <section className="py-12 bg-[#03070a] border-t border-[#032636]">
+   <section className="py-12 bg-page border-t border-line">
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-     <h3 className="text-2xl font-bold text-white mb-6">Related Articles</h3>
+     <h3 className="text-2xl font-bold text-ink mb-6">Related Articles</h3>
      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       {Object.entries(blogPosts)
        .filter(([key]) => key !== slug)
@@ -663,16 +663,16 @@ const BlogPost: React.FC = () => {
         <Link
          key={key}
          to={`/blog/${key}`}
-         className="bg-[#032636] border border-[#69d4ff]/30 hover:border-[#69d4ff] p-5 rounded-lg transition-all duration-300 group"
+         className="bg-surface border border-accent/30 hover:border-accent p-5 rounded-lg transition-all duration-300 group"
         >
-         <span className="text-xs text-[#69d4ff] font-semibold">{relatedPost.category}</span>
-         <h4 className="text-white group-hover:text-[#69d4ff] font-semibold mt-1 mb-2 transition-colors">{relatedPost.title}</h4>
-         <span className="text-sm text-[#a5c2cf]">{relatedPost.readTime}</span>
+         <span className="text-xs text-accent font-semibold">{relatedPost.category}</span>
+         <h4 className="text-ink group-hover:text-accent font-semibold mt-1 mb-2 transition-colors">{relatedPost.title}</h4>
+         <span className="text-sm text-ink-soft">{relatedPost.readTime}</span>
         </Link>
        ))}
      </div>
      <div className="mt-6 text-center">
-      <Link to="/blog" className="inline-flex items-center text-[#69d4ff] hover:text-white font-semibold transition-colors">
+      <Link to="/blog" className="inline-flex items-center text-accent hover:text-ink font-semibold transition-colors">
        View All Articles <ArrowRight className="ml-2 h-4 w-4" />
       </Link>
      </div>
@@ -680,32 +680,32 @@ const BlogPost: React.FC = () => {
    </section>
 
    {/* Internal Links */}
-   <section className="py-12 bg-[#032636]">
+   <section className="py-12 bg-surface">
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <Link to="/services" className="text-center p-4 bg-[#03070a] rounded-lg border border-[#69d4ff]/20 hover:border-[#69d4ff] transition-colors">
-       <span className="text-white font-semibold text-sm">Our Services</span>
+      <Link to="/services" className="text-center p-4 bg-page rounded-lg border border-accent/20 hover:border-accent transition-colors">
+       <span className="text-ink font-semibold text-sm">Our Services</span>
       </Link>
-      <Link to="/industries" className="text-center p-4 bg-[#03070a] rounded-lg border border-[#69d4ff]/20 hover:border-[#69d4ff] transition-colors">
-       <span className="text-white font-semibold text-sm">Industries We Serve</span>
+      <Link to="/industries" className="text-center p-4 bg-page rounded-lg border border-accent/20 hover:border-accent transition-colors">
+       <span className="text-ink font-semibold text-sm">Industries We Serve</span>
       </Link>
-      <Link to="/contact" className="text-center p-4 bg-[#03070a] rounded-lg border border-[#69d4ff]/20 hover:border-[#69d4ff] transition-colors">
-       <span className="text-white font-semibold text-sm">Contact Us</span>
+      <Link to="/contact" className="text-center p-4 bg-page rounded-lg border border-accent/20 hover:border-accent transition-colors">
+       <span className="text-ink font-semibold text-sm">Contact Us</span>
       </Link>
      </div>
     </div>
    </section>
 
    {/* CTA Section */}
-   <section className="py-16 bg-gradient-to-r from-[#69d4ff] to-[#032636]">
+   <section className="cta-band py-16">
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-     <h2 className="text-3xl font-bold text-white mb-4">Ready to Implement These Strategies?</h2>
-     <p className="text-xl text-[#a5c2cf] mb-8">
+     <h2 className="text-3xl font-bold text-ink mb-4">Ready to Implement These Strategies?</h2>
+     <p className="text-xl text-ink-soft mb-8">
       See how our AI systems can help you achieve similar results
      </p>
      <Link
       to="/book-demo"
-      className="inline-flex items-center bg-white text-[#032636] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#a5c2cf] transition-colors duration-200 shadow-lg hover:shadow-xl"
+      className="inline-flex items-center bg-raise text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-accent hover:text-accent-ink transition-colors duration-200 shadow-lg hover:shadow-xl"
      >
       Book Free Consultation
       <ArrowRight className="ml-2 h-5 w-5" />

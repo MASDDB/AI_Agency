@@ -82,8 +82,8 @@ export function ObjectionFAQSection() {
   return (
     <section className="mx-auto max-w-4xl px-6 py-16 md:py-24">
       <div className="text-center">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-[#69d4ff]">Common Questions &amp; Objections</p>
-        <h2 className="text-3xl font-bold text-white md:text-4xl" style={{ fontWeight: 600 }}>
+        <p className="mb-3 text-xs font-semibold  text-accent">Common Questions &amp; Objections</p>
+        <h2 className="text-3xl font-bold text-ink md:text-4xl" style={{ fontWeight: 600 }}>
           You probably have questions. Here are honest answers.
         </h2>
       </div>
@@ -91,8 +91,8 @@ export function ObjectionFAQSection() {
       {/* Objections */}
       {objections.length > 0 && (
         <div className="mt-10">
-          <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide text-[#a5c2cf]">Straight Talk</h3>
-          <div className="divide-y divide-[#1b3642] rounded-2xl border border-[#17313d] bg-[#050d12]">
+          <h3 className="mb-4 text-sm font-semibold  text-ink-soft">Straight Talk</h3>
+          <div className="divide-y divide-line rounded-2xl border border-line bg-page">
             {objections.map((item) => {
               const realIdx = FAQ_ITEMS.indexOf(item);
               const isOpen = openIndex === realIdx;
@@ -100,14 +100,14 @@ export function ObjectionFAQSection() {
                 <div key={item.q}>
                   <button
                     onClick={() => handleToggle(realIdx, item)}
-                    className="flex w-full items-center justify-between px-5 py-4 text-left text-sm font-medium text-white transition hover:bg-[#07131a] focus:outline-none focus:ring-2 focus:ring-[#69d4ff] focus:ring-inset"
+                    className="flex w-full items-center justify-between px-5 py-4 text-left text-sm font-medium text-ink transition hover:bg-surface focus:outline-none focus:ring-2 focus:ring-accent focus:ring-inset"
                     aria-expanded={isOpen}
                   >
                     <span>{item.q}</span>
-                    <span className="ml-4 flex-shrink-0 text-[#7edaff]">{isOpen ? '−' : '+'}</span>
+                    <span className="ml-4 flex-shrink-0 text-accent">{isOpen ? '−' : '+'}</span>
                   </button>
                   {isOpen && (
-                    <p className="px-5 pb-5 text-sm leading-relaxed text-[#9dbbc8]">{item.a}</p>
+                    <p className="px-5 pb-5 text-sm leading-relaxed text-ink-soft">{item.a}</p>
                   )}
                 </div>
               );
@@ -118,8 +118,8 @@ export function ObjectionFAQSection() {
 
       {/* General FAQ */}
       <div className="mt-8">
-        <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide text-[#a5c2cf]">General Questions</h3>
-        <div className="divide-y divide-[#1b3642] rounded-2xl border border-[#17313d] bg-[#050d12]">
+        <h3 className="mb-4 text-sm font-semibold  text-ink-soft">General Questions</h3>
+        <div className="divide-y divide-line rounded-2xl border border-line bg-page">
           {general.map((item) => {
             const realIdx = FAQ_ITEMS.indexOf(item);
             const isOpen = openIndex === realIdx;
@@ -127,14 +127,14 @@ export function ObjectionFAQSection() {
               <div key={item.q}>
                 <button
                   onClick={() => handleToggle(realIdx, item)}
-                  className="flex w-full items-center justify-between px-5 py-4 text-left text-sm font-medium text-white transition hover:bg-[#07131a] focus:outline-none focus:ring-2 focus:ring-[#69d4ff] focus:ring-inset"
+                  className="flex w-full items-center justify-between px-5 py-4 text-left text-sm font-medium text-ink transition hover:bg-surface focus:outline-none focus:ring-2 focus:ring-accent focus:ring-inset"
                   aria-expanded={isOpen}
                 >
                   <span>{item.q}</span>
-                  <span className="ml-4 flex-shrink-0 text-[#7edaff]">{isOpen ? '−' : '+'}</span>
+                  <span className="ml-4 flex-shrink-0 text-accent">{isOpen ? '−' : '+'}</span>
                 </button>
                 {isOpen && (
-                  <p className="px-5 pb-5 text-sm leading-relaxed text-[#9dbbc8]">{item.a}</p>
+                  <p className="px-5 pb-5 text-sm leading-relaxed text-ink-soft">{item.a}</p>
                 )}
               </div>
             );

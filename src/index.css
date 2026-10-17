@@ -2,77 +2,706 @@
 @tailwind components;
 @tailwind utilities;
 
-.article-content {
-  color: #e2eef2;
-  font-size: 1.125rem;
-  line-height: 1.8;
+/* ==========================================================================
+   Inter, self-hosted as one variable file per subset.
+   Self-hosting removes two third-party round trips from the critical path and
+   lets the browser start the font fetch in parallel with the CSS.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Inter var';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
 
-.article-content p {
-  color: #e2eef2;
-  margin-bottom: 1.5rem;
+@font-face {
+  font-family: 'Inter var';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin-ext-var.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+    U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-.article-content h2 {
-  color: #ffffff;
-  font-size: 1.75rem;
-  font-weight: 700;
-  margin-top: 2.5rem;
-  margin-bottom: 1rem;
-  line-height: 1.3;
+/* ==========================================================================
+   Lillian Management — design tokens
+   One ramp, one ink scale, one accent. Dark is the default; light is a real
+   light world (paper ground, deep ink), not an inversion of the dark theme.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  --t-page: 4 9 14;
+  --t-surface: 8 25 35;
+  --t-raise: 12 43 58;
+  --t-sunken: 2 6 9;
+  --t-line: 30 66 84;
+
+  --t-ink: 237 246 250;
+  --t-ink-soft: 166 195 208;
+  --t-ink-faint: 124 157 172;
+
+  --t-accent: 105 212 255;
+  --t-accent-ink: 3 22 32;
+  --t-accent-soft: 12 43 58;
+
+  --t-good: 74 222 128;
+  --t-warn: 251 191 36;
+  --t-danger: 255 157 184;
+
+  --t-shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -18px rgb(0 0 0 / 0.75);
+  --t-shadow-lift: 0 2px 4px rgb(0 0 0 / 0.45), 0 26px 60px -26px rgb(0 0 0 / 0.85);
+  --t-shadow-ring: 0 0 0 1px rgb(var(--t-accent) / 0.35), 0 18px 50px -24px rgb(0 0 0 / 0.8);
+
+  --t-veil: rgb(var(--t-accent) / 0.055);
+  --t-aurora-a: rgb(var(--t-accent) / 0.22);
+  --t-aurora-b: rgb(var(--t-accent) / 0.1);
+  --t-sheen: rgb(255 255 255 / 0.16);
 }
 
-.article-content h3 {
-  color: #ffffff;
-  font-size: 1.35rem;
-  font-weight: 600;
-  margin-top: 2rem;
-  margin-bottom: 0.75rem;
-  line-height: 1.35;
+[data-theme='light'] {
+  color-scheme: light;
+
+  --t-page: 247 249 251;
+  --t-surface: 255 255 255;
+  --t-raise: 238 243 247;
+  --t-sunken: 233 239 244;
+  --t-line: 202 218 228;
+
+  --t-ink: 8 25 33;
+  --t-ink-soft: 58 84 97;
+  --t-ink-faint: 108 131 144;
+
+  --t-accent: 9 118 158;
+  --t-accent-ink: 255 255 255;
+  --t-accent-soft: 226 241 247;
+
+  --t-good: 17 122 66;
+  --t-warn: 168 112 6;
+  --t-danger: 186 44 84;
+
+  --t-shadow-card: 0 1px 2px rgb(9 30 45 / 0.06), 0 14px 34px -22px rgb(9 30 45 / 0.28);
+  --t-shadow-lift: 0 2px 6px rgb(9 30 45 / 0.08), 0 28px 62px -30px rgb(9 30 45 / 0.34);
+  --t-shadow-ring: 0 0 0 1px rgb(var(--t-accent) / 0.3), 0 18px 44px -26px rgb(9 30 45 / 0.3);
+
+  --t-veil: rgb(9 30 45 / 0.05);
+  --t-aurora-a: rgb(var(--t-accent) / 0.16);
+  --t-aurora-b: rgb(105 212 255 / 0.14);
+  --t-sheen: rgb(9 30 45 / 0.06);
 }
 
-.article-content ul,
-.article-content ol {
-  color: #e2eef2;
-  margin-bottom: 1.5rem;
-  padding-left: 1.5rem;
+@layer base {
+  * {
+    border-color: rgb(var(--t-line) / 0.6);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    margin: 0;
+    background-color: rgb(var(--t-page));
+    color: rgb(var(--t-ink));
+    font-family: 'Inter var', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Theme swap.
+     Two Chromium behaviours are handled here:
+     1. A per-property transition on a colour that resolves from a custom
+        property leaves the element stuck on the previous theme's colour, so
+        transitions are suspended for the two frames of the swap.
+     2. The cross-fade itself uses the View Transition API (src/lib/theme.ts),
+        which never touches those colour properties directly. */
+  html.theme-swap *,
+  html.theme-swap *::before,
+  html.theme-swap *::after {
+    transition: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 320ms;
+    animation-timing-function: ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none !important;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Inter var', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.032em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(var(--t-accent) / 0.28);
+    color: rgb(var(--t-ink));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--t-accent));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--t-page));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--t-line));
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--t-accent) / 0.65);
+  }
 }
 
-.article-content ul {
-  list-style-type: disc;
+@layer components {
+  /* ---- Surfaces ---------------------------------------------------------- */
+  .card {
+    background-color: rgb(var(--t-surface));
+    border: 1px solid rgb(var(--t-line) / 0.75);
+    border-radius: 1rem;
+  }
+
+  .card-lift {
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.45s ease-out,
+      box-shadow 0.45s ease-out;
+  }
+
+  .card-lift:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: rgb(var(--t-accent) / 0.55);
+    box-shadow: var(--t-shadow-lift);
+  }
+
+  /* A hairline that lights up on hover — used on rows, not as decoration. */
+  .edge-lit {
+    position: relative;
+  }
+  .edge-lit::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(var(--t-accent)), transparent);
+    opacity: 0;
+    transform: scaleX(0.2);
+    transition:
+      opacity 0.5s ease-out,
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .edge-lit:hover::after {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  /* ---- Buttons ----------------------------------------------------------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    font-weight: 600;
+    font-size: 0.975rem;
+    letter-spacing: -0.01em;
+    padding: 0.85rem 1.5rem;
+    border-radius: 0.75rem;
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+      background-color 0.3s ease-out,
+      color 0.3s ease-out,
+      border-color 0.3s ease-out,
+      box-shadow 0.3s ease-out;
+  }
+
+  .btn:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+  .btn:active {
+    transform: translate3d(0, 0, 0) scale(0.985);
+  }
+
+  .btn-primary {
+    background-color: rgb(var(--t-accent));
+    color: rgb(var(--t-accent-ink));
+    box-shadow: var(--t-shadow-card);
+  }
+  .btn-primary:hover {
+    box-shadow: var(--t-shadow-ring);
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: rgb(var(--t-ink));
+    border: 1px solid rgb(var(--t-line));
+  }
+  .btn-secondary:hover {
+    border-color: rgb(var(--t-accent));
+    color: rgb(var(--t-accent));
+  }
+
+  .btn-solid {
+    background-color: rgb(var(--t-raise));
+    color: rgb(var(--t-ink));
+  }
+  .btn-solid:hover {
+    background-color: rgb(var(--t-accent));
+    color: rgb(var(--t-accent-ink));
+  }
+
+  .btn-lg {
+    padding: 1.05rem 1.9rem;
+    font-size: 1.075rem;
+    border-radius: 0.875rem;
+  }
+
+  /* Light sweeps across a primary button on hover. */
+  .btn-sheen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(90deg, transparent, var(--t-sheen), transparent);
+    transform: translateX(-140%) skewX(-18deg);
+    pointer-events: none;
+  }
+  .btn-sheen:hover::before {
+    animation: sheen 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ---- Links ------------------------------------------------------------- */
+  .link-sweep {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: rgb(var(--t-accent));
+    transition: color 0.25s ease-out;
+  }
+  .link-sweep::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-sweep:hover::after {
+    transform: scaleX(1);
+  }
+  .link-sweep svg {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-sweep:hover svg {
+    transform: translateX(4px);
+  }
+
+  /* ---- Type scale -------------------------------------------------------- */
+  .display-1 {
+    font-size: clamp(2.15rem, 5.2vw, 3.9rem);
+    font-weight: 700;
+    letter-spacing: -0.038em;
+    line-height: 1.03;
+  }
+
+  .display-2 {
+    font-size: clamp(1.8rem, 3.6vw, 2.75rem);
+    font-weight: 680;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+
+  .display-3 {
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: 640;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .lede {
+    font-size: clamp(1.075rem, 1.5vw, 1.28rem);
+    line-height: 1.6;
+    color: rgb(var(--t-ink-soft));
+    max-width: 62ch;
+  }
+
+  .eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: rgb(var(--t-accent));
+  }
+
+  .stat-figure {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  /* ---- Ambient field ---------------------------------------------------- */
+  /* A slow aurora behind the hero. Transform/opacity only, no repaint cost. */
+  .aurora {
+    position: absolute;
+    inset: -30% -10% -10% -10%;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(42% 48% at 22% 28%, var(--t-aurora-a), transparent 68%),
+      radial-gradient(38% 44% at 78% 12%, var(--t-aurora-b), transparent 66%),
+      radial-gradient(46% 40% at 58% 78%, var(--t-aurora-b), transparent 70%);
+    filter: blur(24px);
+    animation: aurora-pan 26s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  /* The grid veil — a technical horizon, drawn with one repeating gradient. */
+  .grid-veil {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(to right, var(--t-veil) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--t-veil) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(70% 62% at 50% 34%, black, transparent 78%);
+    -webkit-mask-image: radial-gradient(70% 62% at 50% 34%, black, transparent 78%);
+  }
+
+  .grid-veil-drift {
+    animation: veil-slide 18s linear infinite;
+  }
+
+  /* Horizon line that fades out at both ends. */
+  .horizon {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(var(--t-line)), transparent);
+  }
+
+  .glow-accent {
+    color: rgb(var(--t-accent));
+    text-shadow: 0 0 34px rgb(var(--t-accent) / 0.35);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid rgb(var(--t-line));
+    background-color: rgb(var(--t-accent-soft));
+    color: rgb(var(--t-accent));
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .pulse-dot {
+    position: relative;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: rgb(var(--t-accent));
+  }
+  .pulse-dot::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 999px;
+    border: 1px solid rgb(var(--t-accent));
+    animation: pulse-ring 3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  /* ---- Scroll-driven reveals ------------------------------------------- */
+  /* Content is visible by default. Browsers with view-timeline support get the
+     rise; everything else keeps the static page. No JS, no hidden content. */
+  .reveal,
+  .reveal-child > * {
+    opacity: 1;
+  }
+
+  @keyframes rise-in {
+    from {
+      transform: translate3d(0, 20px, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      /* Reveals move, they never hide. A scroll-driven timeline cannot be
+         relied on to advance in every renderer (and does not advance at all
+         for a document that is never scrolled), so opacity is never part of
+         the scroll-driven animation — content is legible the instant it is
+         laid out, and only its position animates. */
+      .reveal,
+      .reveal-child > * {
+        animation: rise-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-timeline: view();
+        animation-range: entry 4% entry 38%;
+      }
+
+      .reveal-child > *:nth-child(2) {
+        animation-range: entry 10% entry 44%;
+      }
+      .reveal-child > *:nth-child(3) {
+        animation-range: entry 16% entry 50%;
+      }
+      .reveal-child > *:nth-child(4) {
+        animation-range: entry 22% entry 56%;
+      }
+      .reveal-child > *:nth-child(5) {
+        animation-range: entry 28% entry 62%;
+      }
+      .reveal-child > *:nth-child(6) {
+        animation-range: entry 34% entry 68%;
+      }
+
+      /* Sections across the whole site rise gently as they enter. A tighter
+         range means a section has settled as soon as it starts to come into
+         view, never lingering half-way. */
+      main section {
+        animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 26%;
+      }
+
+      /* The first section is already on screen — never animate it in. */
+      main > div > section:first-of-type,
+      main section:first-of-type {
+        animation: none;
+      }
+    }
+  }
+
+  /* ---- Call-to-action band ---------------------------------------------- */
+  /* A full-bleed close: a tone step in the ramp plus the accent horizon,
+     never a coloured gradient wash. */
+  .cta-band {
+    position: relative;
+    background-color: rgb(var(--t-raise));
+    border-top: 1px solid rgb(var(--t-line));
+    border-bottom: 1px solid rgb(var(--t-line));
+    overflow: hidden;
+  }
+
+  .cta-band::before {
+    content: '';
+    position: absolute;
+    inset: -40% -10% auto -10%;
+    height: 70%;
+    background: radial-gradient(50% 60% at 50% 0%, var(--t-aurora-a), transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-band::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(var(--t-accent) / 0.75), transparent);
+  }
+
+  /* Scroll-drawn progress line: the section's own geometry, animated by scroll. */
+  .track-fill {
+    transform-origin: left center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .track-fill {
+        animation: bar-grow linear both;
+        animation-timeline: view();
+        animation-range: entry 25% cover 45%;
+      }
+    }
+  }
+
+  /* ---- Fallback reveal (no CSS scroll timeline) ------------------------- */
+  /* This path is driven by an IntersectionObserver, which always fires, so it
+     can afford the full fade-and-rise. The hidden state only exists once JS
+     has added `vt-fallback`, so a script failure can never hide content. */
+  @media (prefers-reduced-motion: no-preference) {
+    .vt-fallback .reveal,
+    .vt-fallback .reveal-child > * {
+      opacity: 0;
+    }
+
+    .vt-fallback .is-revealed {
+      opacity: 1;
+      animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--reveal-delay, 0ms);
+    }
+  }
+
+  /* ---- Marquee ---------------------------------------------------------- */
+  .marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: ticker 38s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* ---- Article body (blog) --------------------------------------------- */
+  .article-content {
+    color: rgb(var(--t-ink));
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+
+  .article-content p {
+    color: rgb(var(--t-ink-soft));
+    margin-bottom: 1.5rem;
+  }
+
+  .article-content h2 {
+    color: rgb(var(--t-ink));
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    line-height: 1.25;
+  }
+
+  .article-content h3 {
+    color: rgb(var(--t-ink));
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .article-content ul,
+  .article-content ol {
+    color: rgb(var(--t-ink-soft));
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
+  }
+
+  .article-content ul {
+    list-style-type: disc;
+  }
+
+  .article-content ol {
+    list-style-type: decimal;
+  }
+
+  .article-content li {
+    margin-bottom: 0.5rem;
+  }
+
+  .article-content strong {
+    color: rgb(var(--t-ink));
+    font-weight: 600;
+  }
+
+  .article-content a {
+    color: rgb(var(--t-accent));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .article-content a:hover {
+    color: rgb(var(--t-ink));
+  }
+
+  .article-content blockquote {
+    border-left: 3px solid rgb(var(--t-accent));
+    padding-left: 1.25rem;
+    margin: 1.5rem 0;
+    color: rgb(var(--t-ink-soft));
+    font-style: italic;
+  }
+
+  .article-content blockquote p {
+    color: rgb(var(--t-ink-soft));
+  }
 }
 
-.article-content ol {
-  list-style-type: decimal;
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
 }
 
-.article-content li {
-  color: #e2eef2;
-  margin-bottom: 0.5rem;
+/* The brand mark is drawn white — flip it for the light world. */
+[data-theme='light'] .brand-mark {
+  filter: invert(1) brightness(0.25) saturate(0);
 }
 
-.article-content strong {
-  color: #ffffff;
-  font-weight: 600;
-}
+/* Print: keep it readable, drop the theatre. */
+@media print {
+  .aurora,
+  .grid-veil,
+  .marquee {
+    display: none !important;
+  }
 
-.article-content a {
-  color: #69d4ff;
-  text-decoration: underline;
-}
-
-.article-content a:hover {
-  color: #ffffff;
-}
-
-.article-content blockquote {
-  border-left: 4px solid #69d4ff;
-  padding-left: 1.25rem;
-  margin: 1.5rem 0;
-  color: #a5c2cf;
-  font-style: italic;
-}
-
-.article-content blockquote p {
-  color: #a5c2cf;
+  /* Nothing may be invisible on paper. */
+  main section,
+  .reveal,
+  .reveal-child > * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
 }

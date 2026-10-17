@@ -90,27 +90,27 @@ const HvacDatabaseReactivation: React.FC = () => {
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
 
-      <section className="bg-[#03070a] py-16">
+      <section className="bg-page py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-[#69d4ff] font-semibold mb-4">Dormant Database Recovery for Chicagoland HVAC</motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl font-bold text-white mb-6">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-accent font-semibold mb-4">Dormant Database Recovery for Chicagoland HVAC</motion.div>
+          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl font-bold text-ink mb-6">
             The $38,190 Lying Dormant in Your Customer Database
           </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-[#a5c2cf] mb-8">
+          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-ink-soft mb-8">
             You already paid to acquire every name on that list. Most are not gone — they are just waiting for the right reminder. An AI reactivation campaign turns dormant contacts into booked appointments cheaper and faster than buying a single cold customer.
           </motion.p>
         </div>
       </section>
 
       {/* Stats */}
-      <section className="py-12 bg-[#032636]">
+      <section className="py-12 bg-surface">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {stats.map((s, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }} className="bg-[#03070a] border border-[#032636] p-6 rounded-lg text-center">
-                <s.icon className="h-8 w-8 text-[#69d4ff] mx-auto mb-3" />
-                <div className="text-3xl font-bold text-white mb-2">{s.value}</div>
-                <div className="text-sm text-[#a5c2cf]">{s.label}</div>
+              <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }} className="bg-page border border-line p-6 rounded-lg text-center">
+                <s.icon className="h-8 w-8 text-accent mx-auto mb-3" />
+                <div className="text-3xl font-bold text-ink mb-2">{s.value}</div>
+                <div className="text-sm text-ink-soft">{s.label}</div>
               </motion.div>
             ))}
           </div>
@@ -118,53 +118,53 @@ const HvacDatabaseReactivation: React.FC = () => {
       </section>
 
       {/* The Problem */}
-      <section className="py-20 bg-[#03070a]">
+      <section className="py-20 bg-page">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-white mb-6 text-center">Why Most HVAC Databases Go to Waste</h2>
-          <p className="text-lg text-[#a5c2cf] text-center mb-12">
-            The average HVAC contractor has 700-2,000 past customers. Within 18 months, 60-70% have received zero contact. They are not angry. They are not gone. They are <strong className="text-white">busy and forgetful</strong>. A simple, well-timed voice or text reminder from your brand — not a generic mailer — reopens the relationship.
+          <h2 className="text-3xl font-bold text-ink mb-6 text-center">Why Most HVAC Databases Go to Waste</h2>
+          <p className="text-lg text-ink-soft text-center mb-12">
+            The average HVAC contractor has 700-2,000 past customers. Within 18 months, 60-70% have received zero contact. They are not angry. They are not gone. They are <strong className="text-ink">busy and forgetful</strong>. A simple, well-timed voice or text reminder from your brand — not a generic mailer — reopens the relationship.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-            <div className="bg-[#032636] border border-[#032636] p-6 rounded-lg">
+            <div className="bg-surface border border-line p-6 rounded-lg">
               <AlertTriangle className="h-8 w-8 text-red-400 mx-auto mb-3" />
-              <div className="text-white font-semibold mb-2">"They will call when they need us."</div>
-              <div className="text-sm text-[#a5c2cf]">Reality: They call the company that reached out last week. Out of sight, out of mind.</div>
+              <div className="text-ink font-semibold mb-2">"They will call when they need us."</div>
+              <div className="text-sm text-ink-soft">Reality: They call the company that reached out last week. Out of sight, out of mind.</div>
             </div>
-            <div className="bg-[#032636] border border-[#032636] p-6 rounded-lg">
+            <div className="bg-surface border border-line p-6 rounded-lg">
               <XCircle className="h-8 w-8 text-red-400 mx-auto mb-3" />
-              <div className="text-white font-semibold mb-2">"Email blasts are enough."</div>
-              <div className="text-sm text-[#a5c2cf]">Reality: HVAC open rates are 12-18%. Voice/SMS reactivation gets 25-40% reply rates because it feels personal.</div>
+              <div className="text-ink font-semibold mb-2">"Email blasts are enough."</div>
+              <div className="text-sm text-ink-soft">Reality: HVAC open rates are 12-18%. Voice/SMS reactivation gets 25-40% reply rates because it feels personal.</div>
             </div>
-            <div className="bg-[#032636] border border-[#032636] p-6 rounded-lg">
+            <div className="bg-surface border border-line p-6 rounded-lg">
               <XCircle className="h-8 w-8 text-red-400 mx-auto mb-3" />
-              <div className="text-white font-semibold mb-2">"We do not have time to call old lists."</div>
-              <div className="text-sm text-[#a5c2cf]">Reality: Neither does your dispatcher. That is why the AI does it — simultaneously, 24/7, with your exact customer history loaded.</div>
+              <div className="text-ink font-semibold mb-2">"We do not have time to call old lists."</div>
+              <div className="text-sm text-ink-soft">Reality: Neither does your dispatcher. That is why the AI does it — simultaneously, 24/7, with your exact customer history loaded.</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Comparison Table */}
-      <section className="py-20 bg-[#032636]">
+      <section className="py-20 bg-surface">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-white mb-8 text-center">AI Reactivation vs. Buying Cold customers</h2>
+          <h2 className="text-3xl font-bold text-ink mb-8 text-center">AI Reactivation vs. Buying Cold customers</h2>
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
-                <tr className="border-b-2 border-[#69d4ff]">
-                  <th className="py-4 text-[#a5c2cf] font-semibold w-1/3">Metric</th>
-                  <th className="py-4 text-[#69d4ff] font-semibold w-1/3">AI Database Reactivation</th>
-                  <th className="py-4 text-[#a5c2cf] font-semibold w-1/3">Cold customer / Paid Ads</th>
+                <tr className="border-b-2 border-accent">
+                  <th className="py-4 text-ink-soft font-semibold w-1/3">Metric</th>
+                  <th className="py-4 text-accent font-semibold w-1/3">AI Database Reactivation</th>
+                  <th className="py-4 text-ink-soft font-semibold w-1/3">Cold customer / Paid Ads</th>
                 </tr>
               </thead>
-              <tbody className="text-[#a5c2cf]">
+              <tbody className="text-ink-soft">
                 {comparison.map((row, i) => (
-                  <tr key={i} className="border-b border-[#032636]">
-                    <td className="py-4"><strong className="text-white">{row.feature}</strong></td>
+                  <tr key={i} className="border-b border-line">
+                    <td className="py-4"><strong className="text-ink">{row.feature}</strong></td>
                     <td className="py-4">
                       <div className="flex items-start">
                         <CheckCircle className="h-4 w-4 text-green-400 mr-2 mt-1 flex-shrink-0" />
-                        <span className="text-white">{row.ai}</span>
+                        <span className="text-ink">{row.ai}</span>
                       </div>
                     </td>
                     <td className="py-4">
@@ -182,10 +182,10 @@ const HvacDatabaseReactivation: React.FC = () => {
       </section>
 
       {/* Revenue Math */}
-      <section className="py-20 bg-[#03070a]">
+      <section className="py-20 bg-page">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-white mb-6 text-center">Real Revenue Math: One Reactivation Campaign</h2>
-          <p className="text-lg text-[#a5c2cf] text-center mb-8">
+          <h2 className="text-3xl font-bold text-ink mb-6 text-center">Real Revenue Math: One Reactivation Campaign</h2>
+          <p className="text-lg text-ink-soft text-center mb-8">
             This is a conservative, realistic model for a mid-size HVAC contractor in Chicagoland. Many campaigns outperform these numbers.
           </p>
           <div className="space-y-3">
@@ -196,42 +196,42 @@ const HvacDatabaseReactivation: React.FC = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 className={`flex justify-between items-center p-4 rounded-lg ${
                   row.label.includes('Reactivation Profit') ? 'bg-green-900/20 border border-green-500' : 
-                  row.label.includes('Campaign Cost') ? 'bg-[#03070a] border border-green-500/50' :
-                  row.label.includes('Reactivation Revenue') ? 'bg-[#032636] border border-[#69d4ff]' :
-                  'bg-[#032636] border border-[#032636]'
+                  row.label.includes('Campaign Cost') ? 'bg-page border border-green-500/50' :
+                  row.label.includes('Reactivation Revenue') ? 'bg-surface border border-accent' :
+                  'bg-surface border border-line'
                 }`}
               >
                 <div>
-                  <div className={`font-semibold ${row.label.includes('Profit') || row.label.includes('Campaign Cost') || row.label.includes('Reactivation Revenue') ? 'text-white' : 'text-[#a5c2cf]'}`}>{row.label}</div>
-                  <div className="text-sm text-[#7a94a0]">{row.notes}</div>
+                  <div className={`font-semibold ${row.label.includes('Profit') || row.label.includes('Campaign Cost') || row.label.includes('Reactivation Revenue') ? 'text-ink' : 'text-ink-soft'}`}>{row.label}</div>
+                  <div className="text-sm text-ink-faint">{row.notes}</div>
                 </div>
-                <div className={`text-xl font-bold ${row.label.includes('Profit') ? 'text-green-400' : row.label.includes('Reactivation Revenue') ? 'text-[#69d4ff]' : 'text-[#a5c2cf]'}`}>{row.value}</div>
+                <div className={`text-xl font-bold ${row.label.includes('Profit') ? 'text-green-400' : row.label.includes('Reactivation Revenue') ? 'text-accent' : 'text-ink-soft'}`}>{row.value}</div>
               </motion.div>
             ))}
           </div>
-          <p className="text-center text-[#a5c2cf] mt-6 text-sm">
-            Run this quarterly and the annual reactivation revenue approaches <strong className="text-white">$150,000+</strong> on a flat AI fee.
+          <p className="text-center text-ink-soft mt-6 text-sm">
+            Run this quarterly and the annual reactivation revenue approaches <strong className="text-ink">$150,000+</strong> on a flat AI fee.
           </p>
         </div>
       </section>
 
       {/* Timeline */}
-      <section className="py-20 bg-[#032636]">
+      <section className="py-20 bg-surface">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-white mb-8 text-center">The 14-Day Reactivation Sequence</h2>
+          <h2 className="text-3xl font-bold text-ink mb-8 text-center">The 14-Day Reactivation Sequence</h2>
           <div className="space-y-6">
             {timeline.map((t, i) => (
               <motion.div key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.1 }} className="flex">
                 <div className="flex-shrink-0 w-20 text-right pr-4">
-                  <div className="text-[#69d4ff] font-semibold text-sm">{t.day}</div>
+                  <div className="text-accent font-semibold text-sm">{t.day}</div>
                 </div>
                 <div className="flex-shrink-0 flex flex-col items-center">
-                  <div className="w-3 h-3 bg-[#69d4ff] rounded-full" />
-                  {i < timeline.length - 1 && <div className="w-0.5 h-full bg-[#032636] mt-1" />}
+                  <div className="w-3 h-3 bg-accent rounded-full" />
+                  {i < timeline.length - 1 && <div className="w-0.5 h-full bg-surface mt-1" />}
                 </div>
                 <div className="pl-4 pb-6">
-                  <div className="text-white font-semibold mb-1">{t.step}</div>
-                  <div className="text-[#a5c2cf] text-sm">{t.detail}</div>
+                  <div className="text-ink font-semibold mb-1">{t.step}</div>
+                  <div className="text-ink-soft text-sm">{t.detail}</div>
                 </div>
               </motion.div>
             ))}
@@ -240,24 +240,24 @@ const HvacDatabaseReactivation: React.FC = () => {
       </section>
 
       {/* Typical Results (No fabricated testimonials) */}
-      <section className="py-20 bg-[#03070a]">
+      <section className="py-20 bg-page">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="bg-[#032636] border border-[#69d4ff] rounded-lg p-8">
-            <div className="flex justify-center mb-4">{[...Array(5)].map((_, i) => <Star key={i} className="h-6 w-6 text-[#69d4ff] fill-current" />)}</div>
-            <blockquote className="text-xl text-[#a5c2cf] italic mb-4">
+          <div className="bg-surface border border-accent rounded-lg p-8">
+            <div className="flex justify-center mb-4">{[...Array(5)].map((_, i) => <Star key={i} className="h-6 w-6 text-accent fill-current" />)}</div>
+            <blockquote className="text-xl text-ink-soft italic mb-4">
               "We ran a dormant-customer campaign with [redacted] and booked 34 tune-ups and 7 system replacements in two weeks. The revenue was immediate and the cost was negligible compared to what we used to spend on Angi customers."
             </blockquote>
-            <div className="text-white font-semibold">HVAC Contractor</div>
-            <div className="text-[#a5c2cf]">Chicagoland Area</div>
-            <div className="text-xs text-[#7a94a0] mt-2">Name withheld for privacy per client preference</div>
+            <div className="text-ink font-semibold">HVAC Contractor</div>
+            <div className="text-ink-soft">Chicagoland Area</div>
+            <div className="text-xs text-ink-faint mt-2">Name withheld for privacy per client preference</div>
           </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="py-20 bg-[#032636]">
+      <section className="py-20 bg-surface">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-white mb-8 text-center">Frequently Asked Questions</h2>
+          <h2 className="text-3xl font-bold text-ink mb-8 text-center">Frequently Asked Questions</h2>
           <div className="space-y-4">
             {[
               { q: 'Does database reactivation work for small HVAC companies under 500 past customers?', a: 'Yes. Even a list of 200 dormant customers can yield 10-25 reactivation appointments at an average ticket of $450-$680. That is $4,500-$17,000 in recovered revenue from a database most owners ignore. The ROI is even stronger for small businesses because the list is intimate and well-known locally.' },
@@ -266,9 +266,9 @@ const HvacDatabaseReactivation: React.FC = () => {
               { q: 'What happens if the reactivated customer needs a full system replacement?', a: 'That is the best-case scenario. A database reactivation often starts as a $49 tune-up special and surfaces a 15-year-old unit with a cracked heat exchanger. The AI books the diagnostic, sends confirmation, and flags the customer as "high-value follow-up" in your CRM so your closer can prioritize it.' },
               { q: 'Can the AI use my actual customer data — last service date, equipment model, neighborhood?', a: 'Yes. The AI is trained on your CRM or exported CSV. It references exact last-service dates, equipment brands, and even neighborhood-specific references ("We have replaced 11 units on your block this year") to increase relevance and trust.' },
             ].map((faq, i) => (
-              <div key={i} className="bg-[#03070a] border border-[#69d4ff] p-6 rounded-lg">
-                <h3 className="text-lg font-semibold text-white mb-2">{faq.q}</h3>
-                <p className="text-[#a5c2cf]">{faq.a}</p>
+              <div key={i} className="bg-page border border-accent p-6 rounded-lg">
+                <h3 className="text-lg font-semibold text-ink mb-2">{faq.q}</h3>
+                <p className="text-ink-soft">{faq.a}</p>
               </div>
             ))}
           </div>
@@ -276,38 +276,38 @@ const HvacDatabaseReactivation: React.FC = () => {
       </section>
 
       {/* Internal Links */}
-      <section className="py-12 bg-[#03070a]">
+      <section className="py-12 bg-page">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h3 className="text-lg font-semibold text-white mb-4">Continue Reading</h3>
+          <h3 className="text-lg font-semibold text-ink mb-4">Continue Reading</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <Link to="/hvac-receptionist-chicago" className="bg-[#032636] border border-[#69d4ff] p-4 rounded-lg hover:bg-[#032636]/80 transition-colors">
-              <div className="text-[#69d4ff] font-semibold">AI Receptionist for HVAC Companies in Chicagoland →</div>
-              <div className="text-[#a5c2cf] text-sm">The core money page with pricing, features, and demo booking.</div>
+            <Link to="/hvac-receptionist-chicago" className="bg-surface border border-accent p-4 rounded-lg hover:bg-surface/80 transition-colors">
+              <div className="text-accent font-semibold">AI Receptionist for HVAC Companies in Chicagoland →</div>
+              <div className="text-ink-soft text-sm">The core money page with pricing, features, and demo booking.</div>
             </Link>
-            <Link to="/hvac-missed-call-cost" className="bg-[#032636] border border-[#69d4ff] p-4 rounded-lg hover:bg-[#032636]/80 transition-colors">
-              <div className="text-[#69d4ff] font-semibold">How Much Revenue HVAC Companies Lose From Missed Calls →</div>
-              <div className="text-[#a5c2cf] text-sm">Interactive calculator showing your exact revenue loss.</div>
+            <Link to="/hvac-missed-call-cost" className="bg-surface border border-accent p-4 rounded-lg hover:bg-surface/80 transition-colors">
+              <div className="text-accent font-semibold">How Much Revenue HVAC Companies Lose From Missed Calls →</div>
+              <div className="text-ink-soft text-sm">Interactive calculator showing your exact revenue loss.</div>
             </Link>
-            <Link to="/hvac-ai-vs-answering-service" className="bg-[#032636] border border-[#69d4ff] p-4 rounded-lg hover:bg-[#032636]/80 transition-colors">
-              <div className="text-[#69d4ff] font-semibold">AI Receptionist vs. HVAC Answering Service →</div>
-              <div className="text-[#a5c2cf] text-sm">Side-by-side cost and feature comparison.</div>
+            <Link to="/hvac-ai-vs-answering-service" className="bg-surface border border-accent p-4 rounded-lg hover:bg-surface/80 transition-colors">
+              <div className="text-accent font-semibold">AI Receptionist vs. HVAC Answering Service →</div>
+              <div className="text-ink-soft text-sm">Side-by-side cost and feature comparison.</div>
             </Link>
-            <Link to="/hvac-after-hours-calls" className="bg-[#032636] border border-[#69d4ff] p-4 rounded-lg hover:bg-[#032636]/80 transition-colors">
-              <div className="text-[#69d4ff] font-semibold">After-Hours HVAC Call Answering →</div>
-              <div className="text-[#a5c2cf] text-sm">Hour-by-hour revenue breakdown for overnight calls.</div>
+            <Link to="/hvac-after-hours-calls" className="bg-surface border border-accent p-4 rounded-lg hover:bg-surface/80 transition-colors">
+              <div className="text-accent font-semibold">After-Hours HVAC Call Answering →</div>
+              <div className="text-ink-soft text-sm">Hour-by-hour revenue breakdown for overnight calls.</div>
             </Link>
           </div>
         </div>
       </section>
 
       {/* Final CTA */}
-      <section className="py-20 bg-gradient-to-r from-[#69d4ff] to-[#032636]">
+      <section className="cta-band py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">Mine Your Database Before Your Competitor Does</h2>
-          <p className="text-xl text-[#a5c2cf] mb-8">
+          <h2 className="text-3xl font-bold text-ink mb-4">Mine Your Database Before Your Competitor Does</h2>
+          <p className="text-xl text-ink-soft mb-8">
             Your old customers already trust you. They already know your number. The only question is: will you remind them before they call someone else? Book a demo and we will run a sample reactivation on a test segment of your list.
           </p>
-          <Link to="/book-demo" className="inline-flex items-center bg-white text-[#032636] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#a5c2cf] transition-colors shadow-lg">
+          <Link to="/book-demo" className="inline-flex items-center bg-raise text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-accent hover:text-accent-ink transition-colors shadow-lg">
             Book Free Demo<ArrowRight className="ml-2 h-5 w-5" />
           </Link>
         </div>

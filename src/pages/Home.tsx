@@ -1,78 +1,145 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Phone, CheckCircle, ArrowRight, Calendar, Gauge, Database, Search } from 'lucide-react';
+import {
+  ArrowRight,
+  Calendar,
+  CheckCircle2,
+  Clock,
+  Database,
+  FileCheck,
+  Gauge,
+  Phone,
+  Search,
+  TrendingUp,
+  XCircle,
+} from 'lucide-react';
 import RouteMetadata from '../components/RouteMetadata';
+import HiddenProfitEstimator from '../components/HiddenProfitEstimator';
 
 const Home: React.FC = () => {
-
-  // Two real pillars — no fake Review Management, no fake AI Receptionist
+  // The two things that are actually built and running. Nothing aspirational.
   const pillars = [
     {
       icon: Gauge,
-      title: 'Fast Response Tracking',
-      description: 'See how fast your business responds to new customer inquiries. We instrument your intake so you know exactly where customer requests stall, slip, or go cold — and where revenue is hidden undiscovered.',
+      title: 'Fast Response System',
+      description:
+        'We instrument your intake so you can see exactly how long a new customer waits, where requests stall, and who owns the follow-up. You cannot recover what you cannot see.',
       features: [
-        'Customer response time measurement',
-        'Intake funnel instrumentation',
-        'Visibility into missed opportunities',
-        'Baseline you can actually improve',
+        'Response time measured on every new request',
+        'Intake funnel instrumented end to end',
+        'Missed and abandoned requests made visible',
+        'A baseline you can actually improve against',
       ],
     },
     {
       icon: Database,
       title: 'Database Reactivation',
-      description: 'Old customer requests in your CRM and past-customer list are unrecovered revenue. We run reactivation campaigns that reconnect with those contacts and surface jobs that are already sitting in your database.',
+      description:
+        'The requests you already paid for and never closed are still sitting in your CRM. We run the campaign that reconnects with them and surfaces the jobs that were already there.',
       features: [
-        'Reactivation campaign setup',
-        'SMS + email outreach to past customer requests',
-        'Re-engagement of cold contacts',
-        'Campaign reporting you can verify',
+        'Campaign built from your own past requests',
+        'SMS and email outreach, tracked',
+        'Cold contacts re-engaged on a schedule',
+        'Reporting you can verify line by line',
       ],
     },
   ];
 
-  // Real problems contractors face — reframed as hidden profits you can find and recover,
-  // not oversold promises about a product that doesn't exist yet.
   const hiddenProfits = [
-    { problem: 'Slow Customer Response', insight: 'Customers contacted 5+ minutes after inquiry convert dramatically lower. Every minute past the first response hides revenue.', icon: Phone },
-    { problem: 'Customer Requests in Your Database', insight: 'Contacts who said "not now" months ago are still sitting unreached. That\'s jobs you already paid to generate.', icon: Database },
-    { problem: 'No Visibility Into What\'s Slipping', insight: 'If you can\'t see where customer requests stall or drop off, you can\'t fix what you can\'t see. Most contractors are flying blind on their own funnel.', icon: Search },
+    {
+      icon: Phone,
+      title: 'Requests that arrive at the wrong moment',
+      insight:
+        'The phone rings while the office is with another customer, after hours, or in the middle of the season. If nobody owns the follow-up, the request simply disappears.',
+    },
+    {
+      icon: FileCheck,
+      title: 'Estimates that go quiet',
+      insight:
+        'Some customers were never going to buy. Others needed one more conversation. The difference between the two is whether those estimates are managed or just stored.',
+    },
+    {
+      icon: Search,
+      title: 'No view of what is slipping',
+      insight:
+        'If you cannot see where a request stops moving, you cannot fix it. Most owners are guessing at their own funnel while paying for more traffic on top of it.',
+    },
+  ];
+
+  const steps = [
+    {
+      title: 'Take the Check-Up',
+      body: 'Answer focused questions about calls, follow-up, estimates, past customers and owner dependence.',
+      icon: Search,
+    },
+    {
+      title: 'See your result',
+      body: 'One priority area and one recommended first move, based on the answers you gave.',
+      icon: Gauge,
+    },
+    {
+      title: 'Review the numbers',
+      body: 'We open the assumptions and your operating data, and decide together whether the opportunity is worth pursuing.',
+      icon: TrendingUp,
+    },
+    {
+      title: 'Recover and verify',
+      body: 'We establish a baseline, run the smallest sensible intervention, and measure what actually came back.',
+      icon: CheckCircle2,
+    },
+  ];
+
+  const notDoing = [
+    'We do not sell you more leads before your own requests are handled properly.',
+    'We do not promise a fixed dollar figure before we have seen your data.',
+    'We do not hand over dashboards you will not open.',
+    'We do not publish testimonials or case studies we cannot prove.',
   ];
 
   const homeSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Hidden Profit Check-Up for Chicagoland HVAC Owners | Lillian Management",
-    "description": "A free Check-Up that helps Chicagoland HVAC owners identify the part of their business most worth investigating before buying more leads.",
-    "url": "https://lillianmgmt.com/",
-    "breadcrumb": {
-      "@type": "BreadcrumbList",
-      "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://lillianmgmt.com/" }]
-    }
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Hidden Profit Check-Up for Chicagoland HVAC Owners | Lillian Management',
+    description:
+      'A free Check-Up that helps Chicagoland HVAC owners identify the part of their business most worth investigating before buying more leads.',
+    url: 'https://lillianmgmt.com/',
+    breadcrumb: {
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://lillianmgmt.com/' }],
+    },
   };
 
   const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Lillian Management LLC",
-    "url": "https://lillianmgmt.com/",
-    "telephone": "+1-888-725-8040",
-    "email": "support@lillianmgmt.com",
-    "areaServed": { "@type": "AdministrativeArea", "name": "Chicagoland, Illinois" },
-    "description": "Lillian Management helps Chicagoland HVAC owners identify hidden profits and reduce owner dependence."
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Lillian Management LLC',
+    url: 'https://lillianmgmt.com/',
+    telephone: '+1-888-725-8040',
+    email: 'support@lillianmgmt.com',
+    areaServed: { '@type': 'AdministrativeArea', name: 'Chicagoland, Illinois' },
+    description:
+      'Lillian Management helps Chicagoland HVAC owners identify hidden profits and reduce owner dependence.',
   };
 
   return (
-    <div className="pb-20 md:pb-0">
+    <div className="bg-page pb-24 text-ink md:pb-0">
       <Helmet>
         <title>Hidden Profit Check-Up for Chicagoland HVAC Owners | Lillian Management</title>
-        <meta name="description" content="Lillian Management helps Chicagoland HVAC owners identify hidden profits in missed calls, follow-up, open estimates, past customers, and owner dependence." />
+        <meta
+          name="description"
+          content="Lillian Management helps Chicagoland HVAC owners identify hidden profits in missed calls, follow-up, open estimates, past customers, and owner dependence."
+        />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://lillianmgmt.com/" />
-        <meta property="og:title" content="Hidden Profit Check-Up for Chicagoland HVAC Owners | Lillian Management" />
-        <meta property="og:description" content="Find the part of your HVAC business most worth investigating before you buy more leads." />
+        <meta
+          property="og:title"
+          content="Hidden Profit Check-Up for Chicagoland HVAC Owners | Lillian Management"
+        />
+        <meta
+          property="og:description"
+          content="Find the part of your HVAC business most worth investigating before you buy more leads."
+        />
         <meta property="og:url" content="https://lillianmgmt.com/" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary" />
@@ -90,130 +157,238 @@ const Home: React.FC = () => {
         jsonLd={[homeSchema, organizationSchema]}
       />
 
-      {/* Hero */}
-      <section className="bg-[#03070a] py-16 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="inline-block mb-6">
-              <span className="inline-flex items-center bg-[#032636] border border-[#69d4ff]/40 text-[#69d4ff] px-4 py-1.5 rounded-full text-sm font-medium">
-                <Search className="h-4 w-4 mr-2" /> Free Hidden Profit Check-Up
-              </span>
-            </motion.div>
-            <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
-              Find the Hidden Profits in Your Service Business
-            </motion.h1>
-            <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-[#a5c2cf] mb-8">
-              Lillian Management helps HVAC, plumbing, and electrical contractors recover revenue from slow customer requests and unreached past customer requests. Start with our free Hidden Profit Check-Up — no fluff, just the hidden profits you can actually recover.
-            </motion.p>
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="flex flex-col sm:flex-row gap-4">
-              <Link to="/hidden-profit" className="inline-flex items-center bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl">
-                <Search className="mr-2 h-5 w-5" />Check for Hidden Profits
+      {/* ── Hero ───────────────────────────────────────────────────────────── */}
+      <section id="hero" className="relative overflow-hidden border-b border-line">
+        <div className="aurora" aria-hidden="true" />
+        <div className="grid-veil grid-veil-drift" aria-hidden="true" />
+
+        <div className="relative mx-auto max-w-shell px-4 pb-20 pt-14 sm:px-6 lg:grid lg:grid-cols-[1.04fr_0.96fr] lg:items-center lg:gap-16 lg:px-8 lg:pb-28 lg:pt-24">
+          <div>
+            <h1 className="display-1 max-w-[24ch] animate-fade-up text-ink">
+              Find the hidden profit already in your business.
+            </h1>
+
+            <p className="lede mt-6 animate-fade-up [animation-delay:120ms]">
+              Missed calls. Estimates that went quiet. Past customers nobody has contacted in years. Lillian
+              Management helps Chicagoland HVAC, plumbing and electrical contractors recover the demand they
+              already paid for — and prove it with numbers they can check.
+            </p>
+
+            <div className="mt-9 flex animate-fade-up flex-col gap-3 [animation-delay:220ms] sm:flex-row">
+              <Link to="/hidden-profit" className="btn btn-primary btn-sheen btn-lg whitespace-nowrap px-6 text-accent-ink">
+                Check for hidden profits
+                <ArrowRight className="h-5 w-5" />
               </Link>
-              <Link to="/book-demo" className="inline-flex items-center bg-white text-[#032636] px-8 py-4 rounded-lg font-semibold text-lg border-2 border-[#69d4ff] hover:bg-[#69d4ff] hover:text-white transition-all duration-200">
-                <Calendar className="mr-2 h-5 w-5" />Book a Demo
+              <Link to="/book-demo" className="btn btn-secondary btn-lg whitespace-nowrap px-5">
+                <Calendar className="h-5 w-5" />
+                Book a 30-minute review
               </Link>
-            </motion.div>
+            </div>
+
+            <p className="mt-6 flex animate-fade-up items-center gap-3 text-sm text-ink-faint [animation-delay:320ms]">
+              <span className="pulse-dot" aria-hidden="true" />
+              Free during early access · Takes a few minutes · No credit card
+            </p>
+          </div>
+
+          <div className="mt-14 animate-fade-up [animation-delay:260ms] lg:mt-0">
+            <HiddenProfitEstimator />
           </div>
         </div>
       </section>
 
-      {/* Problem → Hidden Profits */}
-      <section className="py-20 bg-[#03070a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-4">Where Service Businesses Hide Profit</h2>
-            <p className="text-xl text-[#a5c2cf] max-w-2xl mx-auto">Most contractors don't need more customer requests — they need to stop losing the ones they already have. Here's where the money slips through.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {hiddenProfits.map((item, index) => (
-              <motion.div key={index} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.1 }} className="text-center">
-                <div className="bg-[#032636] p-6 rounded-lg shadow-lg border border-[#69d4ff] h-full">
-                  <item.icon className="h-12 w-12 text-[#69d4ff] mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold text-white mb-3">{item.problem}</h3>
-                  <p className="text-[#a5c2cf] text-sm">{item.insight}</p>
-                </div>
-              </motion.div>
-            ))}
+      {/* ── Where the money hides ──────────────────────────────────────────── */}
+      <section id="where-money-hides" className="border-b border-line bg-surface">
+        <div className="mx-auto max-w-shell px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+            <div>
+              <h2 className="display-2 reveal max-w-[18ch] text-ink">
+                Most contractors do not need more leads.
+              </h2>
+              <p className="lede reveal mt-5">
+                They need to stop losing the ones they already have. Here is where the money usually goes
+                missing.
+              </p>
+            </div>
+
+            <div className="reveal-child space-y-2">
+              {hiddenProfits.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <article
+                    key={item.title}
+                    className="edge-lit group flex gap-5 rounded-xl border border-line/60 bg-page p-5 transition-colors duration-500 hover:border-accent/40 sm:p-6"
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line bg-raise text-accent transition-transform duration-500 ease-smooth group-hover:-translate-y-0.5">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <h3 className="display-3 text-ink">{item.title}</h3>
+                      <p className="mt-2 text-[0.975rem] leading-relaxed text-ink-soft">{item.insight}</p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* What We Do — Real Pillars Only */}
-      <section className="py-20 bg-[#032636]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-4">What We're Building</h2>
-            <p className="text-xl text-[#a5c2cf] max-w-2xl mx-auto">Two focused tools to help you find and recover hidden profit. No bloated platform — just what moves the needle.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {pillars.map((pillar, index) => (
-              <motion.div key={index} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.1 }} className="bg-[#03070a] p-6 rounded-lg border border-[#69d4ff]">
-                <pillar.icon className="h-12 w-12 text-[#69d4ff] mb-4" />
-                <h3 className="text-xl font-semibold text-white mb-2">{pillar.title}</h3>
-                <p className="text-[#a5c2cf] mb-4">{pillar.description}</p>
-                <ul className="space-y-2">
-                  {pillar.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-center text-sm text-[#a5c2cf]">
-                      <CheckCircle className="h-4 w-4 text-[#69d4ff] mr-2" />{feature}
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </div>
-          <div className="text-center mt-10">
-            <Link to="/hidden-profit" className="inline-flex items-center text-[#69d4ff] hover:text-white font-semibold transition-colors">
-              Find Your Hidden Profits <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Strip — honest, no "hundreds of clients" */}
-      <section className="py-20 bg-[#03070a]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">Be Among the First to Recover Your Hidden Profits</h2>
-          <p className="text-xl text-[#a5c2cf] mb-8">
-            We're working with a small group of HVAC, plumbing, and electrical contractors in early access. If you want help finding and fixing your hidden profits, we'd like to hear from you.
+      {/* ── What we actually do ────────────────────────────────────────────── */}
+      <section id="the-work" className="border-b border-line">
+        <div className="mx-auto max-w-shell px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+          <h2 className="display-2 reveal max-w-[22ch] text-ink">Two things, both of them running today.</h2>
+          <p className="lede reveal mt-5">
+            No bloated platform, no twelve-month transformation. We fix the part of the business that is
+            measurably losing money, then decide what is worth doing next.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/hidden-profit" className="inline-flex items-center bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl">
-              <Search className="mr-2 h-5 w-5" />Check for Hidden Profits
-            </Link>
-            <Link to="/book-demo" className="inline-flex items-center bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-[#032636] transition-all duration-200">
-              <Calendar className="mr-2 h-5 w-5" />Book a Demo
-            </Link>
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-[1.18fr_0.82fr]">
+            {pillars.map((pillar, index) => {
+              const Icon = pillar.icon;
+              const isPrimary = index === 0;
+              return (
+                <article
+                  key={pillar.title}
+                  className={`card card-lift flex flex-col p-6 sm:p-8 ${isPrimary ? '' : 'bg-raise'}`}
+                >
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-page text-accent">
+                    <Icon className="h-6 w-6" />
+                  </span>
+                  <h3 className={`mt-6 ${isPrimary ? 'display-2' : 'display-3'} text-ink`}>{pillar.title}</h3>
+                  <p className="mt-4 text-[0.975rem] leading-relaxed text-ink-soft">{pillar.description}</p>
+                  <ul className="mt-6 space-y-3 border-t border-line pt-6">
+                    {pillar.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-3 text-sm text-ink">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-8">
+                    <Link to="/book-demo" className="link-sweep text-sm">
+                      See how this works
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Blog Links */}
-      <section className="py-16 bg-[#03070a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <h2 className="text-2xl font-bold text-white mb-3">From the Blog</h2>
-            <p className="text-[#a5c2cf]">Latest insights for service contractors</p>
+      {/* ── How the work goes ──────────────────────────────────────────────── */}
+      <section id="how-it-works" className="border-b border-line bg-surface">
+        <div className="mx-auto max-w-shell px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+          <div className="max-w-2xl">
+            <h2 className="display-2 reveal text-ink">We start small, on purpose.</h2>
+            <p className="lede reveal mt-5">
+              Find the first problem worth fixing, establish what is actually happening today, then prove the
+              recovery before anyone commits to more.
+            </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Link to="/blog/missed-calls-cost-service-business-revenue-analysis" className="bg-[#032636] border border-[#69d4ff]/30 hover:border-[#69d4ff] p-5 rounded-lg transition-all duration-300 group">
-              <span className="text-xs text-[#69d4ff] font-semibold">Business Growth</span>
-              <h3 className="text-white group-hover:text-[#69d4ff] font-semibold mt-1 mb-2 transition-colors">The $50,000 Problem: How Missed Calls Kill Revenue</h3>
-              <span className="text-sm text-[#a5c2cf]">6 min read</span>
-            </Link>
-            <Link to="/blog/database-reactivation-strategy-dead-customers-30k-monthly-revenue" className="bg-[#032636] border border-[#69d4ff]/30 hover:border-[#69d4ff] p-5 rounded-lg transition-all duration-300 group">
-              <span className="text-xs text-[#69d4ff] font-semibold">Customer Acquisition</span>
-              <h3 className="text-white group-hover:text-[#69d4ff] font-semibold mt-1 mb-2 transition-colors">Database Reactivation: Turn Customer Requests into $30k/mo</h3>
-              <span className="text-sm text-[#a5c2cf]">10 min read</span>
-            </Link>
-            <Link to="/blog" className="bg-[#032636] border border-[#69d4ff]/30 hover:border-[#69d4ff] p-5 rounded-lg transition-all duration-300 group">
-              <span className="text-xs text-[#69d4ff] font-semibold">More Articles</span>
-              <h3 className="text-white group-hover:text-[#69d4ff] font-semibold mt-1 mb-2 transition-colors">Browse all posts on revenue recovery</h3>
-              <span className="text-sm text-[#a5c2cf]">View archive</span>
+
+          <div className="relative mt-14">
+            {/* The track draws itself as the section scrolls into view. */}
+            <div className="pointer-events-none absolute left-0 right-0 top-[1.375rem] hidden h-px bg-line lg:block">
+              <div className="track-fill h-px w-full origin-left bg-accent" />
+            </div>
+
+            <ol className="grid gap-10 lg:grid-cols-4 lg:gap-8">
+              {steps.map((step) => {
+                const Icon = step.icon;
+                return (
+                  <li key={step.title} className="relative flex gap-5 lg:block">
+                    <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-page text-accent shadow-card">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <div className="lg:mt-6">
+                      <h3 className="display-3 text-ink">{step.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-ink-soft">{step.body}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* ── What we do not do ─────────────────────────────────────────────── */}
+      <section className="border-b border-line">
+        <div className="mx-auto max-w-shell px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+            <div>
+              <h2 className="display-2 reveal max-w-[16ch] text-ink">
+                What we will not do to win your business.
+              </h2>
+              <p className="lede reveal mt-5">
+                You have probably heard all of these before. We would rather be the ones who did not say them.
+              </p>
+            </div>
+            <ul className="reveal-child grid gap-3 sm:grid-cols-2">
+              {notDoing.map((item) => (
+                <li
+                  key={item}
+                  className="flex gap-3 rounded-xl border border-line/60 bg-surface p-5 text-sm leading-relaxed text-ink-soft"
+                >
+                  <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-danger" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ── From the blog ─────────────────────────────────────────────────── */}
+      <section className="border-b border-line bg-surface">
+        <div className="mx-auto max-w-shell px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="display-2 reveal text-ink">Reading for owners who do their own math.</h2>
+            <Link to="/blog" className="link-sweep reveal text-sm">
+              All articles
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="text-center mt-8">
-            <Link to="/blog" className="inline-flex items-center text-[#69d4ff] hover:text-white font-semibold transition-colors">
-              View All Articles <ArrowRight className="ml-2 h-4 w-4" />
+
+          <div className="reveal-child mt-10 grid gap-6 md:grid-cols-3">
+            <BlogCard
+              to="/blog/missed-calls-cost-service-business-revenue-analysis"
+              readTime="6 min read"
+              title="The $50,000 problem: how missed calls quietly kill revenue"
+            />
+            <BlogCard
+              to="/blog/database-reactivation-strategy-dead-leads-30k-monthly-revenue"
+              readTime="10 min read"
+              title="Database reactivation: turning dead requests into bookings"
+            />
+            <BlogCard
+              to="/blog/ai-vs-hiring-staff-cost-analysis-service-contractors"
+              readTime="8 min read"
+              title="AI versus another hire: the honest cost comparison"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ── Close ─────────────────────────────────────────────────────────── */}
+      <section className="cta-band">
+        <div className="relative mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 lg:py-24">
+          <h2 className="display-2 text-ink">You do not need another big plan.</h2>
+          <p className="lede mx-auto mt-5 text-center">
+            You need to know where to look first. The Check-Up takes a few minutes and gives you one clear place
+            to start.
+          </p>
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link to="/hidden-profit" className="btn btn-primary btn-sheen btn-lg whitespace-nowrap px-6 text-accent-ink">
+              Check for hidden profits
+              <ArrowRight className="h-5 w-5" />
+            </Link>
+            <Link to="/book-demo" className="btn btn-secondary btn-lg whitespace-nowrap px-5">
+              <Clock className="h-5 w-5" />
+              Book a 30-minute review
             </Link>
           </div>
         </div>
@@ -221,5 +396,21 @@ const Home: React.FC = () => {
     </div>
   );
 };
+
+interface BlogCardProps {
+  to: string;
+  title: string;
+  readTime: string;
+}
+
+const BlogCard: React.FC<BlogCardProps> = ({ to, title, readTime }) => (
+  <Link to={to} className="card card-lift group flex flex-col justify-between p-6">
+    <h3 className="display-3 text-ink transition-colors duration-300 group-hover:text-accent">{title}</h3>
+    <span className="mt-8 inline-flex items-center gap-2 text-sm text-ink-faint">
+      <Clock className="h-3.5 w-3.5" />
+      {readTime}
+    </span>
+  </Link>
+);
 
 export default Home;

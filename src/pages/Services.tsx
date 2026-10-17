@@ -96,12 +96,12 @@ const Services: React.FC = () => {
    </Helmet>
 
    {/* Hero */}
-   <section className="bg-[#03070a] py-20">
+   <section className="bg-page py-20">
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
      <motion.p
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="text-[#69d4ff] text-sm font-semibold uppercase tracking-widest mb-4"
+      className="text-accent text-sm font-semibold  mb-4"
      >
       Simple Pricing
      </motion.p>
@@ -109,7 +109,7 @@ const Services: React.FC = () => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.1 }}
-      className="text-4xl sm:text-5xl font-bold text-white mb-6"
+      className="text-4xl sm:text-5xl font-bold text-ink mb-6"
      >
       Start Free. Scale When Ready.
      </motion.h1>
@@ -117,7 +117,7 @@ const Services: React.FC = () => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.2 }}
-      className="text-xl text-[#a5c2cf] max-w-2xl mx-auto"
+      className="text-xl text-ink-soft max-w-2xl mx-auto"
      >
       No contracts, no surprises. Run your free audit in 30 seconds and see exactly where you're losing money.
      </motion.p>
@@ -125,7 +125,7 @@ const Services: React.FC = () => {
    </section>
 
    {/* Pricing Cards */}
-   <section className="py-20 bg-[#032636]">
+   <section className="py-20 bg-surface">
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
       {plans.map((plan, index) => (
@@ -136,13 +136,13 @@ const Services: React.FC = () => {
         transition={{ delay: index * 0.1 }}
         className={`relative rounded-2xl border flex flex-col ${
          plan.featured
-          ? 'border-[#69d4ff] bg-[#03070a] shadow-[0_0_40px_rgba(105,212,255,0.15)] scale-105'
-          : 'border-[#69d4ff]/30 bg-[#03070a]'
+          ? 'border-accent bg-page shadow-[0_0_40px_rgba(105,212,255,0.15)] scale-105'
+          : 'border-accent/30 bg-page'
         }`}
        >
         {plan.highlight && (
          <div className="absolute -top-4 left-0 right-0 flex justify-center">
-          <span className="bg-[#69d4ff] text-[#03070a] text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full">
+          <span className="bg-accent text-page text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full">
            {plan.highlight}
           </span>
          </div>
@@ -150,23 +150,23 @@ const Services: React.FC = () => {
 
         <div className="p-8 flex flex-col flex-1">
          <div className="mb-6">
-          <plan.icon className={`h-10 w-10 mb-4 ${plan.featured ? 'text-[#69d4ff]' : 'text-[#a5c2cf]'}`} />
-          <h3 className="text-xl font-bold text-white mb-1">{plan.name}</h3>
-          <p className="text-[#a5c2cf] text-sm">{plan.description}</p>
+          <plan.icon className={`h-10 w-10 mb-4 ${plan.featured ? 'text-accent' : 'text-ink-soft'}`} />
+          <h3 className="text-xl font-bold text-ink mb-1">{plan.name}</h3>
+          <p className="text-ink-soft text-sm">{plan.description}</p>
          </div>
 
          <div className="mb-8">
-          <div className={`text-4xl font-extrabold mb-1 ${plan.featured ? 'text-[#69d4ff]' : 'text-white'}`}>
+          <div className={`text-4xl font-extrabold mb-1 ${plan.featured ? 'text-accent' : 'text-ink'}`}>
            {plan.price}
           </div>
-          <div className="text-[#a5c2cf] text-sm">{plan.sub}</div>
+          <div className="text-ink-soft text-sm">{plan.sub}</div>
          </div>
 
          <ul className="space-y-3 mb-8 flex-1">
           {plan.features.map((f, i) => (
            <li key={i} className="flex items-start gap-3">
-            <CheckCircle className="h-4 w-4 text-[#69d4ff] flex-shrink-0 mt-0.5" />
-            <span className="text-[#a5c2cf] text-sm">{f}</span>
+            <CheckCircle className="h-4 w-4 text-accent flex-shrink-0 mt-0.5" />
+            <span className="text-ink-soft text-sm">{f}</span>
            </li>
           ))}
          </ul>
@@ -178,8 +178,8 @@ const Services: React.FC = () => {
            rel="noopener noreferrer"
            className={`w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold transition-all duration-200 ${
             plan.featured
-             ? 'bg-[#69d4ff] text-[#03070a] hover:opacity-90'
-             : 'bg-[#032636] border border-[#69d4ff]/50 text-white hover:border-[#69d4ff] hover:bg-[#69d4ff]/10'
+             ? 'bg-accent text-page hover:opacity-90'
+             : 'bg-surface border border-accent/50 text-ink hover:border-accent hover:bg-accent/10'
            }`}
           >
            {plan.cta} <ArrowRight className="h-4 w-4" />
@@ -189,8 +189,8 @@ const Services: React.FC = () => {
            to={plan.ctaHref}
            className={`w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold transition-all duration-200 ${
             plan.featured
-             ? 'bg-[#69d4ff] text-[#03070a] hover:opacity-90'
-             : 'bg-[#032636] border border-[#69d4ff]/50 text-white hover:border-[#69d4ff] hover:bg-[#69d4ff]/10'
+             ? 'bg-accent text-page hover:opacity-90'
+             : 'bg-surface border border-accent/50 text-ink hover:border-accent hover:bg-accent/10'
            }`}
           >
            {plan.cta} <ArrowRight className="h-4 w-4" />
@@ -204,59 +204,59 @@ const Services: React.FC = () => {
    </section>
 
    {/* ROI Calculator */}
-   <section className="py-20 bg-[#03070a]">
+   <section className="py-20 bg-page">
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
      <div className="text-center mb-12">
-      <h2 className="text-3xl font-bold text-white mb-4">Calculate Your ROI</h2>
-      <p className="text-xl text-[#a5c2cf]">See how much the 24/7 AI Receptionist earns back each month</p>
+      <h2 className="text-3xl font-bold text-ink mb-4">Calculate Your ROI</h2>
+      <p className="text-xl text-ink-soft">See how much the 24/7 AI Receptionist earns back each month</p>
      </div>
-     <div className="bg-[#032636] border border-[#69d4ff]/30 p-8 rounded-2xl">
+     <div className="bg-surface border border-accent/30 p-8 rounded-2xl">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-       <div className="bg-[#03070a] border border-[#69d4ff]/20 p-6 rounded-xl">
-        <h3 className="text-lg font-semibold text-white mb-6 flex items-center gap-2">
+       <div className="bg-page border border-accent/20 p-6 rounded-xl">
+        <h3 className="text-lg font-semibold text-ink mb-6 flex items-center gap-2">
          <DollarSign className="h-5 w-5 text-red-400" />Cost of Missed Calls
         </h3>
         <div className="space-y-5">
          <div>
           <div className="flex justify-between mb-1">
-           <label className="text-[#a5c2cf] text-sm">Average Job Value</label>
-           <span className="font-semibold text-white">${jobValue.toLocaleString()}</span>
+           <label className="text-ink-soft text-sm">Average Job Value</label>
+           <span className="font-semibold text-ink">${jobValue.toLocaleString()}</span>
           </div>
-          <input type="range" min={100} max={5000} step={50} value={jobValue} onChange={e => setJobValue(Number(e.target.value))} className="w-full accent-[#69d4ff]" />
-          <div className="flex justify-between text-xs text-[#a5c2cf] mt-1"><span>$100</span><span>$5,000</span></div>
+          <input type="range" min={100} max={5000} step={50} value={jobValue} onChange={e => setJobValue(Number(e.target.value))} className="w-full accent-accent" />
+          <div className="flex justify-between text-xs text-ink-soft mt-1"><span>$100</span><span>$5,000</span></div>
          </div>
          <div>
           <div className="flex justify-between mb-1">
-           <label className="text-[#a5c2cf] text-sm">Missed Calls Per Week</label>
-           <span className="font-semibold text-white">{missedCalls}</span>
+           <label className="text-ink-soft text-sm">Missed Calls Per Week</label>
+           <span className="font-semibold text-ink">{missedCalls}</span>
           </div>
-          <input type="range" min={1} max={50} step={1} value={missedCalls} onChange={e => setMissedCalls(Number(e.target.value))} className="w-full accent-[#69d4ff]" />
-          <div className="flex justify-between text-xs text-[#a5c2cf] mt-1"><span>1</span><span>50</span></div>
+          <input type="range" min={1} max={50} step={1} value={missedCalls} onChange={e => setMissedCalls(Number(e.target.value))} className="w-full accent-accent" />
+          <div className="flex justify-between text-xs text-ink-soft mt-1"><span>1</span><span>50</span></div>
          </div>
          <div>
           <div className="flex justify-between mb-1">
-           <label className="text-[#a5c2cf] text-sm">Conversion Rate</label>
-           <span className="font-semibold text-white">{conversionRate}%</span>
+           <label className="text-ink-soft text-sm">Conversion Rate</label>
+           <span className="font-semibold text-ink">{conversionRate}%</span>
           </div>
-          <input type="range" min={5} max={80} step={5} value={conversionRate} onChange={e => setConversionRate(Number(e.target.value))} className="w-full accent-[#69d4ff]" />
-          <div className="flex justify-between text-xs text-[#a5c2cf] mt-1"><span>5%</span><span>80%</span></div>
+          <input type="range" min={5} max={80} step={5} value={conversionRate} onChange={e => setConversionRate(Number(e.target.value))} className="w-full accent-accent" />
+          <div className="flex justify-between text-xs text-ink-soft mt-1"><span>5%</span><span>80%</span></div>
          </div>
-         <div className="border-t border-[#69d4ff]/20 pt-4 flex justify-between text-base font-bold">
+         <div className="border-t border-accent/20 pt-4 flex justify-between text-base font-bold">
           <span className="text-red-400">Monthly lost revenue:</span>
-          <span className="text-white">${monthlyLost.toLocaleString()}</span>
+          <span className="text-ink">${monthlyLost.toLocaleString()}</span>
          </div>
         </div>
        </div>
 
-       <div className="bg-[#03070a] border border-[#69d4ff]/20 p-6 rounded-xl">
-        <h3 className="text-lg font-semibold text-white mb-6 flex items-center gap-2">
-         <CheckCircle className="h-5 w-5 text-[#69d4ff]" /> The Cost of Inaction
+       <div className="bg-page border border-accent/20 p-6 rounded-xl">
+        <h3 className="text-lg font-semibold text-ink mb-6 flex items-center gap-2">
+         <CheckCircle className="h-5 w-5 text-accent" /> The Cost of Inaction
         </h3>
         <div className="space-y-5">
-         <div className="flex justify-between"><span className="text-[#a5c2cf]">Missed calls per month:</span><span className="font-semibold text-white">{Math.round(monthlyMissed)}</span></div>
-         <div className="flex justify-between"><span className="text-[#a5c2cf]">Revenue lost per month:</span><span className="font-semibold text-white">${monthlyLost.toLocaleString()}</span></div>
-         <div className="flex justify-between"><span className="text-[#a5c2cf]">Revenue lost per year:</span><span className="font-semibold text-red-400">${(monthlyLost * 12).toLocaleString()}</span></div>
-         <div className="border-t border-[#69d4ff]/20 pt-4 text-sm text-[#a5c2cf]">
+         <div className="flex justify-between"><span className="text-ink-soft">Missed calls per month:</span><span className="font-semibold text-ink">{Math.round(monthlyMissed)}</span></div>
+         <div className="flex justify-between"><span className="text-ink-soft">Revenue lost per month:</span><span className="font-semibold text-ink">${monthlyLost.toLocaleString()}</span></div>
+         <div className="flex justify-between"><span className="text-ink-soft">Revenue lost per year:</span><span className="font-semibold text-red-400">${(monthlyLost * 12).toLocaleString()}</span></div>
+         <div className="border-t border-accent/20 pt-4 text-sm text-ink-soft">
           Every week you wait, you lose another ${Math.round(monthlyLost / 4).toLocaleString()} in hidden profit.
          </div>
         </div>
@@ -264,11 +264,11 @@ const Services: React.FC = () => {
       </div>
 
       <div className="text-center">
-       <div className="text-4xl font-bold text-[#69d4ff] mb-2">${(monthlyLost * 12).toLocaleString()}/yr</div>
-       <p className="text-[#a5c2cf] mb-6">That's how much profit is hiding in your business right now</p>
+       <div className="text-4xl font-bold text-accent mb-2">${(monthlyLost * 12).toLocaleString()}/yr</div>
+       <p className="text-ink-soft mb-6">That's how much profit is hiding in your business right now</p>
        <Link
         to="/book-demo"
-        className="inline-flex items-center gap-2 bg-[#69d4ff] text-[#03070a] px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg"
+        className="inline-flex items-center gap-2 bg-accent text-page px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg"
        >
         Book a Demo <ArrowRight className="h-5 w-5" />
        </Link>
@@ -278,13 +278,13 @@ const Services: React.FC = () => {
    </section>
 
    {/* CTA */}
-   <section className="py-20 bg-gradient-to-r from-[#69d4ff] to-[#032636]">
+   <section className="cta-band py-20">
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-     <h2 className="text-3xl font-bold text-white mb-4">Not sure where to start?</h2>
-     <p className="text-xl text-white/80 mb-8">Take the free 2-minute Hidden Profit Scorecard — no credit card, no sales call required.</p>
+     <h2 className="text-3xl font-bold text-ink mb-4">Not sure where to start?</h2>
+     <p className="text-xl text-ink/80 mb-8">Take the free 2-minute Hidden Profit Scorecard — no credit card, no sales call required.</p>
      <Link
       to="/hidden-profit"
-      className="inline-flex items-center gap-2 bg-white text-[#032636] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#a5c2cf] transition-colors duration-200 shadow-lg"
+      className="inline-flex items-center gap-2 bg-raise text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-accent hover:text-accent-ink transition-colors duration-200 shadow-lg"
      >
       Check for Hidden Profits <ArrowRight className="h-5 w-5" />
      </Link>

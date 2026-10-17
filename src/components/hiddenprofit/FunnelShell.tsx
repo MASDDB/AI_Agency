@@ -1,5 +1,7 @@
 import { type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { ShieldCheck } from 'lucide-react';
+import ThemeToggle from '../ThemeToggle';
 
 interface FunnelShellProps {
   eyebrow?: string;
@@ -9,37 +11,62 @@ interface FunnelShellProps {
 }
 
 /**
- * Shell wrapper for Hidden Profit Funnel pages.
- * Similar structure to ScorecardShell but links to /hidden-profit.
+ * Shell for Hidden Profit funnel pages.
+ * The aurora and grid sit behind a relative, overflow-hidden canvas so the
+ * ambient field never produces a scrollbar or intercepts a click.
  */
 export function FunnelShell({ eyebrow, title, subtitle, children }: FunnelShellProps) {
   return (
-    <div className="min-h-screen bg-[#03070a] text-white">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(105,212,255,0.18),_transparent_34%),radial-gradient(circle_at_bottom_right,_rgba(3,38,54,0.55),_transparent_32%)] pointer-events-none" />
+    <div className="relative min-h-screen overflow-hidden bg-page text-ink">
+      <div className="aurora" aria-hidden="true" />
+      <div className="grid-veil" aria-hidden="true" />
+
       <div className="relative mx-auto flex min-h-screen max-w-3xl flex-col px-4 py-5 sm:px-6 lg:px-8">
-        <div className="mb-8 flex items-center justify-between gap-4">
-          <Link to="/hidden-profit" className="inline-flex items-center gap-3 text-sm font-semibold tracking-[0.2em] text-[#a5c2cf] uppercase">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#032636] bg-[#08131a]">
-              <img src="/Lillian_Head_White_192x192.png" alt="Lillian Management" className="h-6 w-6 object-contain" />
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <Link
+            to="/hidden-profit"
+            className="group inline-flex items-center gap-3 text-sm font-semibold text-ink transition-colors duration-300 hover:text-accent"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface transition-transform duration-500 ease-smooth group-hover:-translate-y-0.5">
+              <img
+                src="/Lillian_Head_White_192x192.png"
+                alt=""
+                width={24}
+                height={24}
+                className="brand-mark h-6 w-6 object-contain"
+              />
             </span>
             Lillian Management LLC
           </Link>
-          <div className="flex items-center gap-3 text-sm">
-            <Link to="/hidden-profit/privacy" className="text-[#a5c2cf] transition hover:text-[#69d4ff]">Privacy</Link>
-            <Link to="/terms" className="text-[#a5c2cf] transition hover:text-[#69d4ff]">Terms</Link>
+
+          <div className="flex items-center gap-4 text-sm">
+            <Link to="/hidden-profit/privacy" className="text-ink-soft transition-colors duration-300 hover:text-accent">
+              Privacy
+            </Link>
+            <Link to="/terms" className="text-ink-soft transition-colors duration-300 hover:text-accent">
+              Terms
+            </Link>
+            <ThemeToggle className="sm:inline-flex" />
           </div>
         </div>
 
-        <div className="mb-8 rounded-[28px] border border-[#032636] bg-[#08131a]/95 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.45)] sm:p-8">
-          {eyebrow ? <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-[#69d4ff]">{eyebrow}</p> : null}
-          <h1 className="max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl">{title}</h1>
-          {subtitle ? <p className="mt-4 max-w-2xl text-base leading-7 text-[#a5c2cf] sm:text-lg">{subtitle}</p> : null}
+        <div className="card mb-8 p-6 shadow-card sm:p-8">
+          {eyebrow ? <p className="chip mb-4">{eyebrow}</p> : null}
+          <h1 className="display-2 max-w-2xl text-ink">{title}</h1>
+          {subtitle ? (
+            <p className="mt-4 max-w-2xl text-base leading-7 text-ink-soft sm:text-lg">{subtitle}</p>
+          ) : null}
         </div>
 
         <div className="flex-1">{children}</div>
 
-        <footer className="mt-10 border-t border-[#032636] pt-5 text-xs leading-6 text-[#7ea0af]">
-          This assessment is for educational and diagnostic purposes only. It is not legal, tax, financial, investment, lending, or valuation advice. Results are based on the information you provide and industry benchmarks.
+        <footer className="mt-10 flex items-start gap-3 border-t border-line pt-5 text-xs leading-6 text-ink-faint">
+          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+          <p>
+            This assessment is for educational and diagnostic purposes only. It is not legal, tax, financial,
+            investment, lending, or valuation advice. Results are based on the information you provide and
+            industry benchmarks.
+          </p>
         </footer>
       </div>
     </div>

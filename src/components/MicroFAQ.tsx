@@ -45,7 +45,7 @@ const MicroFAQ: React.FC = () => {
 
     <div className="space-y-4">
      {faqs.map((faq, index) => (
-      <div key={index} className="bg-white rounded-lg shadow-sm border border-gray-200">
+      <div key={index} className="bg-raise rounded-lg shadow-sm border border-gray-200">
        <button
         onClick={() => toggleFAQ(index)}
         className="w-full px-6 py-4 text-left flex items-center justify-between hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset"

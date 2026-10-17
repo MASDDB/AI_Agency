@@ -1,23 +1,89 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/Lillian_Head_White_192x192.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#04090e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f9fb" media="(prefers-color-scheme: light)" />
+
+    <!--
+      Resolve the theme before the first paint so there is never a flash of the
+      wrong world. ThemeToggle takes over from here.
+    -->
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var query = params.get('theme');
+          var stored = localStorage.getItem('lillian-theme');
+          var theme =
+            query === 'light' || query === 'dark'
+              ? query
+              : stored === 'light' || stored === 'dark'
+                ? stored
+                : window.matchMedia('(prefers-color-scheme: light)').matches
+                  ? 'light'
+                  : 'dark';
+          if (query === 'light' || query === 'dark') localStorage.setItem('lillian-theme', query);
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.colorScheme = theme;
+          var metas = document.querySelectorAll('meta[name="theme-color"]');
+          for (var i = 0; i < metas.length; i++) {
+            if (metas[i].getAttribute('media') && metas[i].getAttribute('media').indexOf(theme) !== -1) {
+              metas[i].removeAttribute('media');
+            } else if (metas[i].getAttribute('media')) {
+              metas[i].setAttribute('media', 'not all');
+            }
+          }
+        } catch (e) {
+          /* no storage, no problem */
+        }
+      })();
+    </script>
+
+    <link rel="icon" type="image/png" href="/Lillian_Head_White_192x192.png" />
+    <link rel="apple-touch-icon" href="/Lillian_Head_White_192x192.png" />
+
     <title>Hidden Profit Check-Up for Chicagoland HVAC Owners | Lillian Management</title>
-    <meta name="description" content="Lillian Management helps Chicagoland HVAC owners identify hidden profits in missed calls, follow-up, open estimates, past customers, and owner dependence." />
+    <meta
+      name="description"
+      content="Lillian Management helps Chicagoland HVAC owners identify hidden profits in missed calls, follow-up, open estimates, past customers, and owner dependence."
+    />
     <link rel="canonical" href="https://lillianmgmt.com/" />
     <meta property="og:title" content="Hidden Profit Check-Up for Chicagoland HVAC Owners | Lillian Management" />
-    <meta property="og:description" content="Find the part of your HVAC business most worth investigating before you buy more leads." />
+    <meta
+      property="og:description"
+      content="Find the part of your HVAC business most worth investigating before you buy more leads."
+    />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://lillianmgmt.com/" />
-    <meta name="twitter:card" content="summary" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <meta property="og:image" content="https://lillianmgmt.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://lillianmgmt.com/og-image.png" />
+
+    <!-- Fonts are self-hosted; start the fetch as early as the HTML allows. -->
+    <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://app.votel.ai" crossorigin />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <div style="max-width: 40rem; margin: 4rem auto; padding: 0 1.5rem; font: 16px/1.6 system-ui, sans-serif">
+        <h1 style="font-size: 1.75rem">Lillian Management LLC</h1>
+        <p>
+          We help Chicagoland HVAC, plumbing and electrical contractors find the money already inside their
+          business — missed calls, quiet estimates, and past customers nobody called.
+        </p>
+        <p>
+          This site needs JavaScript for the Hidden Profit Check-Up. Call
+          <a href="tel:+18887258040">(888) 725-8040</a> or email
+          <a href="mailto:support@lillianmgmt.com">support@lillianmgmt.com</a> and we will walk you through it.
+        </p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

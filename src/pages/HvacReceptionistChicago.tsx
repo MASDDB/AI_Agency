@@ -92,31 +92,31 @@ const HvacReceptionistChicago: React.FC = () => {
       </Helmet>
 
       {/* Hero */}
-      <section className="bg-[#03070a] py-16 relative overflow-hidden">
+      <section className="bg-page py-16 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-[#69d4ff] font-semibold mb-4">For HVAC Contractors in Chicago, Cook County &amp; Will County</motion.div>
-              <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-accent font-semibold mb-4">For HVAC Contractors in Chicago, Cook County &amp; Will County</motion.div>
+              <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl lg:text-6xl font-bold text-ink mb-6">
                 Your 24/7 AI Receptionist That Books HVAC Jobs While You Sleep
               </motion.h1>
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-[#a5c2cf] mb-8">
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-ink-soft mb-8">
                 Never lose a $450 emergency call to voicemail again. Our AI voice agent answers every missed call, qualifies the job, checks your calendar, and books the appointment — 24 hours a day, 365 days a year. Built specifically for Chicagoland HVAC companies.
               </motion.p>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="flex flex-col sm:flex-row gap-4">
-                <Link to="/book-demo" className="inline-flex items-center bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all shadow-lg">
+                <Link to="/book-demo" className="inline-flex items-center btn btn-primary btn-sheen text-accent-ink px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all shadow-lg">
                   <Calendar className="mr-2 h-5 w-5" />Book a Free HVAC Demo
                 </Link>
-                <a href="tel:888-725-8040" className="inline-flex items-center bg-transparent border-2 border-[#69d4ff] text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#69d4ff] hover:text-[#03070a] transition-all">
+                <a href="tel:888-725-8040" className="inline-flex items-center bg-transparent border-2 border-accent text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-accent hover:text-page transition-all">
                   <Phone className="mr-2 h-5 w-5" />(888) 725-8040
                 </a>
               </motion.div>
             </div>
-            <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="bg-[#032636] border-2 border-[#69d4ff] rounded-lg p-8">
-              <div className="text-center text-white">
-                <Phone className="h-16 w-16 mx-auto mb-4 text-[#69d4ff]" />
+            <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="bg-surface border-2 border-accent rounded-lg p-8">
+              <div className="text-center text-ink">
+                <Phone className="h-16 w-16 mx-auto mb-4 text-accent" />
                 <h3 className="text-2xl font-bold mb-2">Live Call Simulation</h3>
-                <p className="text-[#a5c2cf] mb-4">"Hi, this is Lillian from ABC HVAC. I can schedule your emergency service call right now. Is this a heating or cooling issue?"</p>
+                <p className="text-ink-soft mb-4">"Hi, this is Lillian from ABC HVAC. I can schedule your emergency service call right now. Is this a heating or cooling issue?"</p>
                 <div className="flex items-center justify-center space-x-2">
                   <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
                   <span className="text-sm">AI Agent Active — 0 Calls Missed Today</span>
@@ -128,13 +128,13 @@ const HvacReceptionistChicago: React.FC = () => {
       </section>
 
       {/* Stats Strip */}
-      <section className="py-12 bg-[#032636] border-b border-[#03070a]">
+      <section className="py-12 bg-surface border-b border-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {stats.map((s, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}>
-                <div className="text-3xl font-bold text-[#69d4ff]">{s.number}</div>
-                <div className="text-[#a5c2cf] text-sm">{s.label}</div>
+                <div className="text-3xl font-bold text-accent">{s.number}</div>
+                <div className="text-ink-soft text-sm">{s.label}</div>
               </motion.div>
             ))}
           </div>
@@ -142,35 +142,35 @@ const HvacReceptionistChicago: React.FC = () => {
       </section>
 
       {/* Problem Section */}
-      <section className="py-20 bg-[#03070a]">
+      <section className="py-20 bg-page">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-white mb-6">The $50,000 Problem Every HVAC Contractor Faces</h2>
-          <p className="text-xl text-[#a5c2cf] mb-8">
-            The average HVAC company in Chicagoland misses <strong className="text-white">15-25 calls per week</strong>. In January, when furnaces fail and pipes freeze, that number doubles. Every missed call is a $350-$800 job walking to your competitor.
+          <h2 className="text-3xl font-bold text-ink mb-6">The $50,000 Problem Every HVAC Contractor Faces</h2>
+          <p className="text-xl text-ink-soft mb-8">
+            The average HVAC company in Chicagoland misses <strong className="text-ink">15-25 calls per week</strong>. In January, when furnaces fail and pipes freeze, that number doubles. Every missed call is a $350-$800 job walking to your competitor.
           </p>
-          <p className="text-lg text-[#a5c2cf] mb-8">
-            <Link to="/hvac-missed-call-cost" className="text-[#69d4ff] hover:underline font-semibold">See exactly how much revenue you are losing →</Link>
+          <p className="text-lg text-ink-soft mb-8">
+            <Link to="/hvac-missed-call-cost" className="text-accent hover:underline font-semibold">See exactly how much revenue you are losing →</Link>
           </p>
-          <div className="bg-[#032636] border border-[#69d4ff] rounded-lg p-6 inline-block">
+          <div className="bg-surface border border-accent rounded-lg p-6 inline-block">
             <div className="text-4xl font-bold text-red-400 mb-2">$52,000</div>
-            <div className="text-[#a5c2cf]">Average annual revenue lost to missed calls (Chicagoland HVAC)</div>
+            <div className="text-ink-soft">Average annual revenue lost to missed calls (Chicagoland HVAC)</div>
           </div>
         </div>
       </section>
 
       {/* Features */}
-      <section className="py-20 bg-[#032636]">
+      <section className="py-20 bg-surface">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-4">What Your AI Receptionist Does</h2>
-            <p className="text-xl text-[#a5c2cf]">Built from the ground up for HVAC, plumbing, and electrical contractors</p>
+            <h2 className="text-3xl font-bold text-ink mb-4">What Your AI Receptionist Does</h2>
+            <p className="text-xl text-ink-soft">Built from the ground up for HVAC, plumbing, and electrical contractors</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map((f, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }} className="bg-[#03070a] border border-[#69d4ff] p-6 rounded-lg">
-                <f.icon className="h-10 w-10 text-[#69d4ff] mb-4" />
-                <h3 className="text-xl font-semibold text-white mb-2">{f.title}</h3>
-                <p className="text-[#a5c2cf]">{f.desc}</p>
+              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }} className="bg-page border border-accent p-6 rounded-lg">
+                <f.icon className="h-10 w-10 text-accent mb-4" />
+                <h3 className="text-xl font-semibold text-ink mb-2">{f.title}</h3>
+                <p className="text-ink-soft">{f.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -178,78 +178,78 @@ const HvacReceptionistChicago: React.FC = () => {
       </section>
 
       {/* vs Answering Service */}
-      <section className="py-20 bg-[#03070a]">
+      <section className="py-20 bg-page">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-white mb-8 text-center">AI Receptionist vs. Traditional HVAC Answering Service</h2>
+          <h2 className="text-3xl font-bold text-ink mb-8 text-center">AI Receptionist vs. Traditional HVAC Answering Service</h2>
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
-                <tr className="border-b border-[#69d4ff]">
-                  <th className="py-4 text-[#a5c2cf] font-semibold">Feature</th>
-                  <th className="py-4 text-[#69d4ff] font-semibold">Lillian AI Receptionist</th>
-                  <th className="py-4 text-[#a5c2cf] font-semibold">Traditional Answering Service</th>
+                <tr className="border-b border-accent">
+                  <th className="py-4 text-ink-soft font-semibold">Feature</th>
+                  <th className="py-4 text-accent font-semibold">Lillian AI Receptionist</th>
+                  <th className="py-4 text-ink-soft font-semibold">Traditional Answering Service</th>
                 </tr>
               </thead>
-              <tbody className="text-[#a5c2cf]">
-                <tr className="border-b border-[#032636]"><td className="py-3">24/7 Availability</td><td className="py-3 text-white">✓ Always on</td><td className="py-3">Often limited hours</td></tr>
-                <tr className="border-b border-[#032636]"><td className="py-3">Calendar Booking</td><td className="py-3 text-white">✓ Real-time integration</td><td className="py-3">Takes messages only</td></tr>
-                <tr className="border-b border-[#032636]"><td className="py-3">Emergency Triage</td><td className="py-3 text-white">✓ AI qualifies urgency</td><td className="py-3">Relays all messages</td></tr>
-                <tr className="border-b border-[#032636]"><td className="py-3">Cost Per Month</td><td className="py-3 text-white">$1,250 flat</td><td className="py-3">$1,500-$3,000 + per-minute</td></tr>
-                <tr className="border-b border-[#032636]"><td className="py-3">HVAC Industry Knowledge</td><td className="py-3 text-white">✓ Pre-trained scripts</td><td className="py-3">Generic scripts</td></tr>
-                <tr><td className="py-3">Monthly Reports</td><td className="py-3 text-white">✓ Revenue recovered</td><td className="py-3">Call count only</td></tr>
+              <tbody className="text-ink-soft">
+                <tr className="border-b border-line"><td className="py-3">24/7 Availability</td><td className="py-3 text-ink">✓ Always on</td><td className="py-3">Often limited hours</td></tr>
+                <tr className="border-b border-line"><td className="py-3">Calendar Booking</td><td className="py-3 text-ink">✓ Real-time integration</td><td className="py-3">Takes messages only</td></tr>
+                <tr className="border-b border-line"><td className="py-3">Emergency Triage</td><td className="py-3 text-ink">✓ AI qualifies urgency</td><td className="py-3">Relays all messages</td></tr>
+                <tr className="border-b border-line"><td className="py-3">Cost Per Month</td><td className="py-3 text-ink">$1,250 flat</td><td className="py-3">$1,500-$3,000 + per-minute</td></tr>
+                <tr className="border-b border-line"><td className="py-3">HVAC Industry Knowledge</td><td className="py-3 text-ink">✓ Pre-trained scripts</td><td className="py-3">Generic scripts</td></tr>
+                <tr><td className="py-3">Monthly Reports</td><td className="py-3 text-ink">✓ Revenue recovered</td><td className="py-3">Call count only</td></tr>
               </tbody>
             </table>
           </div>
-          <p className="text-center mt-6 text-[#a5c2cf]">
-            <Link to="/hvac-ai-vs-answering-service" className="text-[#69d4ff] hover:underline font-semibold">Read the full comparison →</Link>
+          <p className="text-center mt-6 text-ink-soft">
+            <Link to="/hvac-ai-vs-answering-service" className="text-accent hover:underline font-semibold">Read the full comparison →</Link>
           </p>
         </div>
       </section>
 
       {/* Typical Results */}
-      <section className="py-20 bg-[#032636]">
+      <section className="py-20 bg-surface">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-white mb-8">Typical Results for HVAC Contractors</h2>
-          <p className="text-lg text-[#a5c2cf] mb-8">Based on aggregated data from HVAC contractors using the Lillian AI Receptionist across Chicagoland.</p>
+          <h2 className="text-3xl font-bold text-ink mb-8">Typical Results for HVAC Contractors</h2>
+          <p className="text-lg text-ink-soft mb-8">Based on aggregated data from HVAC contractors using the Lillian AI Receptionist across Chicagoland.</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#03070a] border border-[#69d4ff] p-6 rounded-lg">
-              <div className="text-3xl font-bold text-[#69d4ff] mb-2">300%</div>
-              <div className="text-[#a5c2cf] text-sm">More qualified customers captured</div>
-              <div className="text-xs text-[#a5c2cf]/70 mt-2">Average increase in captured calls within 60 days</div>
+            <div className="bg-page border border-accent p-6 rounded-lg">
+              <div className="text-3xl font-bold text-accent mb-2">300%</div>
+              <div className="text-ink-soft text-sm">More qualified customers captured</div>
+              <div className="text-xs text-ink-soft/70 mt-2">Average increase in captured calls within 60 days</div>
             </div>
-            <div className="bg-[#03070a] border border-[#69d4ff] p-6 rounded-lg">
-              <div className="text-3xl font-bold text-[#69d4ff] mb-2">85%</div>
-              <div className="text-[#a5c2cf] text-sm">Call answer rate</div>
-              <div className="text-xs text-[#a5c2cf]/70 mt-2">Up from avg. 45% before AI receptionist</div>
+            <div className="bg-page border border-accent p-6 rounded-lg">
+              <div className="text-3xl font-bold text-accent mb-2">85%</div>
+              <div className="text-ink-soft text-sm">Call answer rate</div>
+              <div className="text-xs text-ink-soft/70 mt-2">Up from avg. 45% before AI receptionist</div>
             </div>
-            <div className="bg-[#03070a] border border-[#69d4ff] p-6 rounded-lg">
-              <div className="text-3xl font-bold text-[#69d4ff] mb-2">$37k</div>
-              <div className="text-[#a5c2cf] text-sm">Avg monthly revenue gain</div>
-              <div className="text-xs text-[#a5c2cf]/70 mt-2">Based on 60-day post-implementation period</div>
+            <div className="bg-page border border-accent p-6 rounded-lg">
+              <div className="text-3xl font-bold text-accent mb-2">$37k</div>
+              <div className="text-ink-soft text-sm">Avg monthly revenue gain</div>
+              <div className="text-xs text-ink-soft/70 mt-2">Based on 60-day post-implementation period</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Pricing */}
-      <section className="py-20 bg-[#03070a]">
+      <section className="py-20 bg-page">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">Simple, Transparent Pricing</h2>
-          <p className="text-xl text-[#a5c2cf] mb-8">No per-minute charges. No hidden fees. One flat rate for unlimited calls.</p>
-          <div className="bg-[#032636] border-2 border-[#69d4ff] rounded-lg p-8 inline-block w-full max-w-md">
-            <div className="text-[#69d4ff] font-semibold mb-2">AI Receptionist for HVAC</div>
-            <div className="text-5xl font-bold text-white mb-2">$1,250<span className="text-xl text-[#a5c2cf]">/mo</span></div>
-            <div className="text-[#a5c2cf] mb-4">+ $750 one-time setup</div>
-            <ul className="text-left space-y-2 mb-6 text-[#a5c2cf]">
-              <li className="flex items-center"><CheckCircle className="h-4 w-4 text-[#69d4ff] mr-2" />Unlimited calls answered 24/7</li>
-              <li className="flex items-center"><CheckCircle className="h-4 w-4 text-[#69d4ff] mr-2" />Calendar integration (Google/Outlook)</li>
-              <li className="flex items-center"><CheckCircle className="h-4 w-4 text-[#69d4ff] mr-2" />Emergency routing to on-call tech</li>
-              <li className="flex items-center"><CheckCircle className="h-4 w-4 text-[#69d4ff] mr-2" />SMS confirmations to customers</li>
-              <li className="flex items-center"><CheckCircle className="h-4 w-4 text-[#69d4ff] mr-2" />Monthly revenue recovery report</li>
-              <li className="flex items-center"><CheckCircle className="h-4 w-4 text-[#69d4ff] mr-2" />Dedicated Chicagoland phone number</li>
+          <h2 className="text-3xl font-bold text-ink mb-4">Simple, Transparent Pricing</h2>
+          <p className="text-xl text-ink-soft mb-8">No per-minute charges. No hidden fees. One flat rate for unlimited calls.</p>
+          <div className="bg-surface border-2 border-accent rounded-lg p-8 inline-block w-full max-w-md">
+            <div className="text-accent font-semibold mb-2">AI Receptionist for HVAC</div>
+            <div className="text-5xl font-bold text-ink mb-2">$1,250<span className="text-xl text-ink-soft">/mo</span></div>
+            <div className="text-ink-soft mb-4">+ $750 one-time setup</div>
+            <ul className="text-left space-y-2 mb-6 text-ink-soft">
+              <li className="flex items-center"><CheckCircle className="h-4 w-4 text-accent mr-2" />Unlimited calls answered 24/7</li>
+              <li className="flex items-center"><CheckCircle className="h-4 w-4 text-accent mr-2" />Calendar integration (Google/Outlook)</li>
+              <li className="flex items-center"><CheckCircle className="h-4 w-4 text-accent mr-2" />Emergency routing to on-call tech</li>
+              <li className="flex items-center"><CheckCircle className="h-4 w-4 text-accent mr-2" />SMS confirmations to customers</li>
+              <li className="flex items-center"><CheckCircle className="h-4 w-4 text-accent mr-2" />Monthly revenue recovery report</li>
+              <li className="flex items-center"><CheckCircle className="h-4 w-4 text-accent mr-2" />Dedicated Chicagoland phone number</li>
             </ul>
-            <div className="text-sm text-[#a5c2cf] mb-4 italic">Guarantee: Miss 3+ calls in 30 days, next month is free.</div>
-            <Link to="/book-demo" className="w-full inline-flex items-center justify-center bg-gradient-to-r from-[#69d4ff] to-[#032636] text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-all">
+            <div className="text-sm text-ink-soft mb-4 italic">Guarantee: Miss 3+ calls in 30 days, next month is free.</div>
+            <Link to="/book-demo" className="w-full inline-flex items-center justify-center btn btn-primary btn-sheen text-accent-ink px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-all">
               Book Free HVAC Demo<ArrowRight className="ml-2 h-5 w-5" />
             </Link>
           </div>
@@ -257,14 +257,14 @@ const HvacReceptionistChicago: React.FC = () => {
       </section>
 
       {/* FAQ */}
-      <section className="py-20 bg-[#032636]">
+      <section className="py-20 bg-surface">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-white mb-8 text-center">HVAC AI Receptionist FAQ</h2>
+          <h2 className="text-3xl font-bold text-ink mb-8 text-center">HVAC AI Receptionist FAQ</h2>
           <div className="space-y-4">
             {objections.map((o, i) => (
-              <div key={i} className="bg-[#03070a] border border-[#69d4ff] p-6 rounded-lg">
-                <h3 className="text-lg font-semibold text-white mb-2">{o.q}</h3>
-                <p className="text-[#a5c2cf]">{o.a}</p>
+              <div key={i} className="bg-page border border-accent p-6 rounded-lg">
+                <h3 className="text-lg font-semibold text-ink mb-2">{o.q}</h3>
+                <p className="text-ink-soft">{o.a}</p>
               </div>
             ))}
           </div>
@@ -272,42 +272,42 @@ const HvacReceptionistChicago: React.FC = () => {
       </section>
 
       {/* Internal Links Cluster */}
-      <section className="py-12 bg-[#03070a]">
+      <section className="py-12 bg-page">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h3 className="text-lg font-semibold text-white mb-4">Related Resources for HVAC Contractors</h3>
+          <h3 className="text-lg font-semibold text-ink mb-4">Related Resources for HVAC Contractors</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <Link to="/hvac-missed-call-cost" className="bg-[#032636] border border-[#69d4ff] p-4 rounded-lg hover:bg-[#032636]/80 transition-colors">
-              <div className="text-[#69d4ff] font-semibold">How Much Revenue HVAC Companies Lose From Missed Calls</div>
-              <div className="text-[#a5c2cf] text-sm">Calculate your exact revenue hidden with our interactive calculator.</div>
+            <Link to="/hvac-missed-call-cost" className="bg-surface border border-accent p-4 rounded-lg hover:bg-surface/80 transition-colors">
+              <div className="text-accent font-semibold">How Much Revenue HVAC Companies Lose From Missed Calls</div>
+              <div className="text-ink-soft text-sm">Calculate your exact revenue hidden with our interactive calculator.</div>
             </Link>
-            <Link to="/hvac-ai-vs-answering-service" className="bg-[#032636] border border-[#69d4ff] p-4 rounded-lg hover:bg-[#032636]/80 transition-colors">
-              <div className="text-[#69d4ff] font-semibold">AI Receptionist vs HVAC Answering Service</div>
-              <div className="text-[#a5c2cf] text-sm">Side-by-side comparison of cost, features, and ROI.</div>
+            <Link to="/hvac-ai-vs-answering-service" className="bg-surface border border-accent p-4 rounded-lg hover:bg-surface/80 transition-colors">
+              <div className="text-accent font-semibold">AI Receptionist vs HVAC Answering Service</div>
+              <div className="text-ink-soft text-sm">Side-by-side comparison of cost, features, and ROI.</div>
             </Link>
-            <Link to="/hvac-after-hours-calls" className="bg-[#032636] border border-[#69d4ff] p-4 rounded-lg hover:bg-[#032636]/80 transition-colors">
-              <div className="text-[#69d4ff] font-semibold">After-Hours HVAC Call Answering for Contractors</div>
-              <div className="text-[#a5c2cf] text-sm">Why 68% of emergency calls happen outside business hours.</div>
+            <Link to="/hvac-after-hours-calls" className="bg-surface border border-accent p-4 rounded-lg hover:bg-surface/80 transition-colors">
+              <div className="text-accent font-semibold">After-Hours HVAC Call Answering for Contractors</div>
+              <div className="text-ink-soft text-sm">Why 68% of emergency calls happen outside business hours.</div>
             </Link>
-            <Link to="/hvac-database-reactivation" className="bg-[#032636] border border-[#69d4ff] p-4 rounded-lg hover:bg-[#032636]/80 transition-colors">
-              <div className="text-[#69d4ff] font-semibold">Database Reactivation for HVAC Companies</div>
-              <div className="text-[#a5c2cf] text-sm">Turn old estimates and past customers into new bookings.</div>
+            <Link to="/hvac-database-reactivation" className="bg-surface border border-accent p-4 rounded-lg hover:bg-surface/80 transition-colors">
+              <div className="text-accent font-semibold">Database Reactivation for HVAC Companies</div>
+              <div className="text-ink-soft text-sm">Turn old estimates and past customers into new bookings.</div>
             </Link>
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-gradient-to-r from-[#69d4ff] to-[#032636]">
+      <section className="cta-band py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">Stop Losing HVAC Jobs to Voicemail</h2>
-          <p className="text-xl text-[#a5c2cf] mb-8">
+          <h2 className="text-3xl font-bold text-ink mb-4">Stop Losing HVAC Jobs to Voicemail</h2>
+          <p className="text-xl text-ink-soft mb-8">
             Join 200+ Chicagoland contractors who never miss another call. Book your free 30-minute demo and see the AI handle a live HVAC scenario.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/book-demo" className="inline-flex items-center bg-white text-[#032636] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#a5c2cf] transition-colors shadow-lg">
+            <Link to="/book-demo" className="inline-flex items-center bg-raise text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-accent hover:text-accent-ink transition-colors shadow-lg">
               Book Your Free Demo<ArrowRight className="ml-2 h-5 w-5" />
             </Link>
-            <a href="tel:888-725-8040" className="inline-flex items-center bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-[#032636] transition-all">
+            <a href="tel:888-725-8040" className="inline-flex items-center bg-transparent border-2 border-ink text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-raise hover:text-accent-ink transition-all">
               <Phone className="mr-2 h-5 w-5" />(888) 725-8040
             </a>
           </div>

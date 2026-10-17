@@ -121,7 +121,7 @@ export default function HiddenProfitLanding() {
   );
 
   return (
-    <div className="bg-[#03070a] text-[#ebf4f8]">
+    <div className="bg-page text-ink">
       <Helmet>
         <title>Hidden Profit Check-Up for Chicagoland HVAC Owners | Lillian Management</title>
         <meta name="description" content="Take the free Hidden Profit Check-Up to identify where missed calls, follow-up, open estimates, past customers, or owner dependence may deserve a closer look." />
@@ -146,30 +146,30 @@ export default function HiddenProfitLanding() {
         jsonLd={[checkUpSchema, faqSchema]}
       />
       <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(105,212,255,0.15),_transparent_40%),radial-gradient(circle_at_bottom_right,_rgba(3,38,54,0.6),_transparent_35%)]" />
+        <div className="aurora" />
         <div className="relative mx-auto max-w-4xl px-6 pb-16 pt-20 text-center md:pb-24 md:pt-28">
-          <div className="mx-auto mb-6 inline-flex rounded-full border border-[#0f4f6b] bg-[#022e41] px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#69d4ff]">
+          <div className="mx-auto mb-6 inline-flex rounded-full border border-line bg-raise px-4 py-1.5 text-xs font-semibold  text-accent">
             For HVAC Owners
           </div>
-          <h1 className="mx-auto max-w-3xl text-4xl leading-tight text-white md:text-6xl" style={{ fontFamily: "'Cormorant Garamond', 'Times New Roman', serif" }}>
+          <h1 className="mx-auto max-w-3xl text-4xl leading-tight text-ink md:text-6xl">
             Before You Buy More Leads, Find Out What Happens to the Ones You Already Have.
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-[#a5c2cf] md:text-lg">
+          <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-ink-soft md:text-lg">
             Missed calls. Estimates that go quiet. Past customers nobody has contacted in years. Take the Hidden Profit Check-Up to see where your HVAC business may be leaving money and time on the table.
           </p>
           <div className="mt-8 flex justify-center">
-            {assessmentLink('landing_hero', 'inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#69d4ff] to-[#032636] px-7 py-3.5 text-sm font-semibold text-white transition hover:opacity-90 sm:text-base', 'Start the Hidden Profit Check-Up')}
+            {assessmentLink('landing_hero', 'inline-flex items-center justify-center gap-2 rounded-full btn btn-primary btn-sheen px-7 py-3.5 text-sm font-semibold text-ink transition hover:opacity-90 sm:text-base', 'Start the Hidden Profit Check-Up')}
           </div>
-          <p className="mt-4 text-xs text-[#7a9caa]">Free during early access. Takes a few minutes. No credit card.</p>
+          <p className="mt-4 text-xs text-ink-faint">Free during early access. Takes a few minutes. No credit card.</p>
         </div>
       </section>
 
-      <section className="border-y border-[#0e1f28] bg-[#040b10]">
+      <section className="border-y border-line bg-page">
         <div className="mx-auto max-w-4xl px-6 py-16 md:py-20">
           <div className="text-center">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-[#69d4ff]">The Question Worth Asking</p>
-            <h2 className="mx-auto max-w-2xl text-3xl font-bold text-white md:text-4xl">Are You Getting Full Value From the Demand You Already Have?</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm text-[#a5c2cf] md:text-base">
+            <p className="mb-3 text-xs font-semibold  text-accent">The Question Worth Asking</p>
+            <h2 className="mx-auto max-w-2xl text-3xl font-bold text-ink md:text-4xl">Are You Getting Full Value From the Demand You Already Have?</h2>
+            <p className="mx-auto mt-4 max-w-2xl text-sm text-ink-soft md:text-base">
               Most HVAC owners do not need more dashboards or another list of marketing ideas. They need clear answers to practical questions.
             </p>
           </div>
@@ -181,100 +181,100 @@ export default function HiddenProfitLanding() {
               'When did you last contact past customers who already know your company?',
               'What would break if you stepped away from the business for 30 days?',
             ].map((question) => (
-              <li key={question} className="flex items-start gap-3 rounded-xl border border-[#193341] bg-[#050f15] p-4 text-sm text-[#d2ecf6]">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#69d4ff]" />
+              <li key={question} className="flex items-start gap-3 rounded-xl border border-line bg-page p-4 text-sm text-ink">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-accent" />
                 {question}
               </li>
             ))}
           </ul>
-          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-[#a5c2cf]">Those answers reveal where hidden profits may be sitting.</p>
+          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-ink-soft">Those answers reveal where hidden profits may be sitting.</p>
         </div>
       </section>
 
       <section className="mx-auto max-w-4xl px-6 py-16 md:py-20">
         <div className="text-center">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-[#69d4ff]">The Hidden Profit Check-Up</p>
-          <h2 className="text-3xl font-bold text-white md:text-4xl" style={{ fontFamily: "'Cormorant Garamond', 'Times New Roman', serif" }}>
+          <p className="mb-3 text-xs font-semibold  text-accent">The Hidden Profit Check-Up</p>
+          <h2 className="text-3xl font-bold text-ink md:text-4xl">
             Start With the Problem That Matters Most Right Now.
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm text-[#a5c2cf] md:text-base">Choose the path that fits what you are trying to solve.</p>
+          <p className="mx-auto mt-4 max-w-2xl text-sm text-ink-soft md:text-base">Choose the path that fits what you are trying to solve.</p>
         </div>
         <div className="mt-10 grid gap-6 sm:grid-cols-2">
-          <article className="rounded-2xl border border-[#0b4d66] bg-[#032636] p-6">
-            <h3 className="text-xl font-bold text-white">Recover Hidden Profits</h3>
-            <p className="mt-3 text-sm leading-relaxed text-[#d2ecf6]">For owners who want to look at missed calls, response time, open estimates, and past customers.</p>
+          <article className="rounded-2xl border border-line bg-surface p-6">
+            <h3 className="text-xl font-bold text-ink">Recover Hidden Profits</h3>
+            <p className="mt-3 text-sm leading-relaxed text-ink">For owners who want to look at missed calls, response time, open estimates, and past customers.</p>
           </article>
-          <article className="rounded-2xl border border-[#193341] bg-[#050f15] p-6">
-            <h3 className="text-xl font-bold text-white">Build More Business Freedom</h3>
-            <p className="mt-3 text-sm leading-relaxed text-[#d2ecf6]">For owners who want the company to rely less on them and run more cleanly without them in the middle of everything.</p>
+          <article className="rounded-2xl border border-line bg-page p-6">
+            <h3 className="text-xl font-bold text-ink">Build More Business Freedom</h3>
+            <p className="mt-3 text-sm leading-relaxed text-ink">For owners who want the company to rely less on them and run more cleanly without them in the middle of everything.</p>
           </article>
         </div>
-        <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-[#a5c2cf]">Answer a focused set of questions. At the end, you will see the area most worth looking at first.</p>
+        <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-ink-soft">Answer a focused set of questions. At the end, you will see the area most worth looking at first.</p>
       </section>
 
-      <section className="border-y border-[#0e1f28] bg-[#040b10]">
+      <section className="border-y border-line bg-page">
         <div className="mx-auto max-w-4xl px-6 py-16 md:py-20">
           <div className="text-center">
-            <h2 className="text-3xl font-bold text-white md:text-4xl">You Will Leave With a Clear Place to Start.</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm text-[#a5c2cf] md:text-base">Your result shows:</p>
+            <h2 className="text-3xl font-bold text-ink md:text-4xl">You Will Leave With a Clear Place to Start.</h2>
+            <p className="mx-auto mt-4 max-w-2xl text-sm text-ink-soft md:text-base">Your result shows:</p>
           </div>
-          <div className="mx-auto mt-8 max-w-2xl rounded-2xl border border-[#0b4d66] bg-[#032636] p-6 sm:p-8">
+          <div className="mx-auto mt-8 max-w-2xl rounded-2xl border border-line bg-surface p-6 sm:p-8">
             <ul className="space-y-3">
               {RESULT_BENEFITS.map((item) => (
-                <li key={item} className="flex items-start gap-2 text-sm text-[#d2ecf6]">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#4ade80]" />
+                <li key={item} className="flex items-start gap-2 text-sm text-ink">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-good" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-[#a5c2cf]">Any dollar figure is an estimate based on the answers you provide. It is not a promise. The point is to decide whether the opportunity is worth investigating.</p>
+          <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-ink-soft">Any dollar figure is an estimate based on the answers you provide. It is not a promise. The point is to decide whether the opportunity is worth investigating.</p>
           <div className="mt-8 text-center">
-            {assessmentLink('landing_results_section', 'inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#03131b] transition hover:bg-[#bfe8ff] sm:text-base', 'Start the Hidden Profit Check-Up')}
+            {assessmentLink('landing_results_section', 'inline-flex items-center justify-center gap-2 rounded-full bg-raise px-7 py-3.5 text-sm font-semibold text-ink transition hover:bg-accent sm:text-base', 'Start the Hidden Profit Check-Up')}
           </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-5xl px-6 py-16 md:py-20">
         <div className="text-center">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-[#69d4ff]">Four Places Hidden Profits Usually Show Up</p>
-          <h2 className="text-3xl font-bold text-white md:text-4xl">Where Is the Business Losing Momentum?</h2>
+          <p className="mb-3 text-xs font-semibold  text-accent">Four Places Hidden Profits Usually Show Up</p>
+          <h2 className="text-3xl font-bold text-ink md:text-4xl">Where Is the Business Losing Momentum?</h2>
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2">
           {FOCUS_AREAS.map((area) => {
             const Icon = area.icon;
             return (
-              <article key={area.title} className="rounded-2xl border border-[#193341] bg-[#050f15] p-6 transition hover:border-[#0f4f6b]">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#022e41]">
-                  <Icon className="h-5 w-5 text-[#69d4ff]" />
+              <article key={area.title} className="rounded-2xl border border-line bg-page p-6 transition hover:border-line">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-raise">
+                  <Icon className="h-5 w-5 text-accent" />
                 </div>
-                <h3 className="mt-5 text-lg font-bold text-white">{area.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#a5c2cf]">{area.body}</p>
+                <h3 className="mt-5 text-lg font-bold text-ink">{area.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{area.body}</p>
               </article>
             );
           })}
         </div>
       </section>
 
-      <section className="border-y border-[#0e1f28] bg-[#040b10]">
+      <section className="border-y border-line bg-page">
         <div className="mx-auto max-w-4xl px-6 py-16 md:py-20">
           <div className="text-center">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-[#69d4ff]">How Lillian Management Works</p>
-            <h2 className="text-3xl font-bold text-white md:text-4xl">We Start Small.</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm text-[#a5c2cf] md:text-base">We find the first problem worth fixing. We establish what is happening today. Then we decide whether a focused Recovery Sprint makes sense.</p>
+            <p className="mb-3 text-xs font-semibold  text-accent">How Lillian Management Works</p>
+            <h2 className="text-3xl font-bold text-ink md:text-4xl">We Start Small.</h2>
+            <p className="mx-auto mt-4 max-w-2xl text-sm text-ink-soft md:text-base">We find the first problem worth fixing. We establish what is happening today. Then we decide whether a focused Recovery Sprint makes sense.</p>
           </div>
           <div className="mx-auto mt-10 max-w-2xl space-y-4">
             {STEPS.map((step) => {
               const StepIcon = step.icon;
               return (
-                <div key={step.num} className="flex gap-4 rounded-xl border border-[#1a3442] bg-[#07131a] p-5">
-                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#69d4ff] to-[#032636]">
-                    <StepIcon className="h-5 w-5 text-white" />
+                <div key={step.num} className="flex gap-4 rounded-xl border border-line bg-surface p-5">
+                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full btn btn-primary btn-sheen">
+                    <StepIcon className="h-5 w-5 text-ink" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-widest text-[#69d4ff]">Step {step.num}</p>
-                    <h3 className="mt-1 text-lg font-semibold text-white">{step.title}</h3>
-                    <p className="mt-1 text-sm text-[#9ab8c6]">{step.body}</p>
+                    <p className="text-xs font-semibold  text-accent">Step {step.num}</p>
+                    <h3 className="mt-1 text-lg font-semibold text-ink">{step.title}</h3>
+                    <p className="mt-1 text-sm text-ink-soft">{step.body}</p>
                   </div>
                 </div>
               );
@@ -285,42 +285,42 @@ export default function HiddenProfitLanding() {
 
       <section className="mx-auto max-w-4xl px-6 py-16 md:py-20">
         <div className="text-center">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-[#69d4ff]">About Lillian Management</p>
-          <h2 className="text-3xl font-bold text-white md:text-4xl" style={{ fontFamily: "'Cormorant Garamond', 'Times New Roman', serif" }}>
+          <p className="mb-3 text-xs font-semibold  text-accent">About Lillian Management</p>
+          <h2 className="text-3xl font-bold text-ink md:text-4xl">
             Make the Business Pay Better Today and Depend Less on You Tomorrow.
           </h2>
-          <p className="mx-auto mt-5 max-w-3xl text-sm leading-relaxed text-[#a5c2cf] md:text-base">Lillian Management helps HVAC owners get more value from the business they have already built. That can mean recovering missed opportunities today. It can also mean putting better systems in place so the business depends less on the owner tomorrow.</p>
-          <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-[#a5c2cf] md:text-base">The work starts with one honest question: where is the business losing momentum, customers, or time that it has already paid to create?</p>
+          <p className="mx-auto mt-5 max-w-3xl text-sm leading-relaxed text-ink-soft md:text-base">Lillian Management helps HVAC owners get more value from the business they have already built. That can mean recovering missed opportunities today. It can also mean putting better systems in place so the business depends less on the owner tomorrow.</p>
+          <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-ink-soft md:text-base">The work starts with one honest question: where is the business losing momentum, customers, or time that it has already paid to create?</p>
         </div>
       </section>
 
-      <section className="border-y border-[#0e1f28] bg-[#040b10]">
+      <section className="border-y border-line bg-page">
         <div className="mx-auto max-w-4xl px-6 py-16 md:py-20">
           <div className="text-center">
-            <h2 className="text-3xl font-bold text-white md:text-4xl">Questions Owners Usually Ask</h2>
+            <h2 className="text-3xl font-bold text-ink md:text-4xl">Questions Owners Usually Ask</h2>
           </div>
           <div className="mx-auto mt-10 max-w-3xl space-y-4">
             {FAQS.map((faq) => (
-              <article key={faq.q} className="rounded-xl border border-[#193341] bg-[#050f15] p-5">
-                <h3 className="text-base font-semibold text-white">{faq.q}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#a5c2cf]">{faq.a}</p>
+              <article key={faq.q} className="rounded-xl border border-line bg-page p-5">
+                <h3 className="text-base font-semibold text-ink">{faq.q}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{faq.a}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-gradient-to-r from-[#022736] via-[#05384b] to-[#012733]">
+      <section className="cta-band">
         <div className="mx-auto max-w-4xl px-6 py-16 text-center md:py-20">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#0f4f6b] bg-[#022e41] px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-[#69d4ff]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-line bg-raise px-4 py-1.5 text-xs font-semibold  text-accent">
             <Clock className="h-3 w-3" /> Focused Business Check-Up
           </div>
-          <h2 className="mt-4 text-3xl text-white md:text-4xl" style={{ fontFamily: "'Cormorant Garamond', 'Times New Roman', serif" }}>
+          <h2 className="mt-4 text-3xl text-ink md:text-4xl">
             You Do Not Need Another Big Plan.
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-[#a5c2cf] md:text-base">You need to know where to look first.</p>
+          <p className="mx-auto mt-3 max-w-xl text-sm text-ink-soft md:text-base">You need to know where to look first.</p>
           <div className="mt-8 flex justify-center">
-            {assessmentLink('final_cta', 'inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-bold text-[#03131b] transition hover:bg-[#bfe8ff] sm:text-base', 'Start the Hidden Profit Check-Up')}
+            {assessmentLink('final_cta', 'inline-flex items-center justify-center gap-2 rounded-full bg-raise px-8 py-4 text-sm font-bold text-ink transition hover:bg-accent sm:text-base', 'Start the Hidden Profit Check-Up')}
           </div>
         </div>
       </section>

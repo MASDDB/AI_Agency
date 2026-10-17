@@ -81,10 +81,10 @@ const emptyAnswers: QuizAnswers = {
 // Input primitives (matching the brand theme)
 // ─────────────────────────────────────────────────────────────────────────────
 
-const LABEL_CLASS = 'mb-2 block text-sm font-medium text-[#a5c2cf]';
-const INPUT_CLASS = 'w-full rounded-md border border-[#21424f] bg-[#040b10] px-3 py-2 text-white placeholder-[#4a6776] outline-none transition focus:border-[#69d4ff] focus:ring-1 focus:ring-[#69d4ff]';
-const RADIO_LABEL = 'flex items-center cursor-pointer text-[#cad8df] hover:text-white transition';
-const RADIO_INPUT = 'mr-2 accent-[#69d4ff]';
+const LABEL_CLASS = 'mb-2 block text-sm font-medium text-ink-soft';
+const INPUT_CLASS = 'w-full rounded-md border border-line bg-page px-3 py-2 text-ink placeholder-ink-faint outline-none transition focus:border-accent focus:ring-1 focus:ring-accent';
+const RADIO_LABEL = 'flex items-center cursor-pointer text-ink-soft hover:text-ink transition';
+const RADIO_INPUT = 'mr-2 accent-accent';
 const CHECKBOX_INPUT = RADIO_INPUT;
 
 function SelectInput({ id, value, options, placeholder, onChange, labelId }: {
@@ -105,7 +105,7 @@ function SelectInput({ id, value, options, placeholder, onChange, labelId }: {
     >
       <option value="" disabled>{placeholder}</option>
       {options.map((opt) => (
-        <option key={opt} value={opt} className="bg-[#040b10] text-white">{opt}</option>
+        <option key={opt} value={opt} className="bg-page text-ink">{opt}</option>
       ))}
     </select>
   );
@@ -300,16 +300,16 @@ export default function HiddenProfitQuiz() {
   const stepLabels = ['About You', 'Business', 'customers & Calls', 'Follow-Up', 'Systems', 'Exit'];
 
   return (
-    <div className="min-h-[80vh] bg-[#03070a] text-[#ebf4f8]">
+    <div className="min-h-[80vh] bg-page text-ink">
       <div className="mx-auto max-w-3xl px-4 pb-20 pt-6 sm:px-6 lg:px-8">
         {/* Header / logo */}
         <div className="mb-6 flex items-center justify-between">
-          <Link to="/hidden-profit" className="inline-flex items-center gap-3 text-sm font-semibold tracking-[0.2em] text-[#a5c2cf] uppercase">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#032636] bg-[#08131a]">
+          <Link to="/hidden-profit" className="inline-flex items-center gap-3 text-sm font-semibold tracking-[0.2em] text-ink-soft uppercase">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface">
               <img src="/Lillian_Head_White_192x192.png" alt="Lillian Management" className="h-6 w-6 object-contain" />
             </span>
           </Link>
-          <Link to="/hidden-profit" className="text-sm text-[#a5c2cf] transition hover:text-[#69d4ff]">
+          <Link to="/hidden-profit" className="text-sm text-ink-soft transition hover:text-accent">
             ← Back
           </Link>
         </div>
@@ -318,8 +318,8 @@ export default function HiddenProfitQuiz() {
         {currentStep > 0 && <ProgressStepper currentStep={currentStep} steps={stepLabels} />}
 
         {/* Card */}
-        {submissionError && <p className="mb-4 rounded-md border border-[#ff9db8]/40 bg-[#3b1625] px-4 py-3 text-sm text-[#ffb5c8]" role="alert">{submissionError}</p>}
-        <div className="mb-6 rounded-lg border border-[#193341] bg-[#050f15] p-6 sm:p-8">
+        {submissionError && <p className="mb-4 rounded-md border border-danger/40 bg-danger/12 px-4 py-3 text-sm text-danger" role="alert">{submissionError}</p>}
+        <div className="mb-6 rounded-lg border border-line bg-page p-6 sm:p-8">
           {currentStep === 0 && (
             <LeadCaptureStep lead={lead} consent={consent} onChange={handleLeadChange} onConsentChange={handleConsentChange} errors={errors} emailError={emailError} />
           )}
@@ -335,14 +335,14 @@ export default function HiddenProfitQuiz() {
           <button
             onClick={handleBack}
             disabled={currentStep === 0}
-            className="inline-flex items-center justify-center rounded-md border border-[#21424f] px-4 py-2 text-sm font-medium text-[#9fc5d6] transition hover:border-[#69d4ff] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center justify-center rounded-md border border-line px-4 py-2 text-sm font-medium text-ink-soft transition hover:border-accent hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ArrowLeft className="mr-1 h-4 w-4" /> Back
           </button>
           <button
             onClick={handleNext}
             disabled={isSubmitting}
-            className="inline-flex items-center justify-center rounded-md bg-[#69d4ff] px-6 py-2 text-sm font-semibold text-[#03131b] transition hover:bg-[#bfe8ff] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center justify-center rounded-md bg-accent px-6 py-2 text-sm font-semibold text-ink transition hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? 'Saving Your Results…' : currentStep === 0 ? 'Start Assessment' : currentStep === TOTAL_STEPS - 1 ? 'See My Results' : 'Next'}
             <ArrowRight className="ml-1 h-4 w-4" />
@@ -371,19 +371,19 @@ function ProgressStepper({ currentStep, steps }: { currentStep: number; steps: s
                 <div
                   className={`flex h-10 w-10 items-center justify-center rounded-full font-semibold transition ${
                     isActive
-                      ? 'bg-[#69d4ff] text-[#03131b]'
+                      ? 'bg-accent text-ink'
                       : isCompleted
-                        ? 'bg-[#0a7d3e] text-white'
-                        : 'bg-[#0d1e26] text-[#5c8896]'
+                        ? 'bg-good text-ink'
+                        : 'bg-surface text-ink-faint'
                   }`}
                   aria-current={isActive ? 'step' : undefined}
                 >
                   {isCompleted ? '✓' : stepNumber}
                 </div>
-                <span className="mt-2 max-w-[64px] text-center text-[10px] text-[#7a9caa] sm:text-xs sm:max-w-[80px]">{step}</span>
+                <span className="mt-2 max-w-[64px] text-center text-[10px] text-ink-faint sm:text-xs sm:max-w-[80px]">{step}</span>
               </div>
               {index < steps.length - 1 && (
-                <div className={`mx-1 h-1 flex-1 rounded-full transition sm:mx-2 ${isCompleted ? 'bg-[#0a7d3e]' : 'bg-[#0d1e26]'}`} />
+                <div className={`mx-1 h-1 flex-1 rounded-full transition sm:mx-2 ${isCompleted ? 'bg-good' : 'bg-surface'}`} />
               )}
             </div>
           );
@@ -408,15 +408,15 @@ function LeadCaptureStep({ lead, consent, onChange, onConsentChange, errors, ema
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="mb-2 text-2xl font-bold text-white">Get Your Free Hidden Profit Assessment</h2>
-        <p className="text-sm text-[#7a9caa]">
+        <h2 className="mb-2 text-2xl font-bold text-ink">Get Your Free Hidden Profit Assessment</h2>
+        <p className="text-sm text-ink-faint">
           Tell us where to send the results and we&apos;ll personalize the report for your business.
         </p>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="lead-firstName" className={LABEL_CLASS}>First Name <span className="text-[#ff9db8]">*</span></label>
+          <label htmlFor="lead-firstName" className={LABEL_CLASS}>First Name <span className="text-danger">*</span></label>
           <input
             id="lead-firstName"
             className={INPUT_CLASS}
@@ -426,10 +426,10 @@ function LeadCaptureStep({ lead, consent, onChange, onConsentChange, errors, ema
             aria-required="true"
             aria-invalid={!!errors.firstName}
           />
-          {errors.firstName && <p className="mt-1 text-xs text-[#ff9db8]">{errors.firstName}</p>}
+          {errors.firstName && <p className="mt-1 text-xs text-danger">{errors.firstName}</p>}
         </div>
         <div>
-          <label htmlFor="lead-companyName" className={LABEL_CLASS}>Company Name <span className="text-[#ff9db8]">*</span></label>
+          <label htmlFor="lead-companyName" className={LABEL_CLASS}>Company Name <span className="text-danger">*</span></label>
           <input
             id="lead-companyName"
             className={INPUT_CLASS}
@@ -439,10 +439,10 @@ function LeadCaptureStep({ lead, consent, onChange, onConsentChange, errors, ema
             aria-required="true"
             aria-invalid={!!errors.companyName}
           />
-          {errors.companyName && <p className="mt-1 text-xs text-[#ff9db8]">{errors.companyName}</p>}
+          {errors.companyName && <p className="mt-1 text-xs text-danger">{errors.companyName}</p>}
         </div>
         <div>
-          <label htmlFor="lead-email" className={LABEL_CLASS}>Work Email <span className="text-[#ff9db8]">*</span></label>
+          <label htmlFor="lead-email" className={LABEL_CLASS}>Work Email <span className="text-danger">*</span></label>
           <input
             id="lead-email"
             type="email"
@@ -453,10 +453,10 @@ function LeadCaptureStep({ lead, consent, onChange, onConsentChange, errors, ema
             aria-required="true"
             aria-invalid={!!errors.email}
           />
-          {(errors.email || emailError) && <p className="mt-1 text-xs text-[#ff9db8]">{errors.email || emailError}</p>}
+          {(errors.email || emailError) && <p className="mt-1 text-xs text-danger">{errors.email || emailError}</p>}
         </div>
         <div>
-          <label htmlFor="lead-phone" className={LABEL_CLASS}>Phone <span className="text-[#7a9caa]">(optional)</span></label>
+          <label htmlFor="lead-phone" className={LABEL_CLASS}>Phone <span className="text-ink-faint">(optional)</span></label>
           <input
             id="lead-phone"
             className={INPUT_CLASS}
@@ -468,7 +468,7 @@ function LeadCaptureStep({ lead, consent, onChange, onConsentChange, errors, ema
       </div>
 
       <div>
-        <label htmlFor="lead-website" className={LABEL_CLASS}>Website <span className="text-[#7a9caa]">(optional)</span></label>
+        <label htmlFor="lead-website" className={LABEL_CLASS}>Website <span className="text-ink-faint">(optional)</span></label>
         <input
           id="lead-website"
           className={INPUT_CLASS}
@@ -478,21 +478,21 @@ function LeadCaptureStep({ lead, consent, onChange, onConsentChange, errors, ema
         />
       </div>
 
-      <div className="space-y-3 rounded-xl border border-[#21424f] bg-[#00770010] p-4">
-        <label className="flex cursor-pointer items-start gap-2 text-xs text-[#cad8df]">
+      <div className="space-y-3 rounded-xl border border-line bg-good/10 p-4">
+        <label className="flex cursor-pointer items-start gap-2 text-xs text-ink-soft">
           <input type="checkbox" checked={consent.resultsEmail} onChange={(e) => onConsentChange('resultsEmail', e.target.checked)} className={`${CHECKBOX_INPUT} mt-0.5`} />
-          <span>I agree to receive my Hidden Profit Check-Up results by email from Lillian Management LLC. <Link to="/privacy" className="text-[#69d4ff] underline">Privacy Policy</Link> and <Link to="/terms" className="text-[#69d4ff] underline">Terms</Link> apply.</span>
+          <span>I agree to receive my Hidden Profit Check-Up results by email from Lillian Management LLC. <Link to="/privacy" className="text-accent underline">Privacy Policy</Link> and <Link to="/terms" className="text-accent underline">Terms</Link> apply.</span>
         </label>
-        {errors.resultsEmail && <p className="text-xs text-[#ff9db8]">{errors.resultsEmail}</p>}
-        <label className="flex cursor-pointer items-start gap-2 text-xs text-[#cad8df]">
+        {errors.resultsEmail && <p className="text-xs text-danger">{errors.resultsEmail}</p>}
+        <label className="flex cursor-pointer items-start gap-2 text-xs text-ink-soft">
           <input type="checkbox" checked={consent.sms} onChange={(e) => onConsentChange('sms', e.target.checked)} className={`${CHECKBOX_INPUT} mt-0.5`} />
-          <span>Optional SMS consent: By providing your phone number, you agree to receive SMS (e.g., Marketing, Customer Care) from Lillian Management LLC. Message frequency may vary. Standard Message and Data Rates may apply. Reply STOP to opt out. Reply HELP for help. <Link to="/privacy" className="text-[#69d4ff] underline">Privacy Policy</Link> and <Link to="/terms" className="text-[#69d4ff] underline">Terms of Service</Link> apply. Consent is separate and is not a condition of purchase.</span>
+          <span>Optional SMS consent: By providing your phone number, you agree to receive SMS (e.g., Marketing, Customer Care) from Lillian Management LLC. Message frequency may vary. Standard Message and Data Rates may apply. Reply STOP to opt out. Reply HELP for help. <Link to="/privacy" className="text-accent underline">Privacy Policy</Link> and <Link to="/terms" className="text-accent underline">Terms of Service</Link> apply. Consent is separate and is not a condition of purchase.</span>
         </label>
-        <label className="flex cursor-pointer items-start gap-2 text-xs text-[#cad8df]">
+        <label className="flex cursor-pointer items-start gap-2 text-xs text-ink-soft">
           <input type="checkbox" checked={consent.call} onChange={(e) => onConsentChange('call', e.target.checked)} className={`${CHECKBOX_INPUT} mt-0.5`} />
           <span>Optional: I agree to receive marketing calls from Lillian Management LLC, including calls that may use an autodialer or prerecorded/artificial voice where permitted by law. Consent is not a condition of purchase.</span>
         </label>
-        <p className="text-xs text-[#7a9caa]">You can opt out of marketing email using its unsubscribe link, or contact support@lillianmgmt.com. We do not sell your information.</p>
+        <p className="text-xs text-ink-faint">You can opt out of marketing email using its unsubscribe link, or contact support@lillianmgmt.com. We do not sell your information.</p>
       </div>
     </div>
   );
@@ -510,28 +510,28 @@ function Step1Business({ answers, onChange, errors }: {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="mb-2 text-2xl font-bold text-white">Business Snapshot</h2>
-        <p className="text-sm text-[#7a9caa]">This helps us compare you to peers and scale our recommendations.</p>
+        <h2 className="mb-2 text-2xl font-bold text-ink">Business Snapshot</h2>
+        <p className="text-sm text-ink-faint">This helps us compare you to peers and scale our recommendations.</p>
       </div>
       <div>
         <label htmlFor="q-industry" className={LABEL_CLASS}>Industry</label>
         <SelectInput id="q-industry" labelId="q-industry" value={answers.industry} options={INDUSTRIES} placeholder="Select industry" onChange={(v) => onChange('industry', v)} />
-        {errors.industry && <p className="mt-1 text-xs text-[#ff9db8]">{errors.industry}</p>}
+        {errors.industry && <p className="mt-1 text-xs text-danger">{errors.industry}</p>}
       </div>
       <div>
         <label htmlFor="q-revenue" className={LABEL_CLASS}>Annual Revenue Range</label>
         <SelectInput id="q-revenue" labelId="q-revenue" value={answers.revenueRange} options={REVENUE_RANGES} placeholder="Select revenue range" onChange={(v) => onChange('revenueRange', v)} />
-        {errors.revenueRange && <p className="mt-1 text-xs text-[#ff9db8]">{errors.revenueRange}</p>}
+        {errors.revenueRange && <p className="mt-1 text-xs text-danger">{errors.revenueRange}</p>}
       </div>
       <div>
         <label htmlFor="q-techs" className={LABEL_CLASS}>Number of Field Techs or Crews</label>
         <SelectInput id="q-techs" labelId="q-techs" value={answers.fieldTechsCount} options={['1–3', '4–9', '10–19', '20+']} placeholder="Select count" onChange={(v) => onChange('fieldTechsCount', v)} />
-        {errors.fieldTechsCount && <p className="mt-1 text-xs text-[#ff9db8]">{errors.fieldTechsCount}</p>}
+        {errors.fieldTechsCount && <p className="mt-1 text-xs text-danger">{errors.fieldTechsCount}</p>}
       </div>
       <div>
         <label htmlFor="q-years" className={LABEL_CLASS}>Years in Business</label>
         <SelectInput id="q-years" labelId="q-years" value={answers.yearsInBusiness} options={YEARS_OPTIONS} placeholder="Select years" onChange={(v) => onChange('yearsInBusiness', v)} />
-        {errors.yearsInBusiness && <p className="mt-1 text-xs text-[#ff9db8]">{errors.yearsInBusiness}</p>}
+        {errors.yearsInBusiness && <p className="mt-1 text-xs text-danger">{errors.yearsInBusiness}</p>}
       </div>
     </div>
   );
@@ -549,13 +549,13 @@ function Step2LeadsAndCalls({ answers, onChange, errors }: {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="mb-2 text-2xl font-bold text-white">customers &amp; Calls</h2>
-        <p className="text-sm text-[#7a9caa]">How much revenue comes in through the phone, and how much slips through the cracks?</p>
+        <h2 className="mb-2 text-2xl font-bold text-ink">customers &amp; Calls</h2>
+        <p className="text-sm text-ink-faint">How much revenue comes in through the phone, and how much slips through the cracks?</p>
       </div>
       <div>
         <label htmlFor="q-customers" className={LABEL_CLASS}>Average New customers Per Month</label>
         <SelectInput id="q-leads" labelId="q-leads" value={answers.avgLeadsPerMonth} options={['Fewer than 10', '10–49', '50–99', '100+']} placeholder="Select range" onChange={(v) => onChange('avgLeadsPerMonth', v)} />
-        {errors.avgLeadsPerMonth && <p className="mt-1 text-xs text-[#ff9db8]">{errors.avgLeadsPerMonth}</p>}
+        {errors.avgLeadsPerMonth && <p className="mt-1 text-xs text-danger">{errors.avgLeadsPerMonth}</p>}
       </div>
       <fieldset>
         <span className={LABEL_CLASS}>Who Usually Answers Your Phones?</span>
@@ -567,19 +567,19 @@ function Step2LeadsAndCalls({ answers, onChange, errors }: {
             </label>
           ))}
         </div>
-        {errors.phoneAnswering && <p className="mt-1 text-xs text-[#ff9db8]">{errors.phoneAnswering}</p>}
+        {errors.phoneAnswering && <p className="mt-1 text-xs text-danger">{errors.phoneAnswering}</p>}
       </fieldset>
       <div>
         <span className={LABEL_CLASS}>Roughly What % of Calls Go Unanswered or to Voicemail During Business Hours?</span>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {MISSED_CALLS_OPTIONS.map((option) => (
-            <label key={option} className={`${RADIO_LABEL} rounded-lg border ${answers.missedCallsPercent === option ? 'border-[#69d4ff] bg-[#022e41]' : 'border-[#21424f] bg-[#040b10]'} px-3 py-2 text-sm`}>
+            <label key={option} className={`${RADIO_LABEL} rounded-lg border ${answers.missedCallsPercent === option ? 'border-accent bg-raise' : 'border-line bg-page'} px-3 py-2 text-sm`}>
               <input type="radio" name="missedCallsPercent" value={option} checked={answers.missedCallsPercent === option} onChange={(e) => onChange('missedCallsPercent', e.target.value)} className={RADIO_INPUT} />
               <span>{option}</span>
             </label>
           ))}
         </div>
-        {errors.missedCallsPercent && <p className="mt-1 text-xs text-[#ff9db8]">{errors.missedCallsPercent}</p>}
+        {errors.missedCallsPercent && <p className="mt-1 text-xs text-danger">{errors.missedCallsPercent}</p>}
       </div>
       <fieldset>
         <span className={LABEL_CLASS}>Do You Consistently Track Where customers Come From?</span>
@@ -591,7 +591,7 @@ function Step2LeadsAndCalls({ answers, onChange, errors }: {
             </label>
           ))}
         </div>
-        {errors.leadTracking && <p className="mt-1 text-xs text-[#ff9db8]">{errors.leadTracking}</p>}
+        {errors.leadTracking && <p className="mt-1 text-xs text-danger">{errors.leadTracking}</p>}
       </fieldset>
     </div>
   );
@@ -609,8 +609,8 @@ function Step3FollowUp({ answers, onChange, errors }: {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="mb-2 text-2xl font-bold text-white">Follow-Up &amp; Reactivation</h2>
-        <p className="text-sm text-[#7a9caa]">Are you squeezing the full value from every customer and past customer?</p>
+        <h2 className="mb-2 text-2xl font-bold text-ink">Follow-Up &amp; Reactivation</h2>
+        <p className="text-sm text-ink-faint">Are you squeezing the full value from every customer and past customer?</p>
       </div>
       <fieldset>
         <span className={LABEL_CLASS}>Do You Have a Structured Follow-Up Process for Estimates?</span>
@@ -622,7 +622,7 @@ function Step3FollowUp({ answers, onChange, errors }: {
             </label>
           ))}
         </div>
-        {errors.estimateFollowUp && <p className="mt-1 text-xs text-[#ff9db8]">{errors.estimateFollowUp}</p>}
+        {errors.estimateFollowUp && <p className="mt-1 text-xs text-danger">{errors.estimateFollowUp}</p>}
       </fieldset>
       <fieldset>
         <span className={LABEL_CLASS}>How Often Do You Reach Out to Past Customers?</span>
@@ -634,19 +634,19 @@ function Step3FollowUp({ answers, onChange, errors }: {
             </label>
           ))}
         </div>
-        {errors.pastCustomerOutreach && <p className="mt-1 text-xs text-[#ff9db8]">{errors.pastCustomerOutreach}</p>}
+        {errors.pastCustomerOutreach && <p className="mt-1 text-xs text-danger">{errors.pastCustomerOutreach}</p>}
       </fieldset>
       <div>
         <span className={LABEL_CLASS}>How Many Past Customers Do You Have on File?</span>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {PAST_CUSTOMER_COUNTS.map((option) => (
-            <label key={option} className={`${RADIO_LABEL} rounded-lg border ${answers.pastCustomerCount === option ? 'border-[#69d4ff] bg-[#022e41]' : 'border-[#21424f] bg-[#040b10]'} px-3 py-2 text-sm`}>
+            <label key={option} className={`${RADIO_LABEL} rounded-lg border ${answers.pastCustomerCount === option ? 'border-accent bg-raise' : 'border-line bg-page'} px-3 py-2 text-sm`}>
               <input type="radio" name="pastCustomerCount" value={option} checked={answers.pastCustomerCount === option} onChange={(e) => onChange('pastCustomerCount', e.target.value)} className={RADIO_INPUT} />
               <span>{option}</span>
             </label>
           ))}
         </div>
-        {errors.pastCustomerCount && <p className="mt-1 text-xs text-[#ff9db8]">{errors.pastCustomerCount}</p>}
+        {errors.pastCustomerCount && <p className="mt-1 text-xs text-danger">{errors.pastCustomerCount}</p>}
       </div>
     </div>
   );
@@ -666,20 +666,20 @@ function Step4Systems({ answers, onChange, onCheckboxChange, errors }: {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="mb-2 text-2xl font-bold text-white">Systems &amp; Data</h2>
-        <p className="text-sm text-[#7a9caa]">This shows us how much cleanup is needed before a buyer or partner will take your numbers seriously.</p>
+        <h2 className="mb-2 text-2xl font-bold text-ink">Systems &amp; Data</h2>
+        <p className="text-sm text-ink-faint">This shows us how much cleanup is needed before a buyer or partner will take your numbers seriously.</p>
       </div>
       <fieldset>
         <span className={LABEL_CLASS}>Which Tools Do You Use to Manage Jobs and Customers?</span>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {tools.map((tool) => (
-            <label key={tool} className={`${RADIO_LABEL} rounded-lg border ${answers.toolsUsed.includes(tool) ? 'border-[#69d4ff] bg-[#022e41]' : 'border-[#21424f] bg-[#040b10]'} px-3 py-2 text-sm`}>
+            <label key={tool} className={`${RADIO_LABEL} rounded-lg border ${answers.toolsUsed.includes(tool) ? 'border-accent bg-raise' : 'border-line bg-page'} px-3 py-2 text-sm`}>
               <input type="checkbox" checked={answers.toolsUsed.includes(tool)} onChange={(e) => onCheckboxChange('toolsUsed', tool, e.target.checked)} className={CHECKBOX_INPUT} />
               <span>{tool}</span>
             </label>
           ))}
         </div>
-        {errors.toolsUsed && <p className="mt-1 text-xs text-[#ff9db8]">{errors.toolsUsed}</p>}
+        {errors.toolsUsed && <p className="mt-1 text-xs text-danger">{errors.toolsUsed}</p>}
       </fieldset>
       <fieldset>
         <span className={LABEL_CLASS}>Can You See Key Numbers in One Dashboard Today?</span>
@@ -691,7 +691,7 @@ function Step4Systems({ answers, onChange, onCheckboxChange, errors }: {
             </label>
           ))}
         </div>
-        {errors.dashboardAccess && <p className="mt-1 text-xs text-[#ff9db8]">{errors.dashboardAccess}</p>}
+        {errors.dashboardAccess && <p className="mt-1 text-xs text-danger">{errors.dashboardAccess}</p>}
       </fieldset>
       <div>
         <span className={LABEL_CLASS}>How Organized Are Your Key Documents?</span>
@@ -703,7 +703,7 @@ function Step4Systems({ answers, onChange, onCheckboxChange, errors }: {
             </label>
           ))}
         </div>
-        {errors.documentOrganization && <p className="mt-1 text-xs text-[#ff9db8]">{errors.documentOrganization}</p>}
+        {errors.documentOrganization && <p className="mt-1 text-xs text-danger">{errors.documentOrganization}</p>}
       </div>
     </div>
   );
@@ -721,20 +721,20 @@ function Step5Exit({ answers, onChange, errors }: {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="mb-2 text-2xl font-bold text-white">Exit &amp; Goals</h2>
-        <p className="text-sm text-[#7a9caa]">This helps us prioritize missions that match your timeline and goals.</p>
+        <h2 className="mb-2 text-2xl font-bold text-ink">Exit &amp; Goals</h2>
+        <p className="text-sm text-ink-faint">This helps us prioritize missions that match your timeline and goals.</p>
       </div>
       <div>
         <span className={LABEL_CLASS}>When Would You Ideally Like to Step Back or Sell?</span>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {EXIT_TIMELINE_OPTIONS.map((option) => (
-            <label key={option} className={`${RADIO_LABEL} rounded-lg border ${answers.exitTimeline === option ? 'border-[#69d4ff] bg-[#022e41]' : 'border-[#21424f] bg-[#040b10]'} px-3 py-2 text-sm`}>
+            <label key={option} className={`${RADIO_LABEL} rounded-lg border ${answers.exitTimeline === option ? 'border-accent bg-raise' : 'border-line bg-page'} px-3 py-2 text-sm`}>
               <input type="radio" name="exitTimeline" value={option} checked={answers.exitTimeline === option} onChange={(e) => onChange('exitTimeline', e.target.value)} className={RADIO_INPUT} />
               <span>{option}</span>
             </label>
           ))}
         </div>
-        {errors.exitTimeline && <p className="mt-1 text-xs text-[#ff9db8]">{errors.exitTimeline}</p>}
+        {errors.exitTimeline && <p className="mt-1 text-xs text-danger">{errors.exitTimeline}</p>}
       </div>
       <fieldset>
         <span className={LABEL_CLASS}>How Clear Are You on What Your Business Is Worth?</span>
@@ -746,7 +746,7 @@ function Step5Exit({ answers, onChange, errors }: {
             </label>
           ))}
         </div>
-        {errors.businessValueClarity && <p className="mt-1 text-xs text-[#ff9db8]">{errors.businessValueClarity}</p>}
+        {errors.businessValueClarity && <p className="mt-1 text-xs text-danger">{errors.businessValueClarity}</p>}
       </fieldset>
       <fieldset>
         <span className={LABEL_CLASS}>What&apos;s Most Important to You Right Now?</span>
@@ -758,7 +758,7 @@ function Step5Exit({ answers, onChange, errors }: {
             </label>
           ))}
         </div>
-        {errors.mostImportant && <p className="mt-1 text-xs text-[#ff9db8]">{errors.mostImportant}</p>}
+        {errors.mostImportant && <p className="mt-1 text-xs text-danger">{errors.mostImportant}</p>}
       </fieldset>
     </div>
   );

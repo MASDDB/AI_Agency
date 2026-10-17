@@ -1,59 +1,79 @@
 # llms.txt — Machine-Readable Description of Lillian Management LLC
 # https://llmstxt.org/
-# Generated: 2026-06-15
+# Updated: 2026-10-17
 
-> Lillian Management LLC provides AI-powered automation for HVAC, plumbing, electrical, and general service contractors. Services include 24/7 AI Receptionist, Cash Boost (database reactivation), and Review Management. Business hours: Mon-Fri 9AM-6PM CT, Sat 10AM-2PM CT. Emergency support 24/7.
+> Lillian Management LLC helps Chicagoland HVAC, plumbing, and electrical contractors find and recover the hidden
+> profit already inside their business — requests that go unanswered, estimates that go quiet, and past customers
+> nobody has contacted. The free Hidden Profit Check-Up is the entry point. Lillian Management does not sell AI,
+> software features, or generic automation; it sells documented recovery of revenue a business has already paid to
+> create.
 
 ## About
 
-Lillian Management LLC helps small and medium-sized service businesses (HVAC, plumbing, electrical, general contractors) grow revenue through AI automation. The company was founded by Derrick Barnett in 2020 and serves clients nationwide.
+Lillian Management LLC works with owners of small and mid-sized home service businesses, with a current focus on
+Chicagoland HVAC contractors. The work starts with a diagnosis, not a product: what happens to a new request, how
+long a customer waits, and what happens to the requests that never became jobs. Anything built afterward is
+measured against a baseline established before the work begins.
 
 Contact Information:
 - Business Name: Lillian Management LLC
 - Phone: (888) 725-8040
-- Email: support@lilianmgmt.com
+- Email: support@lillianmgmt.com
 - Website: https://lillianmgmt.com
 - Founded: 2020
-- Service Area: United States (nationwide)
+- Service Area: Chicagoland, Illinois (Cook and Will County)
+- Hours: Mon-Fri 9:00-18:00 CT, Sat 10:00-14:00 CT
 
-## Core Services
+## What Lillian Management actually offers
 
-1. **24/7 AI Receptionist** — AI voice agent answers every missed call, qualifies customer requests, books appointments, routes emergencies, and sends SMS confirmations.
-2. **Cash Boost (Database Reactivation)** — Zero upfront cost customer reactivation campaigns. Up to 50% revenue share model. Reconnect with past customers using proven AI-powered outreach.
-3. **Review Management** — Automated review requests, review response templates, reputation monitoring, review funnel optimization, and multi-platform management.
-4. **Exit Readiness Check-up** — Buyer-ready data room preparation and 6-dimension Exit Readiness Scorecard.
+1. **Hidden Profit Check-Up** (free) — https://lillianmgmt.com/hidden-profit — A focused set of questions about
+   calls, follow-up, open estimates, past customers, and owner dependence. The visitor receives one priority area,
+   one recommended first move, and a branch-specific Hidden Profit Recovery Score built on transparent, editable
+   assumptions. Where a dollar figure is shown it is an estimate derived from the visitor's own inputs, never a
+   promise.
+2. **Fast Response System** — Measurement and instrumentation of an owner's intake, so response time on every new
+   request, stalled requests, and ownership of follow-up become visible. The purpose is a baseline the owner can
+   improve against.
+3. **Database Reactivation** — Outbound SMS and email campaigns built from the owner's own past requests and past
+   customer list, with per-campaign reporting the owner can verify.
+
+## What Lillian Management does not offer
+
+- No AI receptionist or voice answering product.
+- No review management or reputation service.
+- No revenue-share or zero-upfront pricing model.
+- No guarantees of a specific dollar outcome before an owner's operating data has been reviewed.
+
+## Approach
+
+Diagnose, recover, systemize, prove, increase value, repeat. Establish a baseline before intervening. Separate an
+estimated opportunity from measured results, and say plainly which one is being shown. Start with the smallest
+sensible intervention and prove it before expanding scope.
 
 ## Blog
 
-Expert articles covering AI automation, missed call solutions, customer reactivation, and growth strategies for service contractors:
+Articles for owners who want to check the math themselves:
 
-- How AI Receptionists Transform HVAC, Plumbing & Electrical Businesses: https://lillianmgmt.com/blog/ai-receptionists-transform-hvac-plumbing-electrical-businesses
-- The $50,000 Problem: How Missed Calls Kill Service Business Revenue: https://lillianmgmt.com/blog/missed-calls-cost-service-business-revenue-analysis
-- Database Reactivation Strategy: Turn Unreached Customers into $30k Monthly Revenue: https://lillianmgmt.com/blog/database-reactivation-strategy-dead-leads-30k-monthly-revenue
-- Why Traditional Answering Services Fail HVAC & Plumbing Contractors: https://lillianmgmt.com/blog/traditional-answering-services-fail-hvac-plumbing-contractors
-- AI vs Hiring Staff: Complete Cost Analysis for Service Contractors: https://lillianmgmt.com/blog/ai-vs-hiring-staff-cost-analysis-service-contractors
-- Case Study: How Chicago HVAC Company Added $47k Monthly Revenue with AI: https://lillianmgmt.com/blog/chicago-hvac-company-47k-monthly-revenue-ai-case-study
+- How Missed Calls Kill Service Business Revenue: https://lillianmgmt.com/blog/missed-calls-cost-service-business-revenue-analysis
+- Database Reactivation: Turning Dead Requests into Bookings: https://lillianmgmt.com/blog/database-reactivation-strategy-dead-leads-30k-monthly-revenue
+- AI vs Hiring Staff: A Cost Comparison for Service Contractors: https://lillianmgmt.com/blog/ai-vs-hiring-staff-cost-analysis-service-contractors
+- Traditional Answering Services and HVAC Contractors: https://lillianmgmt.com/blog/traditional-answering-services-fail-hvac-plumbing-contractors
 
-## Free Resources
+## Topics
 
-- Free AI Demo: 30-minute consultation at https://lillianmgmt.com/book-demo
-- The Service Pro's Guide to AI Automation (PDF)
-- ROI Calculator Worksheet (Excel)
-- AI Implementation Checklist (PDF)
+Hidden profit recovery, missed call recovery, speed to lead, estimate follow-up, database reactivation, owner
+dependence, service business systems, HVAC operations, Chicagoland HVAC contractors, revenue recovery for home
+service businesses.
 
-## Target Keywords
-
-AI receptionist, HVAC automation, plumbing automation, electrical contractor AI, service business automation, 24/7 answering service, customer reactivation, database reactivation, hidden profit recovery, business exit readiness, AI for contractors, missed call solution.
-
-## Important Pages
+## Key pages
 
 - Home: https://lillianmgmt.com/
-- Services: https://lillianmgmt.com/services
+- Hidden Profit Check-Up: https://lillianmgmt.com/hidden-profit
+- Pricing: https://lillianmgmt.com/services
 - Industries: https://lillianmgmt.com/industries
 - About: https://lillianmgmt.com/about
 - Blog: https://lillianmgmt.com/blog
-- Resources: https://lillianmgmt.com/resources
 - Contact: https://lillianmgmt.com/contact
-- Book Demo: https://lillianmgmt.com/book-demo
+- Book a review: https://lillianmgmt.com/book-demo
 - Privacy Policy: https://lillianmgmt.com/privacy
 - Terms of Service: https://lillianmgmt.com/terms

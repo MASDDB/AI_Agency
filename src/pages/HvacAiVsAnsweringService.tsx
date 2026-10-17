@@ -81,62 +81,62 @@ const HvacAiVsAnsweringService: React.FC = () => {
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
 
-      <section className="bg-[#03070a] py-16">
+      <section className="bg-page py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-[#69d4ff] font-semibold mb-4">Head-to-Head Comparison for Chicagoland HVAC Contractors</motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl font-bold text-white mb-6">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-accent font-semibold mb-4">Head-to-Head Comparison for Chicagoland HVAC Contractors</motion.div>
+          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl font-bold text-ink mb-6">
             AI Receptionist vs. HVAC Answering Service
           </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-[#a5c2cf] mb-8">
+          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-ink-soft mb-8">
             One costs $1,250/month with unlimited calls. The other costs $4,050/month with hidden fees. Both claim to answer your phones. Only one actually books appointments while the customer is still on the line.
           </motion.p>
         </div>
       </section>
 
       {/* Scoreboard */}
-      <section className="py-12 bg-[#032636]">
+      <section className="py-12 bg-surface">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="bg-[#03070a] border-2 border-[#69d4ff] p-6 rounded-lg text-center">
-              <div className="text-[#69d4ff] font-semibold mb-2">Lillian AI Receptionist</div>
-              <div className="text-4xl font-bold text-white">{lillianWins}<span className="text-xl text-[#a5c2cf]">/{comparisonRows.length}</span></div>
-              <div className="text-[#a5c2cf] text-sm">Categories Won</div>
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="bg-page border-2 border-accent p-6 rounded-lg text-center">
+              <div className="text-accent font-semibold mb-2">Lillian AI Receptionist</div>
+              <div className="text-4xl font-bold text-ink">{lillianWins}<span className="text-xl text-ink-soft">/{comparisonRows.length}</span></div>
+              <div className="text-ink-soft text-sm">Categories Won</div>
             </motion.div>
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-[#03070a] border-2 border-[#a5c2cf] p-6 rounded-lg text-center">
-              <div className="text-[#a5c2cf] font-semibold mb-2">Traditional Answering Service</div>
-              <div className="text-4xl font-bold text-white">{traditionalWins}<span className="text-xl text-[#a5c2cf]">/{comparisonRows.length}</span></div>
-              <div className="text-[#a5c2cf] text-sm">Categories Won</div>
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-page border-2 border-ink-soft p-6 rounded-lg text-center">
+              <div className="text-ink-soft font-semibold mb-2">Traditional Answering Service</div>
+              <div className="text-4xl font-bold text-ink">{traditionalWins}<span className="text-xl text-ink-soft">/{comparisonRows.length}</span></div>
+              <div className="text-ink-soft text-sm">Categories Won</div>
             </motion.div>
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="bg-red-900/20 border-2 border-red-500 p-6 rounded-lg text-center">
               <div className="text-red-400 font-semibold mb-2">Monthly Cost Difference</div>
-              <div className="text-4xl font-bold text-white">$2,800</div>
-              <div className="text-[#a5c2cf] text-sm">More expensive vs Lillian</div>
+              <div className="text-4xl font-bold text-ink">$2,800</div>
+              <div className="text-ink-soft text-sm">More expensive vs Lillian</div>
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* Full Comparison Table */}
-      <section className="py-20 bg-[#03070a]">
+      <section className="py-20 bg-page">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-white mb-8 text-center">Feature-by-Feature Breakdown</h2>
+          <h2 className="text-3xl font-bold text-ink mb-8 text-center">Feature-by-Feature Breakdown</h2>
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
-                <tr className="border-b-2 border-[#69d4ff]">
-                  <th className="py-4 text-[#a5c2cf] font-semibold w-1/3">Feature</th>
-                  <th className="py-4 text-[#69d4ff] font-semibold w-1/3">Lillian AI Receptionist</th>
-                  <th className="py-4 text-[#a5c2cf] font-semibold w-1/3">Traditional Answering Service</th>
+                <tr className="border-b-2 border-accent">
+                  <th className="py-4 text-ink-soft font-semibold w-1/3">Feature</th>
+                  <th className="py-4 text-accent font-semibold w-1/3">Lillian AI Receptionist</th>
+                  <th className="py-4 text-ink-soft font-semibold w-1/3">Traditional Answering Service</th>
                 </tr>
               </thead>
-              <tbody className="text-[#a5c2cf]">
+              <tbody className="text-ink-soft">
                 {comparisonRows.map((row, i) => (
-                  <tr key={i} className="border-b border-[#032636]">
-                    <td className="py-4"><strong className="text-white">{row.feature}</strong></td>
+                  <tr key={i} className="border-b border-line">
+                    <td className="py-4"><strong className="text-ink">{row.feature}</strong></td>
                     <td className="py-4">
                       <div className="flex items-start">
                         <CheckCircle className="h-4 w-4 text-green-400 mr-2 mt-1 flex-shrink-0" />
-                        <span className={row.winner === 'lillian' ? 'text-white' : ''}>{row.lillian}</span>
+                        <span className={row.winner === 'lillian' ? 'text-ink' : ''}>{row.lillian}</span>
                       </div>
                     </td>
                     <td className="py-4">
@@ -158,11 +158,11 @@ const HvacAiVsAnsweringService: React.FC = () => {
       </section>
 
       {/* Cost Breakdown */}
-      <section className="py-20 bg-[#032636]">
+      <section className="py-20 bg-surface">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-white mb-8 text-center">The Hidden Cost Problem</h2>
-          <p className="text-lg text-[#a5c2cf] text-center mb-8">
-            Most HVAC contractors do not realize how much the <strong className="text-white">"extras"</strong> add up. Here is the real all-in cost comparison during peak season (January or July).
+          <h2 className="text-3xl font-bold text-ink mb-8 text-center">The Hidden Cost Problem</h2>
+          <p className="text-lg text-ink-soft text-center mb-8">
+            Most HVAC contractors do not realize how much the <strong className="text-ink">"extras"</strong> add up. Here is the real all-in cost comparison during peak season (January or July).
           </p>
 
           <div className="space-y-3">
@@ -174,14 +174,14 @@ const HvacAiVsAnsweringService: React.FC = () => {
                 className={`flex justify-between items-center p-4 rounded-lg ${
                   row.label.includes('TOTAL') ? 'bg-red-900/20 border border-red-500' : 
                   row.label.includes('Lillian') ? 'bg-green-900/20 border border-green-500' :
-                  'bg-[#03070a] border border-[#032636]'
+                  'bg-page border border-line'
                 }`}
               >
                 <div>
-                  <div className={`font-semibold ${row.label.includes('Lillian') || row.label.includes('TOTAL') ? 'text-white' : 'text-[#a5c2cf]'}`}>{row.label}</div>
-                  <div className="text-sm text-[#a5c2cf]">{row.notes}</div>
+                  <div className={`font-semibold ${row.label.includes('Lillian') || row.label.includes('TOTAL') ? 'text-ink' : 'text-ink-soft'}`}>{row.label}</div>
+                  <div className="text-sm text-ink-soft">{row.notes}</div>
                 </div>
-                <div className={`text-xl font-bold ${row.label.includes('Lillian') ? 'text-green-400' : row.label.includes('TOTAL') ? 'text-red-400' : 'text-[#a5c2cf]'}`}>{row.price}</div>
+                <div className={`text-xl font-bold ${row.label.includes('Lillian') ? 'text-green-400' : row.label.includes('TOTAL') ? 'text-red-400' : 'text-ink-soft'}`}>{row.price}</div>
               </motion.div>
             ))}
           </div>
@@ -189,13 +189,13 @@ const HvacAiVsAnsweringService: React.FC = () => {
       </section>
 
       {/* ROI Analysis */}
-      <section className="py-20 bg-[#03070a]">
+      <section className="py-20 bg-page">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-white mb-6 text-center">Which One Actually Makes You Money?</h2>
+          <h2 className="text-3xl font-bold text-ink mb-6 text-center">Which One Actually Makes You Money?</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-[#032636] border border-red-500/30 p-6 rounded-lg">
-              <div className="flex items-center mb-4"><AlertTriangle className="h-6 w-6 text-red-400 mr-2" /><span className="text-white font-semibold">Traditional Answering Service</span></div>
-              <ul className="space-y-3 text-[#a5c2cf]">
+            <div className="bg-surface border border-red-500/30 p-6 rounded-lg">
+              <div className="flex items-center mb-4"><AlertTriangle className="h-6 w-6 text-red-400 mr-2" /><span className="text-ink font-semibold">Traditional Answering Service</span></div>
+              <ul className="space-y-3 text-ink-soft">
                 <li>Takes messages. You still call back to book.</li>
                 <li>No calendar integration — double-bookings still happen.</li>
                 <li>Operators ask generic "May I take a message?" scripts.</li>
@@ -203,11 +203,11 @@ const HvacAiVsAnsweringService: React.FC = () => {
                 <li>You pay $4,050/month for a message-taking service.</li>
               </ul>
               <div className="mt-4 text-2xl font-bold text-red-400">ROI: Negative</div>
-              <div className="text-sm text-[#a5c2cf]">You spend money to add delay.</div>
+              <div className="text-sm text-ink-soft">You spend money to add delay.</div>
             </div>
-            <div className="bg-[#032636] border border-green-500/30 p-6 rounded-lg">
-              <div className="flex items-center mb-4"><Shield className="h-6 w-6 text-green-400 mr-2" /><span className="text-white font-semibold">Lillian AI Receptionist</span></div>
-              <ul className="space-y-3 text-[#a5c2cf]">
+            <div className="bg-surface border border-green-500/30 p-6 rounded-lg">
+              <div className="flex items-center mb-4"><Shield className="h-6 w-6 text-green-400 mr-2" /><span className="text-ink font-semibold">Lillian AI Receptionist</span></div>
+              <ul className="space-y-3 text-ink-soft">
                 <li>Books appointments directly into your calendar.</li>
                 <li>Qualifies emergencies and routes instantly.</li>
                 <li>Answers with HVAC-specific knowledge on first contact.</li>
@@ -215,30 +215,30 @@ const HvacAiVsAnsweringService: React.FC = () => {
                 <li>You pay $1,250/month for a revenue-capturing system.</li>
               </ul>
               <div className="mt-4 text-2xl font-bold text-green-400">1,247% ROI</div>
-              <div className="text-sm text-[#a5c2cf]">$37k revenue gain on $1,250 investment.</div>
+              <div className="text-sm text-ink-soft">$37k revenue gain on $1,250 investment.</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Testimonial */}
-      <section className="py-20 bg-[#032636]">
+      <section className="py-20 bg-surface">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="bg-[#03070a] border border-[#69d4ff] rounded-lg p-8">
-            <div className="flex justify-center mb-4">{[...Array(5)].map((_, i) => <Star key={i} className="h-6 w-6 text-[#69d4ff] fill-current" />)}</div>
-            <blockquote className="text-xl text-[#a5c2cf] italic mb-4">
-              "We switched from a $2,800/month answering service to Lillian's AI. The answering service took messages. Lillian's AI <strong className="text-white">books appointments</strong>. That single difference added $28,000 to our monthly revenue. I should have done this years ago."
+          <div className="bg-page border border-accent rounded-lg p-8">
+            <div className="flex justify-center mb-4">{[...Array(5)].map((_, i) => <Star key={i} className="h-6 w-6 text-accent fill-current" />)}</div>
+            <blockquote className="text-xl text-ink-soft italic mb-4">
+              "We switched from a $2,800/month answering service to Lillian's AI. The answering service took messages. Lillian's AI <strong className="text-ink">books appointments</strong>. That single difference added $28,000 to our monthly revenue. I should have done this years ago."
             </blockquote>
-            <div className="text-white font-semibold">Sarah Martinez</div>
-            <div className="text-[#a5c2cf]">Elite Plumbing Co — DuPage County, IL</div>
+            <div className="text-ink font-semibold">Sarah Martinez</div>
+            <div className="text-ink-soft">Elite Plumbing Co — DuPage County, IL</div>
           </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="py-20 bg-[#03070a]">
+      <section className="py-20 bg-page">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-white mb-8 text-center">Frequently Asked Questions</h2>
+          <h2 className="text-3xl font-bold text-ink mb-8 text-center">Frequently Asked Questions</h2>
           <div className="space-y-4">
             {[
               { q: 'Can I use both? AI receptionist plus answering service as backup?', a: 'You can, but you will not need to. The AI handles unlimited calls simultaneously. In the rare edge case where a human touch is needed, the AI can transfer the call to your office. Most contractors cancel their answering service entirely within the first 60 days.' },
@@ -246,9 +246,9 @@ const HvacAiVsAnsweringService: React.FC = () => {
               { q: 'Does it work with my existing HVAC software?', a: 'Yes. The AI integrates with Google Calendar, Outlook, and most major scheduling platforms via Zapier. For proprietary systems, we build a custom webhook during your 48-hour setup window.' },
               { q: 'How fast can I cancel my current answering service?', a: 'Most answering services require 30 days notice. Book your Lillian demo today, and we can have the AI live within 48 hours of your kickoff call. Cancel your old service once you see the AI handling calls.' },
             ].map((faq, i) => (
-              <div key={i} className="bg-[#032636] border border-[#69d4ff] p-6 rounded-lg">
-                <h3 className="text-lg font-semibold text-white mb-2">{faq.q}</h3>
-                <p className="text-[#a5c2cf]">{faq.a}</p>
+              <div key={i} className="bg-surface border border-accent p-6 rounded-lg">
+                <h3 className="text-lg font-semibold text-ink mb-2">{faq.q}</h3>
+                <p className="text-ink-soft">{faq.a}</p>
               </div>
             ))}
           </div>
@@ -256,30 +256,30 @@ const HvacAiVsAnsweringService: React.FC = () => {
       </section>
 
       {/* Internal Links */}
-      <section className="py-12 bg-[#032636]">
+      <section className="py-12 bg-surface">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h3 className="text-lg font-semibold text-white mb-4">Continue Reading</h3>
+          <h3 className="text-lg font-semibold text-ink mb-4">Continue Reading</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <Link to="/hvac-receptionist-chicago" className="bg-[#03070a] border border-[#69d4ff] p-4 rounded-lg hover:bg-[#03070a]/80 transition-colors">
-              <div className="text-[#69d4ff] font-semibold">AI Receptionist for HVAC Companies in Chicagoland →</div>
-              <div className="text-[#a5c2cf] text-sm">The core money page with pricing, features, and demo booking.</div>
+            <Link to="/hvac-receptionist-chicago" className="bg-page border border-accent p-4 rounded-lg hover:bg-page/80 transition-colors">
+              <div className="text-accent font-semibold">AI Receptionist for HVAC Companies in Chicagoland →</div>
+              <div className="text-ink-soft text-sm">The core money page with pricing, features, and demo booking.</div>
             </Link>
-            <Link to="/hvac-missed-call-cost" className="bg-[#03070a] border border-[#69d4ff] p-4 rounded-lg hover:bg-[#03070a]/80 transition-colors">
-              <div className="text-[#69d4ff] font-semibold">How Much Revenue HVAC Companies Lose From Missed Calls →</div>
-              <div className="text-[#a5c2cf] text-sm">Interactive calculator showing your exact revenue loss.</div>
+            <Link to="/hvac-missed-call-cost" className="bg-page border border-accent p-4 rounded-lg hover:bg-page/80 transition-colors">
+              <div className="text-accent font-semibold">How Much Revenue HVAC Companies Lose From Missed Calls →</div>
+              <div className="text-ink-soft text-sm">Interactive calculator showing your exact revenue loss.</div>
             </Link>
           </div>
         </div>
       </section>
 
       {/* Final CTA */}
-      <section className="py-20 bg-gradient-to-r from-[#69d4ff] to-[#032636]">
+      <section className="cta-band py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">See the Difference in 30 Minutes</h2>
-          <p className="text-xl text-[#a5c2cf] mb-8">
+          <h2 className="text-3xl font-bold text-ink mb-4">See the Difference in 30 Minutes</h2>
+          <p className="text-xl text-ink-soft mb-8">
             Book a free demo. We will simulate an HVAC emergency call and show you exactly how the AI books the appointment while your competitor's phone rings to voicemail.
           </p>
-          <Link to="/book-demo" className="inline-flex items-center bg-white text-[#032636] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-[#a5c2cf] transition-colors shadow-lg">
+          <Link to="/book-demo" className="inline-flex items-center bg-raise text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-accent hover:text-accent-ink transition-colors shadow-lg">
             Book Free HVAC Demo<ArrowRight className="ml-2 h-5 w-5" />
           </Link>
         </div>
