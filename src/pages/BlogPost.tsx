@@ -8,14 +8,14 @@ const BlogPost: React.FC = () => {
 
  const blogPosts = {
   'ai-receptionists-transform-hvac-plumbing-electrical-businesses': {
-   title: 'How AI Receptionists Transform HVAC, Plumbing & Electrical Businesses',
-   metaTitle: 'How AI Receptionists Transform HVAC, Plumbing & Electrical Businesses | 2024 Guide',
-   metaDescription: 'AI receptionists are helping HVAC, plumbing, and electrical contractors answer every call 24/7, book more jobs, and stop losing revenue to missed calls. Here is how it works.',
+   title: 'How Missed Calls Quietly Cost HVAC, Plumbing & Electrical Businesses',
+   metaTitle: 'How Missed Calls Quietly Cost HVAC, Plumbing & Electrical Businesses',
+   metaDescription: 'What happens to the calls a contractor cannot pick up, what it costs over a year, and how to check your own numbers.',
    author: 'Derrick Barnett',
    publishDate: 'March 15, 2024',
    readTime: '8 min read',
-   category: 'AI Technology',
-   excerpt: 'Complete guide to implementing AI phone systems that capture every customer, qualify prospects instantly, and book appointments 24/7 for service contractors.',
+   category: 'Missed Calls',
+   excerpt: 'What actually happens to a call your office cannot pick up, what it costs over a year, and how to tell whether your own numbers hide the same problem.',
    content: `
     <p>It happens to every contractor at some point. You are knee-deep in a job, your phone rings, you cannot get to it, and by the time you call back the customer has already booked someone else. That single missed call might have been worth $400, $800, or in the case of a commercial client, several thousand dollars.</p>
 
@@ -125,12 +125,12 @@ const BlogPost: React.FC = () => {
   'missed-calls-cost-service-business-revenue-analysis': {
    title: 'The $50,000 Problem: How Missed Calls Kill Service Business Revenue',
    metaTitle: 'How Much Revenue Are Missed Calls Costing Your Service Business? | 2024 Analysis',
-   metaDescription: 'Most HVAC, plumbing, and electrical contractors are losing $50,000 or more every year from missed calls. Here is the exact math and what to do about it.',
+   metaDescription: 'How missed calls turn into lost jobs, how to work out the number for your own business, and why buying more leads first usually makes it worse.',
    author: 'Derrick Barnett',
    publishDate: 'March 10, 2024',
    readTime: '6 min read',
    category: 'Business Growth',
-   excerpt: 'Shocking analysis reveals service contractors lose $50,000+ annually from missed calls. Learn the exact cost calculation and proven solutions to capture every opportunity.',
+   excerpt: 'The arithmetic behind a missed call, worked with your own job value and call volume, and what to fix first.',
    content: `
     <p>Most contractors know they miss calls. What they do not know is what those missed calls actually cost them, not in some vague, hand-wavy sense, but in real dollars that should have landed in their bank account.</p>
 
@@ -218,14 +218,14 @@ const BlogPost: React.FC = () => {
    `
   },
   'database-reactivation-strategy-dead-customers-30k-monthly-revenue': {
-   title: 'Database Reactivation Strategy: Turn Dead customers into $30k Monthly Revenue',
+   title: 'Database Reactivation: Turning Past Customers into Booked Jobs',
    metaTitle: 'Database Reactivation for Service Contractors: How to Earn Revenue from customers You Already Own',
    metaDescription: 'Most contractors are sitting on thousands of dollars in unconverted customers. Here is a practical reactivation strategy that turns cold contacts into booked jobs without spending on new advertising.',
    author: 'Derrick Barnett',
    publishDate: 'March 5, 2024',
    readTime: '10 min read',
    category: 'Customer Acquisition',
-   excerpt: 'Step-by-step blueprint for reactivating cold customers using AI-powered campaigns. Real case study shows how one HVAC company generated $30k in 60 days from old prospects.',
+   excerpt: 'A practical sequence for contacting past customers, and how to estimate what your own list is worth before you spend anything.',
    content: `
     <p>Every contractor has a list somewhere. A spreadsheet, a CRM, a pile of business cards in a drawer, a stack of quote sheets that never turned into jobs. Contacts from people who called, got a quote, and went quiet. Past customers who used you once and never came back. customers from advertising campaigns that did not convert the first time.</p>
 
@@ -311,12 +311,12 @@ const BlogPost: React.FC = () => {
   'traditional-answering-services-fail-hvac-plumbing-contractors': {
    title: 'Why Traditional Answering Services Fail HVAC & Plumbing Contractors',
    metaTitle: 'Why Traditional Answering Services Do Not Work for Trade Contractors: An Honest Assessment',
-   metaDescription: 'Traditional answering services were not built for HVAC, plumbing, or electrical businesses. Here is a detailed look at where they fall short and what contractors are switching to instead.',
+   metaDescription: 'Where an answering service stops short for a contractor, and the five questions to ask before you pay another monthly bill.',
    author: 'Derrick Barnett',
    publishDate: 'February 28, 2024',
    readTime: '7 min read',
    category: 'Industry Insights',
-   excerpt: 'Detailed comparison of human vs AI answering services for contractors. Discover why 73% of service pros are switching to AI and the 5 critical limitations of traditional services.',
+   excerpt: 'What happens to the demand a contractor already paid for, and how to check it in your own numbers.',
    content: `
     <p>Traditional answering services were not built for trade contractors. They were built for general businesses that need someone to take messages and relay information. When you use one for an HVAC, plumbing, or electrical company, you are asking a general-purpose tool to do a specialized job, and the gaps show up in your revenue numbers.</p>
 
@@ -380,14 +380,14 @@ const BlogPost: React.FC = () => {
    `
   },
   'ai-vs-hiring-staff-cost-analysis-service-contractors': {
-   title: 'AI vs Hiring Staff: Complete Cost Analysis for Service Contractors',
-   metaTitle: 'AI vs Hiring a Receptionist: What Trade Contractors Actually Pay and Get in Return',
-   metaDescription: 'A grounded look at the real costs of hiring front-office staff versus deploying AI call handling for HVAC, plumbing, and electrical contractors. No inflated ROI claims, just the actual numbers.',
+   title: 'Another Hire or Better Follow-Up: A Cost Comparison for Service Contractors',
+   metaTitle: 'Another Hire or Better Follow-Up: What Contractors Actually Pay and Get in Return',
+   metaDescription: 'A plain-language look at the demand a service business already has, and how to tell whether money is being left behind.',
    author: 'Derrick Barnett',
    publishDate: 'February 20, 2024',
    readTime: '12 min read',
    category: 'Cost Analysis',
-   excerpt: 'Comprehensive ROI analysis comparing AI automation vs hiring for HVAC, plumbing, and electrical businesses. Includes salary, benefits, training costs, and productivity metrics.',
+   excerpt: 'What happens to the demand a contractor already paid for, and how to check it in your own numbers.',
    content: `
     <p>At some point, every growing contractor business faces the same decision: the phone volume is more than one person can comfortably manage, and something has to change. The two most common options are hiring a dedicated receptionist or dispatcher, or deploying an AI system to handle inbound calls. This article lays out what each actually costs and what you get for that spend, without the inflated ROI projections that tend to populate articles like this one.</p>
 
@@ -456,101 +456,6 @@ const BlogPost: React.FC = () => {
     <p><strong>If you want to run the numbers for your specific business, including your current call volume, after-hours percentage, and average job value, <a href="/book-demo" class="text-accent hover:underline">book a free consultation here</a>. We will work through the actual figures rather than hypothetical projections.</strong></p>
    `
   },
-  'chicago-hvac-company-47k-monthly-revenue-ai-case-study': {
-   title: 'Case Study: How a Chicago HVAC Company Added $47k in Monthly Revenue with AI in 90 Days',
-   metaTitle: 'Chicago HVAC Company Added $47k Monthly Revenue with AI in 90 Days | Case Study',
-   metaDescription: 'The complete story of how Comfort Masters HVAC in Chicago implemented AI call handling and grew monthly revenue by $47,000 in 90 days — told from the owner\'s perspective with the exact numbers.',
-   author: 'Derrick Barnett',
-   publishDate: 'February 15, 2024',
-   readTime: '15 min read',
-   category: 'Case Study',
-   excerpt: 'Complete breakdown of how Comfort Masters HVAC implemented AI systems and increased monthly revenue by $47,000 in 90 days. Includes exact strategies, costs, and results.',
-   content: `
-    <p>It was a Tuesday afternoon in July 2023, and Mike Thompson was on a rooftop in the loop finishing up a commercial inspection when his office called.</p>
-
-    <p>A property manager at a mid-sized office building in Oak Park had called about a full system failure. The building had 200 employees and no air conditioning in the middle of a Chicago summer. It was exactly the kind of high-urgency, high-value call that Mike had built his business to handle. It was worth $12,000 in immediate repairs, and the follow-on maintenance contract would have been another $35,000 a year.</p>
-
-    <p>But the call had gone to voicemail. His two office staff members were already handling three other calls when it came in, and by the time someone had a free moment to listen to messages, an hour and a half had passed. Mike called back at 4:15 PM. The property manager was polite but brief: "We already found someone. Thanks anyway."</p>
-
-    <p>Mike sat in his truck for a while after that. $47,000 in potential revenue. Gone. Not because his team wasn't good enough, not because his prices were wrong, not because a competitor outperformed him. Just because no one picked up the phone.</p>
-
-    <p>"That was the moment I stopped thinking of the phone system as something I'd deal with eventually," Mike said. "I drove back to the office and started researching that same evening."</p>
-
-    <h2>The Problem That Had Been Growing for Years</h2>
-
-    <p>Comfort Masters HVAC was, by any measure, a successful business. Mike had built it from a two-person operation into a team of eight technicians plus two office staff, serving Cook and DuPage Counties with residential and commercial HVAC installation, repair, and maintenance. Annual revenue was sitting around $2.1 million. The business had a good reputation and steady referral flow.</p>
-
-    <p>But underneath that success, there was a problem that Mike had been quietly aware of for years and had never fully solved. The business was receiving 60 to 80 calls a day. His two office staff members were good at their jobs, but they were also human beings who could only handle one call at a time, who took lunch breaks, who left at 5 PM, and who had off days like everyone else. During peak periods, call answer rates dropped to 70 or 75 percent. After hours, everything went to voicemail. Emergency calls that came in after 5 PM were essentially lost until the next morning.</p>
-
-    <p>Mike had tried the obvious solutions. He had used a traditional answering service years earlier, but customers complained that the people answering knew nothing about HVAC and gave them wrong information. He had considered hiring a third office person, but at $45,000 or more per year plus benefits, that only solved the daytime problem and still left him with no coverage after hours or on weekends. And when that person inevitably quit after 18 months, the cycle started over.</p>
-
-    <p>The deeper problem was one that Mike could feel but hadn't fully quantified: every missed call wasn't just a lost job, it was a customer who had experienced his business at its worst. They had reached out when they needed help, gotten nothing, and moved on to someone else. Some of them would never try again.</p>
-
-    <h2>Why He Almost Didn't Try AI</h2>
-
-    <p>When Mike first started researching AI call handling, his gut reaction was skepticism. He had been burned by technology promises before. The answering service debacle had made him wary of anything that claimed to replicate what a knowledgeable human could do on the phone. HVAC calls are not simple. A homeowner describing a problem often doesn't know the right terminology. Understanding the difference between a refrigerant leak and a blower motor issue requires context, follow-up questions, and some diagnostic intuition. He wasn't convinced a software system could handle that.</p>
-
-    <p>What changed his mind was a conversation with another contractor — a plumbing company owner in the suburbs who had been using an AI system for six months. "He didn't pitch it to me," Mike recalled. "He just told me what had changed in his business. His after-hours call capture rate. The fact that his technicians were showing up to jobs with actual information instead of 'customer said something about the pipes.' That stuck with me."</p>
-
-    <p>Mike spent three weeks talking to providers, asking hard questions, and running numbers before he committed. His criteria were specific: the system had to be trainable on actual HVAC terminology and processes, it had to integrate with ServiceTitan, the CRM his business already ran on, and it had to handle emergency triage — not just take a message, but actually determine urgency and escalate appropriately. He found a setup that could do all three, agreed to a 90-day rollout, and signed on.</p>
-
-    <h2>The First 30 Days: Building the Foundation</h2>
-
-    <p>The first two weeks were not glamorous. Mike spent significant time working with the implementation team to train the system on Comfort Masters' specific business: the service area, the types of systems they worked on, the pricing structure, the difference between calls that needed same-day attention and calls that could be scheduled out, and the exact questions that produced useful job information. He pulled historical call recordings with customer permission and used them to refine how the AI identified urgency and handled the most common call types.</p>
-
-    <p>The system was integrated with ServiceTitan so that every call that produced an appointment created a job record with the intake information already populated. This was not a minor convenience. Before AI, Mike's technicians regularly showed up to jobs with incomplete information because the office had been too busy to do thorough intake. That was about to change.</p>
-
-    <p>During weeks three and four, Mike ran the AI in parallel with his existing staff. The AI handled roughly 30 percent of incoming calls while human staff monitored interactions and flagged anything that needed adjustment. There were rough edges. The emergency detection logic needed refinement — the system was initially escalating too aggressively on calls that were urgent but not true emergencies. The appointment booking logic needed tightening around the scheduling calendar. These were not failures; they were exactly the kind of feedback that made the system better.</p>
-
-    <p>By the end of the first month, the AI was handling calls competently enough that Mike was comfortable expanding its role. But the revenue numbers were already moving. In that first 30 days, the system booked 47 additional appointments that would previously have gone to voicemail or been dropped. At an average job value of $485, that was $22,795 in additional revenue. The system also captured 12 after-hours emergency calls that had previously been lost, adding $8,400 in emergency work. The first-month total increase was $31,195. The AI system cost for that month was under $650.</p>
-
-    <p>Mike went back and looked at that number for a while. He had been skeptical going in. He was no longer skeptical.</p>
-
-    <h2>The Middle 30 Days: Building Momentum</h2>
-
-    <p>With the foundation working, weeks five through eight focused on increasing the system's responsibility and letting Mike's office staff shift their focus. As the AI's call share increased from 50 percent to 70 percent to 85 percent to 95 percent by week eight, something interesting happened to the office team. They were no longer tethered to the phone. They had time to make outbound follow-up calls to customers who had inquired but not yet booked. They had time to actually think through scheduling instead of reacting to it. They had time to work on retention and upsell conversations with existing customers who were due for maintenance.</p>
-
-    <p>This shift produced a second revenue stream that Mike hadn't fully anticipated. His office staff, now freed from the relentless inbound grind, started converting more maintenance contract conversations. In month two alone, they sold eight new maintenance contracts. At $300 per contract annually, that was $2,400 in recurring revenue on top of the call capture gains.</p>
-
-    <p>Month two also showed the system's improving performance. Additional appointments booked climbed to 52, average job value increased to $510 as qualification improved and technicians arrived better prepared, and emergency calls captured hit 15. Total month two revenue increase was $40,120.</p>
-
-    <p>Mike noticed something else during this period that he hadn't expected. His Google reviews started improving. Customers were commenting specifically on response time and how quickly they were helped. One review read: "Called at 11 PM with no AC in the middle of July. Had a technician at the house by midnight. Saved us." That was a call that, under the old system, would have sat in voicemail until 8 AM the next day, by which point the customer would have called someone else and written a one-star review about being ignored.</p>
-
-    <h2>The Final 30 Days: Full Operation</h2>
-
-    <p>By the time weeks nine through twelve arrived, the system was running at full capacity. The AI was handling 98 percent of incoming calls with an average response time under two seconds. Eighty-five percent of calls were resolved without any escalation to human staff. The 15 percent that did escalate were the genuine edge cases — complex billing disputes, commercial clients building long-term relationships, and situations that required judgment the system wasn't designed to exercise.</p>
-
-    <p>Mike's technicians noticed the difference on every job. They were showing up with complete information: system type, age, problem description, whether the customer had a history with Comfort Masters, and what the customer had already tried. First-call resolution rates improved. Callbacks and return visits for unclear diagnoses dropped. The schedule was running tighter because appointments were qualified better before they were booked.</p>
-
-    <p>Month three results came in at 58 additional appointments booked, 18 after-hours emergency calls captured, 12 new maintenance contracts closed by the office team, and a total revenue increase for the month of $47,650. Across all three months, the additional revenue generated was $118,965. The total system cost for the 90-day period was $6,441.</p>
-
-    <p>Mike did the math. The system had paid for itself in the first 16 days.</p>
-
-    <h2>What the Numbers Don't Show</h2>
-
-    <p>The revenue figures tell a compelling story on their own, but Mike is quick to point out that some of what changed doesn't show up in a spreadsheet. The stress of running a business where every missed call felt like a failure — that lifted. The operational drag of technicians arriving at jobs without enough information — that cleared up. The cycle of hiring, training, and losing front-office staff — that stopped mattering as much, because the AI handled the high-volume intake work that had previously required constant human attention.</p>
-
-    <p>"I used to think about the phone constantly," Mike said. "If I was on a job site, I was half-thinking about what was happening back at the office. Now I'm just on the job. Everything is being handled." That shift in mental bandwidth is real, even if it doesn't appear on a revenue report.</p>
-
-    <p>His Google rating moved from 4.2 to 4.8 stars in the same period, driven largely by reviews that mentioned response time and professionalism on the first call. That improved reputation has its own long-term revenue implications that are still unfolding.</p>
-
-    <h2>What Mike Would Do Differently</h2>
-
-    <p>Asked what he would change if he were doing the 90-day rollout again, Mike's answer is direct: "I'd have done it two years earlier." The gradual rollout itself — starting at 30 percent and expanding from there over eight weeks — he would keep exactly as is. Running the AI in parallel with existing staff before increasing its share was what caught the rough edges early and built confidence in the system before depending on it fully. That deliberate pacing turned out to be the right call.</p>
-
-    <p>The one thing he underestimated was how quickly his office staff would adapt and find higher-value work to focus on once they weren't chained to the phones. "I thought there would be resistance," he said. "There wasn't. They wanted to do the work that actually required them. Nobody loves answering the same intake questions 50 times a day."</p>
-
-    <h2>The Bigger Picture</h2>
-
-    <p>Comfort Masters HVAC is not a unique business. It is a well-run, established contractor company serving a competitive metro market with a good team and a solid reputation. It did not have some unusual advantage that made AI work unusually well for it. What it had was a specific, measurable problem — missed calls and inconsistent intake — and a system that solved both of those problems directly.</p>
-
-    <p>The 90-day result of $47,000 in additional monthly revenue did not come from doing anything exotic. It came from answering the phone every time it rang, asking the right questions when it did, and getting that information in front of the right people before anyone had to ask for it. Those are not complicated outcomes. They are just outcomes that are very difficult for a small office team to deliver consistently at scale.</p>
-
-    <p>That is what the AI solved. Not magic. Just consistent execution of the basics, at every hour of the day, for every caller, without variation.</p>
-
-    <p><strong>If you want to see what a 90-day rollout would look like for your business — including what your specific call volume and job values suggest about potential impact — <a href="/book-demo" class="text-accent hover:underline">book a free consultation here</a>. We will map out the exact implementation plan and show you what the numbers look like before you commit to anything.</strong></p>
-   `
-  }
  };
 
  const post = blogPosts[slug as keyof typeof blogPosts];
