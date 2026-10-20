@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 
 const SUBMISSION_VERSION = 'hidden-profit-v1';
 const GOAL_SUBMISSION_VERSION = 'hidden-profit-v2';
@@ -8,6 +8,7 @@ const DEFAULT_TIMEOUT_MS = 8_000;
 const EXPERIMENT_ID = 'hidden_profit_quiz_v1';
 const RESULT_STORE_NAME = 'hidden-profit-results';
 const EMAIL_INDEX_STORE_NAME = 'hidden-profit-email-index';
+const REPORT_TOKEN_STORE_NAME = 'hidden-profit-report-tokens';
 const CONSENT_TEXT = 'I agree to receive my Hidden Profit Check-Up results by email from Lillian Management LLC. Optional marketing text/call consent is separately selected. Consent is not a condition of purchase. Message frequency varies; message and data rates may apply. Reply STOP to opt out or HELP for help.';
 
 const json = (statusCode, body) => ({
@@ -213,6 +214,26 @@ async function persistResultRecord(input, payload) {
   }
 }
 
+async function issueReportToken(payload, origin) {
+  const isLocalDev = process.env.CONTEXT === 'dev' || process.env.CONTEXT === 'test' || process.env.NETLIFY_DEV === 'true';
+  if (isLocalDev) return null;
+
+  try {
+    const { getStore } = await import('@netlify/blobs');
+    const token = randomBytes(18).toString('base64url');
+    const store = getStore(REPORT_TOKEN_STORE_NAME);
+    await store.setJSON(token, {
+      submissionId: payload.submission_id,
+      createdAt: payload.submitted_at,
+    });
+    const base = (process.env.URL || origin || 'https://lillianmgmt.com').replace(/\/$/, '');
+    return { token, url: `${base}/checkup/report/${token}` };
+  } catch (error) {
+    console.error('Hidden Profit report token issue failed', { reason: error?.message || 'token_error' });
+    return null;
+  }
+}
+
 export async function handler(event, options = {}) {
   if (event.httpMethod !== 'POST') return json(405, { error: 'Method not allowed' });
 
@@ -229,11 +250,13 @@ export async function handler(event, options = {}) {
   const persistence = await persistResultRecord(input, built.payload);
   if (persistence.status === 'failed') return json(503, { error: 'We could not archive your assessment results yet. Please try again.' });
 
+  const report = persistence.status === 'stored' ? await issueReportToken(built.payload, event.headers?.origin) : null;
+
   const webhookUrl = process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_URL;
   const webhookToken = process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_TOKEN;
   if (!webhookUrl) {
     const isLocalDev = process.env.CONTEXT === 'dev' || process.env.CONTEXT === 'test' || process.env.NETLIFY_DEV === 'true';
-    if (isLocalDev) return json(200, { ok: true, mode: 'local-mock', submissionId: built.payload.submission_id });
+    if (isLocalDev) return json(200, { ok: true, mode: 'local-mock', submissionId: built.payload.submission_id, reportToken: report?.token || null, reportUrl: report?.url || null });
     return json(503, { error: 'Assessment intake is temporarily unavailable' });
   }
 
@@ -248,7 +271,7 @@ export async function handler(event, options = {}) {
       signal: AbortSignal.timeout(options.timeoutMs || DEFAULT_TIMEOUT_MS),
     });
     if (!response.ok) throw new Error(`provider_status_${response.status}`);
-    return json(200, { ok: true, submissionId: built.payload.submission_id });
+    return json(200, { ok: true, submissionId: built.payload.submission_id, reportToken: report?.token || null, reportUrl: report?.url || null });
   } catch (error) {
     console.error('Hidden Profit intake delivery failed', {
       reason: error?.name === 'TimeoutError' ? 'timeout' : 'provider_error',

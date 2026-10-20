@@ -1,0 +1,258 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { getPrimaryLeak } from '../lib/scoreUtils';
+import { appendUtmToUrl } from '../lib/utmUtils';
+import { calculateGoalScore, type AssessmentGoal } from '../lib/goalAssessmentScoring';
+import { calculateEditableHiddenProfitEstimate, getEditableAssumptionDefaults } from '../lib/editableHiddenProfitModel';
+
+const RECOVERY_BOOKING_URL = 'https://app.votel.ai/book/hidden-profit-recovery-review';
+const FREEDOM_BOOKING_URL = 'https://app.votel.ai/book/business-freedom-review';
+
+type Lead = { firstName?: string; lastName?: string; companyName?: string; email?: string; phone?: string; website?: string };
+type Report = {
+  lead: Lead;
+  answers: Record<string, string>;
+  assessmentVariant?: string;
+  adaptivePath?: string;
+  goal: AssessmentGoal;
+  scoreType: string;
+  score: number | null;
+  recommendedMission?: string;
+  primaryOpportunity?: string;
+  submittedAt: string | null;
+};
+
+function formatCurrency(value: number): string {
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value || 0);
+}
+
+function formatDate(value: string | null): string {
+  if (!value) return 'Not recorded';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? 'Not recorded'
+    : date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+}
+
+function formatPercent(value: number): string {
+  return `${Math.round((value || 0) * 1000) / 10}%`;
+}
+
+export default function CheckupReport(): React.ReactElement {
+  const { token } = useParams<{ token: string }>();
+  const [report, setReport] = useState<Report | null>(null);
+  const [state, setState] = useState<'loading' | 'ready' | 'missing' | 'error'>('loading');
+
+  useEffect(() => {
+    let cancelled = false;
+    if (!token) {
+      setState('missing');
+      return undefined;
+    }
+    fetch(`/.netlify/functions/report-read?token=${encodeURIComponent(token)}`)
+      .then(async (response) => {
+        if (response.status === 404 || response.status === 400) {
+          if (!cancelled) setState('missing');
+          return null;
+        }
+        if (!response.ok) throw new Error(`report_status_${response.status}`);
+        return response.json();
+      })
+      .then((body) => {
+        if (cancelled || !body) return;
+        if (!body.report) {
+          setState('missing');
+          return;
+        }
+        setReport(body.report as Report);
+        setState('ready');
+      })
+      .catch(() => {
+        if (!cancelled) setState('error');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [token]);
+
+  const results = useMemo(() => {
+    if (!report) return null;
+    const answers = (report.answers || {}) as Record<string, string>;
+    const goalResult = calculateGoalScore(answers, report.goal);
+    const assumptions = getEditableAssumptionDefaults(answers);
+    const estimate = calculateEditableHiddenProfitEstimate(assumptions);
+    const topLeak = getPrimaryLeak(answers);
+    // The archived score is authoritative: it is the number the owner actually saw. Recomputing
+    // only fills the gap when the record predates scores, so a later model change cannot make the
+    // shared report contradict the screen they were shown.
+    const archivedScore = typeof report.score === 'number' ? report.score : null;
+    const recomputed = goalResult?.score ?? null;
+    return {
+      primaryScore: archivedScore ?? recomputed,
+      scoreType: report.scoreType || goalResult?.scoreType || 'Hidden Profit Recovery Score',
+      scoreLabel: archivedScore !== null && recomputed !== null && archivedScore !== recomputed
+        ? 'Preliminary signal'
+        : (goalResult?.label ?? 'Preliminary signal'),
+      recommendedMission: goalResult?.recommendedMission || report.recommendedMission || 'Review your highest-leverage next mission',
+      assumptions,
+      estimate,
+      topLeak,
+    };
+  }, [report]);
+
+  if (state === 'loading') {
+    return (
+      <div className="min-h-[60vh] bg-page px-4 py-20 text-center text-ink-soft">
+        <p className="text-sm">Loading your report…</p>
+      </div>
+    );
+  }
+
+  if (state === 'missing' || !report || !results) {
+    return (
+      <div className="min-h-[60vh] bg-page px-4 py-20 text-center">
+        <h1 className="text-2xl font-bold text-ink">This report link is not valid</h1>
+        <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-ink-soft">
+          Report links are private and tied to one completed Hidden Profit Check-Up. If the link came from
+          an email, open it again from that message, or reply and we will resend it.
+        </p>
+        <Link to="/hidden-profit" className="mt-6 inline-flex rounded-full bg-accent px-6 py-3 text-sm font-bold text-ink">
+          Start a Hidden Profit Check-Up
+        </Link>
+      </div>
+    );
+  }
+
+  const lead = report.lead || {};
+  const isBusinessFreedom = results.scoreType === 'Business Freedom Score';
+  const bookingBaseUrl = isBusinessFreedom ? FREEDOM_BOOKING_URL : RECOVERY_BOOKING_URL;
+  const bookingParams = new URLSearchParams({
+    name: `${lead.firstName || ''} ${lead.lastName || ''}`.trim(),
+    company: lead.companyName || '',
+    email: lead.email || '',
+    phone: lead.phone || '',
+    website: lead.website || '',
+    goal: report.goal || '',
+    score: String(results.primaryScore ?? ''),
+    score_type: results.scoreType,
+    ...(results.topLeak?.id ? { primary_leak: results.topLeak.id } : {}),
+  });
+  const bookingHref = appendUtmToUrl(`${bookingBaseUrl}?${bookingParams.toString()}`);
+  const bookingLabel = isBusinessFreedom ? 'Book your Business Freedom Review' : 'Book your Hidden Profit Recovery Review';
+
+  return (
+    <div className="min-h-[80vh] bg-page text-ink print:bg-white">
+      <div className="mx-auto max-w-3xl px-4 pb-24 pt-8 sm:px-6 lg:px-8">
+        <div className="mb-8 flex items-center justify-between print:hidden">
+          <Link to="/hidden-profit" className="text-sm font-semibold uppercase tracking-[0.2em] text-ink-soft">
+            Lillian Management
+          </Link>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="rounded-full border border-line px-4 py-2 text-xs font-semibold text-ink-soft"
+          >
+            Print or save PDF
+          </button>
+        </div>
+
+        <header className="border-b border-line pb-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Hidden Profit Check-Up</p>
+          <h1 className="mt-2 text-3xl font-bold text-ink sm:text-4xl">Your written report</h1>
+          <p className="mt-3 text-sm leading-6 text-ink-soft">
+            Prepared for <strong className="text-ink">{lead.firstName} {lead.lastName}</strong>
+            {lead.companyName ? <> at <strong className="text-ink">{lead.companyName}</strong></> : null}
+            {' '}on {formatDate(report.submittedAt)}.
+          </p>
+        </header>
+
+        <section className="mt-8 grid gap-4 sm:grid-cols-2">
+          <div className="rounded-2xl border border-line bg-surface p-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint">{results.scoreType}</p>
+            <p className="mt-3 text-5xl font-bold text-accent">{results.primaryScore ?? '—'}<span className="text-lg text-ink-faint">/100</span></p>
+            <p className="mt-2 text-sm font-semibold text-warn">{results.scoreLabel}</p>
+          </div>
+          <div className="rounded-2xl border border-line bg-surface p-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint">Modeled annual opportunity</p>
+            <p className="mt-3 text-3xl font-bold text-ink">
+              {formatCurrency(results.estimate.annualLow)}–{formatCurrency(results.estimate.annualHigh)}
+            </p>
+            <p className="mt-2 text-xs leading-5 text-ink-soft">
+              An estimate built from the numbers you gave us, not verified revenue, not collected cash,
+              and not a guarantee.
+            </p>
+          </div>
+        </section>
+
+        <section className="mt-8 rounded-2xl border border-line bg-raise p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Where it is going</p>
+          <h2 className="mt-2 text-xl font-semibold text-ink">{results.topLeak.title}</h2>
+          <p className="mt-1 text-sm text-ink-soft">
+            Modeled at {formatCurrency(results.topLeak.annualLow)}–{formatCurrency(results.topLeak.annualHigh)} a year on its own.
+          </p>
+          <div className="mt-5 border-t border-line pt-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Your highest-leverage next move</p>
+            <p className="mt-2 text-lg font-semibold text-ink">{results.recommendedMission}</p>
+          </div>
+        </section>
+
+        <section className="mt-8">
+          <h2 className="text-lg font-semibold text-ink">How the number is built</h2>
+          <div className="mt-3 overflow-hidden rounded-2xl border border-line">
+            {results.estimate.breakdown.map((item) => (
+              <div key={item.id} className="border-b border-line bg-surface p-5 last:border-b-0">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="text-sm font-semibold text-ink">{item.title}</p>
+                  <p className="text-sm font-semibold text-accent">
+                    {formatCurrency(item.amountLow)}–{formatCurrency(item.amountHigh)}
+                  </p>
+                </div>
+                <p className="mt-1 text-xs leading-5 text-ink-soft">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-8">
+          <h2 className="text-lg font-semibold text-ink">The inputs you gave us</h2>
+          <p className="mt-1 text-xs text-ink-soft">If any of these are wrong, the range moves. Change one and tell us.</p>
+          <dl className="mt-3 grid gap-x-6 gap-y-3 rounded-2xl border border-line bg-surface p-5 text-sm sm:grid-cols-2">
+            <div className="flex justify-between gap-4"><dt className="text-ink-soft">Annual revenue</dt><dd className="font-semibold text-ink">{formatCurrency(results.assumptions.annualRevenue)}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-ink-soft">Average job value</dt><dd className="font-semibold text-ink">{formatCurrency(results.assumptions.averageTicket)}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-ink-soft">Leads a month</dt><dd className="font-semibold text-ink">{results.assumptions.avgLeadsPerMonth}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-ink-soft">Calls not handled</dt><dd className="font-semibold text-ink">{formatPercent(results.assumptions.missedCallRate)}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-ink-soft">Estimates not followed up</dt><dd className="font-semibold text-ink">{formatPercent(results.assumptions.followUpRecoveryRate)}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-ink-soft">Past customers</dt><dd className="font-semibold text-ink">{results.assumptions.pastCustomerCount}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-ink-soft">Reactivated per year</dt><dd className="font-semibold text-ink">{formatPercent(results.assumptions.reactivationRate)}</dd></div>
+          </dl>
+        </section>
+
+        <section className="mt-8 rounded-2xl border border-line bg-surface p-6 print:hidden">
+          <h2 className="text-lg font-semibold text-ink">Walk through this together</h2>
+          <p className="mt-2 text-sm leading-6 text-ink-soft">
+            The review is where we test these assumptions against your actual call log, estimate pipeline and
+            customer list — and pick the one mission worth running first. Nothing is sold on this call.
+          </p>
+          <a
+            href={bookingHref}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-5 inline-flex rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-ink"
+          >
+            {bookingLabel}
+          </a>
+        </section>
+
+        <section className="mt-8 border-t border-line pt-5">
+          <p className="text-xs leading-5 text-ink-faint">
+            This report is a directional model based on the answers provided on {formatDate(report.submittedAt)}.
+            It is not verified revenue, a guarantee, financial advice, or a business valuation. Figures are
+            estimates and may be wrong if the inputs are wrong. Keep this link private — anyone holding it can
+            read the report.
+          </p>
+          <p className="mt-3 text-xs text-ink-faint">Lillian Management LLC · Hidden Profit Check-Up</p>
+        </section>
+      </div>
+    </div>
+  );
+}

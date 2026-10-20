@@ -45,6 +45,7 @@ const ScorecardPrivacyPage = lazy(() => import('./pages/ScorecardPrivacyPage'));
 const HiddenProfitLanding = lazy(() => import('./pages/HiddenProfitLanding'));
 const HiddenProfitQuizExperiment = lazy(() => import('./pages/HiddenProfitQuizExperiment'));
 const HiddenProfitResults = lazy(() => import('./pages/HiddenProfitResults'));
+const CheckupReport = lazy(() => import('./pages/CheckupReport'));
 const HiddenProfitPrivacy = lazy(() => import('./pages/HiddenProfitPrivacy'));
 const HiddenProfitApply = lazy(() => import('./pages/HiddenProfitApply'));
 const HiddenProfitBook = lazy(() => import('./pages/HiddenProfitBook'));
@@ -92,6 +93,7 @@ function App() {
             <Route path="/hidden-profit" element={<HiddenProfitLanding />} />
             <Route path="/hidden-profit/quiz" element={<HiddenProfitQuizExperiment />} />
             <Route path="/hidden-profit/results" element={<HiddenProfitResults />} />
+            <Route path="/checkup/report/:token" element={<NoIndex><CheckupReport /></NoIndex>} />
             <Route path="/hidden-profit/privacy" element={<HiddenProfitPrivacy />} />
             <Route path="/hidden-profit/apply" element={<NoIndex><HiddenProfitApply /></NoIndex>} />
             <Route path="/hidden-profit/book" element={<NoIndex><HiddenProfitBook /></NoIndex>} />
