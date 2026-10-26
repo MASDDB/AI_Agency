@@ -95,6 +95,8 @@ test('payload is marked as a separate, unscored contact pipeline', async () => {
   assert.equal(sent.diagnostics.scored, false);
   assert.equal(sent.diagnostics.qualification_tier, null);
   assert.equal(sent.contact.email, 'qa+contact@example.com');
+  assert.equal(sent.contact.first_name, 'QA');
+  assert.equal(sent.contact.last_name, 'Contact');
   assert.equal(sent.contact.phone, '+13125550100');
   assert.equal(sent.business.industry, 'hvac');
   assert.equal(sent.contact.sms_consent, true);
@@ -166,6 +168,23 @@ test('refuses to fail silently in production when the webhook is missing', async
     process.env.VOTEL_CONTACT_WEBHOOK_URL = savedUrl;
     process.env.CONTEXT = savedContext;
   }
+});
+
+test('exposes flat payload mirrors the Votel webhook trigger can read', async () => {
+  const calls = mockFetch(202);
+  await handler(event());
+  const sent = JSON.parse(calls[0][1].body);
+  // {{trigger.payload.<key>}} resolves one level deep only, so these must be
+  // top-level scalars, not nested under contact/business/attribution.
+  assert.equal(sent.first_name, 'QA');
+  assert.equal(sent.last_name, 'Contact');
+  assert.equal(sent.email, 'qa+contact@example.com');
+  assert.equal(sent.phone, '+13125550100');
+  assert.equal(sent.industry, 'hvac');
+  assert.equal(sent.monthly_revenue, '25k-50k');
+  assert.equal(sent.page, '/contact');
+  assert.equal(sent.sms_consent, true);
+  assert.match(sent.message, /miss calls after hours/);
 });
 
 test('never logs the webhook URL or token', async () => {

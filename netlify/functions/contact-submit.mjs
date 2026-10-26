@@ -87,6 +87,12 @@ function attributionOf(input) {
   return out;
 }
 
+function splitName(name) {
+  const parts = name.split(/\s+/).filter(Boolean);
+  if (parts.length <= 1) return { first: parts[0] || '', last: '' };
+  return { first: parts[0], last: parts.slice(1).join(' ') };
+}
+
 export function buildPayload(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) {
     return { error: 'Invalid submission' };
@@ -116,6 +122,8 @@ export function buildPayload(input) {
   const submissionId = `contact_${now.replace(/[^0-9]/g, '').slice(0, 14)}_${Math.random()
     .toString(36)
     .slice(2, 10)}`;
+  const nameParts = splitName(name);
+  const attribution = attributionOf(input);
 
   return {
     payload: {
@@ -125,8 +133,23 @@ export function buildPayload(input) {
       submission_id: submissionId,
       submitted_at: now,
       source: SOURCE,
+      // Flat mirrors of the key values. Votel's webhook trigger resolves
+      // {{trigger.payload.<key>}} one level deep, so string templates in
+      // workflow steps can only read scalars that sit at the payload root.
+      // Keep these in sync with the nested objects below.
+      first_name: nameParts.first,
+      last_name: nameParts.last,
+      email,
+      phone,
+      industry,
+      monthly_revenue: monthlyRevenue || '',
+      message,
+      page: attribution.page || '',
+      sms_consent: smsConsent,
       contact: {
         name,
+        first_name: nameParts.first,
+        last_name: nameParts.last,
         email,
         phone,
         phone_as_entered: phoneRaw,
@@ -140,7 +163,7 @@ export function buildPayload(input) {
         monthly_revenue: monthlyRevenue || '',
       },
       message,
-      attribution: attributionOf(input),
+      attribution,
       diagnostics: {
         // Kept out of the diagnostic pipeline on purpose: contact inquiries are
         // never scored or qualified.
