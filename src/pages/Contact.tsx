@@ -1,24 +1,92 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
-import { Phone, Mail, Clock, ArrowRight } from 'lucide-react';
+import { Phone, Mail, Clock, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
+import { captureUtmParams, getUtmForAnalytics } from '../lib/utmUtils';
+
+const SMS_CONSENT_TEXT =
+ 'By providing your phone number, you agree to receive SMS (e.g., Marketing, Customer Care) from Lillian Management LLC. Message frequency may vary. Standard Message and Data Rates may apply. Reply STOP to opt out. Reply HELP for help.';
+
+const EMPTY_FORM = {
+ name: '',
+ email: '',
+ phone: '',
+ industry: '',
+ monthlyRevenue: '',
+ message: '',
+ smsConsent: false,
+ companyWebsite: '', // honeypot — real visitors never see or fill this
+};
+
+type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
 
 const Contact: React.FC = () => {
- const [formData, setFormData] = useState({
-  name: '',
-  email: '',
-  phone: '',
-  industry: '',
-  monthlyRevenue: '',
-  message: '',
-  smsConsent: false,
- });
+ const [formData, setFormData] = useState(EMPTY_FORM);
+ const [status, setStatus] = useState<SubmitState>('idle');
+ const [errorMessage, setErrorMessage] = useState('');
 
-
- const handleSubmit = (e: React.FormEvent) => {
+ const handleSubmit = async (e: React.FormEvent) => {
   e.preventDefault();
-  alert('Thank you for your message! We\'ll get back to you within 24 hours.');
-  setFormData({ name: '', email: '', phone: '', industry: '', monthlyRevenue: '', message: '', smsConsent: false });
+  if (status === 'submitting') return;
+
+  setStatus('submitting');
+  setErrorMessage('');
+
+  try {
+   captureUtmParams();
+   const response = await fetch('/.netlify/functions/contact-submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+     name: formData.name,
+     email: formData.email,
+     phone: formData.phone,
+     industry: formData.industry,
+     monthlyRevenue: formData.monthlyRevenue,
+     message: formData.message,
+     smsConsent: formData.smsConsent,
+     smsConsentText: formData.smsConsent ? SMS_CONSENT_TEXT : '',
+     smsConsentTimestamp: formData.smsConsent ? new Date().toISOString() : '',
+     companyWebsite: formData.companyWebsite,
+     attribution: {
+      ...getUtmForAnalytics(),
+      referrer: typeof document !== 'undefined' ? document.referrer : '',
+      page: typeof window !== 'undefined' ? window.location.pathname : '/contact',
+     },
+    }),
+   });
+
+   const data = await response.json().catch(() => ({} as { ok?: boolean; error?: string }));
+   if (!response.ok || !data.ok) {
+    throw new Error(data.error || 'We could not send your message right now.');
+   }
+
+   setStatus('success');
+   setFormData(EMPTY_FORM);
+  } catch (error) {
+   setErrorMessage(
+    error instanceof Error && error.message
+     ? error.message
+     : 'We could not send your message right now.'
+   );
+   setStatus('error');
+  }
+ };
+
+ const mailtoFallback = () => {
+  const subject = `Website inquiry${formData.name ? ` — ${formData.name}` : ''}`;
+  const body = [
+   `Name: ${formData.name}`,
+   `Email: ${formData.email}`,
+   `Phone: ${formData.phone}`,
+   `Industry: ${formData.industry}`,
+   formData.monthlyRevenue ? `Monthly revenue: ${formData.monthlyRevenue}` : '',
+   '',
+   formData.message,
+  ]
+   .filter((line) => line !== '')
+   .join('\n');
+  return `mailto:support@lillianmgmt.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
  };
 
  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -175,7 +243,52 @@ const Contact: React.FC = () => {
        className="bg-page border border-accent p-8 rounded-lg"
       >
        <h3 className="text-2xl font-bold text-ink mb-6">Send Us a Message</h3>
-       <form onSubmit={handleSubmit} className="space-y-6" aria-label="Contact form">
+       {status === 'success' ? (
+        <div className="bg-surface border border-accent rounded-lg p-8 text-center" role="status" aria-live="polite">
+         <CheckCircle2 className="h-12 w-12 text-accent mx-auto mb-4" />
+         <h4 className="text-xl font-bold text-ink mb-2">Message received</h4>
+         <p className="text-ink-soft mb-6">
+          We have your details and will reply within one business day. If it is urgent, call (888) 725-8040.
+         </p>
+         <button
+          type="button"
+          onClick={() => setStatus('idle')}
+          className="inline-flex items-center text-accent font-semibold hover:underline"
+         >
+          Send another message
+          <ArrowRight className="ml-2 h-4 w-4" />
+         </button>
+        </div>
+       ) : (
+       <form onSubmit={handleSubmit} className="space-y-6" aria-label="Contact form" noValidate={false}>
+        {/* Honeypot: hidden from people, filled by bots. */}
+        <div aria-hidden="true" className="absolute left-[-9999px] top-auto h-0 w-0 overflow-hidden">
+         <label htmlFor="companyWebsite">Company website</label>
+         <input
+          type="text"
+          id="companyWebsite"
+          name="companyWebsite"
+          value={formData.companyWebsite}
+          onChange={handleChange}
+          tabIndex={-1}
+          autoComplete="off"
+         />
+        </div>
+        {status === 'error' && (
+         <div className="flex items-start gap-3 rounded-lg border border-red-400 bg-red-50 p-4 text-sm text-red-800" role="alert">
+          <AlertCircle className="h-5 w-5 flex-shrink-0 mt-0.5" />
+          <div>
+           <p className="font-semibold">{errorMessage}</p>
+           <p className="mt-1">
+            Nothing was lost —{' '}
+            <a href={mailtoFallback()} className="underline font-semibold">
+             send this by email instead
+            </a>{' '}
+            or call (888) 725-8040.
+           </p>
+          </div>
+         </div>
+        )}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
          <div>
           <label htmlFor="name" className="block text-sm font-medium text-ink mb-2">Name *</label>
@@ -242,11 +355,12 @@ const Contact: React.FC = () => {
           placeholder="Tell us about your business goals." />
         </div>
 
-        <button type="submit"
-         className="w-full btn btn-primary btn-sheen text-accent-ink py-3 px-6 rounded-lg font-semibold hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl">
-         Send Message
+        <button type="submit" disabled={status === 'submitting'}
+         className="w-full btn btn-primary btn-sheen text-accent-ink py-3 px-6 rounded-lg font-semibold hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl disabled:opacity-60 disabled:cursor-not-allowed">
+         {status === 'submitting' ? 'Sending…' : 'Send Message'}
         </button>
        </form>
+       )}
       </motion.div>
      </div>
     </div>

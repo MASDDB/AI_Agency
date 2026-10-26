@@ -30,6 +30,21 @@ This keeps the funnel resilient while still storing real leads.
 The scorecard review CTA currently points to:
 - `https://cal.com/derrick-barnett-kxiqoc/30min`
 
+## Contact form intake
+
+`/contact` posts to `netlify/functions/contact-submit.mjs`, which forwards to a
+**separate** Votel webhook and marks every record as its own pipeline.
+
+- Required env vars: `VOTEL_CONTACT_WEBHOOK_URL`, `VOTEL_CONTACT_WEBHOOK_TOKEN` (optional).
+- Deliberately NOT the Hidden Profit webhook: contact inquiries carry
+  `kind: "contact_inquiry"`, `pipeline: "contact_inquiries"`, and
+  `diagnostics.scored: false`, so generic enquiries are never scored, qualified,
+  or blended into Hidden Profit Check-Up submissions.
+- If the webhook is unconfigured or fails, the function returns 503/502 and the
+  page shows a prefilled `mailto:` fallback plus the phone number. Nothing is
+  silently discarded, and there is no fake success state.
+- Local test: `node --test tests/contact-submit.test.mjs`
+
 ## Deployment and setup
 
 See `DEPLOYMENT_SCORECARD.md` for:
