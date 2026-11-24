@@ -3,7 +3,6 @@ import { useLocation } from 'react-router-dom';
 import Header from './Header';
 import Footer from './Footer';
 import StickyMobileCTA from './StickyMobileCTA';
-import VotelSharonWidget from './VotelSharonWidget';
 import MotionRuntime from './MotionRuntime';
 import AnalyticsPageViews from './AnalyticsPageViews';
 
@@ -50,7 +49,6 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       <StickyMobileCTA />
       <AnalyticsPageViews />
       <MotionRuntime />
-      <VotelSharonWidget />
     </div>
   );
 };
