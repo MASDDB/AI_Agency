@@ -14,7 +14,7 @@ const NAV_ITEMS = [
 const CHECKUP_URL = '/hidden-profit';
 
 /**
- * Header — no animation library on the critical path.
+ * Header: no animation library on the critical path.
  *
  * The sliding indicator is one element whose transform and width are measured
  * from the active link, and the drawer opens with a grid-rows transition. Both
@@ -101,7 +101,7 @@ const Header: React.FC = () => {
       />
 
       <div className="mx-auto flex h-16 max-w-shell items-center justify-between gap-4 px-4 sm:px-6 lg:h-[4.5rem] lg:px-8">
-        <Link to="/" className="group flex items-center gap-2.5" aria-label="Lillian Management — home">
+        <Link to="/" className="group flex items-center gap-2.5" aria-label="Lillian Management home">
           <span className="relative flex h-8 w-8 items-center justify-center">
             <img
               src="/Lillian_Head_White_192x192.png"

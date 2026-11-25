@@ -12,7 +12,7 @@ const PHASES: TimelinePhase[] = [
   {
     phase: 'Days 1–30',
     title: 'Find the Leaks',
-    description: 'Run the Hidden Profit Assessment, identify your primary leak, and launch your first mission — usually database reactivation or call answering coverage.',
+    description: 'Run the Hidden Profit Assessment, identify your primary leak, and launch your first mission, usually database reactivation or call answering coverage.',
     outcomes: [
       'Hidden Profit + Exit Readiness scores documented',
       'Primary revenue leak quantified in dollars',
@@ -22,7 +22,7 @@ const PHASES: TimelinePhase[] = [
   {
     phase: 'Days 31–60',
     title: 'Fix the Leaks',
-    description: 'Your first mission is producing results. We add the second mission based on your scores — typically follow-up recovery work or data room preparation.',
+    description: 'Your first mission is producing results. We add the second mission based on your scores, typically follow-up recovery work or data room preparation.',
     outcomes: [
       'Reactivation campaign or after-hours call coverage live',
       'Follow-up sequences running on every new estimate',
@@ -32,7 +32,7 @@ const PHASES: TimelinePhase[] = [
   {
     phase: 'Days 61–90',
     title: 'Compound the Gains',
-    description: 'Systems are running. We measure the dollar impact, document what\'s working, and plan the next quarter — whether that\'s hardening, data room, or scaling.',
+    description: 'Systems are running. We measure the dollar impact, document what\'s working, and plan the next quarter, whether that\'s hardening, data room, or scaling.',
     outcomes: [
       'Documented EBITDA improvement from leak fixes',
       'SOPs and documentation updated for transferability',

@@ -1,4 +1,4 @@
-// Qualification Tiering — Classifies customers as A, B, or C based on answers
+// Qualification Tiering: Classifies customers as A, B, or C based on answers
 // A-tier: High revenue, clear exit intent, large customer base, significant leaks
 // B-tier: Mid revenue, some gaps, potential buyer-readiness
 // C-tier: Lower revenue, early-stage, primarily profit-focused
@@ -80,7 +80,7 @@ export function calculateQualification(
   if (answers.ownerDependence === 'The business depends heavily on me' || 
       answers.ownerDependence === 'I am needed every day') {
     priorityScore += 10;
-    reasons.push('High owner dependence — strong need for systems');
+    reasons.push('High owner dependence: strong need for systems');
   } else if (answers.ownerDependence === 'I am needed most days') {
     priorityScore += 6;
   } else {
@@ -90,7 +90,7 @@ export function calculateQualification(
   // Past customer database size (max 10 points)
   if (answers.pastCustomerCount === '5,000+') {
     priorityScore += 10;
-    reasons.push('Large customer database (5,000+) — high reactivation potential');
+    reasons.push('Large customer database (5,000+): high reactivation potential');
   } else if (answers.pastCustomerCount === '2,000 – 5,000') {
     priorityScore += 7;
     reasons.push('Substantial customer database (2,000–5,000)');

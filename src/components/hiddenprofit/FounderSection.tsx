@@ -44,8 +44,8 @@ export function FounderSection() {
             </h2>
             <div className="space-y-4 text-sm leading-relaxed text-ink-soft md:text-base">
               <p>
-                I started Lillian Management because I watched too many profitable service businesses — HVAC companies,
-                plumbers, electricians — work themselves into the ground while leaving real money on the table.
+                I started Lillian Management because I watched too many profitable service businesses (HVAC companies,
+                plumbers, electricians) work themselves into the ground while leaving real money on the table.
               </p>
               <p>
                 The problems are almost always the same: missed calls that go to voicemail, estimates that never get
@@ -54,14 +54,14 @@ export function FounderSection() {
               </p>
               <p>
                 I don&apos;t sell &quot;AI consulting.&quot; I find the specific places your business is leaking profit,
-                show you exactly how much it&apos;s costing you, and then fix it — one mission at a time. Most owners
+                show you exactly how much it&apos;s costing you, and then fix it, one mission at a time. Most owners
                 are sitting on $50K–$250K in recoverable revenue they can&apos;t see because it&apos;s spread across a
                 dozen small leaks.
               </p>
               <p>
                 If you own a service business and want to know what&apos;s actually leaking, the Hidden Profit
                 Assessment takes 3 minutes. You&apos;ll see your score, your biggest leak, and what it&apos;s costing
-                you — all before we ever talk.
+                you, all before we ever talk.
               </p>
             </div>
 

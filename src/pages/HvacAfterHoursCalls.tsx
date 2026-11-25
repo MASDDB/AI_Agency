@@ -60,7 +60,7 @@ const HvacAfterHoursCalls: React.FC = () => {
         <meta name="keywords" content="after hours HVAC call answering, emergency HVAC answering service, 24/7 HVAC call answering, HVAC after hours calls, overnight HVAC call answering, HVAC emergency calls Chicago" />
         <link rel="canonical" href="https://lillianmgmt.com/hvac-after-hours-calls" />
         <meta property="og:title" content="After-Hours HVAC Call Answering for Contractors" />
-        <meta property="og:description" content="Why 68% of your most profitable HVAC calls happen at night \u2014 and how to answer them." />
+        <meta property="og:description" content="Why 68% of your most profitable HVAC calls happen at night, and how to answer them." />
         <meta property="og:url" content="https://lillianmgmt.com/hvac-after-hours-calls" />
         <script type="application/ld+json">{JSON.stringify(schema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
@@ -74,7 +74,7 @@ const HvacAfterHoursCalls: React.FC = () => {
             The 2 AM Problem
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-ink-soft mb-8">
-            A large share of emergency HVAC calls arrive outside business hours. These calls carry emergency rates \u2014 <strong className="text-ink">1.5 to 2 times your standard pricing</strong>. But your customers reach voicemail. Your competitor answers with AI. And the $800 job walks away forever.
+            A large share of emergency HVAC calls arrive outside business hours. These calls carry emergency rates of <strong className="text-ink">1.5 to 2 times your standard pricing</strong>. But your customers reach voicemail. Your competitor answers with AI. And the $800 job walks away forever.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/book-demo" className="inline-flex items-center btn btn-primary btn-sheen text-accent-ink px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all shadow-lg">
@@ -135,7 +135,7 @@ const HvacAfterHoursCalls: React.FC = () => {
           <div className="bg-page border border-accent rounded-lg p-8 inline-block w-full max-w-lg mb-4">
             <div className="text-ink-soft text-sm mb-2">Average overnight missed calls per week</div>
             <div className="text-2xl font-bold text-ink">12 calls</div>
-            <div className="text-ink-soft text-xs">(6 PM \u2013 8 AM, Jan\u2013Mar peak)</div>
+            <div className="text-ink-soft text-xs">(6 PM – 8 AM, Jan–Mar peak)</div>
           </div>
           <p className="text-xl text-ink-soft">
             \u00d7 35% conversion \u00d7 $950 avg emergency rate = <strong className="text-ink">$3,990/week</strong> lost to voicemail. <strong className="text-ink">$20,748/month.</strong>
@@ -228,7 +228,7 @@ const HvacAfterHoursCalls: React.FC = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-ink mb-4">Your Best Jobs Are Calling Right Now</h2>
           <p className="text-xl text-ink-soft mb-8">
-            Somebody\u2019s furnace just died. Their pipes are freezing. Their AC is out in 95\u00b0 heat. And every contractor they call \u2014 except you \u2014 sent them to voicemail. Fix that tonight.
+            Somebody\u2019s furnace just died. Their pipes are freezing. Their AC is out in 95\u00b0 heat. And every contractor they call, except you, sent them to voicemail. Fix that tonight.
           </p>
           <Link to="/book-demo" className="inline-flex items-center bg-raise text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-accent hover:text-accent-ink transition-colors shadow-lg">
             Book Free 24/7 Demo<ArrowRight className="ml-2 h-5 w-5" />

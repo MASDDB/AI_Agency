@@ -5,7 +5,7 @@ import { RotateCcw, TrendingUp } from 'lucide-react';
  * The one live thing on the page.
  *
  * The visitor supplies the assumptions and the arithmetic is shown back to
- * them in words, so the figure is theirs — not a claim from us. Nothing here
+ * them in words, so the figure is theirs, not a claim from us. Nothing here
  * needs a server, a network call, or a font: it is a few sliders and a sum.
  */
 
@@ -21,7 +21,7 @@ const currency = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 0,
 });
 
-/** Count to the new figure instead of snapping — 420ms, transform-free. */
+/** Count to the new figure instead of snapping: 420ms, transform-free. */
 function useCountUp(value: number) {
   const [display, setDisplay] = useState(value);
   const fromRef = useRef(value);
@@ -167,7 +167,7 @@ const HiddenProfitEstimator: React.FC = () => {
         />
         <Slider
           label="Share you could realistically win back"
-          hint="Be conservative. Recovery is never 100% — some customers shop elsewhere anyway."
+          hint="Be conservative. Recovery is never 100%, since some customers shop elsewhere anyway."
           value={recoverRate}
           min={5}
           max={80}

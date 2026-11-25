@@ -6,17 +6,17 @@ import { CheckCircle, XCircle, Shield, ArrowRight, Star, AlertTriangle } from 'l
 
 const HvacAiVsAnsweringService: React.FC = () => {
   const comparisonRows = [
-    { feature: '24/7 Availability', lillian: 'Always on — every call answered', traditional: 'Often limited to business hours or charges extra for nights/weekends', winner: 'lillian' },
+    { feature: '24/7 Availability', lillian: 'Always on, every call answered', traditional: 'Often limited to business hours or charges extra for nights/weekends', winner: 'lillian' },
     { feature: 'Calendar Integration', lillian: 'Checks availability in real time and books directly into your schedule', traditional: 'Takes messages only; you callback to book manually', winner: 'lillian' },
     { feature: 'Emergency Triage', lillian: 'AI asks diagnostic questions and routes urgent calls to on-call tech instantly', traditional: 'Relays all messages without qualification', winner: 'lillian' },
     { feature: 'HVAC Industry Knowledge', lillian: 'Pre-trained on heating, cooling, and plumbing scripts', traditional: 'Generic scripts; operators learn your business over weeks', winner: 'lillian' },
     { feature: 'Setup Speed', lillian: '48 hours to go live', traditional: '1-2 weeks of onboarding and script review', winner: 'lillian' },
     { feature: 'Monthly Cost', lillian: '$1,250 flat (unlimited calls)', traditional: '$1,500-$3,000 + per-minute overage fees', winner: 'lillian' },
-    { feature: 'Per-Call Charges', lillian: 'None — unlimited calls included', traditional: '$2-$5 per call; overages billed monthly', winner: 'lillian' },
+    { feature: 'Per-Call Charges', lillian: 'None. Unlimited calls included', traditional: '$2-$5 per call; overages billed monthly', winner: 'lillian' },
     { feature: 'SMS Confirmations', lillian: 'Automatic text sent to customer with appointment details', traditional: 'Not included or charged as add-on', winner: 'lillian' },
-    { feature: 'Monthly Reporting', lillian: 'Revenue recovered scoreboard: calls answered, bookings made, revenue captured', traditional: 'Call volume count only — no conversion tracking', winner: 'lillian' },
+    { feature: 'Monthly Reporting', lillian: 'Revenue recovered scoreboard: calls answered, bookings made, revenue captured', traditional: 'Call volume count only, with no conversion tracking', winner: 'lillian' },
     { feature: 'Scalability', lillian: 'Handles 10 calls or 100 calls simultaneously', traditional: 'Limited by number of human agents on shift', winner: 'lillian' },
-    { feature: 'Hold Times', lillian: 'Zero — every call answered on first ring', traditional: '30-120 seconds during peak HVAC season', winner: 'lillian' },
+    { feature: 'Hold Times', lillian: 'Zero. Every call answered on first ring', traditional: '30-120 seconds during peak HVAC season', winner: 'lillian' },
     { feature: 'Human Warmth', lillian: 'Natural voice, and it identifies itself if asked', traditional: 'Genuine human empathy; can handle complex emotional situations', winner: 'traditional' },
   ];
 
@@ -197,7 +197,7 @@ const HvacAiVsAnsweringService: React.FC = () => {
               <div className="flex items-center mb-4"><AlertTriangle className="h-6 w-6 text-red-400 mr-2" /><span className="text-ink font-semibold">Traditional Answering Service</span></div>
               <ul className="space-y-3 text-ink-soft">
                 <li>Takes messages. You still call back to book.</li>
-                <li>No calendar integration — double-bookings still happen.</li>
+                <li>No calendar integration, so double-bookings still happen.</li>
                 <li>Operators ask generic "May I take a message?" scripts.</li>
                 <li>After-hours calls cost 2-3x more per minute.</li>
                 <li>You pay $4,050/month for a message-taking service.</li>
@@ -210,10 +210,10 @@ const HvacAiVsAnsweringService: React.FC = () => {
                 <li>Books appointments directly into your calendar.</li>
                 <li>Qualifies emergencies and routes instantly.</li>
                 <li>Answers with HVAC-specific knowledge on first contact.</li>
-                <li>24/7/365 at the same flat rate — no surge pricing.</li>
+                <li>24/7/365 at the same flat rate, with no surge pricing.</li>
                 <li>You pay $1,250/month for a revenue-capturing system.</li>
               </ul>
-              <div className="mt-4 text-sm text-ink-soft">$1,250/month, unlimited calls. What it returns depends on your call volume and ticket size — we work that arithmetic with your numbers on the call, and label it an estimate.</div>
+              <div className="mt-4 text-sm text-ink-soft">$1,250/month, unlimited calls. What it returns depends on your call volume and ticket size. We work that arithmetic with your numbers on the call, and label it an estimate.</div>
             </div>
           </div>
         </div>

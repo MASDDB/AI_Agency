@@ -44,8 +44,8 @@ const Footer: React.FC = () => {
             </div>
 
             <p className="mt-5 max-w-md text-[0.975rem] leading-relaxed text-ink-soft" itemProp="description">
-              We find the money already inside a service business — slow response, quiet estimates, and past
-              customers nobody called — then prove the recovery with numbers the owner can check.
+              We find the money already inside a service business: slow response, quiet estimates, and past
+              customers nobody called, then prove the recovery with numbers the owner can check.
             </p>
 
             <div
@@ -81,7 +81,7 @@ const Footer: React.FC = () => {
 
             <div className="mt-8 flex items-center gap-4">
               <ThemeToggle />
-              <span className="text-sm text-ink-faint">Light or dark — your call.</span>
+              <span className="text-sm text-ink-faint">Light or dark, your call.</span>
             </div>
           </div>
 

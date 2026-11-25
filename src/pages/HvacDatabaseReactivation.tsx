@@ -16,8 +16,8 @@ const HvacDatabaseReactivation: React.FC = () => {
     { feature: 'Cost per Reactivation', ai: '$12-$28', manual: '$85-$250 (paid ads or cold outreach)', winner: 'ai' },
     { feature: 'Reply Rate', ai: '18-35% (personalized from known brand)', manual: '2-5% (cold, no context)', winner: 'ai' },
     { feature: 'Booking Conversion', ai: '22-40% (warm relationship, prior trust)', manual: '3-8% (stranger, price-shopping)', winner: 'ai' },
-    { feature: 'Reach', ai: 'Your entire past customer list — instantly', manual: 'Only current season or zip-targeted customers', winner: 'ai' },
-    { feature: 'Speed to First Contact', ai: 'Same day — auto-triggered by dormancy timer', manual: 'Manual batching; weeks between campaigns', winner: 'ai' },
+    { feature: 'Reach', ai: 'Your entire past customer list, instantly', manual: 'Only current season or zip-targeted customers', winner: 'ai' },
+    { feature: 'Speed to First Contact', ai: 'Same day, auto-triggered by dormancy timer', manual: 'Manual batching; weeks between campaigns', winner: 'ai' },
     { feature: 'Seasonal Adjustment', ai: 'Pre-heating, cooling, or tune-up timing built in', manual: 'Generic blast; no HVAC timing logic', winner: 'ai' },
     { feature: 'Compliance & Opt-Out', ai: 'Built-in TCPA, CAN-SPAM, HIPAA-safe voice/text', manual: 'Varies by provider; manual opt-out tracking', winner: 'ai' },
   ];
@@ -60,9 +60,9 @@ const HvacDatabaseReactivation: React.FC = () => {
     "mainEntity": [
       { "@type": "Question", "name": "Does database reactivation work for small HVAC companies under 500 past customers?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Even a list of 200 dormant customers can yield 10-25 reactivation appointments at an average ticket of $450-$680. That is $4,500-$17,000 in recovered revenue from a database most owners ignore. The ROI is even stronger for small businesses because the list is intimate and well-known locally." } },
       { "@type": "Question", "name": "Is it legal to call past customers without new opt-in?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, if you have an existing business relationship (within 18 months of the last transaction) and you scrub against the National Do Not Call list. The system includes built-in TCPA compliance checks, auto opt-out handling, and time-of-day restriction logic. We do not recommend calling without a prior business relationship or without DNC scrubbing." } },
-      { "@type": "Question", "name": "How often should we run a database reactivation campaign?", "acceptedAnswer": { "@type": "Answer", "text": "Quarterly is ideal for most HVAC contractors — once before heating season, once before cooling season, and twice for tune-up and indoor-air-quality promotions. The system runs these on autopilot; you simply approve the seasonal script and customer segment." } },
+      { "@type": "Question", "name": "How often should we run a database reactivation campaign?", "acceptedAnswer": { "@type": "Answer", "text": "Quarterly is ideal for most HVAC contractors: once before heating season, once before cooling season, and twice for tune-up and indoor-air-quality promotions. The system runs these on autopilot; you simply approve the seasonal script and customer segment." } },
       { "@type": "Question", "name": "What happens if the reactivated customer needs a full system replacement?", "acceptedAnswer": { "@type": "Answer", "text": "That is the best-case scenario. A database reactivation often starts as a $49 tune-up special and surfaces a 15-year-old unit with a cracked heat exchanger. The system books the diagnostic, sends confirmation, and flags the customer as 'high-value follow-up' in your CRM so your closer can prioritize it." } },
-      { "@type": "Question", "name": "Can the system use my actual customer data — last service date, equipment model, neighborhood?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The system is trained on your CRM or exported CSV. It references exact last-service dates, equipment brands, and even neighborhood-specific references (\"We have replaced 11 units on your block this year\") to increase relevance and trust." } }
+      { "@type": "Question", "name": "Can the system use my actual customer data, such as last service date, equipment model, and neighborhood?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The system is trained on your CRM or exported CSV. It references exact last-service dates, equipment brands, and even neighborhood-specific references (\"We have replaced 11 units on your block this year\") to increase relevance and trust." } }
     ]
   };
 
@@ -97,7 +97,7 @@ const HvacDatabaseReactivation: React.FC = () => {
             The $38,190 Lying Dormant in Your Customer Database
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-ink-soft mb-8">
-            You already paid to acquire every name on that list. Most are not gone — they are just waiting for the right reminder. A system reactivation campaign turns dormant contacts into booked appointments cheaper and faster than buying a single cold customer.
+            You already paid to acquire every name on that list. Most are not gone. They are just waiting for the right reminder. A system reactivation campaign turns dormant contacts into booked appointments cheaper and faster than buying a single cold customer.
           </motion.p>
         </div>
       </section>
@@ -122,7 +122,7 @@ const HvacDatabaseReactivation: React.FC = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-ink mb-6 text-center">Why Most HVAC Databases Go to Waste</h2>
           <p className="text-lg text-ink-soft text-center mb-12">
-            The average HVAC contractor has 700-2,000 past customers. Within 18 months, 60-70% have received zero contact. They are not angry. They are not gone. They are <strong className="text-ink">busy and forgetful</strong>. A simple, well-timed voice or text reminder from your brand — not a generic mailer — reopens the relationship.
+            The average HVAC contractor has 700-2,000 past customers. Within 18 months, 60-70% have received zero contact. They are not angry. They are not gone. They are <strong className="text-ink">busy and forgetful</strong>. A simple, well-timed voice or text reminder from your brand, not a generic mailer, reopens the relationship.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
             <div className="bg-surface border border-line p-6 rounded-lg">
@@ -138,7 +138,7 @@ const HvacDatabaseReactivation: React.FC = () => {
             <div className="bg-surface border border-line p-6 rounded-lg">
               <XCircle className="h-8 w-8 text-red-400 mx-auto mb-3" />
               <div className="text-ink font-semibold mb-2">"We do not have time to call old lists."</div>
-              <div className="text-sm text-ink-soft">Reality: Neither does your dispatcher. That is why the system does it — simultaneously, 24/7, with your exact customer history loaded.</div>
+              <div className="text-sm text-ink-soft">Reality: Neither does your dispatcher. That is why the system does it: simultaneously, 24/7, with your exact customer history loaded.</div>
             </div>
           </div>
         </div>
@@ -210,7 +210,7 @@ const HvacDatabaseReactivation: React.FC = () => {
             ))}
           </div>
           <p className="text-center text-ink-soft mt-6 text-sm">
-            Run it quarterly and the number is set by your own list size, your job value, and your booking rate — we work it out with you before anyone commits.
+            Run it quarterly and the number is set by your own list size, your job value, and your booking rate. We work it out with you before anyone commits.
           </p>
         </div>
       </section>
@@ -249,7 +249,7 @@ const HvacDatabaseReactivation: React.FC = () => {
           <div className="bg-surface border border-accent rounded-lg p-8">
             <h2 className="text-2xl font-bold text-ink mb-3">Where the proof will come from</h2>
             <p className="text-ink-soft mb-4 max-w-2xl mx-auto">
-              This page has no client results on it, because there are no clients yet. When the first reactivation campaign runs, what gets published here is the before-and-after from that business's own records: how many customers were contacted, how many replied, how many booked, and what the work was worth at their ticket size — with their permission and their numbers, not ours.
+              This page has no client results on it, because there are no clients yet. When the first reactivation campaign runs, what gets published here is the before-and-after from that business's own records: how many customers were contacted, how many replied, how many booked, and what the work was worth at their ticket size, with their permission and their numbers, not ours.
             </p>
             <p className="text-sm text-ink-soft max-w-2xl mx-auto">
               Until then, treat every figure on this page as a model built on your list, not a result we have produced. We will show you the arithmetic, and you can decide whether the assumptions hold for your business.
@@ -266,9 +266,9 @@ const HvacDatabaseReactivation: React.FC = () => {
             {[
               { q: 'Does database reactivation work for small HVAC companies under 500 past customers?', a: 'The work is the same at that size; the arithmetic is just smaller. Take a list of 200 dormant customers, assume a quarter reply and a third of those book, at your own average ticket: that is the model, and every input is yours to change. We run those numbers with you before anything is sent, because the answer depends entirely on what your list and your ticket actually are.' },
               { q: 'Is it legal to call past customers without new opt-in?', a: 'Yes, if you have an existing business relationship (within 18 months of the last transaction) and you scrub against the National Do Not Call list. The system includes built-in TCPA compliance checks, auto opt-out handling, and time-of-day restriction logic. We do not recommend calling without a prior business relationship or without DNC scrubbing.' },
-              { q: 'How often should we run a database reactivation campaign?', a: 'Quarterly is ideal for most HVAC contractors — once before heating season, once before cooling season, and twice for tune-up and indoor-air-quality promotions. The system runs these on autopilot; you simply approve the seasonal script and customer segment.' },
+              { q: 'How often should we run a database reactivation campaign?', a: 'Quarterly is ideal for most HVAC contractors: once before heating season, once before cooling season, and twice for tune-up and indoor-air-quality promotions. The system runs these on autopilot; you simply approve the seasonal script and customer segment.' },
               { q: 'What happens if the reactivated customer needs a full system replacement?', a: 'That is the best-case scenario. A database reactivation often starts as a $49 tune-up special and surfaces a 15-year-old unit with a cracked heat exchanger. The system books the diagnostic, sends confirmation, and flags the customer as "high-value follow-up" in your CRM so your closer can prioritize it.' },
-              { q: 'Can the system use my actual customer data — last service date, equipment model, neighborhood?', a: 'Yes. The system is trained on your CRM or exported CSV. It references exact last-service dates, equipment brands, and even neighborhood-specific references ("We have replaced 11 units on your block this year") to increase relevance and trust.' },
+              { q: 'Can the system use my actual customer data, such as last service date, equipment model, and neighborhood?', a: 'Yes. The system is trained on your CRM or exported CSV. It references exact last-service dates, equipment brands, and even neighborhood-specific references ("We have replaced 11 units on your block this year") to increase relevance and trust.' },
             ].map((faq, i) => (
               <div key={i} className="bg-page border border-accent p-6 rounded-lg">
                 <h3 className="text-lg font-semibold text-ink mb-2">{faq.q}</h3>

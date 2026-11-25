@@ -207,9 +207,9 @@ const BlogPost: React.FC = () => {
 <p>The calculation has three parts, and you already know all three:</p>
 
 <ul>
-<li><strong>Missed calls</strong> — how many inbound calls go unanswered in a week, including nights and weekends.</li>
-<li><strong>Booking rate</strong> — of the calls you do answer, how many turn into a scheduled job.</li>
-<li><strong>Average job value</strong> — what a typical service call is worth to you, including the work and the customer it leads to later.</li>
+<li><strong>Missed calls</strong>: how many inbound calls go unanswered in a week, including nights and weekends.</li>
+<li><strong>Booking rate</strong>: of the calls you do answer, how many turn into a scheduled job.</li>
+<li><strong>Average job value</strong>: what a typical service call is worth to you, including the work and the customer it leads to later.</li>
 </ul>
 
 <p>Multiply the first two to get the jobs you are not booking, then multiply by the third. That is the opportunity sitting inside your own call log.</p>
@@ -817,7 +817,7 @@ const BlogPost: React.FC = () => {
 
 <p>Either way, measure first. Count the missed calls, count the open estimates, put a value on one job, and compare that against the cost of each option. The decision usually becomes obvious once the numbers are yours instead of someone else's.</p>
 
-<p><strong>If you want to work through those figures for your own business — your call volume, your after-hours share, your average job value, and what weak follow-up is leaving on the table — <a href="/book-demo" class="text-accent hover:underline">book a free consultation here</a>. We will use your numbers, not projections.</strong></p>
+<p><strong>If you want to work through those figures for your own business (your call volume, your after-hours share, your average job value, and what weak follow-up is leaving on the table), <a href="/book-demo" class="text-accent hover:underline">book a free consultation here</a>. We will use your numbers, not projections.</strong></p>
    `
   },
  };

@@ -103,13 +103,13 @@ export default function HiddenProfitThankYou(): React.ReactElement {
               {/* Hidden Profit Score */}
               <div className="rounded-lg border border-line bg-page p-4">
                 <p className="text-xs text-ink-faint">Hidden Profit Score</p>
-                <p className="mt-1 text-2xl font-bold text-accent">{summary.hiddenProfitScore || '—'}</p>
+                <p className="mt-1 text-2xl font-bold text-accent">{summary.hiddenProfitScore || 'N/A'}</p>
               </div>
 
               {/* Exit Readiness */}
               <div className="rounded-lg border border-line bg-page p-4">
                 <p className="text-xs text-ink-faint">Exit Readiness</p>
-                <p className="mt-1 text-2xl font-bold text-good">{summary.exitReadinessScore || '—'}</p>
+                <p className="mt-1 text-2xl font-bold text-good">{summary.exitReadinessScore || 'N/A'}</p>
               </div>
 
               {/* Estimated Opportunity */}

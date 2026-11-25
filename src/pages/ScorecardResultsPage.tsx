@@ -67,7 +67,7 @@ export default function ScorecardResultsPage() {
   return (
     <ScorecardShell
       eyebrow="Your Legacy Readiness Score"
-      title={`${results.overallScore}/100 — ${results.scoreLabel}`}
+      title={`${results.overallScore}/100: ${results.scoreLabel}`}
       subtitle={interpretation}
     >
       <div className="space-y-6">

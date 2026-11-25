@@ -51,7 +51,7 @@ const BookDemo: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
      <div className="text-center">
       <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl sm:text-5xl font-bold text-ink mb-6">Book Your Hidden Profit Review</motion.h1>
-      <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-ink-soft max-w-3xl mx-auto mb-8">You already paid to generate the calls, the estimates and the customer list. This call is where we work out how much of that demand you are actually capturing — using your numbers, not a template. If the math does not justify working together, I will tell you that on the call.</motion.p>
+      <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-ink-soft max-w-3xl mx-auto mb-8">You already paid to generate the calls, the estimates and the customer list. This call is where we work out how much of that demand you are actually capturing, using your numbers, not a template. If the math does not justify working together, I will tell you that on the call.</motion.p>
      </div>
     </div>
    </section>

@@ -21,7 +21,7 @@ type Answer = { field: string; label: string; options: string[]; multi?: boolean
 type Answers = Record<string, string> & { toolsUsed?: string[] };
 
 const UNIVERSAL: Answer[] = [
-  { field: 'mostImportant', label: 'What matters most to you right now?', options: ['Increase profit in the next 6–12 months', 'Capture more existing opportunities', 'Reduce chaos and get my time back', 'Get the business ready to sell', 'I am not sure — show me where to look'] },
+  { field: 'mostImportant', label: 'What matters most to you right now?', options: ['Increase profit in the next 6–12 months', 'Capture more existing opportunities', 'Reduce chaos and get my time back', 'Get the business ready to sell', 'I am not sure, show me where to look'] },
   { field: 'industry', label: 'What type of business do you run?', options: ['HVAC', 'Plumbing', 'Electrical', 'Roofing', 'Landscaping', 'Other'] },
   { field: 'revenueRange', label: 'What is your approximate annual revenue?', options: ['< $500k', '$500k – $1M', '$1M – $3M', '$3M – $5M', '$5M+'] },
   { field: 'avgLeadsPerMonth', label: 'Approximately how many new customers do you receive each month?', options: ['Fewer than 10', '10–49', '50–99', '100+'] },
@@ -61,7 +61,7 @@ const inputClass = 'w-full rounded-xl border border-line bg-page px-4 py-3 text-
 
 function choosePath(answers: Answers): Path {
   if (answers.mostImportant === 'Reduce chaos and get my time back' || answers.mostImportant === 'Get the business ready to sell') return 'owner_independence';
-  if (answers.mostImportant === 'Capture more existing opportunities' || answers.mostImportant === 'I am not sure — show me where to look') return 'database_reactivation';
+  if (answers.mostImportant === 'Capture more existing opportunities' || answers.mostImportant === 'I am not sure, show me where to look') return 'database_reactivation';
   if (answers.missedCallsPercent === '25–40%' || answers.missedCallsPercent === '40–60%' || answers.missedCallsPercent === '60%+') return 'lead_capture';
   return 'database_reactivation';
 }

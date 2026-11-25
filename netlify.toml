@@ -3,14 +3,14 @@
  publish = "dist"
 
 # ── Cache headers for static assets ─────────────────────────────────────────
-# Hashed assets (JS, CSS) — Vite outputs these with content hashes in filenames
+# Hashed assets (JS, CSS). Vite outputs these with content hashes in filenames
 # so they're safe to cache for a full year.
 [[headers]]
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Images and icons — cache for 30 days
+# Images and icons: cache for 30 days
 [[headers]]
   for = "*.png"
   [headers.values]
@@ -41,7 +41,7 @@
   [headers.values]
     Cache-Control = "public, max-age=2592000"
 
-# Fonts — cache for 1 year
+# Fonts: cache for 1 year
 [[headers]]
   for = "*.woff"
   [headers.values]
@@ -52,7 +52,7 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000"
 
-# XML/sitemap — cache for 1 day
+# XML/sitemap: cache for 1 day
 [[headers]]
   for = "/sitemap.xml"
   [headers.values]
@@ -63,7 +63,7 @@
   [headers.values]
     Cache-Control = "public, max-age=86400"
 
-# HTML — don't cache (SPA shell changes on deploy)
+# HTML: don't cache (SPA shell changes on deploy)
 [[headers]]
   for = "/*"
   [headers.values]

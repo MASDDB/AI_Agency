@@ -28,7 +28,7 @@ const HvacReceptionistChicago: React.FC = () => {
     { q: 'Will this replace my dispatcher?', a: 'No. Your after-hours call coverage handles overflow, after-hours, and missed calls. Your dispatcher focuses on scheduling and team coordination during business hours.' },
     { q: 'How does it know my service area?', a: 'We configure your exact service territory (Cook County, Will County, DuPage, etc.) during setup. The system only books appointments inside your zone.' },
     { q: 'What about emergency calls at 2 AM?', a: 'The system identifies emergency keywords ("no heat," "AC broken," "water leak") and routes directly to your on-call technician via SMS with customer details.' },
-    { q: 'Do customers know they are talking to AI?', a: 'The voice is natural and conversational. Most callers assume it is a professional answering service. Transparency is optional — we can add "This is Lillian, your scheduling assistant" if you prefer.' },
+    { q: 'Do customers know they are talking to AI?', a: 'The voice is natural and conversational. Most callers assume it is a professional answering service. Transparency is optional. We can add "This is Lillian, your scheduling assistant" if you prefer.' },
     { q: 'How much does it cost?', a: '$750 one-time setup + $1,250/month. No hidden fees. No per-minute charges. Unlimited calls. If the agent misses 3+ calls in 30 days, the next month is free.' },
   ];
 
@@ -104,7 +104,7 @@ const HvacReceptionistChicago: React.FC = () => {
                 Your After-Hours Call Coverage That Books HVAC Jobs While You Sleep
               </motion.h1>
               <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-ink-soft mb-8">
-                Never lose a $450 emergency call to voicemail again. Our after-hours call answering answers every missed call, qualifies the job, checks your calendar, and books the appointment — 24 hours a day, 365 days a year. Built specifically for Chicagoland HVAC companies.
+                Never lose a $450 emergency call to voicemail again. Our after-hours call answering answers every missed call, qualifies the job, checks your calendar, and books the appointment, 24 hours a day, 365 days a year. Built specifically for Chicagoland HVAC companies.
               </motion.p>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="flex flex-col sm:flex-row gap-4">
                 <Link to="/book-demo" className="inline-flex items-center btn btn-primary btn-sheen text-accent-ink px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all shadow-lg">
@@ -209,7 +209,7 @@ const HvacReceptionistChicago: React.FC = () => {
         </div>
       </section>
 
-      {/* What the coverage does — this block used to publish "300% more qualified customers",
+      {/* What the coverage does: this block used to publish "300% more qualified customers",
           an "85% call answer rate up from 45%", and a "$37k average monthly revenue gain based on a
           60-day post-implementation period". There is no aggregate behind any of them, and there are
           no clients to aggregate. It now states what the system does, which can be watched happening. */}
@@ -308,7 +308,7 @@ const HvacReceptionistChicago: React.FC = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-ink mb-4">Stop Losing HVAC Jobs to Voicemail</h2>
           <p className="text-xl text-ink-soft mb-8">
-            Book a free 15-minute review and hear the coverage handle a live HVAC call — including the after-hours emergency that would otherwise be a voicemail. No script, no obligation, and you keep the arithmetic whether or not we work together.
+            Book a free 15-minute review and hear the coverage handle a live HVAC call, including the after-hours emergency that would otherwise be a voicemail. No script, no obligation, and you keep the arithmetic whether or not we work together.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/book-demo" className="inline-flex items-center bg-raise text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-accent hover:text-accent-ink transition-colors shadow-lg">

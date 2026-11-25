@@ -1,4 +1,4 @@
-// UTM Tracking Persistence — stores UTM params from URL to localStorage
+// UTM Tracking Persistence: stores UTM params from URL to localStorage
 // and makes them available throughout the funnel for analytics and booking links.
 
 const UTM_STORAGE_KEY = 'laos_utm_params';

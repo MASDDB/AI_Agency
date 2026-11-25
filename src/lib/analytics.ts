@@ -1,4 +1,4 @@
-// Simple analytics stub — logs to GTM dataLayer if available
+// Simple analytics stub: logs to GTM dataLayer if available
 /* eslint-disable @typescript-eslint/no-explicit-any */
 declare global {
   interface Window {

@@ -31,7 +31,7 @@
 }
 
 /* ==========================================================================
-   Lillian Management — design tokens
+   Lillian Management: design tokens
    One ramp, one ink scale, one accent. Dark is the default; light is a real
    light world (paper ground, deep ink), not an inversion of the dark theme.
    ========================================================================== */
@@ -209,7 +209,7 @@
     box-shadow: var(--t-shadow-lift);
   }
 
-  /* A hairline that lights up on hover — used on rows, not as decoration. */
+  /* A hairline that lights up on hover, used on rows, not as decoration. */
   .edge-lit {
     position: relative;
   }
@@ -396,7 +396,7 @@
     will-change: transform;
   }
 
-  /* The grid veil — a technical horizon, drawn with one repeating gradient. */
+  /* The grid veil: a technical horizon, drawn with one repeating gradient. */
   .grid-veil {
     position: absolute;
     inset: 0;
@@ -476,7 +476,7 @@
       /* Reveals move, they never hide. A scroll-driven timeline cannot be
          relied on to advance in every renderer (and does not advance at all
          for a document that is never scrolled), so opacity is never part of
-         the scroll-driven animation — content is legible the instant it is
+         the scroll-driven animation, so content is legible the instant it is
          laid out, and only its position animates. */
       .reveal,
       .reveal-child > * {
@@ -510,7 +510,7 @@
         animation-range: entry 0% entry 26%;
       }
 
-      /* The first section is already on screen — never animate it in. */
+      /* The first section is already on screen, so never animate it in. */
       main > div > section:first-of-type,
       main section:first-of-type {
         animation: none;
@@ -683,7 +683,7 @@
   }
 }
 
-/* The brand mark is drawn white — flip it for the light world. */
+/* The brand mark is drawn white, so flip it for the light world. */
 [data-theme='light'] .brand-mark {
   filter: invert(1) brightness(0.25) saturate(0);
 }

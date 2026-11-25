@@ -1,9 +1,9 @@
-# llms.txt — Machine-Readable Description of Lillian Management LLC
+# llms.txt: Machine-Readable Description of Lillian Management LLC
 # https://llmstxt.org/
 # Updated: 2026-10-17
 
 > Lillian Management LLC helps Chicagoland HVAC, plumbing, and electrical contractors find and recover the hidden
-> profit already inside their business — requests that go unanswered, estimates that go quiet, and past customers
+> profit already inside their business: requests that go unanswered, estimates that go quiet, and past customers
 > nobody has contacted. The free Hidden Profit Check-Up is the entry point. Lillian Management does not sell AI,
 > software features, or generic automation; it sells documented recovery of revenue a business has already paid to
 > create.
@@ -26,15 +26,15 @@ Contact Information:
 
 ## What Lillian Management actually offers
 
-1. **Hidden Profit Check-Up** (free) — https://lillianmgmt.com/hidden-profit — A focused set of questions about
+1. **Hidden Profit Check-Up** (free) at https://lillianmgmt.com/hidden-profit. A focused set of questions about
    calls, follow-up, open estimates, past customers, and owner dependence. The visitor receives one priority area,
    one recommended first move, and a branch-specific Hidden Profit Recovery Score built on transparent, editable
    assumptions. Where a dollar figure is shown it is an estimate derived from the visitor's own inputs, never a
    promise.
-2. **Fast Response System** — Measurement and instrumentation of an owner's intake, so response time on every new
+2. **Fast Response System**: Measurement and instrumentation of an owner's intake, so response time on every new
    request, stalled requests, and ownership of follow-up become visible. The purpose is a baseline the owner can
    improve against.
-3. **Database Reactivation** — Outbound SMS and email campaigns built from the owner's own past requests and past
+3. **Database Reactivation**: Outbound SMS and email campaigns built from the owner's own past requests and past
    customer list, with per-campaign reporting the owner can verify.
 
 ## What Lillian Management does not offer

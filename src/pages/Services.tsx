@@ -281,7 +281,7 @@ const Services: React.FC = () => {
    <section className="cta-band py-20">
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
      <h2 className="text-3xl font-bold text-ink mb-4">Not sure where to start?</h2>
-     <p className="text-xl text-ink/80 mb-8">Take the free 2-minute Hidden Profit Scorecard — no credit card, no sales call required.</p>
+     <p className="text-xl text-ink/80 mb-8">Take the free 2-minute Hidden Profit Scorecard. No credit card, no sales call required.</p>
      <Link
       to="/hidden-profit"
       className="inline-flex items-center gap-2 bg-raise text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-accent hover:text-accent-ink transition-colors duration-200 shadow-lg"

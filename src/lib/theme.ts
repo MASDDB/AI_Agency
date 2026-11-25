@@ -1,5 +1,5 @@
 /**
- * Theme store — dark (default) + light.
+ * Theme store: dark (default) + light.
  *
  * The initial theme is decided by an inline script in index.html so the first
  * paint is already correct (no flash). This module is the single source of
@@ -62,7 +62,7 @@ function syncHead(theme: Theme) {
  * if one of those properties changes while an element has a `background-color`
  * transition, the element keeps the outgoing theme's colour. So the swap is
  * applied synchronously with transitions suspended for two frames, which
- * always lands on the correct colours — the same thing a first load shows.
+ * always lands on the correct colours, which is the same thing a first load shows.
  * (A View Transition cross-fade is deliberately not used: it is skipped
  * entirely when the document is hidden, which would leave a stale theme.)
  */
@@ -86,7 +86,7 @@ export function setTheme(theme: Theme, persist = true) {
     try {
       window.localStorage.setItem(STORAGE_KEY, theme);
     } catch {
-      /* storage disabled — session-only switch is fine */
+      /* storage disabled; session-only switch is fine */
     }
   }
   listeners.forEach((fn) => fn(theme));

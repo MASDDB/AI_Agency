@@ -94,7 +94,7 @@ const SEOHead: React.FC<SEOHeadProps> = ({
     "name": "Will this replace my current marketing?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "It makes it smarter—more booked calls from the same spend."
+     "text": "It makes it smarter: more booked calls from the same spend."
     }
    },
    {

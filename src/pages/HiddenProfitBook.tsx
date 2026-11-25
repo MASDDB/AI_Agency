@@ -53,7 +53,7 @@ export default function HiddenProfitBook(): React.ReactElement {
         <div className="mb-8 text-center">
           {tier && (
             <div className="mb-4 inline-flex rounded-full bg-raise px-3 py-1 text-xs font-semibold  text-accent">
-              {tier === 'A' ? 'Priority customer — Tier A' : `Tier ${tier}`}
+              {tier === 'A' ? 'Priority customer: Tier A' : `Tier ${tier}`}
             </div>
           )}
           <h1 className="mb-3 text-3xl font-bold text-ink sm:text-4xl">
@@ -76,7 +76,7 @@ export default function HiddenProfitBook(): React.ReactElement {
             </li>
             <li className="flex items-start gap-3 text-sm text-ink-soft">
               <span className="mt-0.5 text-accent">2.</span>
-              <span>We'll identify your first Revenue Recovery Mission — the highest-impact area to attack</span>
+              <span>We'll identify your first Revenue Recovery Mission, the highest-impact area to attack</span>
             </li>
             <li className="flex items-start gap-3 text-sm text-ink-soft">
               <span className="mt-0.5 text-accent">3.</span>

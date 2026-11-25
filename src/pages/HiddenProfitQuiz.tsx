@@ -10,7 +10,7 @@ import { ASSESSMENT_EXPERIMENT_ID } from '../lib/assessmentExperiment';
 import { calculateFixedHiddenProfitRecoveryScore } from '../lib/adaptiveScoring';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Constants — same question set as the existing AuditCheckup
+// Constants: same question set as the existing AuditCheckup
 // ─────────────────────────────────────────────────────────────────────────────
 
 const INDUSTRIES = ['HVAC', 'Plumbing', 'Electrical', 'Roofing', 'Landscaping', 'Other'];

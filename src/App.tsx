@@ -2,7 +2,7 @@ import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import RouteMetadata from './components/RouteMetadata';
 import Layout from './components/Layout';
-// The homepage is the entry point for almost every visit — keep it in the first payload.
+// The homepage is the entry point for almost every visit. Keep it in the first payload.
 import Home from './pages/Home';
 
 function ScrollToTop() {
@@ -51,7 +51,7 @@ const HiddenProfitApply = lazy(() => import('./pages/HiddenProfitApply'));
 const HiddenProfitBook = lazy(() => import('./pages/HiddenProfitBook'));
 const HiddenProfitThankYou = lazy(() => import('./pages/HiddenProfitThankYou'));
 
-/** Route-level loading state — a quiet line, never a spinner in the middle. */
+/** Route-level loading state: a quiet line, never a spinner in the middle. */
 function RouteFallback() {
   return (
     <div className="mx-auto max-w-shell px-4 py-24 sm:px-6 lg:px-8" aria-busy="true" aria-live="polite">

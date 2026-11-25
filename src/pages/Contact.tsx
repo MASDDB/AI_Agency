@@ -15,7 +15,7 @@ const EMPTY_FORM = {
  monthlyRevenue: '',
  message: '',
  smsConsent: false,
- companyWebsite: '', // honeypot — real visitors never see or fill this
+ companyWebsite: '', // honeypot: real visitors never see or fill this
 };
 
 type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
@@ -74,7 +74,7 @@ const Contact: React.FC = () => {
  };
 
  const mailtoFallback = () => {
-  const subject = `Website inquiry${formData.name ? ` — ${formData.name}` : ''}`;
+  const subject = `Website inquiry${formData.name ? `: ${formData.name}` : ''}`;
   const body = [
    `Name: ${formData.name}`,
    `Email: ${formData.email}`,
@@ -280,7 +280,7 @@ const Contact: React.FC = () => {
           <div>
            <p className="font-semibold">{errorMessage}</p>
            <p className="mt-1">
-            Nothing was lost —{' '}
+            Nothing was lost. You can{' '}
             <a href={mailtoFallback()} className="underline font-semibold">
              send this by email instead
             </a>{' '}

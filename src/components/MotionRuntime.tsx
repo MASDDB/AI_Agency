@@ -4,12 +4,12 @@ import { useLocation } from 'react-router-dom';
 const REVEAL_TARGETS = '.reveal, .reveal-child > *';
 
 /**
- * Motion runtime — one small safety net, not a framework.
+ * Motion runtime: one small safety net, not a framework.
  *
  * Browsers with CSS scroll-driven animations (`animation-timeline: view()`)
  * run the reveal system with zero JavaScript. Everywhere else (Firefox today,
  * older Safari) this component applies the same rise with an
- * IntersectionObserver, and only then does the CSS hide anything — so a
+ * IntersectionObserver, and only then does the CSS hide anything, so a
  * failure here can never leave content invisible.
  */
 export default function MotionRuntime() {
@@ -63,7 +63,7 @@ export default function MotionRuntime() {
       });
     };
 
-    // Content is rendered by React after this effect — wait a frame.
+    // Content is rendered by React after this effect. Wait a frame.
     const frame = window.requestAnimationFrame(() => window.requestAnimationFrame(connect));
 
     return () => {

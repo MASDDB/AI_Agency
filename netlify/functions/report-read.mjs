@@ -18,7 +18,7 @@ const json = (statusCode, body) => ({
  * Public read of one archived Hidden Profit Check-Up, addressed by an unguessable token.
  *
  * Deliberately narrow: internal qualification tier, priority score and reasons are never
- * returned. The token is a capability — whoever holds it can read the report — so it is
+ * returned. The token is a capability: whoever holds it can read the report, so it is
  * generated server-side, never derived from the submission id, and never listed.
  */
 export async function handler(event) {

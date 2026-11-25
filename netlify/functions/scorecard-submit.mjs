@@ -501,7 +501,7 @@ const sendWebhook = async (leadPayload) => {
   }
 };
 
-// Forward to LAOS backend — this is now the single source of truth for scoring.
+// Forward to LAOS backend. This is now the single source of truth for scoring.
 // LAOS stores the lead AND returns the calculated scores.
 const forwardToLAOS = async (input) => {
   const laosUrl = getEnv('LAOS_SCORECARD_ENDPOINT', 'SCORECARD_LAOS_URL');
@@ -597,7 +597,7 @@ const runScorecardSubmit = async (event) => {
 
     const tracking = buildTracking(event, input);
 
-    // Call LAOS first — it's the single source of truth for scoring and lead storage
+    // Call LAOS first. It's the single source of truth for scoring and lead storage
     const laosResult = await forwardToLAOS(input);
 
     // Use LAOS scores if available, otherwise fall back to local calculation

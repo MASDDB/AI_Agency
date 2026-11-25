@@ -628,7 +628,7 @@ export function calculateHiddenProfitEstimate(answers: Record<string, string>): 
 
   const confidenceLabel = answeredFields >= 6
     ? 'Directional estimate based on the answers you provided'
-    : 'Early estimate — more precise after a live review';
+    : 'Early estimate; more precise after a live review';
 
   return {
     annualLow,

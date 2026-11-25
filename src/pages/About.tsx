@@ -6,7 +6,7 @@ import { Target, Users, ArrowRight, Brain, Heart, Wrench } from 'lucide-react';
 
 const About: React.FC = () => {
  const values = [
-  { icon: Heart, title: 'Human-Centered', description: 'Fixing the leak should give your team time for the work that actually matters—serving customers—not replace the people behind your business.' },
+  { icon: Heart, title: 'Human-Centered', description: 'Fixing the leak should give your team time for the work that actually matters, which is serving customers. It should not replace the people behind your business.' },
   { icon: Target, title: 'Revenue-First', description: 'We focus on the gaps that quietly cost service businesses the most: missed calls, slow follow-up, and customer requests that slip through the cracks.' },
   { icon: Brain, title: 'Measured, Not Impressive', description: 'We use technology where it earns its keep and we measure everything. The recovered revenue is the point; the tool that found it is not.' },
   { icon: Users, title: 'Partnership Approach', description: 'We’re an early-stage company that treats every client as a partner. Your goals shape what we build, not the other way around.' },
@@ -66,8 +66,8 @@ const About: React.FC = () => {
      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
       <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} className="space-y-6">
        <h2 className="text-3xl font-bold text-ink">Meet Derrick, Our Founder</h2>
-       <p className="text-lg text-ink-soft">Lillian Management LLC was founded by Derrick Barnett. After seeing how often service businesses lose jobs they should have won—because a call went unanswered, a customer was never followed up, or a customer was simply forgotten—he set out to build systems that close those gaps.</p>
-       <p className="text-lg text-ink-soft">We’re an early-stage company, and we own that. That means we’re not running on a playbook we inherited—we’re building it with the contractors we work with, testing what actually moves revenue, and shipping the systems that prove themselves.</p>
+       <p className="text-lg text-ink-soft">Lillian Management LLC was founded by Derrick Barnett. After seeing how often service businesses lose jobs they should have won because a call went unanswered, a customer was never followed up, or a customer was simply forgotten. He set out to build systems that close those gaps.</p>
+       <p className="text-lg text-ink-soft">We’re an early-stage company, and we own that. That means we’re not running on a playbook we inherited. We’re building it with the contractors we work with, testing what actually moves revenue, and shipping the systems that prove themselves.</p>
        <p className="text-lg text-ink-soft">No inflated credentials, no invented track record. Just a clear focus on one problem: helping home-service businesses stop losing money to the conversations they never had.</p>
       </motion.div>
       <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} className="bg-page border border-accent rounded-lg p-8 text-ink">
@@ -111,7 +111,7 @@ const About: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
      <div className="text-center mb-12">
       <h2 className="text-3xl font-bold text-ink mb-4">Our Mission &amp; Values</h2>
-      <p className="text-xl text-ink-soft max-w-3xl mx-auto">Help service businesses recover the revenue they’re already earning the right to—but never booking.</p>
+      <p className="text-xl text-ink-soft max-w-3xl mx-auto">Help service businesses recover revenue they have already earned the right to, but never booked.</p>
      </div>
      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
       {values.map((value, index) => (

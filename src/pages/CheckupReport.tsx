@@ -169,7 +169,7 @@ export default function CheckupReport(): React.ReactElement {
         <section className="mt-8 grid gap-4 sm:grid-cols-2">
           <div className="rounded-2xl border border-line bg-surface p-6">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint">{results.scoreType}</p>
-            <p className="mt-3 text-5xl font-bold text-accent">{results.primaryScore ?? '—'}<span className="text-lg text-ink-faint">/100</span></p>
+            <p className="mt-3 text-5xl font-bold text-accent">{typeof results.primaryScore === 'number' ? <>{results.primaryScore}<span className="text-lg text-ink-faint">/100</span></> : 'N/A'}</p>
             <p className="mt-2 text-sm font-semibold text-warn">{results.scoreLabel}</p>
           </div>
           <div className="rounded-2xl border border-line bg-surface p-6">
@@ -231,7 +231,7 @@ export default function CheckupReport(): React.ReactElement {
           <h2 className="text-lg font-semibold text-ink">Walk through this together</h2>
           <p className="mt-2 text-sm leading-6 text-ink-soft">
             The review is where we test these assumptions against your actual call log, estimate pipeline and
-            customer list — and pick the one mission worth running first. Nothing is sold on this call.
+            customer list, and pick the one mission worth running first. Nothing is sold on this call.
           </p>
           <a
             href={bookingHref}
@@ -247,7 +247,7 @@ export default function CheckupReport(): React.ReactElement {
           <p className="text-xs leading-5 text-ink-faint">
             This report is a directional model based on the answers provided on {formatDate(report.submittedAt)}.
             It is not verified revenue, a guarantee, financial advice, or a business valuation. Figures are
-            estimates and may be wrong if the inputs are wrong. Keep this link private — anyone holding it can
+            estimates and may be wrong if the inputs are wrong. Keep this link private, since anyone holding it can
             read the report.
           </p>
           <p className="mt-3 text-xs text-ink-faint">Lillian Management LLC · Hidden Profit Check-Up</p>

@@ -171,7 +171,7 @@ const Home: React.FC = () => {
             <p className="lede mt-6 animate-fade-up [animation-delay:120ms]">
               Missed calls. Estimates that went quiet. Past customers nobody has contacted in years. Lillian
               Management helps Chicagoland HVAC, plumbing and electrical contractors recover the demand they
-              already paid for — and prove it with numbers they can check.
+              already paid for, and prove it with numbers they can check.
             </p>
 
             <div className="mt-9 flex animate-fade-up flex-col gap-3 [animation-delay:220ms] sm:flex-row">
