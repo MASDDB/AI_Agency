@@ -267,7 +267,14 @@ export async function handler(event, options = {}) {
         'Content-Type': 'application/json',
         ...(webhookToken ? { Authorization: `Bearer ${webhookToken}` } : {}),
       },
-      body: JSON.stringify(built.payload),
+      // The report is issued above this call, so its link travels with the payload. The CRM's
+      // automation uses it to email the results the prospect consented to receive; without it the
+      // automation can only say a result exists, not where it is.
+      body: JSON.stringify({
+        ...built.payload,
+        report_url: report?.url || '',
+        report_token: report?.token || '',
+      }),
       signal: AbortSignal.timeout(options.timeoutMs || DEFAULT_TIMEOUT_MS),
     });
     if (!response.ok) throw new Error(`provider_status_${response.status}`);
