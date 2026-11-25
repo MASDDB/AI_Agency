@@ -3,6 +3,12 @@ import { getStore } from '@netlify/blobs';
 const RESULT_STORE_NAME = 'hidden-profit-results';
 const EMAIL_INDEX_STORE_NAME = 'hidden-profit-email-index';
 
+// Hidden Profit assessment lookup.
+//
+// Reads the assessment this site stored in Netlify Blobs when the Check-Up was submitted:
+// an email index -> submission id -> the saved record. It never talked to Votel; the only
+// thing it carried was that vendor's name on an environment variable, now renamed.
+
 const json = (statusCode, body) => ({
   statusCode,
   headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
@@ -43,11 +49,28 @@ export function extractEmail(input) {
   return '';
 }
 
+// Called by the CRM (an automation step, or the agent handling a booked call) to fetch
+// a prospect's completed assessment by email. The token is shared with whoever calls it.
+//
+// Zuops sends custom headers from a webhook step, so both shapes are accepted:
+//   Authorization: Bearer <token>
+//   X-Webhook-Token: <token>
+function presentedToken(request) {
+  const headers = request.headers || {};
+  const auth = headers.authorization || headers.Authorization || '';
+  if (auth.startsWith('Bearer ')) return auth.slice(7).trim();
+  return (headers['x-webhook-token'] || headers['X-Webhook-Token'] || '').trim();
+}
+
 function authorized(request) {
-  const expected = process.env.VOTEL_APPOINTMENT_LOOKUP_TOKEN;
+  const expected = (process.env.ZUOPS_APPOINTMENT_LOOKUP_TOKEN || '').trim();
   if (!expected) return false;
-  const header = request.headers?.authorization || request.headers?.Authorization || '';
-  return header === `Bearer ${expected}`;
+  const presented = presentedToken(request);
+  if (!presented || presented.length !== expected.length) return false;
+  // constant-time compare: a length check first, then every byte
+  let diff = 0;
+  for (let i = 0; i < expected.length; i += 1) diff |= presented.charCodeAt(i) ^ expected.charCodeAt(i);
+  return diff === 0;
 }
 
 export async function handler(event) {
