@@ -306,7 +306,7 @@ export default function HiddenProfitQuiz() {
         <div className="mb-6 flex items-center justify-between">
           <Link to="/hidden-profit" className="inline-flex items-center gap-3 text-sm font-semibold tracking-[0.2em] text-ink-soft uppercase">
             <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface">
-              <img src="/Lillian_Head_White_192x192.png" alt="Lillian Management" className="h-6 w-6 object-contain" />
+              <img src="/lillian-mark.png" alt="Lillian Management" className="brand-mark h-6 w-6 object-contain" />
             </span>
           </Link>
           <Link to="/hidden-profit" className="text-sm text-ink-soft transition hover:text-accent">

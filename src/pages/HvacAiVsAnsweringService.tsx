@@ -36,7 +36,7 @@ const HvacAiVsAnsweringService: React.FC = () => {
     "@type": "Article",
     "headline": "Answering Service vs Someone Who Actually Answers: Which One Actually Protects Your Revenue?",
     "author": { "@type": "Organization", "name": "Lillian Management LLC", "url": "https://lillianmgmt.com" },
-    "publisher": { "@type": "Organization", "name": "Lillian Management LLC", "logo": { "@type": "ImageObject", "url": "https://lillianmgmt.com/Lillian_Head_White_192x192.png" } },
+    "publisher": { "@type": "Organization", "name": "Lillian Management LLC", "logo": { "@type": "ImageObject", "url": "https://lillianmgmt.com/lillian-mark.png" } },
     "datePublished": "2025-01-20",
     "dateModified": "2025-01-20",
     "description": "Detailed side-by-side comparison of after-hours call coverage vs traditional HVAC answering service. Cost, features, ROI, and hidden fees analyzed for Chicagoland contractors.",

@@ -29,7 +29,7 @@ export function ScorecardShell({ eyebrow, title, subtitle, children }: Scorecard
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface transition-transform duration-500 ease-smooth group-hover:-translate-y-0.5">
               <img
-                src="/Lillian_Head_White_192x192.png"
+                src="/lillian-mark.png"
                 alt=""
                 width={24}
                 height={24}

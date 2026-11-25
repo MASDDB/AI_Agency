@@ -19,7 +19,7 @@ const HvacMissedCallCost: React.FC = () => {
     "@type": "Article",
     "headline": "How Much Revenue HVAC Companies Lose From Missed Calls",
     "author": { "@type": "Organization", "name": "Lillian Management LLC", "url": "https://lillianmgmt.com" },
-    "publisher": { "@type": "Organization", "name": "Lillian Management LLC", "logo": { "@type": "ImageObject", "url": "https://lillianmgmt.com/Lillian_Head_White_192x192.png" } },
+    "publisher": { "@type": "Organization", "name": "Lillian Management LLC", "logo": { "@type": "ImageObject", "url": "https://lillianmgmt.com/lillian-mark.png" } },
     "datePublished": "2025-01-15",
     "dateModified": "2025-01-15",
     "description": "Interactive calculator showing exactly how much revenue HVAC contractors in Chicago lose to missed calls annually. Based on real Chicagoland market data.",

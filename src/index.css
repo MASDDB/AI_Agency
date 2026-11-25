@@ -683,9 +683,14 @@
   }
 }
 
-/* The brand mark is drawn white, so flip it for the light world. */
+/* The mark ships black on transparent. Dark world inverts it to white; the
+   light world uses the artwork as drawn. */
+.brand-mark {
+  filter: invert(1);
+}
+
 [data-theme='light'] .brand-mark {
-  filter: invert(1) brightness(0.25) saturate(0);
+  filter: none;
 }
 
 /* Print: keep it readable, drop the theatre. */

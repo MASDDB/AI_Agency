@@ -113,7 +113,7 @@ const Contact: React.FC = () => {
     { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "14:00" }
    ],
    "url": "https://lillianmgmt.com",
-   "image": "https://lillianmgmt.com/Lillian_Head_White_192x192.png"
+   "image": "https://lillianmgmt.com/lillian-mark.png"
   }
  };
 

@@ -27,7 +27,7 @@ const PageSEO: React.FC<PageSEOProps> = ({
   "@type": "Organization",
   "name": SEO.siteName,
   "url": SEO.siteUrl,
-  "logo": `${SEO.siteUrl}/Lillian_Head_White_192x192.png`,
+  "logo": `${SEO.siteUrl}/lillian-mark.png`,
   "telephone": SEO.phoneRaw,
   "email": SEO.email,
   "address": {
@@ -55,8 +55,8 @@ const PageSEO: React.FC<PageSEOProps> = ({
   "@type": "LocalBusiness",
   "name": SEO.siteName,
   "url": SEO.siteUrl,
-  "logo": `${SEO.siteUrl}/Lillian_Head_White_192x192.png`,
-  "image": `${SEO.siteUrl}/Lillian_Head_White_192x192.png`,
+  "logo": `${SEO.siteUrl}/lillian-mark.png`,
+  "image": `${SEO.siteUrl}/lillian-mark.png`,
   "telephone": SEO.phoneRaw,
   "email": SEO.email,
   "address": {

@@ -31,7 +31,7 @@ const Footer: React.FC = () => {
           <div>
             <div className="flex items-center gap-3">
               <img
-                src="/Lillian_Head_White_192x192.png"
+                src="/lillian-mark.png"
                 alt="Lillian Management LLC logo"
                 width={36}
                 height={36}

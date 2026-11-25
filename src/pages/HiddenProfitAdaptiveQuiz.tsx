@@ -165,7 +165,7 @@ export default function HiddenProfitAdaptiveQuiz(): React.ReactElement {
   return (
     <div className="min-h-[80vh] bg-page text-ink">
       <div className="mx-auto max-w-3xl px-4 pb-20 pt-6 sm:px-6 lg:px-8">
-        <div className="mb-8 flex items-center justify-between"><Link to="/hidden-profit" className="inline-flex items-center gap-3 text-sm font-semibold tracking-[0.2em] text-ink-soft uppercase"><span className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface"><img src="/Lillian_Head_White_192x192.png" alt="Lillian Management" className="h-6 w-6 object-contain" /></span>Lillian Management</Link><Link to="/hidden-profit" className="text-sm text-ink-soft">← Exit</Link></div>
+        <div className="mb-8 flex items-center justify-between"><Link to="/hidden-profit" className="inline-flex items-center gap-3 text-sm font-semibold tracking-[0.2em] text-ink-soft uppercase"><span className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface"><img src="/lillian-mark.png" alt="Lillian Management" className="brand-mark h-6 w-6 object-contain" /></span>Lillian Management</Link><Link to="/hidden-profit" className="text-sm text-ink-soft">← Exit</Link></div>
         {stage !== 'contact' && <div className="mb-8"><div className="mb-2 flex items-center justify-between text-xs text-ink-faint"><span>Adaptive Check-Up · Question {stepNumber} of {totalSteps}</span><span>{path ? 'Focused path' : 'Starting broad'}</span></div><div className="h-2 overflow-hidden rounded-full bg-surface"><div className="h-full rounded-full bg-accent transition-all" style={{ width: `${Math.min(100, (stepNumber / totalSteps) * 100)}%` }} /></div></div>}
 
         {stage === 'contact' ? (

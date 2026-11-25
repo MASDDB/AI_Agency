@@ -20,7 +20,7 @@ const SEOHead: React.FC<SEOHeadProps> = ({
   "@type": "Organization",
   "name": SITE.name,
   "url": SITE.url,
-  "logo": `${SITE.url}/logo.png`,
+  "logo": `${SITE.url}/lillian-mark.png`,
   "telephone": "888-725-8040",
 
   "sameAs": [

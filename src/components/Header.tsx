@@ -104,7 +104,7 @@ const Header: React.FC = () => {
         <Link to="/" className="group flex items-center gap-2.5" aria-label="Lillian Management home">
           <span className="relative flex h-8 w-8 items-center justify-center">
             <img
-              src="/Lillian_Head_White_192x192.png"
+              src="/lillian-mark.png"
               alt=""
               width={32}
               height={32}

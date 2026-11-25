@@ -25,7 +25,7 @@ const HvacAfterHoursCalls: React.FC = () => {
     "@type": "Article",
     "headline": "After-Hours HVAC Call Answering for Contractors: Why 68% of Your Most Profitable Calls Happen At Night",
     "author": { "@type": "Organization", "name": "Lillian Management LLC", "url": "https://lillianmgmt.com" },
-    "publisher": { "@type": "Organization", "name": "Lillian Management LLC", "logo": { "@type": "ImageObject", "url": "https://lillianmgmt.com/Lillian_Head_White_192x192.png" } },
+    "publisher": { "@type": "Organization", "name": "Lillian Management LLC", "logo": { "@type": "ImageObject", "url": "https://lillianmgmt.com/lillian-mark.png" } },
     "datePublished": "2025-01-25",
     "dateModified": "2025-01-25",
     "description": "68% of emergency HVAC calls happen after 6 PM. After-hours calls pay emergency rates (1.5-2x standard). after-hours call coverage captures every overnight call that would otherwise go to voicemail.",
