@@ -17,7 +17,7 @@ const HvacAiVsAnsweringService: React.FC = () => {
     { feature: 'Monthly Reporting', lillian: 'Revenue recovered scoreboard: calls answered, bookings made, revenue captured', traditional: 'Call volume count only — no conversion tracking', winner: 'lillian' },
     { feature: 'Scalability', lillian: 'Handles 10 calls or 100 calls simultaneously', traditional: 'Limited by number of human agents on shift', winner: 'lillian' },
     { feature: 'Hold Times', lillian: 'Zero — every call answered on first ring', traditional: '30-120 seconds during peak HVAC season', winner: 'lillian' },
-    { feature: 'Human Warmth', lillian: 'Natural voice; 85% of callers do not realize it is AI', traditional: 'Genuine human empathy; can handle complex emotional situations', winner: 'traditional' },
+    { feature: 'Human Warmth', lillian: 'Natural voice, and it identifies itself if asked', traditional: 'Genuine human empathy; can handle complex emotional situations', winner: 'traditional' },
   ];
 
   const costBreakdown = [
@@ -191,7 +191,7 @@ const HvacAiVsAnsweringService: React.FC = () => {
       {/* ROI Analysis */}
       <section className="py-20 bg-page">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-ink mb-6 text-center">Which One Actually Makes You Money?</h2>
+          <h2 className="text-3xl font-bold text-ink mb-6 text-center">What happens to the call after it is answered</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="bg-surface border border-red-500/30 p-6 rounded-lg">
               <div className="flex items-center mb-4"><AlertTriangle className="h-6 w-6 text-red-400 mr-2" /><span className="text-ink font-semibold">Traditional Answering Service</span></div>
@@ -202,8 +202,7 @@ const HvacAiVsAnsweringService: React.FC = () => {
                 <li>After-hours calls cost 2-3x more per minute.</li>
                 <li>You pay $4,050/month for a message-taking service.</li>
               </ul>
-              <div className="mt-4 text-2xl font-bold text-red-400">ROI: Negative</div>
-              <div className="text-sm text-ink-soft">You spend money to add delay.</div>
+              <div className="mt-4 text-sm text-ink-soft">You pay for a message. The callback, the booking and the follow-up are still yours.</div>
             </div>
             <div className="bg-surface border border-green-500/30 p-6 rounded-lg">
               <div className="flex items-center mb-4"><Shield className="h-6 w-6 text-green-400 mr-2" /><span className="text-ink font-semibold">Lillian Call Answering Coverage</span></div>
@@ -214,8 +213,7 @@ const HvacAiVsAnsweringService: React.FC = () => {
                 <li>24/7/365 at the same flat rate — no surge pricing.</li>
                 <li>You pay $1,250/month for a revenue-capturing system.</li>
               </ul>
-              <div className="mt-4 text-2xl font-bold text-green-400">1,247% ROI</div>
-              <div className="text-sm text-ink-soft">$37k revenue gain on $1,250 investment.</div>
+              <div className="mt-4 text-sm text-ink-soft">$1,250/month, unlimited calls. What it returns depends on your call volume and ticket size — we work that arithmetic with your numbers on the call, and label it an estimate.</div>
             </div>
           </div>
         </div>

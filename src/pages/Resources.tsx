@@ -108,7 +108,7 @@ const Resources: React.FC = () => {
       <input type="email" placeholder="Enter your email" className="flex-1 px-4 py-3 rounded-lg border-0" />
       <button className="bg-raise text-ink px-6 py-3 rounded-lg font-semibold hover:bg-accent hover:text-accent-ink transition-colors duration-200">Subscribe</button>
      </div>
-     <p className="text-sm text-ink-soft mt-4">No spam. Unsubscribe anytime. Join 1,200+ service professionals.</p>
+     <p className="text-sm text-ink-soft mt-4">One email when there is something worth reading. No spam. Unsubscribe anytime.</p>
     </div>
    </section>
 

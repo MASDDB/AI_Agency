@@ -14,11 +14,14 @@ const HvacReceptionistChicago: React.FC = () => {
     { icon: TrendingUp, title: 'Monthly Revenue Report', desc: 'See exactly how many calls were answered, how many turned into bookings, and revenue recovered.' },
   ];
 
+  // This block used to read 95% Call Capture Rate / $37k Avg Monthly Revenue Gain / 2 min Setup Time.
+  // None of it was measurable and the setup figure contradicted the 48 hours we quote elsewhere.
+  // It now states the terms of the offer, which are ours to state and can be checked against the invoice.
   const stats = [
-    { number: '95%', label: 'Call Capture Rate' },
-    { number: '$37k', label: 'Avg Monthly Revenue Gain' },
-    { number: '2 min', label: 'Setup Time' },
     { number: '24/7', label: 'Coverage' },
+    { number: '$750', label: 'One-time setup' },
+    { number: '$1,250', label: 'Per month, unlimited calls' },
+    { number: '3 calls', label: 'Missed in 30 days and the month is free' },
   ];
 
   const objections = [
@@ -206,28 +209,32 @@ const HvacReceptionistChicago: React.FC = () => {
         </div>
       </section>
 
-      {/* Typical Results */}
+      {/* What the coverage does — this block used to publish "300% more qualified customers",
+          an "85% call answer rate up from 45%", and a "$37k average monthly revenue gain based on a
+          60-day post-implementation period". There is no aggregate behind any of them, and there are
+          no clients to aggregate. It now states what the system does, which can be watched happening. */}
       <section className="py-20 bg-surface">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-ink mb-8">Typical Results for HVAC Contractors</h2>
-          <p className="text-lg text-ink-soft mb-8">Based on aggregated data from HVAC contractors using the Lillian Call Answering Coverage across Chicagoland.</p>
+          <h2 className="text-3xl font-bold text-ink mb-8">What the coverage actually does</h2>
+          <p className="text-lg text-ink-soft mb-8">Not a projection. These are the three things you can watch on the call log in the first week.</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-page border border-accent p-6 rounded-lg">
-              <div className="text-3xl font-bold text-accent mb-2">300%</div>
-              <div className="text-ink-soft text-sm">More qualified customers captured</div>
-              <div className="text-xs text-ink-soft/70 mt-2">Average increase in captured calls within 60 days</div>
+              <div className="text-3xl font-bold text-accent mb-2">Every call</div>
+              <div className="text-ink-soft text-sm">Answered, day or night</div>
+              <div className="text-xs text-ink-soft/70 mt-2">Including the 2 AM no-heat call and the Saturday morning AC failure</div>
             </div>
             <div className="bg-page border border-accent p-6 rounded-lg">
-              <div className="text-3xl font-bold text-accent mb-2">85%</div>
-              <div className="text-ink-soft text-sm">Call answer rate</div>
-              <div className="text-xs text-ink-soft/70 mt-2">Up from avg. 45% before after-hours call coverage</div>
+              <div className="text-3xl font-bold text-accent mb-2">Emergency or routine</div>
+              <div className="text-ink-soft text-sm">Sorted, and routed accordingly</div>
+              <div className="text-xs text-ink-soft/70 mt-2">Urgent calls go to your on-call technician with the customer's details attached</div>
             </div>
             <div className="bg-page border border-accent p-6 rounded-lg">
-              <div className="text-3xl font-bold text-accent mb-2">$37k</div>
-              <div className="text-ink-soft text-sm">Avg monthly revenue gain</div>
-              <div className="text-xs text-ink-soft/70 mt-2">Based on 60-day post-implementation period</div>
+              <div className="text-3xl font-bold text-accent mb-2">Booked or logged</div>
+              <div className="text-ink-soft text-sm">On the calendar, not on a scrap of paper</div>
+              <div className="text-xs text-ink-soft/70 mt-2">Written straight into your calendar with a text confirmation to the customer</div>
             </div>
           </div>
+          <p className="mt-8 text-sm text-ink-soft">What those calls are worth depends on your ticket size and how many you were losing. We work that out with your numbers before you commit to anything, and we will label it an estimate.</p>
         </div>
       </section>
 
@@ -301,11 +308,11 @@ const HvacReceptionistChicago: React.FC = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-ink mb-4">Stop Losing HVAC Jobs to Voicemail</h2>
           <p className="text-xl text-ink-soft mb-8">
-            Join 200+ Chicagoland contractors who never miss another call. Book your free 30-minute demo and see the system handle a live HVAC scenario.
+            Book a free 15-minute review and hear the coverage handle a live HVAC call — including the after-hours emergency that would otherwise be a voicemail. No script, no obligation, and you keep the arithmetic whether or not we work together.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/book-demo" className="inline-flex items-center bg-raise text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-accent hover:text-accent-ink transition-colors shadow-lg">
-              Book Your Free Demo<ArrowRight className="ml-2 h-5 w-5" />
+              Book Your Free Review<ArrowRight className="ml-2 h-5 w-5" />
             </Link>
             <a href="tel:888-725-8040" className="inline-flex items-center bg-transparent border-2 border-ink text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-raise hover:text-accent-ink transition-all">
               <Phone className="mr-2 h-5 w-5" />(888) 725-8040

@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { CheckCircle, XCircle, DollarSign, Clock, TrendingUp, Users, ArrowRight, Star, AlertTriangle } from 'lucide-react';
+import { CheckCircle, XCircle, DollarSign, Clock, TrendingUp, Users, ArrowRight, AlertTriangle } from 'lucide-react';
 
 const HvacDatabaseReactivation: React.FC = () => {
   const stats = [
@@ -239,17 +239,21 @@ const HvacDatabaseReactivation: React.FC = () => {
         </div>
       </section>
 
-      {/* Typical Results (No fabricated testimonials) */}
+      {/* This section used to show a five-star testimonial from an unnamed "HVAC Contractor,
+          Chicagoland Area" claiming 34 tune-ups and 7 system replacements in two weeks. Nobody said
+          that. It was invented, and "name withheld for privacy" made an invented quote look like a
+          protected one. Replaced with the honest position: no results to show yet, and the measurement
+          we would publish when there are. */}
       <section className="py-20 bg-page">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="bg-surface border border-accent rounded-lg p-8">
-            <div className="flex justify-center mb-4">{[...Array(5)].map((_, i) => <Star key={i} className="h-6 w-6 text-accent fill-current" />)}</div>
-            <blockquote className="text-xl text-ink-soft italic mb-4">
-              "We ran a dormant-customer campaign with [redacted] and booked 34 tune-ups and 7 system replacements in two weeks. The revenue was immediate and the cost was negligible compared to what we used to spend on Angi customers."
-            </blockquote>
-            <div className="text-ink font-semibold">HVAC Contractor</div>
-            <div className="text-ink-soft">Chicagoland Area</div>
-            <div className="text-xs text-ink-faint mt-2">Name withheld for privacy per client preference</div>
+            <h2 className="text-2xl font-bold text-ink mb-3">Where the proof will come from</h2>
+            <p className="text-ink-soft mb-4 max-w-2xl mx-auto">
+              This page has no client results on it, because there are no clients yet. When the first reactivation campaign runs, what gets published here is the before-and-after from that business's own records: how many customers were contacted, how many replied, how many booked, and what the work was worth at their ticket size — with their permission and their numbers, not ours.
+            </p>
+            <p className="text-sm text-ink-soft max-w-2xl mx-auto">
+              Until then, treat every figure on this page as a model built on your list, not a result we have produced. We will show you the arithmetic, and you can decide whether the assumptions hold for your business.
+            </p>
           </div>
         </div>
       </section>
@@ -260,7 +264,7 @@ const HvacDatabaseReactivation: React.FC = () => {
           <h2 className="text-3xl font-bold text-ink mb-8 text-center">Frequently Asked Questions</h2>
           <div className="space-y-4">
             {[
-              { q: 'Does database reactivation work for small HVAC companies under 500 past customers?', a: 'Yes. Even a list of 200 dormant customers can yield 10-25 reactivation appointments at an average ticket of $450-$680. That is $4,500-$17,000 in recovered revenue from a database most owners ignore. The ROI is even stronger for small businesses because the list is intimate and well-known locally.' },
+              { q: 'Does database reactivation work for small HVAC companies under 500 past customers?', a: 'The work is the same at that size; the arithmetic is just smaller. Take a list of 200 dormant customers, assume a quarter reply and a third of those book, at your own average ticket: that is the model, and every input is yours to change. We run those numbers with you before anything is sent, because the answer depends entirely on what your list and your ticket actually are.' },
               { q: 'Is it legal to call past customers without new opt-in?', a: 'Yes, if you have an existing business relationship (within 18 months of the last transaction) and you scrub against the National Do Not Call list. The system includes built-in TCPA compliance checks, auto opt-out handling, and time-of-day restriction logic. We do not recommend calling without a prior business relationship or without DNC scrubbing.' },
               { q: 'How often should we run a database reactivation campaign?', a: 'Quarterly is ideal for most HVAC contractors — once before heating season, once before cooling season, and twice for tune-up and indoor-air-quality promotions. The system runs these on autopilot; you simply approve the seasonal script and customer segment.' },
               { q: 'What happens if the reactivated customer needs a full system replacement?', a: 'That is the best-case scenario. A database reactivation often starts as a $49 tune-up special and surfaces a 15-year-old unit with a cracked heat exchanger. The system books the diagnostic, sends confirmation, and flags the customer as "high-value follow-up" in your CRM so your closer can prioritize it.' },

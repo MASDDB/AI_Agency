@@ -156,7 +156,7 @@ const HvacMissedCallCost: React.FC = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-ink mb-4">There Is a Fix</h2>
           <p className="text-xl text-ink-soft mb-8">
-            HVAC contractors using our After-Hours Call Coverage capture <strong className="text-ink">95% of calls</strong> — including the after-hours emergencies that pay the highest rates. Setup takes 48 hours. The agent is live before your next busy season.
+            After-hours coverage answers when the office is closed, sorts an emergency from a routine call, and books the job while the customer is still on the line — so a 2 AM no-heat call does not become a voicemail somebody returns at seven. Setup takes about 48 hours, and we will tell you plainly whether the call volume is there to justify it.
           </p>
           <Link to="/hvac-receptionist-chicago" className="inline-flex items-center btn btn-primary btn-sheen text-accent-ink px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all shadow-lg">
             See How the Call Answering Coverage Works →
