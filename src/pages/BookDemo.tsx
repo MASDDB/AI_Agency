@@ -3,6 +3,8 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Calendar, CheckCircle, Clock, Users, ArrowRight, Phone, MessageSquare, TrendingUp } from 'lucide-react';
 
+const HIDDEN_PROFIT_REVIEW_URL = 'https://usezu.com/c/hidden-profit-review-15-min';
+
 const BookDemo: React.FC = () => {
  const [timeLeft, setTimeLeft] = useState({ days: 2, hours: 14, minutes: 32 });
  const demoTakeaways = [
@@ -105,14 +107,18 @@ const BookDemo: React.FC = () => {
        <div className="bg-surface border border-accent rounded-lg p-4 sm:p-6 text-center min-h-[500px] flex flex-col">
         <Calendar className="h-12 w-12 text-accent mx-auto mb-3" />
         <h4 className="text-lg font-semibold text-ink mb-2">Hidden Profit Review</h4>
-        <p className="text-ink-soft mb-5">Choose a time for a free 30-minute 1-on-1 review with Derrick Barnett.</p>
-        <div id="booking-widget" data-slug="hidden-profit-review" data-mode="inline" data-api-url="https://app.votel.ai" />
-        <script type="module" src="https://app.votel.ai/booking-widget/booking.js" />
-        <p className="text-sm text-ink-soft mt-4">Free 30-minute review • Video meeting • No obligation</p>
-        <a href="https://app.votel.ai/book/hidden-profit-review" target="_blank" rel="noopener noreferrer" className="mt-3 text-sm font-semibold text-accent hover:text-ink transition-colors">Open the booking page directly <ArrowRight className="inline ml-1 h-4 w-4" /></a>
+        <p className="text-ink-soft mb-5">Choose a time for a free 15-minute 1-on-1 review with Derrick Barnett.</p>
+        <iframe
+          src={HIDDEN_PROFIT_REVIEW_URL}
+          title="Book a Hidden Profit Review with Derrick Barnett"
+          className="w-full flex-1 min-h-[540px] rounded-md border border-accent/40 bg-page"
+          loading="lazy"
+        />
+        <p className="text-sm text-ink-soft mt-4">Free 15-minute review • Phone call • Central Time • No obligation</p>
+        <a href={HIDDEN_PROFIT_REVIEW_URL} target="_blank" rel="noopener noreferrer" className="mt-3 text-sm font-semibold text-accent hover:text-ink transition-colors">Open the booking page directly <ArrowRight className="inline ml-1 h-4 w-4" /></a>
        </div>
        <div className="mt-6 space-y-3">
-        <div className="flex items-center text-sm text-ink-soft"><CheckCircle className="h-4 w-4 text-accent mr-2" /><span>Free 30-minute consultation</span></div>
+        <div className="flex items-center text-sm text-ink-soft"><CheckCircle className="h-4 w-4 text-accent mr-2" /><span>Free 15-minute consultation</span></div>
         <div className="flex items-center text-sm text-ink-soft"><CheckCircle className="h-4 w-4 text-accent mr-2" /><span>Industry-specific demo</span></div>
         <div className="flex items-center text-sm text-ink-soft"><CheckCircle className="h-4 w-4 text-accent mr-2" /><span>Custom ROI calculation</span></div>
         <div className="flex items-center text-sm text-ink-soft"><CheckCircle className="h-4 w-4 text-accent mr-2" /><span>No pressure, no obligation</span></div>

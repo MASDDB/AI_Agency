@@ -10,8 +10,8 @@ import { calculateGoalScore, type AssessmentGoal } from '../lib/goalAssessmentSc
 import { calculateEditableHiddenProfitEstimate, getEditableAssumptionDefaults } from '../lib/editableHiddenProfitModel';
 import type { HiddenProfitAssumptions } from '../lib/scoreUtils';
 
-const RECOVERY_BOOKING_URL = 'https://app.votel.ai/book/hidden-profit-recovery-review';
-const FREEDOM_BOOKING_URL = 'https://app.votel.ai/book/business-freedom-review';
+const RECOVERY_BOOKING_URL = 'https://usezu.com/c/hidden-profit-recovery-review-30-min';
+const FREEDOM_BOOKING_URL = 'https://usezu.com/c/business-freedom-review-30-min';
 const STORAGE_KEY = 'laos-hidden-profit-quiz';
 type Lead = { firstName: string; lastName?: string; companyName: string; email: string; phone: string; website: string };
 type QuizAnswers = Record<string, unknown>;

@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 process.env.CONTEXT = 'test';
-process.env.VOTEL_CONTACT_WEBHOOK_URL = 'https://hooks.example.test/contact-secret';
-process.env.VOTEL_CONTACT_WEBHOOK_TOKEN = 'test-contact-token';
+process.env.ZUOPS_CONTACT_WEBHOOK_URL = 'https://hooks.example.test/contact-secret';
+process.env.ZUOPS_CONTACT_WEBHOOK_TOKEN = 'test-contact-token';
 // A hidden-profit webhook is present on purpose: the contact handler must never
 // touch it, because contact inquiries are a separate pipeline.
-process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_URL = 'https://hooks.example.test/hidden-profit-secret';
-process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_TOKEN = 'test-token-secret';
+process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_URL = 'https://hooks.example.test/hidden-profit-secret';
+process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_TOKEN = 'test-token-secret';
 
 const { handler, buildPayload } = await import('../netlify/functions/contact-submit.mjs?test=1');
 
@@ -79,9 +79,9 @@ test('delivers to the contact webhook only, never the hidden-profit one', async 
   assert.equal(responseBody(response).ok, true);
   assert.equal(calls.length, 1);
   const [url, init] = calls[0];
-  assert.equal(url, process.env.VOTEL_CONTACT_WEBHOOK_URL);
+  assert.equal(url, process.env.ZUOPS_CONTACT_WEBHOOK_URL);
   assert.equal(init.method, 'POST');
-  assert.equal(init.headers.Authorization, `Bearer ${process.env.VOTEL_CONTACT_WEBHOOK_TOKEN}`);
+  assert.equal(init.headers.Authorization, `Bearer ${process.env.ZUOPS_CONTACT_WEBHOOK_TOKEN}`);
   assert.ok(!String(url).includes('hidden-profit'));
 });
 
@@ -141,31 +141,31 @@ test('returns 502 when the provider times out', async () => {
 });
 
 test('falls back to local-mock when no contact webhook is configured in dev', async () => {
-  const savedUrl = process.env.VOTEL_CONTACT_WEBHOOK_URL;
+  const savedUrl = process.env.ZUOPS_CONTACT_WEBHOOK_URL;
   const savedContext = process.env.CONTEXT;
-  delete process.env.VOTEL_CONTACT_WEBHOOK_URL;
+  delete process.env.ZUOPS_CONTACT_WEBHOOK_URL;
   process.env.CONTEXT = 'dev';
   try {
     const response = await handler(event());
     assert.equal(response.statusCode, 200);
     assert.equal(responseBody(response).mode, 'local-mock');
   } finally {
-    process.env.VOTEL_CONTACT_WEBHOOK_URL = savedUrl;
+    process.env.ZUOPS_CONTACT_WEBHOOK_URL = savedUrl;
     process.env.CONTEXT = savedContext;
   }
 });
 
 test('refuses to fail silently in production when the webhook is missing', async () => {
-  const savedUrl = process.env.VOTEL_CONTACT_WEBHOOK_URL;
+  const savedUrl = process.env.ZUOPS_CONTACT_WEBHOOK_URL;
   const savedContext = process.env.CONTEXT;
-  delete process.env.VOTEL_CONTACT_WEBHOOK_URL;
+  delete process.env.ZUOPS_CONTACT_WEBHOOK_URL;
   process.env.CONTEXT = 'production';
   try {
     const response = await handler(event());
     assert.equal(response.statusCode, 503);
     assert.match(responseBody(response).error, /support@lillianmgmt\.com/);
   } finally {
-    process.env.VOTEL_CONTACT_WEBHOOK_URL = savedUrl;
+    process.env.ZUOPS_CONTACT_WEBHOOK_URL = savedUrl;
     process.env.CONTEXT = savedContext;
   }
 });
@@ -198,6 +198,6 @@ test('never logs the webhook URL or token', async () => {
     console.error = originalError;
   }
   const logged = messages.join('\n');
-  assert.ok(!logged.includes(process.env.VOTEL_CONTACT_WEBHOOK_URL));
-  assert.ok(!logged.includes(process.env.VOTEL_CONTACT_WEBHOOK_TOKEN));
+  assert.ok(!logged.includes(process.env.ZUOPS_CONTACT_WEBHOOK_URL));
+  assert.ok(!logged.includes(process.env.ZUOPS_CONTACT_WEBHOOK_TOKEN));
 });

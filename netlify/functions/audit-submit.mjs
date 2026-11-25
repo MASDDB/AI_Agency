@@ -252,8 +252,8 @@ export async function handler(event, options = {}) {
 
   const report = persistence.status === 'stored' ? await issueReportToken(built.payload, event.headers?.origin) : null;
 
-  const webhookUrl = process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_URL;
-  const webhookToken = process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_TOKEN;
+  const webhookUrl = process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_URL;
+  const webhookToken = process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_TOKEN;
   if (!webhookUrl) {
     const isLocalDev = process.env.CONTEXT === 'dev' || process.env.CONTEXT === 'test' || process.env.NETLIFY_DEV === 'true';
     if (isLocalDev) return json(200, { ok: true, mode: 'local-mock', submissionId: built.payload.submission_id, reportToken: report?.token || null, reportUrl: report?.url || null });

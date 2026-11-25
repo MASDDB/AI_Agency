@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 process.env.CONTEXT = 'test';
-process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_URL = 'https://hooks.example.test/hidden-profit-secret';
-process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_TOKEN = 'test-token-secret';
+process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_URL = 'https://hooks.example.test/hidden-profit-secret';
+process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_TOKEN = 'test-token-secret';
 
 const { handler } = await import('../netlify/functions/audit-submit.mjs?test=1');
 
@@ -205,15 +205,15 @@ test('returns 502 when Votel returns non-2xx', async () => {
 });
 
 test('uses a development-only mock when no Votel webhook is configured', async () => {
-  const previousUrl = process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_URL;
+  const previousUrl = process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_URL;
   const previousContext = process.env.CONTEXT;
-  delete process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_URL;
+  delete process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_URL;
   process.env.CONTEXT = 'dev';
   const response = await handler(event());
   assert.equal(response.statusCode, 200);
   assert.equal(responseBody(response).mode, 'local-mock');
-  if (previousUrl === undefined) delete process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_URL;
-  else process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_URL = previousUrl;
+  if (previousUrl === undefined) delete process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_URL;
+  else process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_URL = previousUrl;
   if (previousContext === undefined) delete process.env.CONTEXT;
   else process.env.CONTEXT = previousContext;
 });
@@ -243,6 +243,6 @@ test('never logs the webhook URL or token', async () => {
     console.error = originalError;
   }
   const logged = messages.join('\n');
-  assert.ok(!logged.includes(process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_URL));
-  assert.ok(!logged.includes(process.env.VOTEL_HIDDEN_PROFIT_WEBHOOK_TOKEN));
+  assert.ok(!logged.includes(process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_URL));
+  assert.ok(!logged.includes(process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_TOKEN));
 });

@@ -468,7 +468,7 @@ const persistLeadViaCaptureFunction = async (row) => {
 };
 
 const sendWebhook = async (leadPayload) => {
-  if (!process.env.SCORECARD_WEBHOOK_URL) {
+  if (!process.env.ZUOPS_SCORECARD_WEBHOOK_URL) {
     return {
       status: 'not_configured',
       error: null,
@@ -476,7 +476,7 @@ const sendWebhook = async (leadPayload) => {
   }
 
   try {
-    const webhookResponse = await fetch(process.env.SCORECARD_WEBHOOK_URL, {
+    const webhookResponse = await fetch(process.env.ZUOPS_SCORECARD_WEBHOOK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(leadPayload),

@@ -5,8 +5,8 @@ import { appendUtmToUrl } from '../lib/utmUtils';
 import { calculateGoalScore, type AssessmentGoal } from '../lib/goalAssessmentScoring';
 import { calculateEditableHiddenProfitEstimate, getEditableAssumptionDefaults } from '../lib/editableHiddenProfitModel';
 
-const RECOVERY_BOOKING_URL = 'https://app.votel.ai/book/hidden-profit-recovery-review';
-const FREEDOM_BOOKING_URL = 'https://app.votel.ai/book/business-freedom-review';
+const RECOVERY_BOOKING_URL = 'https://usezu.com/c/hidden-profit-recovery-review-30-min';
+const FREEDOM_BOOKING_URL = 'https://usezu.com/c/business-freedom-review-30-min';
 
 type Lead = { firstName?: string; lastName?: string; companyName?: string; email?: string; phone?: string; website?: string };
 type Report = {

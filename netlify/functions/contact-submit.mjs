@@ -1,7 +1,7 @@
 // Contact-page inquiry intake.
 //
 // Deliberately separate from audit-submit.mjs (Hidden Profit Check-Up):
-//   - its own webhook env vars (VOTEL_CONTACT_WEBHOOK_URL / VOTEL_CONTACT_WEBHOOK_TOKEN)
+//   - its own webhook env vars (ZUOPS_CONTACT_WEBHOOK_URL / ZUOPS_CONTACT_WEBHOOK_TOKEN)
 //   - its own payload marker (kind: 'contact_inquiry', pipeline: 'contact_inquiries')
 // so generic contact traffic can never be scored, qualified, or blended into
 // diagnostic submissions.
@@ -133,7 +133,7 @@ export function buildPayload(input) {
       submission_id: submissionId,
       submitted_at: now,
       source: SOURCE,
-      // Flat mirrors of the key values. Votel's webhook trigger resolves
+      // Flat mirrors of the key values. Zuops' inbound webhook resolves
       // {{trigger.payload.<key>}} one level deep, so string templates in
       // workflow steps can only read scalars that sit at the payload root.
       // Keep these in sync with the nested objects below.
@@ -194,8 +194,8 @@ export async function handler(event, options = {}) {
   const built = buildPayload(input);
   if (built.error) return json(400, { error: built.error });
 
-  const webhookUrl = process.env.VOTEL_CONTACT_WEBHOOK_URL;
-  const webhookToken = process.env.VOTEL_CONTACT_WEBHOOK_TOKEN;
+  const webhookUrl = process.env.ZUOPS_CONTACT_WEBHOOK_URL;
+  const webhookToken = process.env.ZUOPS_CONTACT_WEBHOOK_TOKEN;
 
   if (!webhookUrl) {
     const isLocalDev =
