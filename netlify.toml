@@ -72,6 +72,16 @@
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
+# ── Retired page ────────────────────────────────────────────────────────────
+# /resources listed free downloads, video and audio resources, and a weekly newsletter. None of it
+# existed, its route was already switched off, and the URL still rendered a header and footer with
+# an empty middle. Retired to the blog, which is real.
+[[redirects]]
+ from = "/resources"
+ to = "/blog"
+ status = 301
+ force = true
+
 # ── SPA redirect ────────────────────────────────────────────────────────────
 [[redirects]]
  from = "/*"

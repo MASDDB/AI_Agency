@@ -73,7 +73,6 @@ function App() {
             <Route path="/industries" element={<NoIndex><Industries /></NoIndex>} />
             <Route path="/about" element={<About />} />
             <Route path="/blog" element={<NoIndex><Blog /></NoIndex>} />
-            {/* /resources route hidden */}
             <Route path="/book-demo" element={<NoIndex><BookDemo /></NoIndex>} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />
