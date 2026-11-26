@@ -45,6 +45,23 @@ The scorecard review CTA currently points to:
   silently discarded, and there is no fake success state.
 - Local test: `node --test tests/contact-submit.test.mjs`
 
+## Social share card
+
+`public/og-image.png` is the 1200×630 card that appears when the site is shared
+as a link. It is generated, not hand-made:
+
+```
+npm run og
+```
+
+`scripts/build-og-image.mjs` renders real HTML through headless Chrome, reading
+the site's own typeface (`public/fonts/inter-latin-var.woff2`) and its own mark
+(`public/lillian-mark.png`), and copies its colour tokens from `src/index.css`.
+Change the mark, the font or the headline, re-run the command, and the card
+follows. Requires a Chrome/Chromium binary on PATH; set `CHROME_BIN` to point at
+a specific one. The script fails loudly if Chrome produces anything other than
+1200×630.
+
 ## Deployment and setup
 
 See `DEPLOYMENT_SCORECARD.md` for:
