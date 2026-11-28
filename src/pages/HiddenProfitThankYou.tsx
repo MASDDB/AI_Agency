@@ -125,7 +125,7 @@ export default function HiddenProfitThankYou(): React.ReactElement {
               {/* Primary Leak */}
               {summary.primaryLeak && (
                 <div className="col-span-2 rounded-lg border border-line bg-page p-4">
-                  <p className="text-xs text-ink-faint">Top Revenue Leak</p>
+                  <p className="text-xs text-ink-faint">Top Hidden Profit</p>
                   <p className="mt-1 text-sm font-semibold text-ink">{summary.primaryLeak}</p>
                 </div>
               )}

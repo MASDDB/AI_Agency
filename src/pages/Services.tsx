@@ -8,18 +8,18 @@ const Services: React.FC = () => {
  const plans = [
   {
    icon: Search,
-   name: 'Starter',
+   name: 'Hidden Profit Check-Up',
    badge: 'Free',
    price: 'Free',
    sub: 'No credit card required',
-   description: 'Find the hidden profits in your business.',
+   description: 'Find what the business is already losing, with the assumptions shown.',
    features: [
-    'Free 2-minute Hidden Profit Scorecard',
-    'Marketing & messaging score',
-    'Reputation & review gap analysis',
-    'Website ranking opportunity snapshot',
-    'Sales funnel hidden profit report',
-    "See exactly what's costing you customers",
+    'Scored assessment, goal-routed',
+    'Report the owner keeps',
+    'Modelled range, labelled an estimate',
+    'Free 15-minute review with Derrick',
+    'No obligation at any point',
+    'Paid work starts only after the review',
    ],
    cta: 'Check for Hidden Profits',
    ctaHref: '/hidden-profit',
@@ -29,42 +29,42 @@ const Services: React.FC = () => {
   },
   {
    icon: Phone,
-   name: 'Speed-to-customer System',
-   badge: 'Most Popular',
-   price: 'Custom',
-   sub: 'Book a demo for pricing',
-   description: 'Track and accelerate how fast your team responds to new customers, and recover the ones that go cold.',
+   name: 'Instant Lead Connect',
+   badge: 'Start here',
+   price: '$297',
+   sub: 'per month · 100 lead calls included',
+   description: 'Every new lead called back within about a minute, with a record of what happened.',
    features: [
-    'customer response time tracking',
-    'Automatic contact attempt logging',
-    'Booked appointment attribution',
-    'Operator scoreboard with HVAC focus',
-    'Weekly ROI report with real numbers',
-    'Recovery plan per customer',
+    'AI callback in about a minute',
+    '100 lead calls a month included',
+    '$2.50 per additional lead call',
+    'Done-for-you $497/mo with a custom script',
+    'Forms, Meta and TikTok leads supported',
+    'Optional $199 setup, waived on annual',
    ],
    cta: 'Book a Demo',
    ctaHref: '/book-demo',
    external: false,
-   highlight: 'Most Popular',
+   highlight: 'Start here',
    featured: true,
   },
   {
    icon: Database,
-   name: 'Database Reactivation',
+   name: 'After-Hours Call Coverage',
    badge: null,
-   price: 'Custom',
-   sub: 'Book a demo for pricing',
-   description: 'Reactivate dormant customers and past customers with targeted multi-touch campaigns.',
+   price: '$497',
+   sub: 'per month and up',
+   description: 'The phone answered when the office is closed, and the job booked.',
    features: [
-    'CSV import of old customers and customers',
-    '3-touch reactivation cadence (Day 0, 3, 7)',
-    'Segment-based campaign targeting',
-    'Touch outcome tracking (responded/booked/expired)',
-    'Reactivation revenue attribution',
-    'Separate from speed-to-customer in ROI report',
+    'After-hours only: $497/mo, 300 AI minutes',
+    'After-hours + overflow: $897/mo, 700 minutes',
+    'Always-on reception: $1,250/mo, 1,200 minutes',
+    '$750 one-time setup, waived on annual',
+    'Books appointments, takes messages, transfers',
+    'Extra minutes billed at the plan rate',
    ],
-   cta: 'Book a Demo',
-   ctaHref: '/book-demo',
+   cta: 'See coverage plans',
+   ctaHref: '/hvac-receptionist-chicago',
    external: false,
    highlight: null,
    featured: false,
@@ -199,6 +199,20 @@ const Services: React.FC = () => {
         </div>
        </motion.div>
       ))}
+     </div>
+
+     {/* Recovery Sprint — one-time engagement */}
+     <div className="mt-12 rounded-2xl border border-accent/30 bg-page p-8 md:flex md:items-center md:justify-between gap-8">
+      <div>
+       <h3 className="text-xl font-bold text-ink mb-2">Recovery Sprint — $3,500, one mission</h3>
+       <p className="text-ink-soft text-sm max-w-2xl">
+        A baseline taken before we start, one recovery executed inside your systems, and a verified win
+        or an honest non-win. Starts only after the free review.
+       </p>
+      </div>
+      <Link to="/hidden-profit" className="mt-6 md:mt-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold bg-accent text-page hover:opacity-90 whitespace-nowrap">
+       Take the Check-Up <ArrowRight className="h-4 w-4" />
+      </Link>
      </div>
     </div>
    </section>

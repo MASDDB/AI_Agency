@@ -117,7 +117,7 @@ export type ScoreCategory =
 
 export type ScoreLabel =
   | 'At Risk'
-  | 'Leaking Value'
+  | 'Hidden Value'
   | 'Building'
   | 'Buyer-Ready Potential'
   | 'Exit-Ready Operator';
@@ -132,7 +132,7 @@ export interface ScorecardResults {
   scoreLabel: ScoreLabel;
   lowestScoreCategory: ScoreCategory;
   recommendedOffer:
-    | 'Revenue Leak Fix Sprint'
+    | 'Revenue Recovery Sprint'
     | 'After-Hours Call Coverage Sprint'
     | 'Owner Freedom / Systems Sprint'
     | 'Hardening Sprint'
@@ -313,7 +313,7 @@ const average = (...values: number[]) => clamp(values.reduce((sum, value) => sum
 
 export const getScoreLabel = (score: number): ScoreLabel => {
   if (score <= 39) return 'At Risk';
-  if (score <= 59) return 'Leaking Value';
+  if (score <= 59) return 'Hidden Value';
   if (score <= 74) return 'Building';
   if (score <= 89) return 'Buyer-Ready Potential';
   return 'Exit-Ready Operator';
@@ -428,7 +428,7 @@ export const calculateScorecardResults = (answers: ScorecardAnswers): ScorecardR
     recommendedOffer = '90-Day LAOS Partnership Plan';
   } else {
     const offerMap = {
-      'Hidden Profit Score': 'Revenue Leak Fix Sprint',
+      'Hidden Profit Score': 'Revenue Recovery Sprint',
       'Speed-to-customer Score': 'After-Hours Call Coverage Sprint',
       'Owner Dependency Score': 'Owner Freedom / Systems Sprint',
       'Systems & Documentation Score': 'Hardening Sprint',

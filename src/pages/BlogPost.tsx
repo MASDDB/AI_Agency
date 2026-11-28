@@ -135,7 +135,7 @@ const BlogPost: React.FC = () => {
 
     <p>Coverage that does not have a queue is worth more in those two or three weeks a year than in all the quiet months combined. No hold time, no dropped calls, no drop in quality when ten people call in the same hour. That is where the recovered revenue concentrates.</p>
 
-    <h2>For Plumbers and Electricians: The Same Leak, a Different Shape</h2>
+    <h2>For Plumbers and Electricians: The Same Pattern, a Different Shape</h2>
 
     <p>For plumbers, after-hours emergency work is the highest-margin work you do. Burst pipes and backups are not price-shopped. Whoever answers at 2 AM gets the job, and those jobs tend to anchor weeks of follow-up and referral work after them.</p>
 

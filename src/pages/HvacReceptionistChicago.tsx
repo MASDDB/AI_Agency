@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Phone, CheckCircle, ArrowRight, Calendar, DollarSign, TrendingUp, Shield, Zap } from 'lucide-react';
+import { Phone, ArrowRight, Calendar, DollarSign, TrendingUp, Shield, Zap } from 'lucide-react';
 
 const HvacReceptionistChicago: React.FC = () => {
   const features = [
@@ -20,7 +20,7 @@ const HvacReceptionistChicago: React.FC = () => {
   const stats = [
     { number: '24/7', label: 'Coverage' },
     { number: '$750', label: 'One-time setup' },
-    { number: '$1,250', label: 'Per month, unlimited calls' },
+    { number: '$497', label: 'Per month and up' },
     { number: '3 calls', label: 'Missed in 30 days and the month is free' },
   ];
 
@@ -28,8 +28,8 @@ const HvacReceptionistChicago: React.FC = () => {
     { q: 'Will this replace my dispatcher?', a: 'No. Your after-hours call coverage handles overflow, after-hours, and missed calls. Your dispatcher focuses on scheduling and team coordination during business hours.' },
     { q: 'How does it know my service area?', a: 'We configure your exact service territory (Cook County, Will County, DuPage, etc.) during setup. The system only books appointments inside your zone.' },
     { q: 'What about emergency calls at 2 AM?', a: 'The system identifies emergency keywords ("no heat," "AC broken," "water leak") and routes directly to your on-call technician via SMS with customer details.' },
-    { q: 'Do customers know they are talking to AI?', a: 'The voice is natural and conversational. Most callers assume it is a professional answering service. Transparency is optional. We can add "This is Lillian, your scheduling assistant" if you prefer.' },
-    { q: 'How much does it cost?', a: '$750 one-time setup + $1,250/month. No hidden fees. No per-minute charges. Unlimited calls. If the agent misses 3+ calls in 30 days, the next month is free.' },
+    { q: 'Do customers know they are talking to AI?', a: 'Yes. If a caller asks, the assistant says plainly that it is an AI. It never claims to be a person. We do not offer a version that denies it.' },
+    { q: 'How much does it cost?', a: 'Setup is $750 one-time, waived on an annual plan. After-hours coverage is $497 a month for 300 AI minutes, $897 a month for after-hours plus overflow at 700 minutes, and $1,250 a month for always-on reception at 1,200 minutes. Extra minutes bill at the plan rate, and your bill never rises above the next plan. If the assistant misses 3+ calls in 30 days, the next month is free.' },
   ];
 
   const schema = {
@@ -53,8 +53,10 @@ const HvacReceptionistChicago: React.FC = () => {
     },
     "description": "24/7 after-hours call answering for HVAC contractors in Chicago and Chicagoland. Answers missed calls, books appointments, and routes emergencies.",
     "offers": [
-      { "@type": "Offer", "price": "750", "priceCurrency": "USD", "description": "One-time setup" },
-      { "@type": "Offer", "price": "1250", "priceCurrency": "USD", "priceFrequency": "P1M", "description": "Monthly service" }
+      { "@type": "Offer", "price": "750", "priceCurrency": "USD", "description": "One-time setup, waived on annual" },
+      { "@type": "Offer", "price": "497", "priceCurrency": "USD", "priceFrequency": "P1M", "description": "After-hours coverage, 300 AI minutes" },
+      { "@type": "Offer", "price": "897", "priceCurrency": "USD", "priceFrequency": "P1M", "description": "After-hours plus overflow, 700 AI minutes" },
+      { "@type": "Offer", "price": "1250", "priceCurrency": "USD", "priceFrequency": "P1M", "description": "Always-on reception, 1,200 AI minutes" }
     ]
   };
 
@@ -197,7 +199,7 @@ const HvacReceptionistChicago: React.FC = () => {
                 <tr className="border-b border-line"><td className="py-3">24/7 Availability</td><td className="py-3 text-ink">✓ Always on</td><td className="py-3">Often limited hours</td></tr>
                 <tr className="border-b border-line"><td className="py-3">Calendar Booking</td><td className="py-3 text-ink">✓ Real-time integration</td><td className="py-3">Takes messages only</td></tr>
                 <tr className="border-b border-line"><td className="py-3">Emergency Triage</td><td className="py-3 text-ink">✓ AI qualifies urgency</td><td className="py-3">Relays all messages</td></tr>
-                <tr className="border-b border-line"><td className="py-3">Cost Per Month</td><td className="py-3 text-ink">$1,250 flat</td><td className="py-3">$1,500-$3,000 + per-minute</td></tr>
+                <tr className="border-b border-line"><td className="py-3">Cost Per Month</td><td className="py-3 text-ink">From $497 (300 AI min)</td><td className="py-3">$1,500-$3,000 + per-minute</td></tr>
                 <tr className="border-b border-line"><td className="py-3">HVAC Industry Knowledge</td><td className="py-3 text-ink">✓ Pre-trained scripts</td><td className="py-3">Generic scripts</td></tr>
                 <tr><td className="py-3">Monthly Reports</td><td className="py-3 text-ink">✓ Revenue recovered</td><td className="py-3">Call count only</td></tr>
               </tbody>
@@ -242,24 +244,27 @@ const HvacReceptionistChicago: React.FC = () => {
       <section className="py-20 bg-page">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-ink mb-4">Simple, Transparent Pricing</h2>
-          <p className="text-xl text-ink-soft mb-8">No per-minute charges. No hidden fees. One flat rate for unlimited calls.</p>
-          <div className="bg-surface border-2 border-accent rounded-lg p-8 inline-block w-full max-w-md">
-            <div className="text-accent font-semibold mb-2">Call Answering Coverage for HVAC</div>
-            <div className="text-5xl font-bold text-ink mb-2">$1,250<span className="text-xl text-ink-soft">/mo</span></div>
-            <div className="text-ink-soft mb-4">+ $750 one-time setup</div>
-            <ul className="text-left space-y-2 mb-6 text-ink-soft">
-              <li className="flex items-center"><CheckCircle className="h-4 w-4 text-accent mr-2" />Unlimited calls answered 24/7</li>
-              <li className="flex items-center"><CheckCircle className="h-4 w-4 text-accent mr-2" />Calendar integration (Google/Outlook)</li>
-              <li className="flex items-center"><CheckCircle className="h-4 w-4 text-accent mr-2" />Emergency routing to on-call tech</li>
-              <li className="flex items-center"><CheckCircle className="h-4 w-4 text-accent mr-2" />SMS confirmations to customers</li>
-              <li className="flex items-center"><CheckCircle className="h-4 w-4 text-accent mr-2" />Monthly revenue recovery report</li>
-              <li className="flex items-center"><CheckCircle className="h-4 w-4 text-accent mr-2" />Dedicated Chicagoland phone number</li>
-            </ul>
-            <div className="text-sm text-ink-soft mb-4 italic">Guarantee: Miss 3+ calls in 30 days, next month is free.</div>
-            <Link to="/book-demo" className="w-full inline-flex items-center justify-center btn btn-primary btn-sheen text-accent-ink px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-all">
-              Book Free HVAC Demo<ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
+          <p className="text-xl text-ink-soft mb-8">Pick the coverage you need. $750 setup, waived on an annual plan. Miss 3+ calls in 30 days and the next month is free.</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+            {[
+              { name: 'After-hours only', price: 497, minutes: 300, line: 'Nights, weekends and holidays', best: false },
+              { name: 'After-hours + overflow', price: 897, minutes: 700, line: 'Plus every call you miss during the day', best: true },
+              { name: 'Always-on reception', price: 1250, minutes: 1200, line: 'Every inbound call, first ring', best: false },
+            ].map((t) => (
+              <div key={t.name} className={`bg-surface rounded-lg p-6 flex flex-col ${t.best ? 'border-2 border-accent' : 'border border-accent/40'}`}>
+                <div className="text-accent font-semibold mb-1 text-sm">{t.name}</div>
+                <div className="text-4xl font-bold text-ink mb-1">${t.price.toLocaleString()}<span className="text-lg text-ink-soft">/mo</span></div>
+                <div className="text-ink-soft text-sm mb-3">{t.minutes.toLocaleString()} AI minutes included</div>
+                <div className="text-ink-soft text-sm mb-5">{t.line}</div>
+                <Link to="/book-demo" className="mt-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-semibold bg-accent text-page hover:opacity-90">
+                  Book a demo <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            ))}
           </div>
+          <p className="mt-6 text-sm text-ink-soft max-w-2xl mx-auto">
+            Extra minutes bill at the plan rate. Your bill never rises above the next plan: when overage would reach it, you move up and get the larger allowance. The assistant says plainly that it is an AI if a caller asks, and never claims to be a person.
+          </p>
         </div>
       </section>
 

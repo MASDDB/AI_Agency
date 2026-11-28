@@ -11,7 +11,7 @@ const HvacAiVsAnsweringService: React.FC = () => {
     { feature: 'Emergency Triage', lillian: 'AI asks diagnostic questions and routes urgent calls to on-call tech instantly', traditional: 'Relays all messages without qualification', winner: 'lillian' },
     { feature: 'HVAC Industry Knowledge', lillian: 'Pre-trained on heating, cooling, and plumbing scripts', traditional: 'Generic scripts; operators learn your business over weeks', winner: 'lillian' },
     { feature: 'Setup Speed', lillian: '48 hours to go live', traditional: '1-2 weeks of onboarding and script review', winner: 'lillian' },
-    { feature: 'Monthly Cost', lillian: '$1,250 flat (unlimited calls)', traditional: '$1,500-$3,000 + per-minute overage fees', winner: 'lillian' },
+    { feature: 'Monthly Cost', lillian: 'From $497/mo (300 min)', traditional: '$1,500-$3,000 + per-minute overage fees', winner: 'lillian' },
     { feature: 'Per-Call Charges', lillian: 'None. Unlimited calls included', traditional: '$2-$5 per call; overages billed monthly', winner: 'lillian' },
     { feature: 'SMS Confirmations', lillian: 'Automatic text sent to customer with appointment details', traditional: 'Not included or charged as add-on', winner: 'lillian' },
     { feature: 'Monthly Reporting', lillian: 'Revenue recovered scoreboard: calls answered, bookings made, revenue captured', traditional: 'Call volume count only, with no conversion tracking', winner: 'lillian' },
@@ -28,7 +28,7 @@ const HvacAiVsAnsweringService: React.FC = () => {
     { label: 'Calendar Booking Add-On', price: '+$300/mo', notes: 'If offered at all' },
     { label: 'SMS Confirmation Add-On', price: '+$150/mo', notes: 'Per-message fees' },
     { label: 'TOTAL Traditional Cost', price: '$4,050/mo', notes: 'Real all-in cost during peak season' },
-    { label: 'Lillian Call Answering Coverage', price: '$1,250/mo', notes: 'Everything included. Unlimited calls.' },
+    { label: 'Lillian Call Answering Coverage', price: 'From $497/mo', notes: '300 minutes included, plans to 1,200' },
   ];
 
   const schema = {
@@ -47,7 +47,7 @@ const HvacAiVsAnsweringService: React.FC = () => {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "Is an after-hours call coverage cheaper than a traditional answering service?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Lillian Call Answering Coverage is $1,250/month with unlimited calls. A traditional HVAC answering service averages $1,800-$4,050/month after after-hours surcharges, per-minute overages, and add-on fees." } },
+      { "@type": "Question", "name": "Is an after-hours call coverage cheaper than a traditional answering service?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Lillian Call Answering Coverage starts at $497/month for after-hours only and $1,250/month for always-on reception. A traditional HVAC answering service averages $1,800-$4,050/month after after-hours surcharges, per-minute overages, and add-on fees." } },
       { "@type": "Question", "name": "Can an after-hours call coverage handle HVAC emergency calls?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The system is trained on HVAC emergency triage scripts. It identifies keywords like 'no heat,' 'furnace out,' or 'AC broken' and routes the call directly to your on-call technician via SMS with full customer details." } },
       { "@type": "Question", "name": "Will HVAC customers know they are talking to AI?", "acceptedAnswer": { "@type": "Answer", "text": "In most cases, no. Most callers do not realize they are speaking with a system. The voice is natural, the conversation flows, and the responses are trained on real HVAC scenarios." } },
       { "@type": "Question", "name": "Does the after-hours call coverage replace my dispatcher?", "acceptedAnswer": { "@type": "Answer", "text": "No. The system handles overflow, after-hours, and missed calls. Your dispatcher focuses on crew coordination, scheduling, and dispatching during business hours. The system makes your dispatcher more effective, not redundant." } }
@@ -88,7 +88,7 @@ const HvacAiVsAnsweringService: React.FC = () => {
             Call Answering Coverage vs. HVAC Answering Service
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-xl text-ink-soft mb-8">
-            One costs $1,250/month with unlimited calls. The other costs $4,050/month with hidden fees. Both claim to answer your phones. Only one actually books appointments while the customer is still on the line.
+            One starts at $497/month and tops out at $1,250/month. The other costs $4,050/month with hidden fees. Both claim to answer your phones. Only one actually books appointments while the customer is still on the line.
           </motion.p>
         </div>
       </section>
@@ -211,9 +211,9 @@ const HvacAiVsAnsweringService: React.FC = () => {
                 <li>Qualifies emergencies and routes instantly.</li>
                 <li>Answers with HVAC-specific knowledge on first contact.</li>
                 <li>24/7/365 at the same flat rate, with no surge pricing.</li>
-                <li>You pay $1,250/month for a revenue-capturing system.</li>
+                <li>You pay from $497/month for a revenue-capturing system.</li>
               </ul>
-              <div className="mt-4 text-sm text-ink-soft">$1,250/month, unlimited calls. What it returns depends on your call volume and ticket size. We work that arithmetic with your numbers on the call, and label it an estimate.</div>
+              <div className="mt-4 text-sm text-ink-soft">From $497/month, 300 to 1,200 AI minutes. What it returns depends on your call volume and ticket size. We work that arithmetic with your numbers on the call, and label it an estimate.</div>
             </div>
           </div>
         </div>
