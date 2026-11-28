@@ -3,6 +3,8 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Phone, Database, CheckCircle, ArrowRight, DollarSign, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import PlanCta from '../components/PlanCta';
+import type { CheckoutKey } from '../config/checkout';
 
 const Services: React.FC = () => {
  const plans = [
@@ -23,6 +25,7 @@ const Services: React.FC = () => {
    ],
    cta: 'Check for Hidden Profits',
    ctaHref: '/hidden-profit',
+   checkoutKey: undefined as CheckoutKey | undefined,
    external: false,
    highlight: null,
    featured: false,
@@ -43,7 +46,9 @@ const Services: React.FC = () => {
     'Optional $199 setup, waived on annual',
    ],
    cta: 'Book a Demo',
+   buyLabel: 'Start — $297/mo',
    ctaHref: '/book-demo',
+   checkoutKey: 'stcStandard' as CheckoutKey | undefined,
    external: false,
    highlight: 'Start here',
    featured: true,
@@ -65,6 +70,7 @@ const Services: React.FC = () => {
    ],
    cta: 'See coverage plans',
    ctaHref: '/hvac-receptionist-chicago',
+   checkoutKey: undefined as CheckoutKey | undefined,
    external: false,
    highlight: null,
    featured: false,
@@ -171,31 +177,14 @@ const Services: React.FC = () => {
           ))}
          </ul>
 
-         {plan.external ? (
-          <a
-           href={plan.ctaHref}
-           target="_blank"
-           rel="noopener noreferrer"
-           className={`w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold transition-all duration-200 ${
-            plan.featured
-             ? 'bg-accent text-page hover:opacity-90'
-             : 'bg-surface border border-accent/50 text-ink hover:border-accent hover:bg-accent/10'
-           }`}
-          >
-           {plan.cta} <ArrowRight className="h-4 w-4" />
-          </a>
-         ) : (
-          <Link
-           to={plan.ctaHref}
-           className={`w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold transition-all duration-200 ${
-            plan.featured
-             ? 'bg-accent text-page hover:opacity-90'
-             : 'bg-surface border border-accent/50 text-ink hover:border-accent hover:bg-accent/10'
-           }`}
-          >
-           {plan.cta} <ArrowRight className="h-4 w-4" />
-          </Link>
-         )}
+         <PlanCta
+          href={plan.ctaHref}
+          label={plan.cta}
+          external={plan.external}
+          featured={plan.featured}
+          checkoutKey={plan.checkoutKey}
+          buyLabel={plan.buyLabel}
+         />
         </div>
        </motion.div>
       ))}

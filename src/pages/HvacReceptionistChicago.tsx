@@ -2,6 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { checkoutUrl } from '../config/checkout';
 import { Phone, ArrowRight, Calendar, DollarSign, TrendingUp, Shield, Zap } from 'lucide-react';
 
 const HvacReceptionistChicago: React.FC = () => {
@@ -247,20 +248,24 @@ const HvacReceptionistChicago: React.FC = () => {
           <p className="text-xl text-ink-soft mb-8">Pick the coverage you need. $750 setup, waived on an annual plan. Miss 3+ calls in 30 days and the next month is free.</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
             {[
-              { name: 'After-hours only', price: 497, minutes: 300, line: 'Nights, weekends and holidays', best: false },
-              { name: 'After-hours + overflow', price: 897, minutes: 700, line: 'Plus every call you miss during the day', best: true },
-              { name: 'Always-on reception', price: 1250, minutes: 1200, line: 'Every inbound call, first ring', best: false },
-            ].map((t) => (
+              { name: 'After-hours only', price: 497, minutes: 300, line: 'Nights, weekends and holidays', best: false, ck: 'coverageAfterHours' },
+              { name: 'After-hours + overflow', price: 897, minutes: 700, line: 'Plus every call you miss during the day', best: true, ck: 'coverageOverflow' },
+              { name: 'Always-on reception', price: 1250, minutes: 1200, line: 'Every inbound call, first ring', best: false, ck: 'coverageAlwaysOn' },
+            ].map((t) => {
+              const buy = checkoutUrl(t.ck as 'coverageAfterHours' | 'coverageOverflow' | 'coverageAlwaysOn');
+              const btn = 'mt-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-semibold bg-accent text-page hover:opacity-90';
+              return (
               <div key={t.name} className={`bg-surface rounded-lg p-6 flex flex-col ${t.best ? 'border-2 border-accent' : 'border border-accent/40'}`}>
                 <div className="text-accent font-semibold mb-1 text-sm">{t.name}</div>
                 <div className="text-4xl font-bold text-ink mb-1">${t.price.toLocaleString()}<span className="text-lg text-ink-soft">/mo</span></div>
                 <div className="text-ink-soft text-sm mb-3">{t.minutes.toLocaleString()} AI minutes included</div>
                 <div className="text-ink-soft text-sm mb-5">{t.line}</div>
-                <Link to="/book-demo" className="mt-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-semibold bg-accent text-page hover:opacity-90">
-                  Book a demo <ArrowRight className="h-4 w-4" />
-                </Link>
+                {buy
+                  ? <a href={buy} className={btn}>Start <ArrowRight className="h-4 w-4" /></a>
+                  : <Link to="/book-demo" className={btn}>Book a demo <ArrowRight className="h-4 w-4" /></Link>}
               </div>
-            ))}
+              );
+            })}
           </div>
           <p className="mt-6 text-sm text-ink-soft max-w-2xl mx-auto">
             Extra minutes bill at the plan rate. Your bill never rises above the next plan: when overage would reach it, you move up and get the larger allowance. The assistant says plainly that it is an AI if a caller asks, and never claims to be a person.
