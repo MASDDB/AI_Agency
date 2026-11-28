@@ -91,7 +91,7 @@ const Home: React.FC = () => {
   ];
 
   const notDoing = [
-    'We do not sell you more leads before your own requests are handled properly.',
+    'We do not sell you more advertising before your own customer requests are handled properly.',
     'We do not promise a fixed dollar figure before we have seen your data.',
     'We do not hand over scoreboards you will not open.',
     'We do not publish testimonials or case studies we cannot prove.',
@@ -102,7 +102,7 @@ const Home: React.FC = () => {
     '@type': 'WebPage',
     name: 'Hidden Profit Check-Up for Chicagoland HVAC Owners | Lillian Management',
     description:
-      'A free Check-Up that helps Chicagoland HVAC owners identify the part of their business most worth investigating before buying more leads.',
+      'A free Check-Up that helps Chicagoland HVAC owners identify the part of their business most worth investigating before spending more on advertising.',
     url: 'https://lillianmgmt.com/',
     breadcrumb: {
       '@type': 'BreadcrumbList',
@@ -138,7 +138,7 @@ const Home: React.FC = () => {
         />
         <meta
           property="og:description"
-          content="Find the part of your HVAC business most worth investigating before you buy more leads."
+          content="Find the part of your HVAC business most worth investigating before you spend more on advertising."
         />
         <meta property="og:url" content="https://lillianmgmt.com/" />
         <meta property="og:type" content="website" />
@@ -152,7 +152,7 @@ const Home: React.FC = () => {
         robots="index, follow"
         canonical="https://lillianmgmt.com/"
         ogTitle="Hidden Profit Check-Up for Chicagoland HVAC Owners | Lillian Management"
-        ogDescription="Find the part of your HVAC business most worth investigating before you buy more leads."
+        ogDescription="Find the part of your HVAC business most worth investigating before you spend more on advertising."
         ogUrl="https://lillianmgmt.com/"
         jsonLd={[homeSchema, organizationSchema]}
       />
@@ -203,7 +203,7 @@ const Home: React.FC = () => {
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
             <div>
               <h2 className="display-2 reveal max-w-[18ch] text-ink">
-                Most contractors do not need more leads.
+                Most contractors do not need more advertising.
               </h2>
               <p className="lede reveal mt-5">
                 They need to stop losing the ones they already have. Here is where the money usually goes

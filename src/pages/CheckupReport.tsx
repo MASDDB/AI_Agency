@@ -219,7 +219,7 @@ export default function CheckupReport(): React.ReactElement {
           <dl className="mt-3 grid gap-x-6 gap-y-3 rounded-2xl border border-line bg-surface p-5 text-sm sm:grid-cols-2">
             <div className="flex justify-between gap-4"><dt className="text-ink-soft">Annual revenue</dt><dd className="font-semibold text-ink">{formatCurrency(results.assumptions.annualRevenue)}</dd></div>
             <div className="flex justify-between gap-4"><dt className="text-ink-soft">Average job value</dt><dd className="font-semibold text-ink">{formatCurrency(results.assumptions.averageTicket)}</dd></div>
-            <div className="flex justify-between gap-4"><dt className="text-ink-soft">Leads a month</dt><dd className="font-semibold text-ink">{results.assumptions.avgLeadsPerMonth}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-ink-soft">Customer requests a month</dt><dd className="font-semibold text-ink">{results.assumptions.avgLeadsPerMonth}</dd></div>
             <div className="flex justify-between gap-4"><dt className="text-ink-soft">Calls not handled</dt><dd className="font-semibold text-ink">{formatPercent(results.assumptions.missedCallRate)}</dd></div>
             <div className="flex justify-between gap-4"><dt className="text-ink-soft">Estimates not followed up</dt><dd className="font-semibold text-ink">{formatPercent(results.assumptions.followUpRecoveryRate)}</dd></div>
             <div className="flex justify-between gap-4"><dt className="text-ink-soft">Past customers</dt><dd className="font-semibold text-ink">{results.assumptions.pastCustomerCount}</dd></div>

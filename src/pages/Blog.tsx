@@ -16,7 +16,7 @@ const Blog: React.FC = () => {
   },
   {
    title: 'The $50,000 Problem: How Missed Calls Kill Service Business Revenue',
-   excerpt: 'How missed calls translate into lost jobs, how to work out your own number, and why buying more leads first usually makes it worse.',
+   excerpt: 'How missed calls translate into lost jobs, how to work out your own number, and why buying more inquiries first usually makes it worse.',
    category: 'Business Growth',
    readTime: '6 min read',
    publishDate: 'March 10, 2024',

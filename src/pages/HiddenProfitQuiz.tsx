@@ -416,9 +416,9 @@ function LeadCaptureStep({ lead, consent, onChange, onConsentChange, errors, ema
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="lead-firstName" className={LABEL_CLASS}>First Name <span className="text-danger">*</span></label>
+          <label htmlFor="customer-firstName" className={LABEL_CLASS}>First Name <span className="text-danger">*</span></label>
           <input
-            id="lead-firstName"
+            id="customer-firstName"
             className={INPUT_CLASS}
             value={lead.firstName}
             onChange={(e) => onChange('firstName', e.target.value)}
@@ -429,9 +429,9 @@ function LeadCaptureStep({ lead, consent, onChange, onConsentChange, errors, ema
           {errors.firstName && <p className="mt-1 text-xs text-danger">{errors.firstName}</p>}
         </div>
         <div>
-          <label htmlFor="lead-companyName" className={LABEL_CLASS}>Company Name <span className="text-danger">*</span></label>
+          <label htmlFor="customer-companyName" className={LABEL_CLASS}>Company Name <span className="text-danger">*</span></label>
           <input
-            id="lead-companyName"
+            id="customer-companyName"
             className={INPUT_CLASS}
             value={lead.companyName}
             onChange={(e) => onChange('companyName', e.target.value)}
@@ -442,9 +442,9 @@ function LeadCaptureStep({ lead, consent, onChange, onConsentChange, errors, ema
           {errors.companyName && <p className="mt-1 text-xs text-danger">{errors.companyName}</p>}
         </div>
         <div>
-          <label htmlFor="lead-email" className={LABEL_CLASS}>Work Email <span className="text-danger">*</span></label>
+          <label htmlFor="customer-email" className={LABEL_CLASS}>Work Email <span className="text-danger">*</span></label>
           <input
-            id="lead-email"
+            id="customer-email"
             type="email"
             className={INPUT_CLASS}
             value={lead.email}
@@ -456,9 +456,9 @@ function LeadCaptureStep({ lead, consent, onChange, onConsentChange, errors, ema
           {(errors.email || emailError) && <p className="mt-1 text-xs text-danger">{errors.email || emailError}</p>}
         </div>
         <div>
-          <label htmlFor="lead-phone" className={LABEL_CLASS}>Phone <span className="text-ink-faint">(optional)</span></label>
+          <label htmlFor="customer-phone" className={LABEL_CLASS}>Phone <span className="text-ink-faint">(optional)</span></label>
           <input
-            id="lead-phone"
+            id="customer-phone"
             className={INPUT_CLASS}
             value={lead.phone}
             onChange={(e) => onChange('phone', e.target.value)}
@@ -468,9 +468,9 @@ function LeadCaptureStep({ lead, consent, onChange, onConsentChange, errors, ema
       </div>
 
       <div>
-        <label htmlFor="lead-website" className={LABEL_CLASS}>Website <span className="text-ink-faint">(optional)</span></label>
+        <label htmlFor="customer-website" className={LABEL_CLASS}>Website <span className="text-ink-faint">(optional)</span></label>
         <input
-          id="lead-website"
+          id="customer-website"
           className={INPUT_CLASS}
           value={lead.website}
           onChange={(e) => onChange('website', e.target.value)}
@@ -554,7 +554,7 @@ function Step2LeadsAndCalls({ answers, onChange, errors }: {
       </div>
       <div>
         <label htmlFor="q-customers" className={LABEL_CLASS}>Average New customers Per Month</label>
-        <SelectInput id="q-leads" labelId="q-leads" value={answers.avgLeadsPerMonth} options={['Fewer than 10', '10–49', '50–99', '100+']} placeholder="Select range" onChange={(v) => onChange('avgLeadsPerMonth', v)} />
+        <SelectInput id="q-requests" labelId="q-requests" value={answers.avgLeadsPerMonth} options={['Fewer than 10', '10–49', '50–99', '100+']} placeholder="Select range" onChange={(v) => onChange('avgLeadsPerMonth', v)} />
         {errors.avgLeadsPerMonth && <p className="mt-1 text-xs text-danger">{errors.avgLeadsPerMonth}</p>}
       </div>
       <fieldset>

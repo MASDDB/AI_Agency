@@ -37,7 +37,7 @@ export const SEO = {
  ],
  keywords: [
   "hidden profit recovery", "missed call recovery", "recovered revenue",
-  "speed to lead", "estimate follow up", "database reactivation",
+  "speed to customer", "estimate follow up", "database reactivation",
   "past customer reactivation", "owner dependence", "HVAC contractor growth",
   "Chicagoland HVAC", "after hours calls", "service business systems"
  ],

@@ -171,7 +171,7 @@ const BlogPost: React.FC = () => {
   'missed-calls-cost-service-business-revenue-analysis': {
    title: 'The $50,000 Problem: How Missed Calls Kill Service Business Revenue',
    metaTitle: 'How Much Revenue Are Missed Calls Costing Your Service Business? | 2024 Analysis',
-   metaDescription: 'How missed calls turn into lost jobs, how to work out the number for your own business, and why buying more leads first usually makes it worse.',
+   metaDescription: 'How missed calls turn into lost jobs, how to work out the number for your own business, and why buying more inquiries first usually makes it worse.',
    author: 'Derrick Barnett',
    publishDate: 'March 10, 2024',
    readTime: '6 min read',
@@ -209,7 +209,7 @@ const BlogPost: React.FC = () => {
 <ul>
 <li><strong>Missed calls</strong>: how many inbound calls go unanswered in a week, including nights and weekends.</li>
 <li><strong>Booking rate</strong>: of the calls you do answer, how many turn into a scheduled job.</li>
-<li><strong>Average job value</strong>: what a typical service call is worth to you, including the work and the customer it leads to later.</li>
+<li><strong>Average job value</strong>: what a typical service call is worth to you, including the work and the customer it turns into later.</li>
 </ul>
 
 <p>Multiply the first two to get the jobs you are not booking, then multiply by the third. That is the opportunity sitting inside your own call log.</p>
@@ -236,13 +236,13 @@ const BlogPost: React.FC = () => {
 
 <p>Whether you capture that work is a choice. It is just rarely a deliberate one.</p>
 
-<h2>Why Buying More Leads First Usually Makes It Worse</h2>
+<h2>Why Buying More Inquiries First Usually Makes It Worse</h2>
 
 <p>When bookings are soft, the instinct is to spend more on advertising. For a contractor whose calls are going unanswered, that instinct usually makes the problem more expensive rather than smaller.</p>
 
 <p>You paid for the click that produced the call. If the call goes unanswered, you paid for the customer and lost the job. That is the only outcome in marketing where you lose twice.</p>
 
-<p>Worse, more lead spend hides the real problem. Advertising is visible and easy to measure. Missed calls are invisible unless you go looking. So the money keeps going out, the leak keeps draining it, and the conclusion becomes "advertising does not work anymore" when the actual issue was having no room to answer.</p>
+<p>Worse, more advertising spend hides the real problem. Advertising is visible and easy to measure. Missed calls are invisible unless you go looking. So the money keeps going out, the leak keeps draining it, and the conclusion becomes "advertising does not work anymore" when the actual issue was having no room to answer.</p>
 
 <p>Before you authorize another month of ad spend, work through these three questions:</p>
 
@@ -346,7 +346,7 @@ const BlogPost: React.FC = () => {
 
 <p>That list lives in a spreadsheet, a scheduling system, a stack of quote sheets, an inbox, or a notebook that stays in the truck. Every name on it cost you money, time, or both to earn.</p>
 
-<p>Database reactivation is the plain practice of going back through those names and turning old interest into booked jobs. It is not more advertising. It is not more leads. It is work you already paid for, finished properly.</p>
+<p>Database reactivation is the plain practice of going back through those names and turning old interest into booked jobs. It is not more advertising. It is not more advertising. It is work you already paid for, finished properly.</p>
 
 <p>What follows is a practical sequence: who to contact, what to say, how many times to follow up, and how to estimate what your own list is worth before you spend a dollar on it.</p>
 
@@ -803,7 +803,7 @@ const BlogPost: React.FC = () => {
 <li>Callers who asked for a quote and never heard back</li>
 </ul>
 
-<p>None of that requires new leads. It requires follow-up that happens on time, every time, whether or not the office is having a busy day.</p>
+<p>None of that requires new inquiries. It requires follow-up that happens on time, every time, whether or not the office is having a busy day.</p>
 
 <p>How much you recover depends on your answer rate, your after-hours share and your job mix. HVAC businesses with heavy emergency volume see the largest after-hours effect. Scheduled work like installation and replacement tends to benefit more from better qualification on the calls you already answer. Either way, the cost of coverage is small enough that a modest improvement pays for it. The real question is whether the change is set up well enough to work as intended.</p>
 

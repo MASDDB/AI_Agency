@@ -90,7 +90,7 @@ const checkUpSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: 'Hidden Profit Check-Up for Chicagoland HVAC Owners',
-  description: 'A free Check-Up that helps Chicagoland HVAC owners identify the part of their business most worth investigating before buying more leads.',
+  description: 'A free Check-Up that helps Chicagoland HVAC owners identify the part of their business most worth investigating before spending more on advertising.',
   provider: { '@type': 'Organization', name: 'Lillian Management LLC', url: 'https://lillianmgmt.com/' },
   areaServed: { '@type': 'AdministrativeArea', name: 'Chicagoland, Illinois' },
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Free Hidden Profit Check-Up during early access' },
@@ -128,7 +128,7 @@ export default function HiddenProfitLanding() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://lillianmgmt.com/hidden-profit" />
         <meta property="og:title" content="Hidden Profit Check-Up for Chicagoland HVAC Owners | Lillian Management" />
-        <meta property="og:description" content="Before you buy more leads, find out what happens to the ones you already have." />
+        <meta property="og:description" content="Before you spend more on advertising, find out what happens to the customers you already have." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://lillianmgmt.com/hidden-profit" />
         <meta name="twitter:card" content="summary" />
@@ -141,7 +141,7 @@ export default function HiddenProfitLanding() {
         robots="index, follow"
         canonical="https://lillianmgmt.com/hidden-profit"
         ogTitle="Hidden Profit Check-Up for Chicagoland HVAC Owners | Lillian Management"
-        ogDescription="Before you buy more leads, find out what happens to the ones you already have."
+        ogDescription="Before you spend more on advertising, find out what happens to the customers you already have."
         ogUrl="https://lillianmgmt.com/hidden-profit"
         jsonLd={[checkUpSchema, faqSchema]}
       />
@@ -152,7 +152,7 @@ export default function HiddenProfitLanding() {
             For HVAC Owners
           </div>
           <h1 className="mx-auto max-w-3xl text-4xl leading-tight text-ink md:text-6xl">
-            Before You Buy More Leads, Find Out What Happens to the Ones You Already Have.
+            Before You Spend More on Advertising, Find Out What Happens to the Customers You Already Have.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-ink-soft md:text-lg">
             Missed calls. Estimates that go quiet. Past customers nobody has contacted in years. Take the Hidden Profit Check-Up to see where your HVAC business may be leaving money and time on the table.
@@ -176,7 +176,7 @@ export default function HiddenProfitLanding() {
           <ul className="mx-auto mt-10 max-w-3xl space-y-3">
             {[
               'What happens when the office is busy and a customer calls?',
-              'How quickly does someone follow up with a new lead?',
+              'How quickly does someone follow up with a new customer request?',
               'What happens to an estimate that does not close right away?',
               'When did you last contact past customers who already know your company?',
               'What would break if you stepped away from the business for 30 days?',
