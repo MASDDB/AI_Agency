@@ -28,7 +28,7 @@ const Blog: React.FC = () => {
    category: 'Customer Acquisition',
    readTime: '10 min read',
    publishDate: 'March 5, 2024',
-   slug: 'database-reactivation-strategy-dead-leads-30k-monthly-revenue'
+   slug: 'database-reactivation-strategy-dead-customers-30k-monthly-revenue'
   },
   {
    title: 'Why Traditional Answering Services Fail HVAC & Plumbing Contractors',

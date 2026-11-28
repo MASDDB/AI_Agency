@@ -360,7 +360,7 @@ const Home: React.FC = () => {
               title="The $50,000 problem: how missed calls quietly kill revenue"
             />
             <BlogCard
-              to="/blog/database-reactivation-strategy-dead-leads-30k-monthly-revenue"
+              to="/blog/database-reactivation-strategy-dead-customers-30k-monthly-revenue"
               readTime="10 min read"
               title="Database reactivation: turning dead requests into bookings"
             />
