@@ -76,11 +76,17 @@ def main():
 
     for prod in LADDER:
         print(f"PRODUCT {prod['name']}  ({prod['slug']})")
-        existing = run(["products", "search", "--query", f"metadata['slug']:'{prod['slug']}'",
-                        "--limit", "1"], a.execute)
+        # Stripe's search index does not reliably match metadata, so match by listing.
+        listing = run(["products", "list", "--limit", "100"], a.execute)
+        match = None
+        if listing:
+            for cand in listing.get("data", []):
+                if (cand.get("metadata") or {}).get("slug") == prod["slug"]:
+                    match = cand
+                    break
         product_id = None
-        if existing and existing.get("data"):
-            product_id = existing["data"][0]["id"]
+        if match:
+            product_id = match["id"]
             print(f"   exists: {product_id}")
         else:
             res = run(["products", "create",
@@ -95,11 +101,18 @@ def main():
 
         for lookup, amount, interval, label in prod["prices"]:
             print(f"   PRICE {lookup}: ${amount/100:,.2f}" + (f"/{interval}" if interval else " one-time"))
+            if a.execute and product_id:
+                plist = run(["prices", "list", "--product", str(product_id), "--limit", "100"], True)
+                have = {q.get("lookup_key") for q in (plist or {}).get("data", [])}
+                if lookup in have:
+                    print(f"   exists ")
+                    manifest["products"][prod["slug"]]["prices"][lookup] = "existing"
+                    continue
             args = ["prices", "create", "--product", str(product_id), "--unit-amount", str(amount),
                     "--currency", "usd", "--nickname", label, "-d", f"lookup_key={lookup}",
                     "-d", "metadata[source]=DR-2026-11-28-01"]
             if interval:
-                args.append(f"--recurring[interval]={interval}")
+                args += ["-d", f"recurring[interval]={interval}"]
             res = run(args, a.execute)
             manifest["products"][prod["slug"]]["prices"][lookup] = res["id"] if res else "<new price id>"
         print()
