@@ -9,6 +9,7 @@ Writes checkout-links.json for the site to import.
 """
 import json, subprocess, sys
 from pathlib import Path
+from stripe_key import stripe_env
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "stripe-catalog.json"
@@ -25,7 +26,7 @@ WANTED = [
 
 
 def stripe(*args):
-    p = subprocess.run(["stripe", *args], capture_output=True, text=True)
+    p = subprocess.run(["stripe", *args], capture_output=True, text=True, env=stripe_env())
     if p.returncode != 0:
         sys.exit(f"stripe {' '.join(args[:2])} failed: {p.stderr.strip()[:300]}")
     return json.loads(p.stdout)

@@ -14,6 +14,7 @@ Requires an authenticated Stripe CLI (`stripe login`). Nothing here touches card
 """
 import argparse, json, shutil, subprocess, sys
 from pathlib import Path
+from stripe_key import stripe_env
 
 MANIFEST = Path(__file__).resolve().parent.parent / "stripe-catalog.json"
 
@@ -55,7 +56,7 @@ def run(args, execute):
     if not execute:
         print("   $ " + " ".join(cmd))
         return None
-    p = subprocess.run(cmd, capture_output=True, text=True)
+    p = subprocess.run(cmd, capture_output=True, text=True, env=stripe_env())
     if p.returncode != 0:
         print(f"   ! failed: {p.stderr.strip()[:300]}")
         sys.exit(1)
