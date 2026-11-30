@@ -171,6 +171,19 @@ async function persistResultRecord(input, payload) {
     const { getStore } = await import('@netlify/blobs');
     const store = getStore(RESULT_STORE_NAME);
     const answers = JSON.parse(payload.answers_json || '{}');
+
+    // A returning prospect: the email index already points at an earlier submission.
+    // Zuops deduplicates leads by email, so without this flag the second visit is invisible.
+    let prior = null;
+    try {
+      const index = getStore(EMAIL_INDEX_STORE_NAME);
+      prior = await index.get(payload.email, { type: 'json' });
+    } catch {
+      prior = null;
+    }
+    const isResubmission = Boolean(prior?.submissionId) && prior.submissionId !== payload.submission_id;
+    const submissionCount = (Number(prior?.submissionCount) || 0) + 1;
+
     await store.setJSON(payload.submission_id, {
       lead: {
         firstName: payload.first_name,
@@ -201,16 +214,50 @@ async function persistResultRecord(input, payload) {
       submissionVersion: payload.submission_version,
       submissionId: payload.submission_id,
       submittedAt: payload.submitted_at,
+      isResubmission,
+      priorSubmissionId: prior?.submissionId || '',
+      submissionCount,
+      crmDelivered: false,
+      crmRunId: null,
+      crmLeadCreated: null,
+      crmAttempts: 0,
+      crmLastAttemptAt: null,
+      crmLastError: null,
+      reconciledAt: null,
+      webhookPayload: payload,
     });
     const emailIndex = getStore(EMAIL_INDEX_STORE_NAME);
     await emailIndex.setJSON(payload.email, {
       submissionId: payload.submission_id,
       updatedAt: payload.submitted_at,
+      submissionCount,
     });
-    return { status: 'stored' };
+    return { status: 'stored', isResubmission, priorSubmissionId: prior?.submissionId || '' };
   } catch (error) {
     console.error('Hidden Profit result persistence failed', { reason: error?.message || 'storage_error' });
     return { status: 'failed' };
+  }
+}
+
+// Records whether the CRM actually took delivery. The daily reconcile job reads this flag,
+// so a silent webhook failure leaves a trace instead of a vanished prospect.
+async function markDelivery(submissionId, patch) {
+  try {
+    const { getStore } = await import('@netlify/blobs');
+    const store = getStore(RESULT_STORE_NAME);
+    const record = await store.get(submissionId, { type: 'json' });
+    if (!record) return;
+    await store.setJSON(submissionId, {
+      ...record,
+      crmDelivered: patch.ok === true,
+      crmRunId: patch.runId || record.crmRunId || null,
+      crmLeadCreated: patch.ok === true ? patch.leadCreated === true : record.crmLeadCreated,
+      crmAttempts: (Number(record.crmAttempts) || 0) + 1,
+      crmLastAttemptAt: new Date().toISOString(),
+      crmLastError: patch.ok ? null : String(patch.error || 'delivery_failed'),
+    });
+  } catch (error) {
+    console.error('Hidden Profit delivery record update failed', { reason: error?.message || 'storage_error' });
   }
 }
 
@@ -274,11 +321,23 @@ export async function handler(event, options = {}) {
         ...built.payload,
         report_url: report?.url || '',
         report_token: report?.token || '',
+        is_resubmission: persistence.isResubmission === true,
+        prior_submission_id: persistence.priorSubmissionId || '',
+        submission_count: persistence.submissionCount || 1,
       }),
       signal: AbortSignal.timeout(options.timeoutMs || DEFAULT_TIMEOUT_MS),
     });
-    if (!response.ok) throw new Error(`provider_status_${response.status}`);
-    return json(200, { ok: true, submissionId: built.payload.submission_id, reportToken: report?.token || null, reportUrl: report?.url || null });
+    const receipt = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      await markDelivery(built.payload.submission_id, { ok: false, error: `provider_status_${response.status}` });
+      throw new Error(`provider_status_${response.status}`);
+    }
+    await markDelivery(built.payload.submission_id, {
+      ok: true,
+      runId: receipt?.runId || null,
+      leadCreated: receipt?.lead_created === true,
+    });
+    return json(200, { ok: true, submissionId: built.payload.submission_id, reportToken: report?.token || null, reportUrl: report?.url || null, resubmission: persistence.isResubmission === true });
   } catch (error) {
     console.error('Hidden Profit intake delivery failed', {
       reason: error?.name === 'TimeoutError' ? 'timeout' : 'provider_error',
