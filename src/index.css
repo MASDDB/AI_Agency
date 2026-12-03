@@ -710,3 +710,15 @@
     animation: none !important;
   }
 }
+
+/* ── Zuops chat widget ──────────────────────────────────────────────────────
+   The widget pins itself to bottom/right 20px with z-index 2147483000, which
+   parks its 76px bar straight on top of the mobile sticky CTA bar (59px tall,
+   bottom 0, md:hidden). On a phone that covers "Check for hidden profits".
+   Lift the host above the bar on mobile only; desktop has no bottom bar and
+   the default 20px offset is correct there. */
+@media (max-width: 767px) {
+  #zuops-widget-host {
+    bottom: calc(59px + 20px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
