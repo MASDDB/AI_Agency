@@ -60,12 +60,13 @@ function numberInRange(value, min, max) {
 }
 
 function submissionId(email, answers, version, experimentId, variant) {
+
   return createHash('sha256')
     .update(`${email}\n${version}\n${experimentId}\n${variant}\n${JSON.stringify(stableValue(answers))}`)
     .digest('hex');
 }
 
-function buildPayload(input) {
+export function buildPayload(input) {
   const lead = input?.leadCapture || {};
   const firstName = clean(lead.firstName, 100);
   const lastName = clean(lead.lastName, 100);
@@ -159,6 +160,16 @@ function buildPayload(input) {
       consent_call: consent.call === true,
       consent_text: clean(input?.consentText, 1_000) || CONSENT_TEXT,
       consent_timestamp: clean(input?.consentTimestamp, 80) || new Date().toISOString(),
+      // Profit Detective 2.0: deterministic engine output stored verbatim for the
+      // report read + CRM. Never recomputed server-side (single source: client engine).
+      pd2_scores: input?.pd2?.scores ? JSON.stringify(input.pd2.scores) : '',
+      pd2_overall: numberInRange(input?.pd2?.overall, 0, 100),
+      pd2_primary_weakness: clean(input?.pd2?.primaryWeakness, 40),
+      pd2_scoring_version: clean(input?.pd2?.scoringVersion, 40),
+      pd2_recommended_package: clean(input?.recommendation?.primary, 40),
+      pd2_recommendation_version: clean(input?.recommendation?.version, 40),
+      pd2_recommendation_confidence: clean(input?.recommendation?.confidence, 20),
+      pd2_next_action: clean(input?.recommendation?.nextAction, 60),
     },
   };
 }
@@ -195,6 +206,9 @@ async function persistResultRecord(input, payload) {
       },
       answers,
       consent: input?.consent || {},
+      pd2: payload.pd2_scores ? { scores: JSON.parse(payload.pd2_scores || '{}'), overall: payload.pd2_overall, primaryWeakness: payload.pd2_primary_weakness, scoringVersion: payload.pd2_scoring_version } : null,
+      recommendedPackage: payload.pd2_recommended_package || null,
+      recommendationVersion: payload.pd2_recommendation_version || null,
       assessmentVariant: payload.variant,
       adaptivePath: payload.adaptive_path || '',
       assessmentGoal: payload.assessment_goal || payload.adaptive_path || '',

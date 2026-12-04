@@ -8,6 +8,18 @@ import { calculateEditableHiddenProfitEstimate, getEditableAssumptionDefaults } 
 const RECOVERY_BOOKING_URL = 'https://usezu.com/c/hidden-profit-recovery-review-30-min';
 const FREEDOM_BOOKING_URL = 'https://usezu.com/c/business-freedom-review-30-min';
 
+const PACKAGE_NAMES: Record<string, string> = {
+  magnet: 'Local Market Magnet',
+  insurance: 'Opportunity Insurance',
+  engine: 'Hidden Revenue Engine',
+  dominator: 'Local Market Dominator',
+};
+const REPORT_CATEGORY_LABELS: Record<string, string> = {
+  acquisition: 'getting found',
+  conversion: 'getting booked',
+  monetization: 'customer value',
+};
+
 type Lead = { firstName?: string; lastName?: string; companyName?: string; email?: string; phone?: string; website?: string };
 type Report = {
   lead: Lead;
@@ -20,6 +32,13 @@ type Report = {
   recommendedMission?: string;
   primaryOpportunity?: string;
   submittedAt: string | null;
+  pd2?: {
+    scores?: Record<string, { score: number | null; band: string }>;
+    overall?: number | null;
+    primaryWeakness?: string | null;
+    scoringVersion?: string;
+  } | null;
+  recommendedPackage?: string | null;
 };
 
 function formatCurrency(value: number): string {
@@ -227,6 +246,44 @@ export default function CheckupReport(): React.ReactElement {
           </dl>
         </section>
 
+        {report.pd2?.scores ? (
+          <section className="mt-8 rounded-2xl border border-line bg-raise p-6">
+            <h2 className="text-xl font-semibold text-ink">Where your hidden profit is stuck</h2>
+            <p className="mt-3 text-sm text-ink-soft">
+              Three systems determine how much profit a service business keeps: getting found, converting
+              demand into booked revenue, and making each customer worth more over time. Scores run 0–100 —
+              higher means that system is already working for you.
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              {[
+                ['Getting found', report.pd2.scores.acquisition],
+                ['Getting booked', report.pd2.scores.conversion],
+                ['Customer value', report.pd2.scores.monetization],
+              ].map(([label, cat]) => (
+                <div key={label} className="rounded-xl border border-line bg-surface p-4">
+                  <div className="text-xs font-semibold tracking-[0.2em] text-ink-faint uppercase">{label}</div>
+                  <div className="display-2 mt-2 text-ink">{cat?.score ?? '—'}</div>
+                  <div className="mt-1 text-sm text-ink-soft">{cat?.band ? cat.band.replace(/-/g, ' ') : 'not enough data'}</div>
+                </div>
+              ))}
+            </div>
+            {report.pd2.overall !== null && report.pd2.overall !== undefined ? (
+              <p className="mt-5 text-sm text-ink-soft">
+                Overall hidden profit score: <span className="font-semibold text-ink">{report.pd2.overall}/100</span>
+                {report.pd2.primaryWeakness ? <> — the system to address first is <span className="font-semibold text-ink">{(REPORT_CATEGORY_LABELS as Record<string, string>)[report.pd2.primaryWeakness] || report.pd2.primaryWeakness}</span>.</> : null}
+              </p>
+            ) : (
+              <p className="mt-5 text-sm text-ink-faint">Provisional result — some sections had insufficient answers, so no overall score is shown.</p>
+            )}
+            {report.recommendedPackage ? (
+              <p className="mt-4 text-sm text-ink-soft">
+                Based on these numbers, the growth package that fits is{' '}
+                <span className="font-semibold text-ink">{(PACKAGE_NAMES as Record<string, string>)[report.recommendedPackage] || report.recommendedPackage}</span>. We
+                will confirm it together on the review call before anything is proposed.
+              </p>
+            ) : null}
+          </section>
+        ) : null}
         <section className="mt-8 rounded-2xl border border-line bg-surface p-6 print:hidden">
           <h2 className="text-lg font-semibold text-ink">Walk through this together</h2>
           <p className="mt-2 text-sm leading-6 text-ink-soft">

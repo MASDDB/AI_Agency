@@ -52,6 +52,9 @@ export async function handler(event) {
         recommendedMission: record.recommendedMission || '',
         primaryOpportunity: record.primaryOpportunity || '',
         submittedAt: record.submittedAt || pointer.createdAt || null,
+        // Profit Detective 2.0 fields, present only for pd2 submissions:
+        pd2: record.pd2 || null,
+        recommendedPackage: record.recommendedPackage || null,
       },
     });
   } catch (error) {
