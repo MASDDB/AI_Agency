@@ -9,6 +9,7 @@
     "build": "node scripts/build-sitemap.mjs && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "og": "node scripts/build-og-image.mjs"
   },
   "dependencies": {
