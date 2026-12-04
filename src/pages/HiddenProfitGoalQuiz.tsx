@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { calculateGoalScore, type AssessmentGoal } from '../lib/goalAssessmentScoring';
+import { derivePd2Scores } from '../lib/pd2Derived';
+import { recommendPackage } from '../lib/profitDetectiveRecommender';
 import { calculateHiddenProfitEstimate, getPrimaryLeak, getTopMissions } from '../lib/scoreUtils';
 import { calculateDollarEstimates } from '../lib/scoreUtils';
 import { calculateQualification } from '../lib/qualificationUtils';
@@ -103,10 +105,15 @@ export default function HiddenProfitGoalQuiz(): React.ReactElement {
     trackQuizCompleted({ ...answers, ...lead, goal, scoreType: result.scoreType });
     trackFunnelLeadCaptured({ name: lead.firstName, company: lead.companyName, email: lead.email, goal, ...attribution });
     try {
-      const response = await fetch('/.netlify/functions/audit-submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ submissionVersion: 'hidden-profit-v2', experiment_id: ASSESSMENT_EXPERIMENT_ID, variant: 'goal', adaptive_path: goal, leadCapture: lead, answers, scores: { primaryScore: result.score, scoreType: result.scoreType, recoveryScore: goal === 'recover_hidden_profits' ? result.score : null, businessFreedomScore: goal === 'business_freedom' ? result.score : null, aiReadiness: null, exitReadiness: null }, hiddenProfitEstimate: estimate, primaryLeak: topLeak, recommendedMission: mission || { label: result.recommendedMission }, qualification, attribution, consent, consentText: CONSENT_TEXT, consentTimestamp: new Date().toISOString() }) });
+      const pd2 = goal === 'recover_hidden_profits' ? derivePd2Scores(answers) : null;
+      const pd2Recommendation = pd2 ? recommendPackage(
+        { version: 'pd2-derived', categories: Object.fromEntries(Object.entries(pd2.categories).map(([k, v]) => [k, { ...v, validCount: v.score === null ? 0 : (k === 'conversion' ? 4 : k === 'acquisition' ? 2 : 1), excluded: [] }])) as never, overall: pd2.overall, completeness: pd2.completeness, primaryWeakness: pd2.primaryWeakness, ranked: [] },
+        { annualRevenue: answers.annualRevenue, databaseSize: answers.pastCustomerOutreach === 'No usable customer list' ? 'No list' : (answers.pastCustomerOutreach === 'Regular campaigns' ? '1,000-5,000' : '200-1,000'), capacityConfirmed: true },
+      ) : null;
+      const response = await fetch('/.netlify/functions/audit-submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ submissionVersion: 'hidden-profit-v2', experiment_id: ASSESSMENT_EXPERIMENT_ID, variant: 'goal', adaptive_path: goal, leadCapture: lead, answers, scores: { primaryScore: result.score, scoreType: result.scoreType, recoveryScore: goal === 'recover_hidden_profits' ? result.score : null, businessFreedomScore: goal === 'business_freedom' ? result.score : null, aiReadiness: null, exitReadiness: null }, hiddenProfitEstimate: estimate, primaryLeak: topLeak, recommendedMission: mission || { label: result.recommendedMission }, qualification, attribution, consent, pd2: pd2 ? { scores: pd2.categories, overall: pd2.overall, primaryWeakness: pd2.primaryWeakness, scoringVersion: pd2.version } : null, recommendation: pd2Recommendation ? { primary: pd2Recommendation.primary, version: pd2Recommendation.version, confidence: pd2Recommendation.confidence, nextAction: pd2Recommendation.nextAction } : null, consentText: CONSENT_TEXT, consentTimestamp: new Date().toISOString() }) });
       const body = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(body.error || 'Unable to save your assessment');
-      window.sessionStorage.setItem('laos-hidden-profit-quiz', JSON.stringify({ lead, answers, assessmentVariant: 'goal', goal, score: result.score, scoreType: result.scoreType, scoreLabel: result.label, recommendedMission: result.recommendedMission, reportUrl: typeof body.reportUrl === 'string' ? body.reportUrl : null }));
+      window.sessionStorage.setItem('laos-hidden-profit-quiz', JSON.stringify({ lead, answers, assessmentVariant: 'goal', goal, pd2: pd2 ? { scores: pd2.categories, overall: pd2.overall, primaryWeakness: pd2.primaryWeakness } : null, recommendedPackage: pd2Recommendation?.primary ?? null, score: result.score, scoreType: result.scoreType, scoreLabel: result.label, recommendedMission: result.recommendedMission, reportUrl: typeof body.reportUrl === 'string' ? body.reportUrl : null }));
       navigate('/hidden-profit/results');
     } catch (submissionError) { console.error('Goal-routed assessment submission failed:', submissionError); setError('We could not save your assessment yet. Please try again.'); }
     finally { setSubmitting(false); }
