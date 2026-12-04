@@ -82,8 +82,35 @@ DR-01 says overage is invoiced monthly and capped at the next tier's price. Two 
 Do not ship metered billing before the first client — it locks the price structure to a mechanism we
 have not measured.
 
-## Environment variables (names only; values go in Netlify, never in the repo)
+## Restricted key scope — least privilege
 
+Proposed key: 24 permissions, 2 read / 22 write. It works, but it grants the whole billing engine.
+
+**Keep (5 write):** Products, Prices, Payment Links, Customers, Invoices.
+That covers provisioning, checkout, portal sessions and overage invoicing.
+
+**Optional (1 write):** Promotion Codes — only if we want a 100%-off code to test live checkout.
+Otherwise create the code in the dashboard and leave the scope off.
+
+**Drop the rest.** The ones that matter, by what they can do:
+
+| Scope | What a leaked key could do |
+|---|---|
+| Credit Grants | hand out account credit — money, directly |
+| Coupons + Promotion Codes | issue 100%-off discounts |
+| Invoices + Credit Notes | create, void, or credit invoices |
+| Subscriptions | change or cancel live plans |
+| Quotes | issue quotes in the business's name |
+| Tax Rates, Tax IDs | alter tax treatment |
+| Billing Meters, Usage Records, Meter Events, Meter Adjustments | inject usage, which inflates overage billing |
+| Checkout Sessions, Customer Portal, Features, Entitlements, Billing Alerts, Invoice Rendering Templates | unused by this build |
+
+Good news: the key excludes Charges, Payouts, Balance and Account write — the genuinely dangerous
+account-level powers are already out. What remains is billing-level, which is still real money.
+
+Set an expiry on the key and rotate it when the build is stable.
+
+## Environment variables (names only; values go in Netlify, never in the repo)
 ```
 STRIPE_SECRET_KEY=            # restricted key, webhooks + checkout write only
 STRIPE_WEBHOOK_SECRET=        # from the endpoint settings after the endpoint exists
