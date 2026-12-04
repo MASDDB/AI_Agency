@@ -17,6 +17,9 @@ import {
 import RouteMetadata from '../components/RouteMetadata';
 import HiddenProfitEstimator from '../components/HiddenProfitEstimator';
 
+// ── Four approved growth packages (single source: src/config/packages.ts) ──
+import { PACKAGES, formatPrice } from '../config/packages';
+
 const Home: React.FC = () => {
   // The two things that are actually built and running. Nothing aspirational.
   const pillars = [
@@ -165,23 +168,24 @@ const Home: React.FC = () => {
         <div className="relative mx-auto max-w-shell px-4 pb-20 pt-14 sm:px-6 lg:grid lg:grid-cols-[1.04fr_0.96fr] lg:items-center lg:gap-16 lg:px-8 lg:pb-28 lg:pt-24">
           <div>
             <h1 className="display-1 max-w-[24ch] animate-fade-up text-ink">
-              Find the hidden profit already in your business.
+              Get Found. Get Trusted. Get Booked. Get Paid.
             </h1>
 
             <p className="lede mt-6 animate-fade-up [animation-delay:120ms]">
-              Missed calls. Estimates that went quiet. Past customers nobody has contacted in years. Lillian
-              Management helps Chicagoland HVAC, plumbing and electrical contractors recover the demand they
-              already paid for, and prove it with numbers they can check.
+              Discover hidden revenue opportunities, eliminate costly inefficiencies, and build a more
+              profitable business that can eventually operate without you. Lillian Management helps
+              contractors and local service owners recover the demand they already paid for — and prove it
+              with numbers they can check.
             </p>
 
             <div className="mt-9 flex animate-fade-up flex-col gap-3 [animation-delay:220ms] sm:flex-row">
               <Link to="/hidden-profit" className="btn btn-primary btn-sheen btn-lg whitespace-nowrap px-6 text-accent-ink">
-                Check for hidden profits
+                Discover Your Hidden Profits
                 <ArrowRight className="h-5 w-5" />
               </Link>
               <Link to="/book-demo" className="btn btn-secondary btn-lg whitespace-nowrap px-5">
                 <Calendar className="h-5 w-5" />
-                Book a 30-minute review
+                Retire Rich. Leave Clean.
               </Link>
             </div>
 
@@ -315,6 +319,83 @@ const Home: React.FC = () => {
         </div>
       </section>
 
+      {/* ── Four outcomes ─────────────────────────────────────────────────── */}
+      <section id="four-outcomes" className="border-b border-line bg-surface">
+        <div className="mx-auto max-w-shell px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+          <h2 className="display-2 reveal max-w-[24ch] text-ink">Four outcomes. One system for each.</h2>
+          <p className="lede reveal mt-5 max-w-3xl">
+            Everything we install moves one of four numbers: how many customers find you, how many trust
+            you, how many become paying customers, and how much each one is worth over time.
+          </p>
+          <ol className="reveal-child mt-12 grid gap-6 md:grid-cols-4">
+            {[
+              ['Get found', 'Be the business that shows up when neighbors search.'],
+              ['Get trusted', 'Reviews and reputation that make choosing you easy.'],
+              ['Get booked', 'Every call answered, every inquiry followed up.'],
+              ['Get paid', 'Repeat, referral and recurring revenue from customers you already have.'],
+            ].map(([title, body], i) => (
+              <li key={title} className="card card-lift p-6">
+                <span className="text-xs font-semibold tracking-[0.2em] text-accent">{`0${i + 1}`}</span>
+                <h3 className="display-3 mt-3 text-ink">{title}.</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ── Four growth packages ──────────────────────────────────────────── */}
+      <section id="packages" className="border-b border-line">
+        <div className="mx-auto max-w-shell px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+          <div className="max-w-3xl">
+            <h2 className="display-2 reveal text-ink">Four growth packages. One recommendation.</h2>
+            <p className="lede reveal mt-5">
+              You do not choose from a menu of twenty services. Take the Profit Detective assessment and it
+              identifies which single package fits your weakest system — or the combined package if several
+              systems need work at once.
+            </p>
+          </div>
+
+          <div className="reveal-child mt-12 grid gap-6 lg:grid-cols-2">
+            {PACKAGES.map((pkg) => (
+              <article key={pkg.id} className="card card-lift flex flex-col p-6 sm:p-8">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 className="display-3 text-ink">{pkg.name}</h3>
+                    <p className="mt-1 text-sm italic text-ink-soft">{pkg.tagline}</p>
+                  </div>
+                  <span className="display-3 whitespace-nowrap text-accent">
+                    {formatPrice(pkg.monthlyPrice)}<span className="text-sm text-ink-faint">/mo</span>
+                  </span>
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+                  <span className="font-semibold text-ink">Fixes:</span> {pkg.problemSolved}
+                </p>
+                <ul className="mt-6 space-y-2.5 border-t border-line pt-6">
+                  {pkg.products.map((name) => (
+                    <li key={name} className="flex items-start gap-3 text-sm text-ink">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                      {name}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-12 flex flex-col gap-3 sm:flex-row">
+            <Link to="/hidden-profit" className="btn btn-primary btn-sheen btn-lg whitespace-nowrap px-6 text-accent-ink">
+              Find your package
+              <ArrowRight className="h-5 w-5" />
+            </Link>
+          </div>
+          <p className="mt-4 text-xs text-ink-faint">
+            Monthly service investment. Setup fees and usage allowances are quoted after the assessment, not
+            before. No package is enrolled without your written authorization.
+          </p>
+        </div>
+      </section>
+
       {/* ── What we do not do ─────────────────────────────────────────────── */}
       <section className="border-b border-line">
         <div className="mx-auto max-w-shell px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
@@ -378,17 +459,17 @@ const Home: React.FC = () => {
         <div className="relative mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 lg:py-24">
           <h2 className="display-2 text-ink">You do not need another big plan.</h2>
           <p className="lede mx-auto mt-5 text-center">
-            You need to know where to look first. The Check-Up takes a few minutes and gives you one clear place
-            to start.
+            You need to know where to look first. The Profit Detective assessment takes a few minutes and
+            gives you one clear place to start.
           </p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <Link to="/hidden-profit" className="btn btn-primary btn-sheen btn-lg whitespace-nowrap px-6 text-accent-ink">
-              Check for hidden profits
+              Discover Your Hidden Profits
               <ArrowRight className="h-5 w-5" />
             </Link>
             <Link to="/book-demo" className="btn btn-secondary btn-lg whitespace-nowrap px-5">
               <Clock className="h-5 w-5" />
-              Book a 30-minute review
+              Retire Rich. Leave Clean.
             </Link>
           </div>
         </div>
