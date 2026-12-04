@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import RouteMetadata from '../components/RouteMetadata';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Phone, Database, CheckCircle, ArrowRight, DollarSign, Search } from 'lucide-react';
@@ -94,7 +95,12 @@ const Services: React.FC = () => {
 
  return (
   <div className="pb-20 md:pb-0">
-   <Helmet>
+
+    <RouteMetadata
+    title="Services | Get Found. Get Trusted. Get Booked. Get Paid. | Lillian Management"
+    description="Four growth packages: local visibility, 24/7 call coverage, database reactivation and complete market domination for service businesses."
+    robots="index, follow"
+    />   <Helmet>
     <title>Pricing | Call Answering Coverage &amp; Business Recovery | Lillian Management LLC</title>
     <meta name="description" content="Simple, transparent pricing. Start free with our 30-second audit, then choose the follow-up system that fits your business." />
     <link rel="canonical" href="https://lillianmgmt.com/services" />

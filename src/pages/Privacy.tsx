@@ -1,10 +1,16 @@
 import React from 'react';
+import RouteMetadata from '../components/RouteMetadata';
 import { motion } from 'framer-motion';
 
 const Privacy: React.FC = () => {
   return (
     <div className="min-h-screen bg-page py-16">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+
+      <RouteMetadata
+      title="Privacy Policy | Lillian Management"
+      description="How Lillian Management LLC collects, uses and protects information submitted through lillianmgmt.com."
+      robots="index, follow"
+      />      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

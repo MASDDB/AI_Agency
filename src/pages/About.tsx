@@ -1,4 +1,5 @@
 import React from 'react';
+import RouteMetadata from '../components/RouteMetadata';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -41,7 +42,12 @@ const About: React.FC = () => {
 
  return (
   <div className="pb-20 md:pb-0">
-   <Helmet>
+
+    <RouteMetadata
+    title="About Lillian Management | Hidden Profit Recovery for Service Businesses"
+    description="Lillian Management helps Chicagoland service-business owners recover missed revenue and build a business that runs without them."
+    robots="index, follow"
+    />   <Helmet>
     <title>About Lillian Management LLC | Revenue Recovery for Service Businesses</title>
     <meta name="description" content="Lillian Management LLC is an early-stage company building focused revenue recovery systems for HVAC, plumbing, and electrical contractors. Founded by Derrick Barnett." />
     <meta name="keywords" content="Lillian Management, Derrick Barnett, revenue recovery, service revenue recovery, HVAC, plumbing, electrical contractors" />

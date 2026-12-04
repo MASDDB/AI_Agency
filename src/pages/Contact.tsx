@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import RouteMetadata from '../components/RouteMetadata';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { Phone, Mail, Clock, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
@@ -128,7 +129,12 @@ const Contact: React.FC = () => {
 
  return (
   <div className="pb-20 md:pb-0">
-   <Helmet>
+
+    <RouteMetadata
+    title="Contact Lillian Management | Free Hidden Profit Check-Up"
+    description="Start the free Hidden Profit Check-Up or ask a question about recovering missed calls, open estimates and past-customer revenue."
+    robots="index, follow"
+    />   <Helmet>
     <title>Contact Lillian Management LLC | Hidden Profit Recovery</title>
     <meta name="description" content="Contact Lillian Management LLC at (888) 725-8040 or email support@lillianmgmt.com. hidden profit recovery experts serving service businesses nationwide." />
     <meta name="keywords" content="contact Lillian Management, hidden profit recovery consultation, service business help" />

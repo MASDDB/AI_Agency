@@ -1,4 +1,5 @@
 import React from 'react';
+import RouteMetadata from '../components/RouteMetadata';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Wrench, Droplets, Zap, Wind, ArrowRight } from 'lucide-react';
@@ -71,7 +72,12 @@ const Industries: React.FC = () => {
 
   return (
     <div className="pb-20 md:pb-0">
-      <Helmet>
+
+      <RouteMetadata
+      title="Industries Served | HVAC, Plumbing, Roofing and Electrical | Lillian Management"
+      description="Hidden profit recovery for HVAC contractors, plumbing companies, roofing companies and electrical contractors."
+      robots="index, follow"
+      />      <Helmet>
         <title>Hidden Profit Recovery for HVAC, Plumbing &amp; Electrical | Lillian Management LLC</title>
         <meta name="description" content="Industry-specific recovery systems for HVAC contractors, plumbing services, electrical contractors, and general contractors. Find and recover lost revenue with Lillian Management LLC." />
         <meta name="keywords" content="HVAC revenue recovery, plumbing revenue recovery, electrical contractor revenue recovery, general contractor revenue recovery, service industry recovery work" />

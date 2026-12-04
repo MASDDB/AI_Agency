@@ -1,4 +1,5 @@
 import React from 'react';
+import RouteMetadata from '../components/RouteMetadata';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Calendar, CheckCircle, Clock, Users, ArrowRight, Phone, MessageSquare, TrendingUp } from 'lucide-react';
@@ -35,7 +36,12 @@ const BookDemo: React.FC = () => {
 
  return (
   <div className="pb-20 md:pb-0">
-   <Helmet>
+
+    <RouteMetadata
+    title="Book a 30-Minute Review | Lillian Management"
+    description="Book a free 30-minute Hidden Profit Recovery or Business Freedom review call with Lillian Management."
+    robots="index, follow"
+    />   <Helmet>
     <title>Book a Hidden Profit Review | Lillian Management LLC</title>
     <meta name="description" content="Book a 15-minute call about how your business handles the requests it already has, and whether there is money worth recovering. No obligation." />
     <meta name="keywords" content="book a review, HVAC profit review, hidden profit review, Chicagoland HVAC" />
