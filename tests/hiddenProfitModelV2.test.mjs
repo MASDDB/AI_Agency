@@ -6,7 +6,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { UNIVERSAL_QUESTIONS, RECOVERY_QUESTIONS, FREEDOM_QUESTIONS } from '../src/lib/assessmentQuestions.ts';
 import { calculateGoalScore } from '../src/lib/goalAssessmentScoring.ts';
-import { calculateHiddenProfitEstimateV2, primaryLeverRange, missionForLever, MODEL_VERSION } from '../src/lib/hiddenProfitModelV2.ts';
+import { calculateHiddenProfitEstimateV2, primaryLeverRange, missionForLever, withArchivedEstimate, MODEL_VERSION } from '../src/lib/hiddenProfitModelV2.ts';
+import { capacityConfirmedFromAnswer, UNIVERSAL_QUESTIONS as UQ } from '../src/lib/assessmentQuestions.ts';
 
 function answersFrom(pick) {
   const out = {};
@@ -153,4 +154,43 @@ test('report never shows a mission that contradicts the headline lever', () => {
   const mission = missionForLever(est, 'score-derived');
   assert.equal(head.title, 'Calls that never became a job');
   assert.match(mission, /Missed-call/);
+});
+
+test('capacity is asked, not assumed', () => {
+  const q = UQ.find((x) => x.field === 'capacityNextMonth');
+  assert.ok(q, 'the capacity question must exist for the combined package to be reachable');
+  assert.ok(q.options.length >= 4);
+  assert.equal(capacityConfirmedFromAnswer('Yes, comfortably'), true);
+  assert.equal(capacityConfirmedFromAnswer('Yes, with some juggling'), true);
+  assert.equal(capacityConfirmedFromAnswer('Barely - we are near capacity'), false);
+  assert.equal(capacityConfirmedFromAnswer('No - we are at capacity'), false);
+  assert.equal(capacityConfirmedFromAnswer('Not sure'), undefined);
+  assert.equal(capacityConfirmedFromAnswer(undefined), undefined);
+});
+
+test('an archived estimate beats a recomputation', () => {
+  const recomputed = calculateHiddenProfitEstimateV2({ industry: 'HVAC', annualRevenue: '$5M–$10M', missedCallsPercent: '< 10%' });
+  const archived = { low: 12000, high: 19000, label: 'Archived at submission', model: 'hidden-profit-model-v2', breakdown: [{ id: 'missed_calls', title: 'Calls that never became a job', amountLow: 12000, amountHigh: 19000, detail: 'archived' }] };
+  const served = withArchivedEstimate(recomputed, archived);
+  assert.equal(served.annualLow, 12000);
+  assert.equal(served.annualHigh, 19000);
+  assert.equal(served.confidenceLabel, 'Archived at submission');
+  assert.equal(served.primaryLeverId, 'missed_calls');
+  assert.equal(served.modeled, true);
+  // The inputs still come from the stored answers, so the "inputs you gave us" block stays truthful.
+  assert.ok(served.inputsUsed.length > 0);
+});
+
+test('records that predate archiving still render by recomputation', () => {
+  const recomputed = calculateHiddenProfitEstimateV2({ industry: 'HVAC', annualRevenue: '$1M–$3M', missedCallsPercent: '10–25%' });
+  assert.deepEqual(withArchivedEstimate(recomputed, null), recomputed);
+  assert.deepEqual(withArchivedEstimate(recomputed, undefined), recomputed);
+  assert.deepEqual(withArchivedEstimate(recomputed, {}), recomputed);
+});
+
+test('an archived zero is honoured, not replaced by a fresh number', () => {
+  const recomputed = calculateHiddenProfitEstimateV2({ industry: 'HVAC', annualRevenue: '$1M–$3M', missedCallsPercent: '10–25%' });
+  const served = withArchivedEstimate(recomputed, { low: 0, high: 0, label: 'Not modelled on the Business Freedom path', model: 'v2', breakdown: [] });
+  assert.equal(served.modeled, false);
+  assert.equal(served.annualHigh, 0);
 });

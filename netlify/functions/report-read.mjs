@@ -55,6 +55,9 @@ export async function handler(event) {
         // Profit Detective 2.0 fields, present only for pd2 submissions:
         pd2: record.pd2 || null,
         recommendedPackage: record.recommendedPackage || null,
+        // Archived at submission: the report must show the number the owner saw,
+        // not one recomputed with a model that has since been tuned.
+        estimate: record.estimate || null,
       },
     });
   } catch (error) {

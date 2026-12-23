@@ -224,3 +224,33 @@ export function missionForLever(result: HiddenProfitModelResult, fallback: strin
   if (!result.modeled || !result.primaryLeverId) return fallback;
   return MISSION_BY_LEVER[result.primaryLeverId] ?? fallback;
 }
+
+export type ArchivedEstimate = {
+  low?: number;
+  high?: number;
+  label?: string;
+  breakdown?: { id: string; title: string; amountLow: number; amountHigh: number; detail: string }[];
+  model?: string;
+  archivedAt?: string;
+};
+
+/**
+ * The archived estimate wins over a fresh computation. A report someone already
+ * forwarded must not change its figure because the model was tuned later;
+ * recomputing only fills records that predate estimate archiving.
+ */
+export function withArchivedEstimate(recomputed: HiddenProfitModelResult, archived?: ArchivedEstimate | null): HiddenProfitModelResult {
+  if (!archived || typeof archived.high !== 'number') return recomputed;
+  const breakdown = Array.isArray(archived.breakdown) && archived.breakdown.length ? archived.breakdown : recomputed.breakdown;
+  const high = Number(archived.high) || 0;
+  return {
+    ...recomputed,
+    annualLow: Number(archived.low) || 0,
+    annualHigh: high,
+    confidenceLabel: archived.label || recomputed.confidenceLabel,
+    breakdown,
+    modeled: high > 0,
+    modelVersion: archived.model || recomputed.modelVersion,
+    primaryLeverId: (breakdown[0]?.id as HiddenProfitModelResult['primaryLeverId']) ?? recomputed.primaryLeverId,
+  };
+}

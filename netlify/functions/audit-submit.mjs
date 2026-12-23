@@ -170,6 +170,7 @@ export function buildPayload(input) {
       pd2_recommendation_version: clean(input?.recommendation?.version, 40),
       pd2_recommendation_confidence: clean(input?.recommendation?.confidence, 20),
       pd2_next_action: clean(input?.recommendation?.nextAction, 60),
+      estimate_model: clean(input?.estimateModel, 40),
     },
   };
 }
@@ -238,6 +239,25 @@ async function persistResultRecord(input, payload) {
       crmLastAttemptAt: null,
       crmLastError: null,
       reconciledAt: null,
+      // The number the owner was shown, archived at submission. The report serves
+      // this instead of recomputing, so tuning the model cannot rewrite a report
+      // that has already been sent to a prospect or their accountant.
+      estimate: input?.hiddenProfitEstimate ? {
+        low: Number(input.hiddenProfitEstimate.annualLow) || 0,
+        high: Number(input.hiddenProfitEstimate.annualHigh) || 0,
+        label: clean(input.hiddenProfitEstimate.confidenceLabel, 300),
+        breakdown: Array.isArray(input.hiddenProfitEstimate.breakdown)
+          ? input.hiddenProfitEstimate.breakdown.slice(0, 8).map((item) => ({
+            id: clean(item?.id, 40),
+            title: clean(item?.title, 120),
+            amountLow: Number(item?.amountLow) || 0,
+            amountHigh: Number(item?.amountHigh) || 0,
+            detail: clean(item?.detail, 300),
+          }))
+          : [],
+        model: clean(input?.estimateModel, 40) || 'unknown',
+        archivedAt: payload.submitted_at,
+      } : null,
       webhookPayload: payload,
     });
     const emailIndex = getStore(EMAIL_INDEX_STORE_NAME);

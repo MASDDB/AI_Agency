@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { appendUtmToUrl } from '../lib/utmUtils';
 import { calculateGoalScore, type AssessmentGoal } from '../lib/goalAssessmentScoring';
-import { calculateHiddenProfitEstimateV2, primaryLeverRange, missionForLever } from '../lib/hiddenProfitModelV2';
+import { calculateHiddenProfitEstimateV2, primaryLeverRange, missionForLever, withArchivedEstimate, type ArchivedEstimate } from '../lib/hiddenProfitModelV2';
 
 const RECOVERY_BOOKING_URL = 'https://usezu.com/c/hidden-profit-recovery-review-30-min';
 const FREEDOM_BOOKING_URL = 'https://usezu.com/c/business-freedom-review-30-min';
@@ -37,7 +37,9 @@ type Report = {
     scoringVersion?: string;
   } | null;
   recommendedPackage?: string | null;
+  estimate?: ArchivedEstimate | null;
 };
+
 
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value || 0);
@@ -50,6 +52,7 @@ function formatDate(value: string | null): string {
     ? 'Not recorded'
     : date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 }
+
 
 export default function CheckupReport(): React.ReactElement {
   const { token } = useParams<{ token: string }>();
@@ -91,7 +94,7 @@ export default function CheckupReport(): React.ReactElement {
     if (!report) return null;
     const answers = (report.answers || {}) as Record<string, string>;
     const goalResult = calculateGoalScore(answers, report.goal);
-    const estimate = calculateHiddenProfitEstimateV2(answers);
+    const estimate = withArchivedEstimate(calculateHiddenProfitEstimateV2(answers), report.estimate);
     const primary = primaryLeverRange(estimate);
     const topLeak = primary
       ? { id: estimate.primaryLeverId ?? '', title: primary.title, annualLow: primary.low, annualHigh: primary.high }
@@ -275,10 +278,9 @@ export default function CheckupReport(): React.ReactElement {
                 </div>
               ))}
             </div>
-            {report.pd2.overall !== null && report.pd2.overall !== undefined ? (
+            {report.pd2.primaryWeakness ? (
               <p className="mt-5 text-sm text-ink-soft">
-                Overall hidden profit score: <span className="font-semibold text-ink">{report.pd2.overall}/100</span>
-                {report.pd2.primaryWeakness ? <> — the system to address first is <span className="font-semibold text-ink">{(REPORT_CATEGORY_LABELS as Record<string, string>)[report.pd2.primaryWeakness] || report.pd2.primaryWeakness}</span>.</> : null}
+                The system to address first is <span className="font-semibold text-ink">{(REPORT_CATEGORY_LABELS as Record<string, string>)[report.pd2.primaryWeakness] || report.pd2.primaryWeakness}</span>. The three scores above are detail behind your {results.scoreType.toLowerCase()} — they are not separate results.
               </p>
             ) : (
               <p className="mt-5 text-sm text-ink-faint">Provisional result — some sections had insufficient answers, so no overall score is shown.</p>

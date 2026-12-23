@@ -12,6 +12,7 @@ export const UNIVERSAL_QUESTIONS: Question[] = [
   { field: 'goal', title: 'What would create the biggest win for your business right now?', options: ['Recover more hidden profits now', 'Build a business that can help me retire rich and leave clean'] },
   { field: 'industry', title: 'What type of business do you run?', options: ['HVAC', 'Plumbing', 'Electrical', 'Roofing', 'Landscaping', 'Other'] },
   { field: 'annualRevenue', title: 'What is your approximate annual revenue?', options: ['Under $500k', '$500k–$1M', '$1M–$3M', '$3M–$5M', '$5M–$10M', '$10M+'] },
+  { field: 'capacityNextMonth', title: 'If more work came in next month, could you handle it?', options: ['Yes, comfortably', 'Yes, with some juggling', 'Barely - we are near capacity', 'No - we are at capacity', 'Not sure'] },
   { field: 'ownerInvolvement', title: 'How involved are you in day-to-day operations?', options: ['I handle most daily decisions', 'I manage several key areas', 'I mainly oversee managers', 'I am mostly strategic', 'It varies by season'] },
 ];
 
@@ -62,4 +63,18 @@ export const PACKAGE_MISSIONS: Record<string, string> = {
 
 export function missionForPackage(packageId: string | null | undefined, fallback: string): string {
   return (packageId && PACKAGE_MISSIONS[packageId]) || fallback;
+}
+
+// Capacity gates the combined package. Asking it beats assuming it: the engine
+// could previously only recommend the top package when the caller hardcoded
+// capacityConfirmed: true, which meant no live respondent could ever reach it.
+const CAPACITY_YES = new Set(['Yes, comfortably', 'Yes, with some juggling']);
+const CAPACITY_NO = new Set(['Barely - we are near capacity', 'No - we are at capacity']);
+
+export function capacityConfirmedFromAnswer(answer: string | undefined): boolean | undefined {
+  // Exact matches only: a prefix test reads "Not sure" as a "No".
+  if (!answer) return undefined;
+  if (CAPACITY_YES.has(answer)) return true;
+  if (CAPACITY_NO.has(answer)) return false;
+  return undefined; // "Not sure" is not a confirmation
 }
