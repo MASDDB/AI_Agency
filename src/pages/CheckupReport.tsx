@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { getPrimaryLeak } from '../lib/scoreUtils';
 import { appendUtmToUrl } from '../lib/utmUtils';
 import { calculateGoalScore, type AssessmentGoal } from '../lib/goalAssessmentScoring';
-import { calculateEditableHiddenProfitEstimate, getEditableAssumptionDefaults } from '../lib/editableHiddenProfitModel';
+import { calculateHiddenProfitEstimateV2, primaryLeverRange } from '../lib/hiddenProfitModelV2';
 
 const RECOVERY_BOOKING_URL = 'https://usezu.com/c/hidden-profit-recovery-review-30-min';
 const FREEDOM_BOOKING_URL = 'https://usezu.com/c/business-freedom-review-30-min';
@@ -18,6 +17,12 @@ const REPORT_CATEGORY_LABELS: Record<string, string> = {
   acquisition: 'getting found',
   conversion: 'getting booked',
   monetization: 'customer value',
+};
+const PACKAGE_MISSIONS: Record<string, string> = {
+  magnet: 'Local visibility and reputation',
+  insurance: 'Missed calls, follow-up and booking',
+  engine: 'Past-customer reactivation',
+  dominator: 'Conversion first, then reactivation',
 };
 
 type Lead = { firstName?: string; lastName?: string; companyName?: string; email?: string; phone?: string; website?: string };
@@ -53,15 +58,10 @@ function formatDate(value: string | null): string {
     : date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 }
 
-function formatPercent(value: number): string {
-  return `${Math.round((value || 0) * 1000) / 10}%`;
-}
-
 export default function CheckupReport(): React.ReactElement {
   const { token } = useParams<{ token: string }>();
   const [report, setReport] = useState<Report | null>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'missing' | 'error'>('loading');
-
   useEffect(() => {
     let cancelled = false;
     if (!token) {
@@ -98,9 +98,11 @@ export default function CheckupReport(): React.ReactElement {
     if (!report) return null;
     const answers = (report.answers || {}) as Record<string, string>;
     const goalResult = calculateGoalScore(answers, report.goal);
-    const assumptions = getEditableAssumptionDefaults(answers);
-    const estimate = calculateEditableHiddenProfitEstimate(assumptions);
-    const topLeak = getPrimaryLeak(answers);
+    const estimate = calculateHiddenProfitEstimateV2(answers);
+    const primary = primaryLeverRange(estimate);
+    const topLeak = primary
+      ? { id: estimate.primaryLeverId ?? '', title: primary.title, annualLow: primary.low, annualHigh: primary.high }
+      : null;
     // The archived score is authoritative: it is the number the owner actually saw. Recomputing
     // only fills the gap when the record predates scores, so a later model change cannot make the
     // shared report contradict the screen they were shown.
@@ -112,9 +114,9 @@ export default function CheckupReport(): React.ReactElement {
       scoreLabel: archivedScore !== null && recomputed !== null && archivedScore !== recomputed
         ? 'Preliminary signal'
         : (goalResult?.label ?? 'Preliminary signal'),
-      recommendedMission: goalResult?.recommendedMission || report.recommendedMission || 'Review your highest-leverage next mission',
-      assumptions,
+      recommendedMission: (report.recommendedPackage ? PACKAGE_MISSIONS[report.recommendedPackage] : null) || goalResult?.recommendedMission || report.recommendedMission || 'Review your highest-leverage next mission',
       estimate,
+      inputsUsed: estimate.inputsUsed,
       topLeak,
     };
   }, [report]);
@@ -194,20 +196,25 @@ export default function CheckupReport(): React.ReactElement {
           <div className="rounded-2xl border border-line bg-surface p-6">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-faint">Modeled annual opportunity</p>
             <p className="mt-3 text-3xl font-bold text-ink">
-              {formatCurrency(results.estimate.annualLow)}–{formatCurrency(results.estimate.annualHigh)}
+              {results.estimate.modeled
+                ? <>{formatCurrency(results.estimate.annualLow)}–{formatCurrency(results.estimate.annualHigh)}</>
+                : 'Not modeled yet'}
             </p>
             <p className="mt-2 text-xs leading-5 text-ink-soft">
-              An estimate built from the numbers you gave us, not verified revenue, not collected cash,
-              and not a guarantee.
+              {results.estimate.modeled
+                ? 'Gross profit at an assumed margin, built from the answers you gave us. Not verified revenue, not collected cash, and not a guarantee.'
+                : 'This result did not include the answers the model needs. We build the range together on the review call instead of guessing at it here.'}
             </p>
           </div>
         </section>
 
         <section className="mt-8 rounded-2xl border border-line bg-raise p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Where it is going</p>
-          <h2 className="mt-2 text-xl font-semibold text-ink">{results.topLeak.title}</h2>
+          <h2 className="mt-2 text-xl font-semibold text-ink">{results.topLeak ? results.topLeak.title : 'The largest single opportunity'}</h2>
           <p className="mt-1 text-sm text-ink-soft">
-            Modeled at {formatCurrency(results.topLeak.annualLow)}–{formatCurrency(results.topLeak.annualHigh)} a year on its own.
+            {results.topLeak
+              ? <>Modeled at {formatCurrency(results.topLeak.annualLow)}–{formatCurrency(results.topLeak.annualHigh)} a year on its own.</>
+              : 'Modeled with you on the review call once the inputs are confirmed.'}
           </p>
           <div className="mt-5 border-t border-line pt-5">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Your highest-leverage next move</p>
@@ -215,35 +222,43 @@ export default function CheckupReport(): React.ReactElement {
           </div>
         </section>
 
-        <section className="mt-8">
-          <h2 className="text-lg font-semibold text-ink">How the number is built</h2>
-          <div className="mt-3 overflow-hidden rounded-2xl border border-line">
-            {results.estimate.breakdown.map((item) => (
-              <div key={item.id} className="border-b border-line bg-surface p-5 last:border-b-0">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="text-sm font-semibold text-ink">{item.title}</p>
-                  <p className="text-sm font-semibold text-accent">
-                    {formatCurrency(item.amountLow)}–{formatCurrency(item.amountHigh)}
-                  </p>
+        {results.estimate.modeled ? (
+          <section className="mt-8">
+            <h2 className="text-lg font-semibold text-ink">How the number is built</h2>
+            <div className="mt-3 overflow-hidden rounded-2xl border border-line">
+              {results.estimate.breakdown.map((item) => (
+                <div key={item.id} className="border-b border-line bg-surface p-5 last:border-b-0">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <p className="text-sm font-semibold text-ink">{item.title}</p>
+                    <p className="text-sm font-semibold text-accent">
+                      {formatCurrency(item.amountLow)}–{formatCurrency(item.amountHigh)}
+                    </p>
+                  </div>
+                  <p className="mt-1 text-xs leading-5 text-ink-soft">{item.detail}</p>
                 </div>
-                <p className="mt-1 text-xs leading-5 text-ink-soft">{item.detail}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         <section className="mt-8">
           <h2 className="text-lg font-semibold text-ink">The inputs you gave us</h2>
-          <p className="mt-1 text-xs text-ink-soft">If any of these are wrong, the range moves. Change one and tell us.</p>
-          <dl className="mt-3 grid gap-x-6 gap-y-3 rounded-2xl border border-line bg-surface p-5 text-sm sm:grid-cols-2">
-            <div className="flex justify-between gap-4"><dt className="text-ink-soft">Annual revenue</dt><dd className="font-semibold text-ink">{formatCurrency(results.assumptions.annualRevenue)}</dd></div>
-            <div className="flex justify-between gap-4"><dt className="text-ink-soft">Average job value</dt><dd className="font-semibold text-ink">{formatCurrency(results.assumptions.averageTicket)}</dd></div>
-            <div className="flex justify-between gap-4"><dt className="text-ink-soft">Customer requests a month</dt><dd className="font-semibold text-ink">{results.assumptions.avgLeadsPerMonth}</dd></div>
-            <div className="flex justify-between gap-4"><dt className="text-ink-soft">Calls not handled</dt><dd className="font-semibold text-ink">{formatPercent(results.assumptions.missedCallRate)}</dd></div>
-            <div className="flex justify-between gap-4"><dt className="text-ink-soft">Estimates not followed up</dt><dd className="font-semibold text-ink">{formatPercent(results.assumptions.followUpRecoveryRate)}</dd></div>
-            <div className="flex justify-between gap-4"><dt className="text-ink-soft">Past customers</dt><dd className="font-semibold text-ink">{results.assumptions.pastCustomerCount}</dd></div>
-            <div className="flex justify-between gap-4"><dt className="text-ink-soft">Reactivated per year</dt><dd className="font-semibold text-ink">{formatPercent(results.assumptions.reactivationRate)}</dd></div>
-          </dl>
+          <p className="mt-1 text-xs text-ink-soft">
+            Every line below came from your own answers, plus the two stated assumptions. If any of it is wrong, the range moves — change one and tell us.
+          </p>
+          <ul className="mt-3 grid gap-y-2 rounded-2xl border border-line bg-surface p-5 text-sm">
+            {results.inputsUsed.map((line) => (
+              <li key={line} className="text-ink-soft">{line}</li>
+            ))}
+            {results.estimate.modeled ? (
+              <li className="mt-1 border-t border-line pt-3 text-xs leading-5 text-ink-faint">{results.estimate.confidenceLabel}</li>
+            ) : null}
+          </ul>
+          {results.estimate.unmodelled.length ? (
+            <p className="mt-3 text-xs leading-5 text-ink-faint">
+              Not modelled from this submission: {results.estimate.unmodelled.join('; ')}. Those are confirmed live on the review call rather than assumed here.
+            </p>
+          ) : null}
         </section>
 
         {report.pd2?.scores ? (

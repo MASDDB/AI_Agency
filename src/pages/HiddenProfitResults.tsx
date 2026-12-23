@@ -1,14 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
-import { calculateDollarEstimates, getPrimaryLeak } from '../lib/scoreUtils';
+import { calculateDollarEstimates } from '../lib/scoreUtils';
 import { calculateQualification } from '../lib/qualificationUtils';
 import { revenueRangeToNumber } from '../lib/ebitdaUtils';
 import { appendUtmToUrl } from '../lib/utmUtils';
 import { trackBookingClicked, trackQualificationTierShown, trackResultsViewed } from '../lib/funnelAnalytics';
 import { calculateHiddenProfitRecoveryScore, normalizeAdaptiveAnswers, type AdaptivePath } from '../lib/adaptiveScoring';
 import { calculateGoalScore, type AssessmentGoal } from '../lib/goalAssessmentScoring';
-import { calculateEditableHiddenProfitEstimate, getEditableAssumptionDefaults } from '../lib/editableHiddenProfitModel';
-import type { HiddenProfitAssumptions } from '../lib/scoreUtils';
+import { calculateHiddenProfitEstimateV2, primaryLeverRange } from '../lib/hiddenProfitModelV2';
 
 const RECOVERY_BOOKING_URL = 'https://usezu.com/c/hidden-profit-recovery-review-30-min';
 const FREEDOM_BOOKING_URL = 'https://usezu.com/c/business-freedom-review-30-min';
@@ -23,7 +22,6 @@ function getPayload(): Payload | null { try { const raw = window.sessionStorage.
 export default function HiddenProfitResults(): React.ReactElement {
   const payload = getPayload();
   const [bookingTracked, setBookingTracked] = useState(false);
-  const [assumptionOverrides] = useState<HiddenProfitAssumptions | null>(null);
   const results = useMemo(() => {
     if (!payload) return null;
     const answers = payload.answers || {};
@@ -36,16 +34,18 @@ export default function HiddenProfitResults(): React.ReactElement {
     const scoreType = goalResult?.scoreType ?? payload.scoreType ?? (legacyRecovery ? 'Hidden Profit Recovery Score' : 'Hidden Profit Recovery Score');
     const scoreLabel = goalResult?.label ?? payload.scoreLabel ?? legacyRecovery?.label ?? 'Preliminary signal';
     const recommendedMission = goalResult?.recommendedMission ?? 'Review your highest-leverage next mission';
-    const assumptions = assumptionOverrides ?? getEditableAssumptionDefaults(canonical);
-    const profitEstimate = calculateEditableHiddenProfitEstimate(assumptions);
-    const topLeak = getPrimaryLeak(canonical);
+    // Recovery models a profit range from live answers. Freedom does not: no
+    // dollar estimate and no leak label on a transferability result.
+    const profitEstimate = scoreType === 'Hidden Profit Recovery Score' ? calculateHiddenProfitEstimateV2(canonical) : null;
+    const headline = profitEstimate ? primaryLeverRange(profitEstimate) : null;
+    const topLeak = headline ? { id: profitEstimate!.primaryLeverId ?? '', title: headline.title, annualLow: headline.low, annualHigh: headline.high } : null;
     const qualification = calculateQualification(canonical, calculateDollarEstimates(canonical));
     return { primaryScore, scoreType, scoreLabel, recommendedMission, profitEstimate, topLeak, qualification, defaultRevenue: revenueRangeToNumber(String(answers.revenueRange || answers.annualRevenue || '')) };
-  }, [payload, assumptionOverrides]);
+  }, [payload]);
 
   useEffect(() => {
     if (!results) return;
-    trackResultsViewed({ scoreType: results.scoreType, primaryScore: results.primaryScore, hiddenProfitLow: results.profitEstimate.annualLow, hiddenProfitHigh: results.profitEstimate.annualHigh, primaryLeak: results.topLeak.id, qualificationTier: results.qualification.tier });
+    trackResultsViewed({ scoreType: results.scoreType, primaryScore: results.primaryScore, hiddenProfitLow: results.profitEstimate?.annualLow ?? 0, hiddenProfitHigh: results.profitEstimate?.annualHigh ?? 0, primaryLeak: results.topLeak?.id, qualificationTier: results.qualification.tier });
     trackQualificationTierShown(results.qualification.tier, results.qualification.reasons);
   }, [results]);
 
@@ -56,7 +56,9 @@ export default function HiddenProfitResults(): React.ReactElement {
   const bookingLabel = isBusinessFreedom ? 'Book Your Business Freedom Review' : 'Book Your Hidden Profit Recovery Review';
   const resultDescription = isBusinessFreedom
     ? 'Your answers indicate how strongly the business is positioned for owner independence, documented operations, financial visibility, and future transferability. This is a directional diagnostic, not a business valuation or sale-price prediction.'
-    : <>Your answers indicate a modeled annual hidden-profit opportunity of <strong className="text-ink">{formatCurrency(results.profitEstimate.annualLow)}–{formatCurrency(results.profitEstimate.annualHigh)}</strong>. This is an estimate, not verified revenue or a guarantee.</>;
+    : results.profitEstimate?.modeled
+      ? <>Your answers model <strong className="text-ink">{formatCurrency(results.profitEstimate.annualLow)}–{formatCurrency(results.profitEstimate.annualHigh)}</strong> a year of recoverable gross profit{results.topLeak ? <>, with the largest single piece in <strong className="text-ink">{results.topLeak.title.toLowerCase()}</strong></> : null}. This is an estimate, not verified revenue or a guarantee.</>
+      : <>Your answers did not include everything the model needs for a dollar range, so we build that range with you on the review call rather than guessing at it here.</>;
   const bookingBaseUrl = isBusinessFreedom ? FREEDOM_BOOKING_URL : RECOVERY_BOOKING_URL;
   const bookingParams = new URLSearchParams({
     name: `${lead.firstName || ''} ${lead.lastName || ''}`.trim(),

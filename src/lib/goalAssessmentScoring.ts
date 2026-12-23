@@ -18,9 +18,12 @@ const recoveryQuestions: WeightedQuestion[] = [
   { field: 'responseSpeed', weight: 15, values: { 'Within a few minutes': 0, 'Within one hour': 4, 'Same day': 8, 'One or two business days': 12, 'Not consistently tracked': 15 } },
   { field: 'estimateFollowUp', weight: 15, values: { 'Documented follow-up sequence': 0, 'Several personal follow-ups': 4, 'One follow-up': 8, 'Inconsistent': 12, 'No follow-up': 15 } },
   { field: 'pastCustomerOutreach', weight: 15, values: { 'Regular campaigns': 0, 'Occasional reminders': 4, 'Manual outreach': 8, 'Mostly wait for return': 12, 'No usable customer list': 15 } },
-  { field: 'websiteConversionPath', weight: 15, values: { 'Answers, service request, and booking': 0, 'Service request or form': 4, 'Call or basic message': 8, 'Information and phone number only': 12, 'Not sure': 15 } },
-  { field: 'afterHoursHandling', weight: 10, values: { 'Clear after-hours response path': 0, 'Person usually available': 3, 'Customers leave a message': 6, 'Call back during business hours': 8, 'Not defined': 10 } },
-  { field: 'opportunityVisibility', weight: 15, values: { 'Inquiries, response, bookings, and follow-up tracked': 0, 'Some items tracked': 4, 'Completed jobs mainly tracked': 8, 'Scattered systems': 12, 'Very little visibility': 15 } },
+  // Option strings below MUST match src/lib/assessmentQuestions.ts exactly — a
+  // mismatch silently scores 0 points while still carrying full weight, which
+  // caps the reachable range (the S12 defect: worst-case answers scored 60/100).
+  { field: 'websiteConversionPath', weight: 15, values: { 'Get answers, request service, and move toward booking': 0, 'Request service or submit a form': 4, 'Call or send a basic message': 8, 'Read information and find a phone number': 12, 'We are not sure': 15 } },
+  { field: 'afterHoursHandling', weight: 10, values: { 'Clear after-hours response path': 0, 'A person is usually available': 3, 'Customers can leave a message': 6, 'They are told to call back during business hours': 8, 'We have not defined this': 10 } },
+  { field: 'opportunityVisibility', weight: 15, values: { 'We track inquiries, response time, bookings, and follow-up': 0, 'We track some of those items': 4, 'We mainly track completed jobs': 8, 'We rely on memory or scattered systems': 12, 'We have very little visibility': 15 } },
   { field: 'annualRevenue', weight: 0, values: {} },
   { field: 'ownerInvolvement', weight: 0, values: {} },
 ];
