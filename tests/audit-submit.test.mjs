@@ -254,3 +254,33 @@ test('never logs the webhook URL or token', async () => {
   assert.ok(!logged.includes(process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_URL));
   assert.ok(!logged.includes(process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_TOKEN));
 });
+
+test('hands CRM delivery to the runtime instead of holding the prospect on a spinner', async () => {
+  const calls = mockFetch();
+  const deferred = [];
+  const response = await handler(event(), { defer: (promise) => deferred.push(promise) });
+  assert.equal(response.statusCode, 200);
+  const body = responseBody(response);
+  assert.equal(body.delivery, 'dispatched');
+  assert.ok(body.submissionId);
+  assert.equal(calls.length, 1, 'the provider call must still be made');
+  assert.equal(deferred.length, 1, 'and handed off rather than awaited');
+  await deferred[0];
+});
+
+test('a provider failure after hand-off does not fail the prospect', async () => {
+  mockFetch(500, 'provider error');
+  const messages = [];
+  const originalError = console.error;
+  console.error = (...args) => messages.push(args.join(' '));
+  try {
+    const deferred = [];
+    const response = await handler(event(), { defer: (promise) => deferred.push(promise) });
+    assert.equal(response.statusCode, 200);
+    assert.equal(responseBody(response).delivery, 'dispatched');
+    await deferred[0]; // must resolve, not reject: an ignored promise would be an unhandled rejection
+    assert.ok(messages.some((m) => m.includes('background delivery failed')));
+  } finally {
+    console.error = originalError;
+  }
+});

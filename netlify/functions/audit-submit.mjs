@@ -342,7 +342,13 @@ export async function handler(event, options = {}) {
     return json(503, { error: 'Assessment intake is temporarily unavailable' });
   }
 
-  try {
+  // The provider call is the only slow step here: measured 2.5s warm and 17-24s on a
+  // cold automation. Blocking the prospect's request on it is what left the quiz on
+  // "Saving Results..." with nothing happening. Everything the prospect needs (the
+  // stored record and the report link) is ready before this point, so when the
+  // runtime can keep work alive after the response we hand delivery off and answer
+  // at once; otherwise we await it exactly as before.
+  const deliver = async () => {
     const response = await fetch(webhookUrl, {
       method: 'POST',
       headers: {
@@ -372,15 +378,35 @@ export async function handler(event, options = {}) {
       runId: receipt?.runId || null,
       leadCreated: receipt?.lead_created === true,
     });
+  };
+
+  if (typeof options.defer === 'function') {
+    options.defer(deliver().catch((error) => {
+      console.error('Hidden Profit background delivery failed', {
+        reason: error?.name === 'TimeoutError' ? 'timeout_after_accept' : 'provider_error',
+      });
+    }));
+    return json(200, {
+      ok: true,
+      delivery: 'dispatched',
+      submissionId: built.payload.submission_id,
+      reportToken: report?.token || null,
+      reportUrl: report?.url || null,
+      resubmission: persistence.isResubmission === true,
+    });
+  }
+
+  try {
+    await deliver();
     return json(200, { ok: true, submissionId: built.payload.submission_id, reportToken: report?.token || null, reportUrl: report?.url || null, resubmission: persistence.isResubmission === true });
   } catch (error) {
     // Two different failures used to share one 502. They are not the same event:
     //  - the provider answered with an error status: nothing was created, the
     //    prospect should be told to retry;
     //  - our wait expired: the provider had already ACCEPTED the request and is
-    //    still working (measured ~20s end to end), so the record, the report and
-    //    the CRM side effects all complete. Telling that prospect it failed sends
-    //    them to re-submit and duplicate themselves.
+    //    still working, so the record, the report and the CRM side effects all
+    //    complete. Telling that prospect it failed sends them to re-submit and
+    //    duplicate themselves.
     const timedOut = error?.name === 'TimeoutError' || /timeout/i.test(String(error?.message || ''));
     console.error('Hidden Profit intake delivery failed', { reason: timedOut ? 'timeout_after_accept' : 'provider_error' });
     if (timedOut) {
@@ -399,10 +425,16 @@ export async function handler(event, options = {}) {
   }
 }
 
-export default async (request) => {
-  const result = await handler({
-    httpMethod: request.method,
-    body: await request.text(),
-  });
+export default async (request, context) => {
+  const canDefer = context && typeof context.waitUntil === 'function';
+  const result = await handler(
+    {
+      httpMethod: request.method,
+      body: await request.text(),
+    },
+    // Keep the CRM delivery alive after the response so the prospect is not held
+    // on a spinner for the length of the provider's run.
+    canDefer ? { defer: (promise) => context.waitUntil(promise) } : {},
+  );
   return new Response(result.body, { status: result.statusCode, headers: result.headers });
 };
