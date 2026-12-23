@@ -197,10 +197,11 @@ test('sends the optional token only in an authorization header', async () => {
   assert.ok(!calls[0][1].body.includes('test-token-secret'));
 });
 
-test('returns 502 when Votel returns non-2xx', async () => {
+test('returns 503 when the provider answers with an error status', async () => {
+  // A received non-2xx means nothing was created, so the prospect must be told to retry.
   mockFetch(500, 'provider error');
   const response = await handler(event());
-  assert.equal(response.statusCode, 502);
+  assert.equal(response.statusCode, 503);
   assert.deepEqual(responseBody(response), { error: 'We could not save your assessment yet. Please try again.' });
 });
 
@@ -228,8 +229,15 @@ test('times out safely', async () => {
       }, { once: true });
     });
   };
+  // An expired wait is not a failed delivery: the provider already accepted the
+  // request and is still working. Reporting failure here sent the prospect to
+  // re-submit and duplicate themselves (S15).
   const response = await handler(event(), { timeoutMs: 5 });
-  assert.equal(response.statusCode, 502);
+  assert.equal(response.statusCode, 200);
+  const body = responseBody(response);
+  assert.equal(body.ok, true);
+  assert.equal(body.delivery, 'pending');
+  assert.ok(body.submissionId);
 });
 
 test('never logs the webhook URL or token', async () => {

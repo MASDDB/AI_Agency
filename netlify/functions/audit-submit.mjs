@@ -4,7 +4,7 @@ const SUBMISSION_VERSION = 'hidden-profit-v1';
 const GOAL_SUBMISSION_VERSION = 'hidden-profit-v2';
 const SOURCE = 'lillianmgmt.com/hidden-profit';
 const MAX_ANSWERS_BYTES = 12_000;
-const DEFAULT_TIMEOUT_MS = 8_000;
+const DEFAULT_TIMEOUT_MS = 24_000;
 const EXPERIMENT_ID = 'hidden_profit_quiz_v1';
 const RESULT_STORE_NAME = 'hidden-profit-results';
 const EMAIL_INDEX_STORE_NAME = 'hidden-profit-email-index';
@@ -264,6 +264,7 @@ async function markDelivery(submissionId, patch) {
     await store.setJSON(submissionId, {
       ...record,
       crmDelivered: patch.ok === true,
+      crmDeliveryState: patch.ok === true ? 'delivered' : String(patch.state || 'failed'),
       crmRunId: patch.runId || record.crmRunId || null,
       crmLeadCreated: patch.ok === true ? patch.leadCreated === true : record.crmLeadCreated,
       crmAttempts: (Number(record.crmAttempts) || 0) + 1,
@@ -353,10 +354,28 @@ export async function handler(event, options = {}) {
     });
     return json(200, { ok: true, submissionId: built.payload.submission_id, reportToken: report?.token || null, reportUrl: report?.url || null, resubmission: persistence.isResubmission === true });
   } catch (error) {
-    console.error('Hidden Profit intake delivery failed', {
-      reason: error?.name === 'TimeoutError' ? 'timeout' : 'provider_error',
-    });
-    return json(502, { error: 'We could not save your assessment yet. Please try again.' });
+    // Two different failures used to share one 502. They are not the same event:
+    //  - the provider answered with an error status: nothing was created, the
+    //    prospect should be told to retry;
+    //  - our wait expired: the provider had already ACCEPTED the request and is
+    //    still working (measured ~20s end to end), so the record, the report and
+    //    the CRM side effects all complete. Telling that prospect it failed sends
+    //    them to re-submit and duplicate themselves.
+    const timedOut = error?.name === 'TimeoutError' || /timeout/i.test(String(error?.message || ''));
+    console.error('Hidden Profit intake delivery failed', { reason: timedOut ? 'timeout_after_accept' : 'provider_error' });
+    if (timedOut) {
+      await markDelivery(built.payload.submission_id, { ok: false, error: 'timeout_after_accept', state: 'unknown' });
+      return json(200, {
+        ok: true,
+        delivery: 'pending',
+        submissionId: built.payload.submission_id,
+        reportToken: report?.token || null,
+        reportUrl: report?.url || null,
+        resubmission: persistence.isResubmission === true,
+      });
+    }
+    await markDelivery(built.payload.submission_id, { ok: false, error: 'provider_error', state: 'failed' });
+    return json(503, { error: 'We could not save your assessment yet. Please try again.' });
   }
 }
 
