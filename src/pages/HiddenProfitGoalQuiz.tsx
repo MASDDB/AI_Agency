@@ -4,8 +4,8 @@ import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { calculateGoalScore } from '../lib/goalAssessmentScoring';
 import { derivePd2Scores } from '../lib/pd2Derived';
 import { recommendPackage } from '../lib/profitDetectiveRecommender';
-import { calculateHiddenProfitEstimateV2, primaryLeverRange } from '../lib/hiddenProfitModelV2';
-import { questionsFor, goalFromAnswer, missionForPackage } from '../lib/assessmentQuestions';
+import { calculateHiddenProfitEstimateV2, primaryLeverRange, missionForLever } from '../lib/hiddenProfitModelV2';
+import { questionsFor, goalFromAnswer } from '../lib/assessmentQuestions';
 import { calculateQualification } from '../lib/qualificationUtils';
 import { ASSESSMENT_EXPERIMENT_ID } from '../lib/assessmentExperiment';
 import { getUtmForAnalytics } from '../lib/utmUtils';
@@ -91,10 +91,11 @@ export default function HiddenProfitGoalQuiz(): React.ReactElement {
         { version: 'pd2-derived', categories: pd2.categories as never, overall: pd2.overall, completeness: pd2.completeness, primaryWeakness: pd2.primaryWeakness, ranked: [] },
         { annualRevenue: answers.annualRevenue, databaseSize: answers.pastCustomerOutreach === 'No usable customer list' ? 'No list' : (answers.pastCustomerOutreach === 'Regular campaigns' ? '1,000-5,000' : '200-1,000') },
       ) : null;
-      // Package wins over the score's generic mission: the prospect is told to
-      // work on the system the recommendation actually chose.
+      // The mission follows the modeled dollars: the lever carrying the most
+      // recoverable profit names the next move. Falls back to the score's
+      // authored mission when nothing could be modeled.
       const missionLabel = isRecovery
-        ? missionForPackage(pd2Recommendation?.primary, result.recommendedMission)
+        ? missionForLever(model!, result.recommendedMission)
         : result.recommendedMission;
       const storedEstimate = estimate ?? { annualLow: 0, annualHigh: 0, confidenceLabel: 'Not modeled on the Business Freedom path', breakdown: [] };
       const response = await fetch('/.netlify/functions/audit-submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ submissionVersion: 'hidden-profit-v2', experiment_id: ASSESSMENT_EXPERIMENT_ID, variant: 'goal', adaptive_path: goal, leadCapture: lead, answers, scores: { primaryScore: result.score, scoreType: result.scoreType, recoveryScore: goal === 'recover_hidden_profits' ? result.score : null, businessFreedomScore: goal === 'business_freedom' ? result.score : null, aiReadiness: null, exitReadiness: null }, hiddenProfitEstimate: storedEstimate, primaryLeak: topLeak, recommendedMission: { label: missionLabel }, qualification, attribution, consent, pd2: pd2 ? { scores: pd2.categories, overall: pd2.overall, primaryWeakness: pd2.primaryWeakness, scoringVersion: pd2.version } : null, recommendation: pd2Recommendation ? { primary: pd2Recommendation.primary, version: pd2Recommendation.version, confidence: pd2Recommendation.confidence, nextAction: pd2Recommendation.nextAction } : null, consentText: CONSENT_TEXT, consentTimestamp: new Date().toISOString() }) });

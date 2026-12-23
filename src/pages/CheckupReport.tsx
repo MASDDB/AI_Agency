@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { appendUtmToUrl } from '../lib/utmUtils';
 import { calculateGoalScore, type AssessmentGoal } from '../lib/goalAssessmentScoring';
-import { calculateHiddenProfitEstimateV2, primaryLeverRange } from '../lib/hiddenProfitModelV2';
+import { calculateHiddenProfitEstimateV2, primaryLeverRange, missionForLever } from '../lib/hiddenProfitModelV2';
 
 const RECOVERY_BOOKING_URL = 'https://usezu.com/c/hidden-profit-recovery-review-30-min';
 const FREEDOM_BOOKING_URL = 'https://usezu.com/c/business-freedom-review-30-min';
@@ -18,13 +18,6 @@ const REPORT_CATEGORY_LABELS: Record<string, string> = {
   conversion: 'getting booked',
   monetization: 'customer value',
 };
-const PACKAGE_MISSIONS: Record<string, string> = {
-  magnet: 'Local visibility and reputation',
-  insurance: 'Missed calls, follow-up and booking',
-  engine: 'Past-customer reactivation',
-  dominator: 'Conversion first, then reactivation',
-};
-
 type Lead = { firstName?: string; lastName?: string; companyName?: string; email?: string; phone?: string; website?: string };
 type Report = {
   lead: Lead;
@@ -114,7 +107,7 @@ export default function CheckupReport(): React.ReactElement {
       scoreLabel: archivedScore !== null && recomputed !== null && archivedScore !== recomputed
         ? 'Preliminary signal'
         : (goalResult?.label ?? 'Preliminary signal'),
-      recommendedMission: (report.recommendedPackage ? PACKAGE_MISSIONS[report.recommendedPackage] : null) || goalResult?.recommendedMission || report.recommendedMission || 'Review your highest-leverage next mission',
+      recommendedMission: missionForLever(estimate, goalResult?.recommendedMission || report.recommendedMission || 'Review your highest-leverage next mission'),
       estimate,
       inputsUsed: estimate.inputsUsed,
       topLeak,

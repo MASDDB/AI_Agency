@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { UNIVERSAL_QUESTIONS, RECOVERY_QUESTIONS, FREEDOM_QUESTIONS } from '../src/lib/assessmentQuestions.ts';
 import { calculateGoalScore } from '../src/lib/goalAssessmentScoring.ts';
-import { calculateHiddenProfitEstimateV2, primaryLeverRange, MODEL_VERSION } from '../src/lib/hiddenProfitModelV2.ts';
+import { calculateHiddenProfitEstimateV2, primaryLeverRange, missionForLever, MODEL_VERSION } from '../src/lib/hiddenProfitModelV2.ts';
 
 function answersFrom(pick) {
   const out = {};
@@ -121,4 +121,36 @@ test('A2P: no customer-facing model copy contains the word "lead"', () => {
   const strings = [MODEL_VERSION, ...est.breakdown.flatMap((b) => [b.title, b.detail]), ...est.inputsUsed, ...est.unmodelled];
   const offenders = strings.filter((s) => /\blead\b/i.test(s));
   assert.deepEqual(offenders, []);
+});
+
+test('mission follows the lever carrying the most modeled profit', () => {
+  const missed = calculateHiddenProfitEstimateV2({ industry: 'Plumbing', annualRevenue: '$1M–$3M', missedCallsPercent: '60%+', estimateFollowUp: 'Documented follow-up sequence' });
+  assert.equal(missed.primaryLeverId, 'missed_calls');
+  assert.equal(missionForLever(missed, 'fallback'), 'Missed-call and response recovery');
+
+  const followUp = calculateHiddenProfitEstimateV2({ industry: 'Plumbing', annualRevenue: '$1M–$3M', missedCallsPercent: '< 10%', estimateFollowUp: 'No follow-up', pastCustomerOutreach: 'No usable customer list' });
+  assert.equal(followUp.primaryLeverId, 'unsold_estimates');
+  assert.equal(missionForLever(followUp, 'fallback'), 'Estimate follow-up and customer reactivation');
+});
+
+test('unmodelled results keep the score-authored mission', () => {
+  const none = calculateHiddenProfitEstimateV2({ industry: 'Plumbing' });
+  assert.equal(none.modeled, false);
+  assert.equal(missionForLever(none, 'Estimate follow-up and customer reactivation'), 'Estimate follow-up and customer reactivation');
+});
+
+test('report never shows a mission that contradicts the headline lever', () => {
+  // The combination that exposed it: acquisition marginally weakest but the
+  // missed-call lever carrying most of the money.
+  const answers = {
+    industry: 'Plumbing', annualRevenue: '$1M–$3M', missedCallsPercent: '25–40%', responseSpeed: 'Same day',
+    estimateFollowUp: 'Inconsistent', pastCustomerOutreach: 'Manual outreach',
+    websiteConversionPath: 'Call or send a basic message', afterHoursHandling: 'Customers can leave a message',
+    opportunityVisibility: 'We mainly track completed jobs',
+  };
+  const est = calculateHiddenProfitEstimateV2(answers);
+  const head = primaryLeverRange(est);
+  const mission = missionForLever(est, 'score-derived');
+  assert.equal(head.title, 'Calls that never became a job');
+  assert.match(mission, /Missed-call/);
 });

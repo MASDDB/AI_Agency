@@ -210,3 +210,17 @@ export function primaryLeverRange(result: HiddenProfitModelResult): { title: str
   const top = result.breakdown[0];
   return top ? { title: top.title, low: top.amountLow, high: top.amountHigh } : null;
 }
+
+// The mission follows the evidence: the lever carrying the most modeled profit
+// names the next move. Using only mission strings already authored in
+// goalAssessmentScoring keeps this from inventing new customer copy.
+export const MISSION_BY_LEVER: Record<string, string> = {
+  missed_calls: 'Missed-call and response recovery',
+  unsold_estimates: 'Estimate follow-up and customer reactivation',
+  past_customers: 'Estimate follow-up and customer reactivation',
+};
+
+export function missionForLever(result: HiddenProfitModelResult, fallback: string): string {
+  if (!result.modeled || !result.primaryLeverId) return fallback;
+  return MISSION_BY_LEVER[result.primaryLeverId] ?? fallback;
+}

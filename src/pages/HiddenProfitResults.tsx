@@ -7,7 +7,7 @@ import { appendUtmToUrl } from '../lib/utmUtils';
 import { trackBookingClicked, trackQualificationTierShown, trackResultsViewed } from '../lib/funnelAnalytics';
 import { calculateHiddenProfitRecoveryScore, normalizeAdaptiveAnswers, type AdaptivePath } from '../lib/adaptiveScoring';
 import { calculateGoalScore, type AssessmentGoal } from '../lib/goalAssessmentScoring';
-import { calculateHiddenProfitEstimateV2, primaryLeverRange } from '../lib/hiddenProfitModelV2';
+import { calculateHiddenProfitEstimateV2, primaryLeverRange, missionForLever } from '../lib/hiddenProfitModelV2';
 
 const RECOVERY_BOOKING_URL = 'https://usezu.com/c/hidden-profit-recovery-review-30-min';
 const FREEDOM_BOOKING_URL = 'https://usezu.com/c/business-freedom-review-30-min';
@@ -40,7 +40,8 @@ export default function HiddenProfitResults(): React.ReactElement {
     const headline = profitEstimate ? primaryLeverRange(profitEstimate) : null;
     const topLeak = headline ? { id: profitEstimate!.primaryLeverId ?? '', title: headline.title, annualLow: headline.low, annualHigh: headline.high } : null;
     const qualification = calculateQualification(canonical, calculateDollarEstimates(canonical));
-    return { primaryScore, scoreType, scoreLabel, recommendedMission, profitEstimate, topLeak, qualification, defaultRevenue: revenueRangeToNumber(String(answers.revenueRange || answers.annualRevenue || '')) };
+    const missionFromEvidence = profitEstimate ? missionForLever(profitEstimate, recommendedMission) : recommendedMission;
+    return { primaryScore, scoreType, scoreLabel, recommendedMission: missionFromEvidence, profitEstimate, topLeak, qualification, defaultRevenue: revenueRangeToNumber(String(answers.revenueRange || answers.annualRevenue || '')) };
   }, [payload]);
 
   useEffect(() => {
