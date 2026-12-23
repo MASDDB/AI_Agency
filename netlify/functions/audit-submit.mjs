@@ -4,7 +4,7 @@ const SUBMISSION_VERSION = 'hidden-profit-v1';
 const GOAL_SUBMISSION_VERSION = 'hidden-profit-v2';
 const SOURCE = 'lillianmgmt.com/hidden-profit';
 const MAX_ANSWERS_BYTES = 12_000;
-const DEFAULT_TIMEOUT_MS = 24_000;
+const DEFAULT_TIMEOUT_MS = 20_000;
 const EXPERIMENT_ID = 'hidden_profit_quiz_v1';
 const RESULT_STORE_NAME = 'hidden-profit-results';
 const EMAIL_INDEX_STORE_NAME = 'hidden-profit-email-index';
@@ -342,12 +342,13 @@ export async function handler(event, options = {}) {
     return json(503, { error: 'Assessment intake is temporarily unavailable' });
   }
 
-  // The provider call is the only slow step here: measured 2.5s warm and 17-24s on a
-  // cold automation. Blocking the prospect's request on it is what left the quiz on
-  // "Saving Results..." with nothing happening. Everything the prospect needs (the
-  // stored record and the report link) is ready before this point, so when the
-  // runtime can keep work alive after the response we hand delivery off and answer
-  // at once; otherwise we await it exactly as before.
+  // The provider call is the slow step: 2.5s warm, 17-24s on a cold automation, and
+  // blocking the prospect's request on it is what left the quiz on "Saving Results".
+  // Handing it to context.waitUntil was tried and does NOT keep the work alive on
+  // this runtime: the response returned in 1.1s and the lead was never created. So
+  // delivery stays inside the request. The wait is made tolerable in the client
+  // (progress copy after four seconds, a real abort message) and capped below the
+  // platform ceiling here, with a timeout becoming "pending" rather than a failure.
   const deliver = async () => {
     const response = await fetch(webhookUrl, {
       method: 'POST',
@@ -380,22 +381,6 @@ export async function handler(event, options = {}) {
     });
   };
 
-  if (typeof options.defer === 'function') {
-    options.defer(deliver().catch((error) => {
-      console.error('Hidden Profit background delivery failed', {
-        reason: error?.name === 'TimeoutError' ? 'timeout_after_accept' : 'provider_error',
-      });
-    }));
-    return json(200, {
-      ok: true,
-      delivery: 'dispatched',
-      submissionId: built.payload.submission_id,
-      reportToken: report?.token || null,
-      reportUrl: report?.url || null,
-      resubmission: persistence.isResubmission === true,
-    });
-  }
-
   try {
     await deliver();
     return json(200, { ok: true, submissionId: built.payload.submission_id, reportToken: report?.token || null, reportUrl: report?.url || null, resubmission: persistence.isResubmission === true });
@@ -425,16 +410,10 @@ export async function handler(event, options = {}) {
   }
 }
 
-export default async (request, context) => {
-  const canDefer = context && typeof context.waitUntil === 'function';
-  const result = await handler(
-    {
-      httpMethod: request.method,
-      body: await request.text(),
-    },
-    // Keep the CRM delivery alive after the response so the prospect is not held
-    // on a spinner for the length of the provider's run.
-    canDefer ? { defer: (promise) => context.waitUntil(promise) } : {},
-  );
+export default async (request) => {
+  const result = await handler({
+    httpMethod: request.method,
+    body: await request.text(),
+  });
   return new Response(result.body, { status: result.statusCode, headers: result.headers });
 };
