@@ -80,6 +80,16 @@ export function missionForPackage(packageId: string | null | undefined, fallback
   return (packageId && PACKAGE_MISSIONS[packageId]) || fallback;
 }
 
+// S18, decided 2026-12-24: the mission names what the ROUTED offer does, because
+// the offer is now chosen by the ratified routing table (C27) while the dollar
+// range is chosen by the estimator. Both are right about different things; only
+// the offer can name the next move. The range stays on the page as the reason to
+// look. Fallback is used only when nothing was routed.
+export function missionForRoute(offerId: string | null | undefined, fallback: string): string {
+  const fromOffer = offerId ? PACKAGE_MISSIONS[offerId] : undefined;
+  return fromOffer ?? fallback;
+}
+
 // Capacity gates the combined package. Asking it beats assuming it: the engine
 // could previously only recommend the top package when the caller hardcoded
 // capacityConfirmed: true, which meant no live respondent could ever reach it.

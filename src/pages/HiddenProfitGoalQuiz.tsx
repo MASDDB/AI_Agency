@@ -129,9 +129,13 @@ export default function HiddenProfitGoalQuiz(): React.ReactElement {
       // The mission follows the modeled dollars: the lever carrying the most
       // recoverable profit names the next move. Falls back to the score's
       // authored mission when nothing could be modeled.
-      const missionLabel = isRecovery
-        ? missionForLever(model!, result.recommendedMission)
-        : result.recommendedMission;
+      // S18: the mission names the routed offer's work; the modelled range beside
+      // it is why the business should look. Offering the commission on open
+      // quotes while naming missed calls was the defect this replaces.
+      const missionLabel = missionForRoute(
+        pd2Recommendation?.primary ?? null,
+        isRecovery ? missionForLever(model!, result.recommendedMission) : result.recommendedMission,
+      );
       const storedEstimate = estimate ?? { annualLow: 0, annualHigh: 0, confidenceLabel: 'Not modeled on the Business Freedom path', breakdown: [] };
       const response = await fetch('/.netlify/functions/audit-submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal, body: JSON.stringify({ submissionVersion: 'hidden-profit-v2', experiment_id: ASSESSMENT_EXPERIMENT_ID, variant: 'goal', adaptive_path: goal, leadCapture: lead, answers, scores: { primaryScore: result.score, scoreType: result.scoreType, recoveryScore: goal === 'recover_hidden_profits' ? result.score : null, businessFreedomScore: goal === 'business_freedom' ? result.score : null, aiReadiness: null, exitReadiness: null }, hiddenProfitEstimate: storedEstimate, primaryLeak: topLeak, recommendedMission: { label: missionLabel }, qualification, attribution, consent, pd2: pd2 ? { scores: pd2.categories, overall: pd2.overall, primaryWeakness: pd2.primaryWeakness, scoringVersion: pd2.version } : null, recommendation: pd2Recommendation ? { primary: pd2Recommendation.primary, version: pd2Recommendation.version, confidence: pd2Recommendation.confidence, nextAction: pd2Recommendation.nextAction } : null, consentText: CONSENT_TEXT, consentTimestamp: new Date().toISOString(), estimateModel: model?.modelVersion ?? null }) });
       const body = await response.json().catch(() => ({}));

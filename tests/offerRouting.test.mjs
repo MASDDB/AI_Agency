@@ -236,3 +236,26 @@ test('both questions are live, five options each, and every option parses', asyn
   for (const o of est.options) assert.notEqual(openEstimatesFromAnswer(o), null, o);
   for (const o of ticket.options) assert.notEqual(avgTicketFromAnswer(o), null, o);
 });
+
+test('S18: the mission names the routed offer, never a different piece of work', async () => {
+  const { missionForRoute } = await import('../src/lib/assessmentQuestions.ts');
+  // The exact contradiction C29 exposed: offer = open-quote commission, dollar
+  // model = missed calls. The mission must follow the offer.
+  assert.equal(missionForRoute('unsold_estimates', 'Missed-call and response recovery'), 'Unsold estimate follow-up');
+  assert.equal(missionForRoute('reactivation_test', 'Missed-call and response recovery'), 'Past-customer reactivation');
+  assert.equal(missionForRoute('sprint', 'anything'), 'Missed-call and response recovery');
+  // Nothing routed: the fallback keeps its authority.
+  assert.equal(missionForRoute(null, 'Missed-call and response recovery'), 'Missed-call and response recovery');
+  assert.equal(missionForRoute(undefined, 'fallback text'), 'fallback text');
+});
+
+test('S18: every offer on the ladder has a mission of its own', async () => {
+  const { OFFERS } = await import('../src/lib/offerRouting.ts');
+  const { missionForRoute } = await import('../src/lib/assessmentQuestions.ts');
+  // The free Check-Up is the front door, never a routed rung, so it needs no mission.
+  for (const o of OFFERS.filter((x) => x.track === 'recovery' || x.track === 'freedom')) {
+    const m = missionForRoute(o.id, '');
+    assert.ok(m.length > 0, o.id + ' has no mission');
+    assert.notEqual(m, '');
+  }
+});

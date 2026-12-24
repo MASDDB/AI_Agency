@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { offerName } from '../config/offers';
+import { missionForRoute } from '../lib/assessmentQuestions';
 import { Link, useParams } from 'react-router-dom';
 import { appendUtmToUrl } from '../lib/utmUtils';
 import { calculateGoalScore, type AssessmentGoal } from '../lib/goalAssessmentScoring';
@@ -105,7 +106,11 @@ export default function CheckupReport(): React.ReactElement {
       scoreLabel: archivedScore !== null && recomputed !== null && archivedScore !== recomputed
         ? 'Preliminary signal'
         : (goalResult?.label ?? 'Preliminary signal'),
-      recommendedMission: missionForLever(estimate, goalResult?.recommendedMission || report.recommendedMission || 'Review your highest-leverage next mission'),
+      // S18: the offer names the move; the estimate is the reason to look.
+      recommendedMission: missionForRoute(
+        report.recommendedPackage,
+        missionForLever(estimate, goalResult?.recommendedMission || report.recommendedMission || 'Review your highest-leverage next mission'),
+      ),
       estimate,
       inputsUsed: estimate.inputsUsed,
       topLeak,

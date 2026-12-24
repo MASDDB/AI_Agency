@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { offerName } from '../config/offers';
+import { missionForRoute } from '../lib/assessmentQuestions';
 import { Link, Navigate } from 'react-router-dom';
 import { calculateDollarEstimates } from '../lib/scoreUtils';
 import { calculateQualification } from '../lib/qualificationUtils';
@@ -34,7 +35,11 @@ export default function HiddenProfitResults(): React.ReactElement {
     const primaryScore = goalResult?.score ?? payload.score ?? legacyRecovery?.score ?? null;
     const scoreType = goalResult?.scoreType ?? payload.scoreType ?? (legacyRecovery ? 'Hidden Profit Recovery Score' : 'Hidden Profit Recovery Score');
     const scoreLabel = goalResult?.label ?? payload.scoreLabel ?? legacyRecovery?.label ?? 'Preliminary signal';
-    const recommendedMission = goalResult?.recommendedMission ?? 'Review your highest-leverage next mission';
+    // S18: the mission follows the routed offer, not the dollar model.
+    const recommendedMission = missionForRoute(
+      payload.recommendedPackage ?? null,
+      goalResult?.recommendedMission ?? 'Review your highest-leverage next mission',
+    );
     // Recovery models a profit range from live answers. Freedom does not: no
     // dollar estimate and no leak label on a transferability result.
     const profitEstimate = scoreType === 'Hidden Profit Recovery Score' ? calculateHiddenProfitEstimateV2(canonical) : null;
