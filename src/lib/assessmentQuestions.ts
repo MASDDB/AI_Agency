@@ -22,6 +22,10 @@ export const RECOVERY_QUESTIONS: Question[] = [
   { field: 'estimateFollowUp', title: 'What happens after an estimate is sent and the customer does not immediately accept?', options: ['Documented follow-up sequence', 'Several personal follow-ups', 'One follow-up', 'Inconsistent', 'No follow-up'] },
   // Added 2026-12-24 so ladder row 1 (Reactivation Test) is reachable: §5 rules 7
   // and 8 turn on how many past customers exist, and no question asked it.
+  // Added 2026-12-24 so ladder row 7 (unsold-estimate recovery) is reachable:
+  // §5 rule 10 needs an open-estimate count of 50+ and a $4,000+ ticket.
+  { field: 'openEstimateCount', title: 'Roughly how many estimates or quotes are sitting open right now?', options: ['None right now', 'Under 10', '10–50', '50–150', 'Over 150'] },
+  { field: 'averageTicket', title: 'What is a typical job worth to you?', options: ['Under $500', '$500–$1,500', '$1,500–$4,000', '$4,000–$10,000', 'Over $10,000'] },
   { field: 'pastCustomerCount', title: 'Roughly how many past customers do you have contact details for?', options: ['None I could use', 'Under 500', '500–1,500', '1,500–5,000', 'Over 5,000'] },
   { field: 'pastCustomerOutreach', title: 'How do you stay in touch with past customers who have not contacted you recently?', options: ['Regular campaigns', 'Occasional reminders', 'Manual outreach', 'Mostly wait for return', 'No usable customer list'] },
   { field: 'websiteConversionPath', title: 'What can a new visitor do on your website today?', options: ['Get answers, request service, and move toward booking', 'Request service or submit a form', 'Call or send a basic message', 'Read information and find a phone number', 'We are not sure'] },

@@ -1,7 +1,7 @@
 // ── §5 routing table, one test per rule (C27, ratified 2026-12-24) ──────────
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { routeOffer, revenueFloor, databaseEvidenceFromAnswer, databaseEvidenceFromCountAnswer } from '../src/lib/offerRouting.ts';
+import { routeOffer, revenueFloor, databaseEvidenceFromAnswer, databaseEvidenceFromCountAnswer, openEstimatesFromAnswer, avgTicketFromAnswer } from '../src/lib/offerRouting.ts';
 
 const cats = (a, c, m) => ({ acquisition: a, conversion: c, monetization: m });
 const recovery = (over = {}) => ({
@@ -183,4 +183,56 @@ test('the count question is live and answers only its own five options', async (
   assert.ok(q, 'the question must be in the live recovery branch');
   assert.equal(q.options.length, 5);
   for (const o of q.options) assert.notEqual(databaseEvidenceFromCountAnswer(o), 'unknown', o);
+});
+
+test('the estimate and ticket questions make row 7 reachable', () => {
+  const r = routeOffer(recovery({
+    categories: cats(70, 70, 70),
+    openEstimates: openEstimatesFromAnswer('50–150'),
+    avgTicket: avgTicketFromAnswer('$4,000–$10,000'),
+  }));
+  assert.equal(r.rule, 10);
+  assert.equal(r.offer, 'unsold_estimates');
+});
+
+test('bands map to their floor, so a straddling band cannot clear the threshold', () => {
+  assert.equal(openEstimatesFromAnswer('10–50'), 10);      // not 50
+  assert.equal(openEstimatesFromAnswer('50–150'), 50);
+  assert.equal(openEstimatesFromAnswer('None right now'), 0);
+  assert.equal(avgTicketFromAnswer('$1,500–$4,000'), 1500); // not 4000
+  assert.equal(avgTicketFromAnswer('$4,000–$10,000'), 4000);
+  assert.equal(avgTicketFromAnswer(undefined), null);
+  assert.equal(openEstimatesFromAnswer('about a dozen'), null);
+});
+
+test('row 7 needs both gates: a big pile of small quotes is not a commission', () => {
+  const r = routeOffer(recovery({
+    categories: cats(70, 70, 70),
+    openEstimates: openEstimatesFromAnswer('Over 150'),
+    avgTicket: avgTicketFromAnswer('$500–$1,500'),
+  }));
+  assert.notEqual(r.rule, 10);
+  assert.equal(r.offer, 'no_offer');
+});
+
+test('row 7 still loses to an earlier rule: a weak conversion profile builds first', () => {
+  const r = routeOffer(recovery({
+    categories: cats(70, 40, 70),
+    annualRevenue: '$1M–$3M',
+    openEstimates: openEstimatesFromAnswer('Over 150'),
+    avgTicket: avgTicketFromAnswer('Over $10,000'),
+  }));
+  assert.equal(r.rule, 5);
+  assert.equal(r.offer, 'sprint');
+});
+
+test('both questions are live, five options each, and every option parses', async () => {
+  const { RECOVERY_QUESTIONS } = await import('../src/lib/assessmentQuestions.ts');
+  const est = RECOVERY_QUESTIONS.find((q) => q.field === 'openEstimateCount');
+  const ticket = RECOVERY_QUESTIONS.find((q) => q.field === 'averageTicket');
+  assert.ok(est && ticket, 'both questions must be on the recovery branch');
+  assert.equal(est.options.length, 5);
+  assert.equal(ticket.options.length, 5);
+  for (const o of est.options) assert.notEqual(openEstimatesFromAnswer(o), null, o);
+  for (const o of ticket.options) assert.notEqual(avgTicketFromAnswer(o), null, o);
 });

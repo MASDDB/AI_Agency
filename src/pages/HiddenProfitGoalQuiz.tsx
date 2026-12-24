@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { calculateGoalScore } from '../lib/goalAssessmentScoring';
 import { derivePd2Scores } from '../lib/pd2Derived';
 import { recommendPackage } from '../lib/profitDetectiveRecommender';
-import { databaseEvidenceFromAnswer, databaseEvidenceFromCountAnswer } from '../lib/offerRouting';
+import { avgTicketFromAnswer, databaseEvidenceFromAnswer, databaseEvidenceFromCountAnswer, openEstimatesFromAnswer } from '../lib/offerRouting';
 import { calculateHiddenProfitEstimateV2, primaryLeverRange, missionForLever } from '../lib/hiddenProfitModelV2';
 import { questionsFor, goalFromAnswer, capacityConfirmedFromAnswer } from '../lib/assessmentQuestions';
 import { calculateQualification } from '../lib/qualificationUtils';
@@ -118,6 +118,8 @@ export default function HiddenProfitGoalQuiz(): React.ReactElement {
           capacityConfirmed: capacityConfirmedFromAnswer(answers.capacityNextMonth),
           // The count is direct evidence; the outreach answer is the fallback for
           // respondents who skipped it or answered before this question existed.
+          openEstimates: openEstimatesFromAnswer(answers.openEstimateCount),
+          avgTicket: avgTicketFromAnswer(answers.averageTicket),
           databaseEvidence: (() => {
             const fromCount = databaseEvidenceFromCountAnswer(answers.pastCustomerCount);
             return fromCount === 'unknown' ? databaseEvidenceFromAnswer(answers.pastCustomerOutreach) : fromCount;

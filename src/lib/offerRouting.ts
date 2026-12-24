@@ -90,6 +90,35 @@ const COUNT_TO_EVIDENCE: Record<string, DatabaseEvidence> = {
   'Over 5,000': 'at_least_500',
 };
 
+// Rule 10's two inputs. Bands map to their floor, so a band only clears a
+// threshold when every answer inside it would clear it: "10–50" cannot satisfy
+// "50 or more", and "$1,500–$4,000" cannot satisfy "$4,000 or more".
+const OPEN_ESTIMATE_FLOOR: Record<string, number> = {
+  'None right now': 0,
+  'Under 10': 0,
+  '10–50': 10,
+  '50–150': 50,
+  'Over 150': 150,
+};
+
+const TICKET_FLOOR: Record<string, number> = {
+  'Under $500': 0,
+  '$500–$1,500': 500,
+  '$1,500–$4,000': 1500,
+  '$4,000–$10,000': 4000,
+  'Over $10,000': 10000,
+};
+
+export function openEstimatesFromAnswer(answer: string | undefined): number | null {
+  if (!answer) return null;
+  return OPEN_ESTIMATE_FLOOR[answer] ?? null;
+}
+
+export function avgTicketFromAnswer(answer: string | undefined): number | null {
+  if (!answer) return null;
+  return TICKET_FLOOR[answer] ?? null;
+}
+
 export function databaseEvidenceFromCountAnswer(answer: string | undefined): DatabaseEvidence {
   if (!answer) return 'unknown';
   return COUNT_TO_EVIDENCE[answer] ?? 'unknown';
