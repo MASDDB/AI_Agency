@@ -333,3 +333,17 @@ test('the background function refuses a job with no payload', async () => {
   const response = await background({ body: JSON.stringify({ payload: {} }) });
   assert.equal(response.statusCode, 400);
 });
+
+test('dispatch works with the URL alone, as production is configured', async () => {
+  const { signJob, verifyJobSignature, dispatchSecret } = await import('../netlify/functions/lib/hiddenProfitDelivery.mjs?prod-shape');
+  const savedToken = process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_TOKEN;
+  delete process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_TOKEN;
+  try {
+    const secret = dispatchSecret();
+    assert.ok(secret, 'production has the webhook URL, so a key must exist');
+    const payloadJson = JSON.stringify({ submission_id: 'url-only-key' });
+    assert.equal(verifyJobSignature(payloadJson, signJob(payloadJson, secret), secret), true);
+  } finally {
+    process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_TOKEN = savedToken;
+  }
+});

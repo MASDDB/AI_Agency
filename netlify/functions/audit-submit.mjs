@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { signJob } from './lib/hiddenProfitDelivery.mjs';
+import { dispatchSecret, signJob } from './lib/hiddenProfitDelivery.mjs';
 
 const SUBMISSION_VERSION = 'hidden-profit-v1';
 const GOAL_SUBMISSION_VERSION = 'hidden-profit-v2';
@@ -442,7 +442,7 @@ export async function handler(event, options = {}) {
 }
 
 async function dispatchToBackground(jobPayload) {
-  const secret = process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_TOKEN || '';
+  const secret = dispatchSecret();
   // Without a secret there is no way for the receiver to tell a real job from a
   // forged one, so we fall back to delivering inside the request instead.
   if (!secret) throw new Error('dispatch_secret_missing');

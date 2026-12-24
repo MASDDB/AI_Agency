@@ -4,7 +4,7 @@
 // Guard: the job must name a submission this site actually stored, and one that has
 // not already been delivered. That makes a replayed call a no-op and means a forged
 // body cannot create a lead.
-import { deliverToCrm, isAlreadyDelivered, verifyJobSignature } from './lib/hiddenProfitDelivery.mjs';
+import { deliverToCrm, dispatchSecret, isAlreadyDelivered, verifyJobSignature } from './lib/hiddenProfitDelivery.mjs';
 
 async function run(job) {
   const payloadJson = typeof job?.payloadJson === 'string' ? job.payloadJson : '';
@@ -12,7 +12,7 @@ async function run(job) {
     console.error('Hidden Profit delivery job rejected', { reason: 'missing_payload' });
     return { statusCode: 400, body: 'missing payload' };
   }
-  const secret = process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_TOKEN || '';
+  const secret = dispatchSecret();
   if (!verifyJobSignature(payloadJson, job?.sig, secret)) {
     console.error('Hidden Profit delivery job rejected', { reason: 'bad_signature' });
     return { statusCode: 401, body: 'bad signature' };

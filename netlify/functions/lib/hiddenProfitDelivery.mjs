@@ -80,6 +80,13 @@ export async function deliverToCrm(payload, { webhookUrl, webhookToken, timeoutM
   return receipt;
 }
 
+// Production has the webhook URL but no separate token, so the token is optional
+// and the URL — never exposed to a browser — is the guaranteed shared secret.
+// Both functions call this, so they always agree on the key.
+export function dispatchSecret() {
+  return process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_TOKEN || process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_URL || '';
+}
+
 // The dispatch carries its own proof. Reading the blob store inside a background
 // invocation turned out to be unreliable, so the job is authenticated instead of
 // looked up: sign the exact serialized payload with a secret both functions hold.
