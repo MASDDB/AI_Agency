@@ -45,7 +45,11 @@ test('pd2 is optional — legacy goal submissions still work', () => {
   const { payload, error } = buildPayload(clone);
   assert.equal(error, undefined);
   assert.equal(payload.pd2_overall, null);
-  assert.equal(payload.pd2_recommended_package, '');
+  // Empty was the defect: the CRM wrote its own token into the field when the
+  // value was blank. "none" says the same thing without printing template syntax
+  // into a record a person reads.
+  assert.equal(payload.pd2_recommended_package, 'none');
+  assert.equal(payload.pd2_next_action, 'manual_review');
 });
 
 test('A2P: no pd2 persisted field contains "lead"', () => {

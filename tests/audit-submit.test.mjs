@@ -255,3 +255,69 @@ test('never logs the webhook URL or token', async () => {
   assert.ok(!logged.includes(process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_TOKEN));
 });
 
+
+test('dispatch path answers without waiting for the CRM', async () => {
+  const calls = mockFetch(202, '{}');
+  const dispatched = [];
+  const response = await handler(event(), {
+    dispatch: async (job) => {
+      dispatched.push(job);
+      return 202; // background function acknowledged
+    },
+  });
+  assert.equal(response.statusCode, 200);
+  const body = responseBody(response);
+  assert.equal(body.delivery, 'queued');
+  assert.ok(body.reportUrl === null || typeof body.reportUrl === 'string');
+  assert.equal(dispatched.length, 1, 'the job must be handed to the background function');
+  assert.equal(calls.length, 0, 'the prospect must not wait on the CRM call');
+  assert.ok(dispatched[0].submission_id, 'the job carries the submission id');
+  assert.equal(typeof dispatched[0].report_url, 'string');
+});
+
+test('a dispatch that throws falls back to delivering inside the request', async () => {
+  const calls = mockFetch(202, '{}');
+  const response = await handler(event(), {
+    dispatch: async () => {
+      throw new Error('background function unreachable');
+    },
+  });
+  assert.equal(response.statusCode, 200);
+  assert.equal(calls.length, 1, 'the CRM call must still happen');
+  assert.notEqual(responseBody(response).delivery, 'queued');
+});
+
+test('a dispatch that is rejected falls back to delivering inside the request', async () => {
+  const calls = mockFetch(202, '{}');
+  const response = await handler(event(), { dispatch: async () => 500 });
+  assert.equal(response.statusCode, 200);
+  assert.equal(calls.length, 1);
+});
+
+test('an empty recommendation ships as "none", never as a blank the CRM prints raw', async () => {
+  mockFetch(202, '{}');
+  const dispatched = [];
+  await handler(event({ ...baseInput, recommendation: null }), {
+    dispatch: async (job) => {
+      dispatched.push(job);
+      return 202;
+    },
+  });
+  assert.equal(dispatched.length, 1);
+  assert.equal(dispatched[0].pd2_recommended_package, 'none');
+  assert.equal(dispatched[0].pd2_next_action, 'manual_review');
+  assert.equal(dispatched[0].pd2_primary_weakness, 'unknown');
+});
+
+test('the background function refuses a submission it never stored', async () => {
+  const { handler: background } = await import('../netlify/functions/audit-deliver-background.mjs?test=1');
+  const response = await background({ body: JSON.stringify({ payload: { submission_id: 'not-a-real-submission' } }) });
+  // In tests there is no Netlify blob store, so the record cannot be found.
+  assert.equal(response.statusCode, 404);
+});
+
+test('the background function refuses a job with no submission id', async () => {
+  const { handler: background } = await import('../netlify/functions/audit-deliver-background.mjs?test=1');
+  const response = await background({ body: JSON.stringify({ payload: {} }) });
+  assert.equal(response.statusCode, 400);
+});

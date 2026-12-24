@@ -164,12 +164,15 @@ export function buildPayload(input) {
       // report read + CRM. Never recomputed server-side (single source: client engine).
       pd2_scores: input?.pd2?.scores ? JSON.stringify(input.pd2.scores) : '',
       pd2_overall: numberInRange(input?.pd2?.overall, 0, 100),
-      pd2_primary_weakness: clean(input?.pd2?.primaryWeakness, 40),
+      pd2_primary_weakness: clean(input?.pd2?.primaryWeakness, 40) || 'unknown',
       pd2_scoring_version: clean(input?.pd2?.scoringVersion, 40),
-      pd2_recommended_package: clean(input?.recommendation?.primary, 40),
+      // A blank package is what made the CRM print its own raw token
+      // "{pd2_recommended_package}" into the lead. "none" is the honest value: no
+      // package was recommended, and pd2_next_action carries the routing decision.
+      pd2_recommended_package: clean(input?.recommendation?.primary, 40) || 'none',
       pd2_recommendation_version: clean(input?.recommendation?.version, 40),
       pd2_recommendation_confidence: clean(input?.recommendation?.confidence, 20),
-      pd2_next_action: clean(input?.recommendation?.nextAction, 60),
+      pd2_next_action: clean(input?.recommendation?.nextAction, 60) || 'manual_review',
       estimate_model: clean(input?.estimateModel, 40),
     },
   };
@@ -349,6 +352,43 @@ export async function handler(event, options = {}) {
   // delivery stays inside the request. The wait is made tolerable in the client
   // (progress copy after four seconds, a real abort message) and capped below the
   // platform ceiling here, with a timeout becoming "pending" rather than a failure.
+  // The report is issued above this call, so its link travels with the payload. The CRM's
+  // automation uses it to email the results the prospect consented to receive; without it the
+  // automation can only say a result exists, not where it is.
+  const jobPayload = {
+    ...built.payload,
+    report_url: report?.url || '',
+    report_token: report?.token || '',
+    is_resubmission: persistence.isResubmission === true,
+    prior_submission_id: persistence.priorSubmissionId || '',
+    submission_count: persistence.submissionCount || 1,
+  };
+
+  // Preferred path: hand the CRM call to the background function, answer at once.
+  // The record and report link are already written, so nothing the prospect sees
+  // depends on how long the CRM takes.
+  if (typeof options.dispatch === 'function') {
+    try {
+      const status = await options.dispatch(jobPayload);
+      if (status >= 200 && status < 300) {
+        console.log('Hidden Profit delivery dispatched', { submissionId: built.payload.submission_id, status });
+        return json(200, {
+          ok: true,
+          delivery: 'queued',
+          submissionId: built.payload.submission_id,
+          reportToken: report?.token || null,
+          reportUrl: report?.url || null,
+          resubmission: persistence.isResubmission === true,
+        });
+      }
+      console.error('Hidden Profit dispatch rejected', { status });
+    } catch (error) {
+      // Falling through to the inline call is deliberate: a dispatch that cannot be
+      // made must not become a lost prospect.
+      console.error('Hidden Profit dispatch failed', { reason: error?.message || 'dispatch_error' });
+    }
+  }
+
   const deliver = async () => {
     const response = await fetch(webhookUrl, {
       method: 'POST',
@@ -356,17 +396,7 @@ export async function handler(event, options = {}) {
         'Content-Type': 'application/json',
         ...(webhookToken ? { Authorization: `Bearer ${webhookToken}` } : {}),
       },
-      // The report is issued above this call, so its link travels with the payload. The CRM's
-      // automation uses it to email the results the prospect consented to receive; without it the
-      // automation can only say a result exists, not where it is.
-      body: JSON.stringify({
-        ...built.payload,
-        report_url: report?.url || '',
-        report_token: report?.token || '',
-        is_resubmission: persistence.isResubmission === true,
-        prior_submission_id: persistence.priorSubmissionId || '',
-        submission_count: persistence.submissionCount || 1,
-      }),
+      body: JSON.stringify(jobPayload),
       signal: AbortSignal.timeout(options.timeoutMs || DEFAULT_TIMEOUT_MS),
     });
     const receipt = await response.json().catch(() => ({}));
@@ -410,10 +440,26 @@ export async function handler(event, options = {}) {
   }
 }
 
-export default async (request) => {
-  const result = await handler({
-    httpMethod: request.method,
-    body: await request.text(),
+async function dispatchToBackground(jobPayload) {
+  const base = (process.env.URL || 'https://lillianmgmt.com').replace(/\/$/, '');
+  const response = await fetch(`${base}/.netlify/functions/audit-deliver-background`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ payload: jobPayload }),
+    // A background function acknowledges immediately; this timeout only covers that ack.
+    signal: AbortSignal.timeout(8_000),
   });
+  return response.status;
+}
+
+export default async (request) => {
+  const result = await handler(
+    {
+      httpMethod: request.method,
+      body: await request.text(),
+      headers: { origin: request.headers.get('origin') || '' },
+    },
+    { dispatch: dispatchToBackground },
+  );
   return new Response(result.body, { status: result.statusCode, headers: result.headers });
 };
