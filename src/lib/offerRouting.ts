@@ -78,7 +78,22 @@ export const ROUTING_VERSION = 'offer-routing-v1';
 const LOW = 60;
 const HEALTHY = 80;
 
-export type DatabaseEvidence = 'none' | 'at_least_500' | 'unknown';
+export type DatabaseEvidence = 'none' | 'under_500' | 'at_least_500' | 'unknown';
+
+// The count question's answer is the only direct evidence of list size. §5 rule 7
+// needs 500 or more; rule 8 covers anything smaller, including nothing at all.
+const COUNT_TO_EVIDENCE: Record<string, DatabaseEvidence> = {
+  'None I could use': 'none',
+  'Under 500': 'under_500',
+  '500–1,500': 'at_least_500',
+  '1,500–5,000': 'at_least_500',
+  'Over 5,000': 'at_least_500',
+};
+
+export function databaseEvidenceFromCountAnswer(answer: string | undefined): DatabaseEvidence {
+  if (!answer) return 'unknown';
+  return COUNT_TO_EVIDENCE[answer] ?? 'unknown';
+}
 
 export interface CategoryScores {
   acquisition: number | null;
@@ -243,8 +258,15 @@ function route(input: RoutingInput): OfferRoute {
     if (db === 'at_least_500') {
       return make(7, 'reactivation_test', 'book_strategy_session', `Monetization is ${monetization} and the list is being worked at volume — test it at 500 records.`, 'engine');
     }
-    if (db === 'none') {
-      return make(8, 'no_offer', 'educational_nurture', 'Monetization is weak but there is no usable customer list, so no outreach can run.');
+    if (db === 'none' || db === 'under_500') {
+      return make(
+        8,
+        'no_offer',
+        'educational_nurture',
+        db === 'none'
+          ? 'Monetization is weak but there is no usable customer list, so no outreach can run.'
+          : 'Monetization is weak but the list is under 500 contacts, where a reactivation test cannot prove anything.',
+      );
     }
     gaps.push('database size');
   }

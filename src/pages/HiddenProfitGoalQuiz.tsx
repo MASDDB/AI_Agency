@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { calculateGoalScore } from '../lib/goalAssessmentScoring';
 import { derivePd2Scores } from '../lib/pd2Derived';
 import { recommendPackage } from '../lib/profitDetectiveRecommender';
-import { databaseEvidenceFromAnswer } from '../lib/offerRouting';
+import { databaseEvidenceFromAnswer, databaseEvidenceFromCountAnswer } from '../lib/offerRouting';
 import { calculateHiddenProfitEstimateV2, primaryLeverRange, missionForLever } from '../lib/hiddenProfitModelV2';
 import { questionsFor, goalFromAnswer, capacityConfirmedFromAnswer } from '../lib/assessmentQuestions';
 import { calculateQualification } from '../lib/qualificationUtils';
@@ -116,7 +116,12 @@ export default function HiddenProfitGoalQuiz(): React.ReactElement {
           freedomScore: goal === 'business_freedom' ? result.score : null,
           annualRevenue: answers.annualRevenue,
           capacityConfirmed: capacityConfirmedFromAnswer(answers.capacityNextMonth),
-          databaseEvidence: databaseEvidenceFromAnswer(answers.pastCustomerOutreach),
+          // The count is direct evidence; the outreach answer is the fallback for
+          // respondents who skipped it or answered before this question existed.
+          databaseEvidence: (() => {
+            const fromCount = databaseEvidenceFromCountAnswer(answers.pastCustomerCount);
+            return fromCount === 'unknown' ? databaseEvidenceFromAnswer(answers.pastCustomerOutreach) : fromCount;
+          })(),
         },
       );
       // The mission follows the modeled dollars: the lever carrying the most

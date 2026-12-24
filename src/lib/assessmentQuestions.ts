@@ -20,6 +20,9 @@ export const RECOVERY_QUESTIONS: Question[] = [
   { field: 'missedCallsPercent', title: 'What percentage of calls go unanswered or reach voicemail during business hours?', options: ['< 10%', '10–25%', '25–40%', '40–60%', '60%+'] },
   { field: 'responseSpeed', title: 'How quickly does your business usually respond to a new inquiry?', options: ['Within a few minutes', 'Within one hour', 'Same day', 'One or two business days', 'Not consistently tracked'] },
   { field: 'estimateFollowUp', title: 'What happens after an estimate is sent and the customer does not immediately accept?', options: ['Documented follow-up sequence', 'Several personal follow-ups', 'One follow-up', 'Inconsistent', 'No follow-up'] },
+  // Added 2026-12-24 so ladder row 1 (Reactivation Test) is reachable: §5 rules 7
+  // and 8 turn on how many past customers exist, and no question asked it.
+  { field: 'pastCustomerCount', title: 'Roughly how many past customers do you have contact details for?', options: ['None I could use', 'Under 500', '500–1,500', '1,500–5,000', 'Over 5,000'] },
   { field: 'pastCustomerOutreach', title: 'How do you stay in touch with past customers who have not contacted you recently?', options: ['Regular campaigns', 'Occasional reminders', 'Manual outreach', 'Mostly wait for return', 'No usable customer list'] },
   { field: 'websiteConversionPath', title: 'What can a new visitor do on your website today?', options: ['Get answers, request service, and move toward booking', 'Request service or submit a form', 'Call or send a basic message', 'Read information and find a phone number', 'We are not sure'] },
   { field: 'afterHoursHandling', title: 'What happens when a customer needs help outside normal office hours?', options: ['Clear after-hours response path', 'A person is usually available', 'Customers can leave a message', 'They are told to call back during business hours', 'We have not defined this'] },

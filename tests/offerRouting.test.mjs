@@ -1,7 +1,7 @@
 // ── §5 routing table, one test per rule (C27, ratified 2026-12-24) ──────────
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { routeOffer, revenueFloor, databaseEvidenceFromAnswer } from '../src/lib/offerRouting.ts';
+import { routeOffer, revenueFloor, databaseEvidenceFromAnswer, databaseEvidenceFromCountAnswer } from '../src/lib/offerRouting.ts';
 
 const cats = (a, c, m) => ({ acquisition: a, conversion: c, monetization: m });
 const recovery = (over = {}) => ({
@@ -154,4 +154,33 @@ test('A2P: no offer name or price label contains the word "lead"', async () => {
   const { OFFERS } = await import('../src/lib/offerRouting.ts');
   const offenders = OFFERS.filter((o) => /\blead\b/i.test(o.name) || /\blead\b/i.test(o.priceLabel));
   assert.deepEqual(offenders.map((o) => o.id), []);
+});
+
+test('the count question is what makes row 1 reachable', () => {
+  const r = routeOffer(recovery({ categories: cats(90, 90, 40), databaseEvidence: databaseEvidenceFromCountAnswer('500–1,500') }));
+  assert.equal(r.rule, 7);
+  assert.equal(r.offer, 'reactivation_test');
+});
+
+test('every count band maps to a usable evidence state', () => {
+  assert.equal(databaseEvidenceFromCountAnswer('None I could use'), 'none');
+  assert.equal(databaseEvidenceFromCountAnswer('Under 500'), 'under_500');
+  assert.equal(databaseEvidenceFromCountAnswer('500–1,500'), 'at_least_500');
+  assert.equal(databaseEvidenceFromCountAnswer('1,500–5,000'), 'at_least_500');
+  assert.equal(databaseEvidenceFromCountAnswer('Over 5,000'), 'at_least_500');
+  assert.equal(databaseEvidenceFromCountAnswer(undefined), 'unknown');
+});
+
+test('a list under 500 is not sold a 500-record test', () => {
+  const r = routeOffer(recovery({ categories: cats(90, 90, 40), databaseEvidence: 'under_500' }));
+  assert.equal(r.rule, 8);
+  assert.equal(r.offer, 'no_offer');
+});
+
+test('the count question is live and answers only its own five options', async () => {
+  const { RECOVERY_QUESTIONS } = await import('../src/lib/assessmentQuestions.ts');
+  const q = RECOVERY_QUESTIONS.find((x) => x.field === 'pastCustomerCount');
+  assert.ok(q, 'the question must be in the live recovery branch');
+  assert.equal(q.options.length, 5);
+  for (const o of q.options) assert.notEqual(databaseEvidenceFromCountAnswer(o), 'unknown', o);
 });
