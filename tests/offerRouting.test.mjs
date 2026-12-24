@@ -259,3 +259,28 @@ test('S18: every offer on the ladder has a mission of its own', async () => {
     assert.notEqual(m, '');
   }
 });
+
+test('every published rung has customer copy, and it carries no internal language', async () => {
+  const { OFFERS } = await import('../src/lib/offerRouting.ts');
+  const internal = /\b(under 60|over 60|score|scores|scoring|threshold|rule \d|monetization|acquisition|conversion)\b/i;
+  for (const o of OFFERS.filter((x) => x.track !== 'none')) {
+    assert.ok(o.publicBlurb.length > 40, o.id + ' has no blurb');
+    assert.ok(o.publicBullets.length >= 3, o.id + ' has fewer than three bullets');
+    for (const b of o.publicBullets) assert.ok(b.length > 5, o.id + ' has an empty bullet');
+    assert.ok(!internal.test(o.publicBlurb), o.id + ' blurb leaks internal language: ' + o.publicBlurb);
+    for (const b of o.publicBullets) assert.ok(!internal.test(b), o.id + ' bullet leaks internal language: ' + b);
+  }
+});
+
+test('the published price list matches the ratified amounts exactly', async () => {
+  const { offerById } = await import('../src/lib/offerRouting.ts');
+  assert.equal(offerById('sprint').priceLabel, '$3,500 · two weeks');
+  assert.equal(offerById('reactivation_test').priceLabel, '$500 · 500 records · 30 days');
+  assert.equal(offerById('magnet').priceLabel, '$497/mo');
+  assert.equal(offerById('insurance').priceLabel, '$697/mo');
+  assert.equal(offerById('engine').priceLabel, '$997/mo');
+  assert.equal(offerById('dominator').priceLabel, '$1,997/mo');
+  assert.equal(offerById('unsold_estimates').priceLabel, '15% of collected · 90-day window');
+  assert.equal(offerById('legacy_accelerator').priceLabel, '$7,500 · 90 days');
+  assert.equal(offerById('legacy_growth').priceLabel, '$2,500/mo');
+});

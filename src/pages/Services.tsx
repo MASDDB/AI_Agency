@@ -2,81 +2,62 @@ import React, { useState } from 'react';
 import RouteMetadata from '../components/RouteMetadata';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
-import { Phone, Database, CheckCircle, ArrowRight, DollarSign, Search } from 'lucide-react';
+import { CheckCircle, ArrowRight, DollarSign } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import PlanCta from '../components/PlanCta';
-import type { CheckoutKey } from '../config/checkout';
+import { OFFERS, offerById, type Offer } from '../lib/offerRouting';
+
+// Every price on this page comes from the ratified ladder (C27) through
+// src/lib/offerRouting.ts. A number typed into this file would be a second
+// source of truth and would drift from what the assessment routes to — the
+// exact defect the decision closed. Never hardcode a price here.
+
+const OfferCard: React.FC<{ offer: Offer; featured?: boolean; index: number }> = ({ offer, featured, index }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 24 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    transition={{ delay: index * 0.06 }}
+    className={`relative rounded-2xl border flex flex-col ${
+      featured ? 'border-accent bg-page shadow-[0_0_40px_rgba(105,212,255,0.15)]' : 'border-accent/30 bg-page'
+    }`}
+  >
+    <div className="p-8 flex flex-col flex-1">
+      <div className="mb-6">
+        <h3 className="text-xl font-bold text-ink mb-1">{offer.name}</h3>
+        <p className="text-ink-soft text-sm">{offer.publicBlurb}</p>
+      </div>
+
+      <div className="mb-6">
+        <div className={`text-3xl font-extrabold ${featured ? 'text-accent' : 'text-ink'}`}>
+          {offer.priceLabel}
+        </div>
+      </div>
+
+      <ul className="space-y-3 mb-8 flex-1">
+        {offer.publicBullets.map((f, i) => (
+          <li key={i} className="flex items-start gap-3">
+            <CheckCircle className="h-4 w-4 text-accent flex-shrink-0 mt-0.5" />
+            <span className="text-ink-soft text-sm">{f}</span>
+          </li>
+        ))}
+      </ul>
+
+      <Link
+        to="/hidden-profit"
+        className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold transition-colors ${
+          featured ? 'bg-accent text-page hover:opacity-90' : 'border border-accent/40 text-ink hover:bg-accent hover:text-page'
+        }`}
+      >
+        {offer.track === 'front_door' ? 'Take the Check-Up' : 'Start with the Check-Up'}
+        <ArrowRight className="h-4 w-4" />
+      </Link>
+    </div>
+  </motion.div>
+);
 
 const Services: React.FC = () => {
- const plans = [
-  {
-   icon: Search,
-   name: 'Hidden Profit Check-Up',
-   badge: 'Free',
-   price: 'Free',
-   sub: 'No credit card required',
-   description: 'Find what the business is already losing, with the assumptions shown.',
-   features: [
-    'Scored assessment, goal-routed',
-    'Report the owner keeps',
-    'Modelled range, labelled an estimate',
-    'Free 15-minute review with Derrick',
-    'No obligation at any point',
-    'Paid work starts only after the review',
-   ],
-   cta: 'Check for Hidden Profits',
-   ctaHref: '/hidden-profit',
-   checkoutKey: undefined as CheckoutKey | undefined,
-   external: false,
-   highlight: null,
-   featured: false,
-  },
-  {
-   icon: Phone,
-   name: 'Speed-to-Customer',
-   badge: 'Start here',
-   price: '$297',
-   sub: 'per month · 100 callbacks included',
-   description: 'Every new customer request called back within about a minute, with a record of what happened.',
-   features: [
-    'AI callback in about a minute',
-    '100 callbacks a month included',
-    '$2.50 per additional callback',
-    'Done-for-you $497/mo with a custom script',
-    'Forms, Meta and TikTok inquiries supported',
-    'Optional $199 setup, waived on annual',
-   ],
-   cta: 'Book a Demo',
-   buyLabel: 'Start — $297/mo',
-   ctaHref: '/book-demo',
-   checkoutKey: 'stcStandard' as CheckoutKey | undefined,
-   external: false,
-   highlight: 'Start here',
-   featured: true,
-  },
-  {
-   icon: Database,
-   name: 'After-Hours Call Coverage',
-   badge: null,
-   price: '$497',
-   sub: 'per month and up',
-   description: 'The phone answered when the office is closed, and the job booked.',
-   features: [
-    'After-hours only: $497/mo, 300 AI minutes',
-    'After-hours + overflow: $897/mo, 700 minutes',
-    'Always-on reception: $1,250/mo, 1,200 minutes',
-    '$750 one-time setup, waived on annual',
-    'Books appointments, takes messages, transfers',
-    'Extra minutes billed at the plan rate',
-   ],
-   cta: 'See coverage plans',
-   ctaHref: '/hvac-receptionist-chicago',
-   checkoutKey: undefined as CheckoutKey | undefined,
-   external: false,
-   highlight: null,
-   featured: false,
-  },
- ];
+ const checkup = offerById('checkup');
+ const recoveryTrack = OFFERS.filter((o) => o.track === 'recovery');
+ const freedomTrack = OFFERS.filter((o) => o.track === 'freedom');
 
  const [jobValue, setJobValue] = useState(500);
  const [missedCalls, setMissedCalls] = useState(15);
@@ -97,12 +78,12 @@ const Services: React.FC = () => {
   <div className="pb-20 md:pb-0">
 
     <RouteMetadata
-    title="Services | Get Found. Get Trusted. Get Booked. Get Paid. | Lillian Management"
-    description="Four growth packages: local visibility, 24/7 call coverage, database reactivation and complete market domination for service businesses."
+    title="Pricing | What Recovery Costs | Lillian Management"
+    description="One published price list. A free check-up routes a business to the one recovery that fits its numbers, then the review confirms it."
     robots="index, follow"
     />   <Helmet>
-    <title>Pricing | Call Answering Coverage &amp; Business Recovery | Lillian Management LLC</title>
-    <meta name="description" content="Simple, transparent pricing. Start free with our 30-second audit, then choose the follow-up system that fits your business." />
+    <title>Pricing | One Ladder, No Surprises | Lillian Management LLC</title>
+    <meta name="description" content="Simple, published pricing for service businesses. Start free with the Hidden Profit Check-Up, then buy only the recovery the numbers point at." />
     <link rel="canonical" href="https://lillianmgmt.com/services" />
     <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
    </Helmet>
@@ -123,7 +104,7 @@ const Services: React.FC = () => {
       transition={{ delay: 0.1 }}
       className="text-4xl sm:text-5xl font-bold text-ink mb-6"
      >
-      Start Free. Scale When Ready.
+      Start Free. Buy Only What Fits.
      </motion.h1>
      <motion.p
       initial={{ opacity: 0, y: 20 }}
@@ -131,83 +112,90 @@ const Services: React.FC = () => {
       transition={{ delay: 0.2 }}
       className="text-xl text-ink-soft max-w-2xl mx-auto"
      >
-      No contracts, no surprises. Run your free audit in 30 seconds and see exactly where you're losing money.
+      One price list, published in full. A business is never offered a menu — the free check-up points at the one
+      step its own numbers call for, and the review confirms it before anything is bought.
      </motion.p>
     </div>
    </section>
 
-   {/* Pricing Cards */}
-   <section className="py-20 bg-surface">
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-      {plans.map((plan, index) => (
-       <motion.div
-        key={plan.name}
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ delay: index * 0.1 }}
-        className={`relative rounded-2xl border flex flex-col ${
-         plan.featured
-          ? 'border-accent bg-page shadow-[0_0_40px_rgba(105,212,255,0.15)] scale-105'
-          : 'border-accent/30 bg-page'
-        }`}
-       >
-        {plan.highlight && (
-         <div className="absolute -top-4 left-0 right-0 flex justify-center">
-          <span className="bg-accent text-page text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full">
-           {plan.highlight}
-          </span>
-         </div>
-        )}
-
-        <div className="p-8 flex flex-col flex-1">
-         <div className="mb-6">
-          <plan.icon className={`h-10 w-10 mb-4 ${plan.featured ? 'text-accent' : 'text-ink-soft'}`} />
-          <h3 className="text-xl font-bold text-ink mb-1">{plan.name}</h3>
-          <p className="text-ink-soft text-sm">{plan.description}</p>
-         </div>
-
-         <div className="mb-8">
-          <div className={`text-4xl font-extrabold mb-1 ${plan.featured ? 'text-accent' : 'text-ink'}`}>
-           {plan.price}
-          </div>
-          <div className="text-ink-soft text-sm">{plan.sub}</div>
-         </div>
-
-         <ul className="space-y-3 mb-8 flex-1">
-          {plan.features.map((f, i) => (
-           <li key={i} className="flex items-start gap-3">
-            <CheckCircle className="h-4 w-4 text-accent flex-shrink-0 mt-0.5" />
-            <span className="text-ink-soft text-sm">{f}</span>
-           </li>
-          ))}
-         </ul>
-
-         <PlanCta
-          href={plan.ctaHref}
-          label={plan.cta}
-          external={plan.external}
-          featured={plan.featured}
-          checkoutKey={plan.checkoutKey}
-          buyLabel={plan.buyLabel}
-         />
-        </div>
-       </motion.div>
-      ))}
-     </div>
-
-     {/* Recovery Sprint — one-time engagement */}
-     <div className="mt-12 rounded-2xl border border-accent/30 bg-page p-8 md:flex md:items-center md:justify-between gap-8">
+   {/* Front door */}
+   <section className="pb-12 bg-page">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div className="rounded-2xl border border-accent/30 bg-surface p-8 md:flex md:items-center md:justify-between gap-8">
       <div>
-       <h3 className="text-xl font-bold text-ink mb-2">Recovery Sprint — $3,500, one mission</h3>
-       <p className="text-ink-soft text-sm max-w-2xl">
-        A baseline taken before we start, one recovery executed inside your systems, and a verified win
-        or an honest non-win. Starts only after the free review.
+       <div className="text-accent text-xs font-bold uppercase tracking-wider mb-2">Start here · free</div>
+       <h2 className="text-2xl font-bold text-ink mb-2">{checkup.name}</h2>
+       <p className="text-ink-soft text-sm max-w-2xl">{checkup.publicBlurb}</p>
+       <p className="text-ink-soft text-sm mt-2">
+        Every figure on the report is a model built from your answers, with the assumptions printed beside it.
+        Nothing is claimed as measured until we have measured it.
        </p>
       </div>
-      <Link to="/hidden-profit" className="mt-6 md:mt-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold bg-accent text-page hover:opacity-90 whitespace-nowrap">
+      <Link
+       to="/hidden-profit"
+       className="mt-6 md:mt-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold bg-accent text-page hover:opacity-90 whitespace-nowrap"
+      >
        Take the Check-Up <ArrowRight className="h-4 w-4" />
       </Link>
+     </div>
+    </div>
+   </section>
+
+   {/* Recovery track */}
+   <section className="py-16 bg-surface">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div className="max-w-3xl mb-10">
+      <h2 className="text-3xl font-bold text-ink mb-3">The recovery track</h2>
+      <p className="text-ink-soft">
+       Find what is leaking, fix the largest one, then keep it fixed. Each rung is bought only when the check-up
+       points at it — the build comes before the retainer, because a system nobody has built cannot be maintained.
+      </p>
+     </div>
+     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+      {recoveryTrack.map((offer, index) => (
+       <OfferCard key={offer.id} offer={offer} index={index} featured={offer.id === 'sprint'} />
+      ))}
+     </div>
+    </div>
+   </section>
+
+   {/* Freedom track */}
+   <section className="py-16 bg-page">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div className="max-w-3xl mb-10">
+      <h2 className="text-3xl font-bold text-ink mb-3">The freedom track</h2>
+      <p className="text-ink-soft">
+       For an owner who wants the business to depend on them less, and to be worth more to someone else. Same idea:
+       the check-up measures where the business still runs through you, and the review decides what, if anything,
+       is worth changing.
+      </p>
+     </div>
+     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+      {freedomTrack.map((offer, index) => (
+       <OfferCard key={offer.id} offer={offer} index={index} />
+      ))}
+     </div>
+    </div>
+   </section>
+
+   {/* How the price list works */}
+   <section className="pb-16 bg-page">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div className="rounded-2xl border border-accent/20 bg-surface p-8">
+      <h2 className="text-xl font-bold text-ink mb-3">How to read this page</h2>
+      <ul className="space-y-3">
+       {[
+        'Nothing here is bought from this page. The check-up is free, and it ends with one recommendation, not a choice of ten.',
+        'One rung fires per business. The ladder is a sequence: the recovery comes first, the monthly system keeps it working.',
+        'A business that scores healthy is told there is nothing to buy. That answer is available, and it is given.',
+        'Monthly figures run month to month. The Sprint and the Accelerator are fixed-price engagements with a start and an end.',
+       ].map((line, i) => (
+        <li key={i} className="flex items-start gap-3">
+         <CheckCircle className="h-4 w-4 text-accent flex-shrink-0 mt-0.5" />
+         <span className="text-ink-soft text-sm">{line}</span>
+        </li>
+       ))}
+      </ul>
      </div>
     </div>
    </section>
@@ -217,7 +205,7 @@ const Services: React.FC = () => {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
      <div className="text-center mb-12">
       <h2 className="text-3xl font-bold text-ink mb-4">Calculate Your ROI</h2>
-      <p className="text-xl text-ink-soft">See how much the After-Hours Call Coverage earns back each month</p>
+      <p className="text-xl text-ink-soft">See what unanswered calls cost you each month</p>
      </div>
      <div className="bg-surface border border-accent/30 p-8 rounded-2xl">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
@@ -274,12 +262,15 @@ const Services: React.FC = () => {
 
       <div className="text-center">
        <div className="text-4xl font-bold text-accent mb-2">${(monthlyLost * 12).toLocaleString()}/yr</div>
-       <p className="text-ink-soft mb-6">That's how much profit is hiding in your business right now</p>
+       <p className="text-ink-soft mb-2">That is what unanswered calls could be costing you</p>
+       <p className="text-ink-soft text-xs mb-6">
+        A calculator, not a measurement. Your own numbers replace it inside the check-up.
+       </p>
        <Link
-        to="/book-demo"
+        to="/hidden-profit"
         className="inline-flex items-center gap-2 bg-accent text-page px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-all duration-200 shadow-lg"
        >
-        Book a Demo <ArrowRight className="h-5 w-5" />
+        Check for Hidden Profits <ArrowRight className="h-5 w-5" />
        </Link>
       </div>
      </div>
@@ -290,7 +281,7 @@ const Services: React.FC = () => {
    <section className="cta-band py-20">
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
      <h2 className="text-3xl font-bold text-ink mb-4">Not sure where to start?</h2>
-     <p className="text-xl text-ink/80 mb-8">Take the free 2-minute Hidden Profit Scorecard. No credit card, no sales call required.</p>
+     <p className="text-xl text-ink/80 mb-8">The check-up is free, takes a few minutes, and ends with one recommendation you are free to disagree with.</p>
      <Link
       to="/hidden-profit"
       className="inline-flex items-center gap-2 bg-raise text-ink px-8 py-4 rounded-lg font-semibold text-lg hover:bg-accent hover:text-accent-ink transition-colors duration-200 shadow-lg"
