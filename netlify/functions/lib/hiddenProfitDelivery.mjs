@@ -2,6 +2,8 @@
 //
 // It lives here so the submit function and the background delivery function act
 // on exactly the same code: same store, same ledger fields, same timeout semantics.
+import { createHmac, timingSafeEqual } from 'node:crypto';
+
 const RESULT_STORE_NAME = 'hidden-profit-results';
 export const DELIVERY_TIMEOUT_MS = 120_000;
 
@@ -76,4 +78,20 @@ export async function deliverToCrm(payload, { webhookUrl, webhookToken, timeoutM
     leadCreated: receipt?.lead_created === true,
   });
   return receipt;
+}
+
+// The dispatch carries its own proof. Reading the blob store inside a background
+// invocation turned out to be unreliable, so the job is authenticated instead of
+// looked up: sign the exact serialized payload with a secret both functions hold.
+export function signJob(payloadJson, secret) {
+  return createHmac('sha256', secret).update(payloadJson).digest('hex');
+}
+
+export function verifyJobSignature(payloadJson, signature, secret) {
+  if (!secret || !payloadJson || !signature) return false;
+  const expected = signJob(payloadJson, secret);
+  const a = Buffer.from(expected, 'utf8');
+  const b = Buffer.from(String(signature), 'utf8');
+  if (a.length !== b.length) return false;
+  return timingSafeEqual(a, b);
 }

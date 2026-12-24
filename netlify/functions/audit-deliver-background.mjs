@@ -4,19 +4,32 @@
 // Guard: the job must name a submission this site actually stored, and one that has
 // not already been delivered. That makes a replayed call a no-op and means a forged
 // body cannot create a lead.
-import { deliverToCrm, isAlreadyDelivered, recordExists } from './lib/hiddenProfitDelivery.mjs';
+import { deliverToCrm, isAlreadyDelivered, verifyJobSignature } from './lib/hiddenProfitDelivery.mjs';
 
 async function run(job) {
-  const payload = job?.payload || null;
-  const submissionId = payload?.submission_id || job?.submissionId || '';
+  const payloadJson = typeof job?.payloadJson === 'string' ? job.payloadJson : '';
+  if (!payloadJson) {
+    console.error('Hidden Profit delivery job rejected', { reason: 'missing_payload' });
+    return { statusCode: 400, body: 'missing payload' };
+  }
+  const secret = process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_TOKEN || '';
+  if (!verifyJobSignature(payloadJson, job?.sig, secret)) {
+    console.error('Hidden Profit delivery job rejected', { reason: 'bad_signature' });
+    return { statusCode: 401, body: 'bad signature' };
+  }
+  let payload;
+  try {
+    payload = JSON.parse(payloadJson);
+  } catch {
+    return { statusCode: 400, body: 'invalid payload' };
+  }
+  const submissionId = payload?.submission_id || '';
   if (!submissionId) {
     console.error('Hidden Profit delivery job rejected', { reason: 'missing_submission_id' });
     return { statusCode: 400, body: 'missing submission id' };
   }
-  if (!(await recordExists(submissionId))) {
-    console.error('Hidden Profit delivery job rejected', { reason: 'unknown_submission', submissionId });
-    return { statusCode: 404, body: 'unknown submission' };
-  }
+  // Best effort only. A ledger that cannot be read must not stop a prospect's
+  // record reaching the CRM; it only prevents an obvious repeat.
   if (await isAlreadyDelivered(submissionId)) {
     console.log('Hidden Profit delivery skipped', { reason: 'already_delivered', submissionId });
     return { statusCode: 200, body: 'already delivered' };

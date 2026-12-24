@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
+import { signJob } from './lib/hiddenProfitDelivery.mjs';
 
 const SUBMISSION_VERSION = 'hidden-profit-v1';
 const GOAL_SUBMISSION_VERSION = 'hidden-profit-v2';
@@ -441,11 +442,16 @@ export async function handler(event, options = {}) {
 }
 
 async function dispatchToBackground(jobPayload) {
+  const secret = process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_TOKEN || '';
+  // Without a secret there is no way for the receiver to tell a real job from a
+  // forged one, so we fall back to delivering inside the request instead.
+  if (!secret) throw new Error('dispatch_secret_missing');
   const base = (process.env.URL || 'https://lillianmgmt.com').replace(/\/$/, '');
+  const payloadJson = JSON.stringify(jobPayload);
   const response = await fetch(`${base}/.netlify/functions/audit-deliver-background`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ payload: jobPayload }),
+    body: JSON.stringify({ payloadJson, sig: signJob(payloadJson, secret) }),
     // A background function acknowledges immediately; this timeout only covers that ack.
     signal: AbortSignal.timeout(8_000),
   });

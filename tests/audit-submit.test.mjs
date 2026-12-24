@@ -309,14 +309,26 @@ test('an empty recommendation ships as "none", never as a blank the CRM prints r
   assert.equal(dispatched[0].pd2_primary_weakness, 'unknown');
 });
 
-test('the background function refuses a submission it never stored', async () => {
+test('the background function refuses an unsigned or forged job', async () => {
   const { handler: background } = await import('../netlify/functions/audit-deliver-background.mjs?test=1');
-  const response = await background({ body: JSON.stringify({ payload: { submission_id: 'not-a-real-submission' } }) });
-  // In tests there is no Netlify blob store, so the record cannot be found.
-  assert.equal(response.statusCode, 404);
+  const payloadJson = JSON.stringify({ submission_id: 'forged-submission' });
+  const response = await background({ body: JSON.stringify({ payloadJson, sig: 'not-the-right-signature' }) });
+  assert.equal(response.statusCode, 401);
 });
 
-test('the background function refuses a job with no submission id', async () => {
+test('the background function accepts a correctly signed job', async () => {
+  const { handler: background } = await import('../netlify/functions/audit-deliver-background.mjs?test=1');
+  const { signJob } = await import('../netlify/functions/lib/hiddenProfitDelivery.mjs?test=1');
+  const calls = mockFetch(202, '{"runId":"run-signed"}');
+  const payloadJson = JSON.stringify({ submission_id: 'signed-submission', email: 'qa@example.com' });
+  const response = await background({
+    body: JSON.stringify({ payloadJson, sig: signJob(payloadJson, process.env.ZUOPS_HIDDEN_PROFIT_WEBHOOK_TOKEN) }),
+  });
+  assert.equal(response.statusCode, 200);
+  assert.equal(calls.length, 1, 'a signed job must reach the CRM');
+});
+
+test('the background function refuses a job with no payload', async () => {
   const { handler: background } = await import('../netlify/functions/audit-deliver-background.mjs?test=1');
   const response = await background({ body: JSON.stringify({ payload: {} }) });
   assert.equal(response.statusCode, 400);
