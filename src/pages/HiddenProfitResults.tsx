@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { offerName } from '../config/offers';
 import { Link, Navigate } from 'react-router-dom';
 import { calculateDollarEstimates } from '../lib/scoreUtils';
 import { calculateQualification } from '../lib/qualificationUtils';
@@ -94,7 +95,7 @@ export default function HiddenProfitResults(): React.ReactElement {
         })}
       </div>
       {payload.recommendedPackage ? (
-        <p className="mt-3 text-sm text-ink-soft">Package that fits these numbers: <strong className="text-ink">{({ magnet: 'Local Market Magnet', insurance: 'Opportunity Insurance', engine: 'Hidden Revenue Engine', dominator: 'Local Market Dominator' } as Record<string, string>)[payload.recommendedPackage] || payload.recommendedPackage}</strong>. Confirmed together on the review call before anything is proposed.</p>
+        <p className="mt-3 text-sm text-ink-soft">Package that fits these numbers: <strong className="text-ink">{offerName(payload.recommendedPackage)}</strong>. Confirmed together on the review call before anything is proposed.</p>
       ) : null}
     </div>
   );

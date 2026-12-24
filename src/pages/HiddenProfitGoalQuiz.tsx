@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { calculateGoalScore } from '../lib/goalAssessmentScoring';
 import { derivePd2Scores } from '../lib/pd2Derived';
 import { recommendPackage } from '../lib/profitDetectiveRecommender';
+import { databaseEvidenceFromAnswer } from '../lib/offerRouting';
 import { calculateHiddenProfitEstimateV2, primaryLeverRange, missionForLever } from '../lib/hiddenProfitModelV2';
 import { questionsFor, goalFromAnswer, capacityConfirmedFromAnswer } from '../lib/assessmentQuestions';
 import { calculateQualification } from '../lib/qualificationUtils';
@@ -93,10 +94,31 @@ export default function HiddenProfitGoalQuiz(): React.ReactElement {
       // validCount, and capacity is NOT confirmed here: the live quiz never asks
       // about capacity, so the Dominator rule cannot fire on an unvalidated
       // assumption. Capacity is confirmed on the review call instead.
-      const pd2Recommendation = pd2 ? recommendPackage(
-        { version: 'pd2-derived', categories: pd2.categories as never, overall: pd2.overall, completeness: pd2.completeness, primaryWeakness: pd2.primaryWeakness, ranked: [] },
-        { annualRevenue: answers.annualRevenue, databaseSize: answers.pastCustomerOutreach === 'No usable customer list' ? 'No list' : (answers.pastCustomerOutreach === 'Regular campaigns' ? '1,000-5,000' : '200-1,000'), capacityConfirmed: capacityConfirmedFromAnswer(answers.capacityNextMonth) },
-      ) : null;
+      // Routing follows the ratified ladder (§5, C27) on BOTH branches. The old
+      // call invented a database band from the outreach answer and skipped the
+      // freedom branch entirely; the band now comes from evidence the answer
+      // actually contains, and an unknown database stays unknown.
+      const pd2Recommendation = recommendPackage(
+        {
+          version: 'pd2-derived',
+          categories: (pd2?.categories ?? {
+            acquisition: { score: null, band: '' },
+            conversion: { score: null, band: '' },
+            monetization: { score: null, band: '' },
+          }) as never,
+          overall: pd2?.overall ?? 0,
+          completeness: pd2?.completeness ?? 'provisional',
+          primaryWeakness: pd2?.primaryWeakness ?? 'acquisition',
+          ranked: [],
+        },
+        {
+          goal: goal ?? 'recover_hidden_profits',
+          freedomScore: goal === 'business_freedom' ? result.score : null,
+          annualRevenue: answers.annualRevenue,
+          capacityConfirmed: capacityConfirmedFromAnswer(answers.capacityNextMonth),
+          databaseEvidence: databaseEvidenceFromAnswer(answers.pastCustomerOutreach),
+        },
+      );
       // The mission follows the modeled dollars: the lever carrying the most
       // recoverable profit names the next move. Falls back to the score's
       // authored mission when nothing could be modeled.

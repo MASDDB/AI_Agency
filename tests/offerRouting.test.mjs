@@ -1,0 +1,157 @@
+// ── §5 routing table, one test per rule (C27, ratified 2026-12-24) ──────────
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { routeOffer, revenueFloor, databaseEvidenceFromAnswer } from '../src/lib/offerRouting.ts';
+
+const cats = (a, c, m) => ({ acquisition: a, conversion: c, monetization: m });
+const recovery = (over = {}) => ({
+  goal: 'recover_hidden_profits',
+  categories: cats(70, 70, 70),
+  completeness: 'complete',
+  annualRevenue: '$1M–$3M',
+  capacityConfirmed: false,
+  databaseEvidence: 'unknown',
+  ...over,
+});
+
+test('rule 1: every category 80+ sells nothing', () => {
+  const r = routeOffer(recovery({ categories: cats(85, 90, 82) }));
+  assert.equal(r.rule, 1);
+  assert.equal(r.offer, 'no_offer');
+  assert.equal(r.nextAction, 'educational_nurture');
+});
+
+test('rule 2: an incomplete score is reviewed, never routed', () => {
+  const r = routeOffer(recovery({ categories: cats(30, null, 30) }));
+  assert.equal(r.rule, 2);
+  assert.equal(r.offer, 'no_offer');
+  assert.equal(r.nextAction, 'manual_review');
+  assert.ok(r.dataGaps.includes('conversion answers'));
+});
+
+test('rule 3: two lows at $3M+ with capacity gets the Dominator', () => {
+  const r = routeOffer(recovery({ categories: cats(40, 40, 70), annualRevenue: '$5M–$10M', capacityConfirmed: true }));
+  assert.equal(r.rule, 3);
+  assert.equal(r.offer, 'dominator');
+});
+
+test('rule 3 needs capacity: without it the same profile falls through to rule 5', () => {
+  const r = routeOffer(recovery({ categories: cats(40, 40, 70), annualRevenue: '$5M–$10M', capacityConfirmed: false }));
+  // Rule 4 is bounded below $3M, so a $5M business without capacity is routed by
+  // the conversion rule instead — the ladder builds first, then sells maintenance.
+  assert.equal(r.rule, 5);
+  assert.equal(r.offer, 'sprint');
+});
+
+test('rule 4: two lows below $3M builds first — this is the proof profile', () => {
+  const r = routeOffer(recovery({ categories: cats(33, 40, 33), annualRevenue: '$1M–$3M' }));
+  assert.equal(r.rule, 4);
+  assert.equal(r.offer, 'sprint');
+  assert.equal(r.priceLabel, '$3,500 · two weeks');
+});
+
+test('rule 5: conversion alone under 60 on $1M+ still routes to the build', () => {
+  const r = routeOffer(recovery({ categories: cats(90, 40, 90), annualRevenue: '$1M–$3M' }));
+  assert.equal(r.rule, 5);
+  assert.equal(r.offer, 'sprint');
+  assert.equal(r.followOn, 'insurance');
+});
+
+test('rule 6: conversion under 60 below $1M sells capture, not a rebuild', () => {
+  const r = routeOffer(recovery({ categories: cats(90, 40, 90), annualRevenue: '$500k–$1M' }));
+  assert.equal(r.rule, 6);
+  assert.equal(r.offer, 'insurance');
+});
+
+test('rule 7: a list worked at volume is tested before a retainer', () => {
+  const r = routeOffer(recovery({ categories: cats(90, 90, 40), databaseEvidence: 'at_least_500' }));
+  assert.equal(r.rule, 7);
+  assert.equal(r.offer, 'reactivation_test');
+  assert.equal(r.followOn, 'engine');
+});
+
+test('rule 8: no usable list means no outreach is sold', () => {
+  const r = routeOffer(recovery({ categories: cats(90, 90, 40), databaseEvidence: 'none' }));
+  assert.equal(r.rule, 8);
+  assert.equal(r.offer, 'no_offer');
+  assert.equal(r.nextAction, 'educational_nurture');
+});
+
+test('rule 8 is not assumed: an unknown database records the gap instead', () => {
+  const r = routeOffer(recovery({ categories: cats(90, 90, 40), databaseEvidence: 'unknown' }));
+  assert.equal(r.rule, 0);
+  assert.ok(r.dataGaps.includes('database size'));
+});
+
+test('rule 9: acquisition alone gets the Magnet', () => {
+  const r = routeOffer(recovery({ categories: cats(40, 90, 90) }));
+  assert.equal(r.rule, 9);
+  assert.equal(r.offer, 'magnet');
+  assert.equal(r.priceLabel, '$497/mo');
+});
+
+test('rule 10: enough open estimates with a big ticket earns a commission', () => {
+  const r = routeOffer(recovery({ categories: cats(70, 70, 70), openEstimates: 60, avgTicket: 5000 }));
+  assert.equal(r.rule, 10);
+  assert.equal(r.offer, 'unsold_estimates');
+  assert.equal(r.priceLabel, '15% of collected · 90-day window');
+});
+
+test('rule 10 does not fire on a small ticket', () => {
+  const r = routeOffer(recovery({ categories: cats(70, 70, 70), openEstimates: 60, avgTicket: 900 }));
+  assert.notEqual(r.rule, 10);
+  assert.equal(r.offer, 'no_offer');
+});
+
+test('rule 11: a freedom score under 45 gets the Accelerator', () => {
+  const r = routeOffer({ goal: 'business_freedom', freedomScore: 38, categories: cats(0, 0, 0) });
+  assert.equal(r.rule, 11);
+  assert.equal(r.offer, 'legacy_accelerator');
+  assert.equal(r.priceLabel, '$7,500 · 90 days');
+});
+
+test('rule 12: the 45-64 band builds first and names the partnership next', () => {
+  const r = routeOffer({ goal: 'business_freedom', freedomScore: 55, categories: cats(0, 0, 0) });
+  assert.equal(r.rule, 12);
+  assert.equal(r.offer, 'legacy_accelerator');
+  assert.equal(r.followOn, 'legacy_growth');
+});
+
+test('rule 13: healthy freedom with an exit inside three years gets the partnership', () => {
+  const r = routeOffer({ goal: 'business_freedom', freedomScore: 72, exitTimelineYears: 2, categories: cats(0, 0, 0) });
+  assert.equal(r.rule, 13);
+  assert.equal(r.offer, 'legacy_growth');
+  assert.equal(r.priceLabel, '$2,500/mo');
+});
+
+test('freedom without an exit timeline is not sold a partnership', () => {
+  const r = routeOffer({ goal: 'business_freedom', freedomScore: 72, categories: cats(0, 0, 0) });
+  assert.equal(r.offer, 'no_offer');
+  assert.ok(r.dataGaps.includes('exit timeline'));
+});
+
+test('an unknown revenue band cannot answer a revenue-gated rule', () => {
+  const r = routeOffer(recovery({ categories: cats(40, 40, 33), annualRevenue: 'About two million' }));
+  assert.equal(r.offer, 'no_offer');
+  assert.ok(r.dataGaps.includes('annual revenue band'));
+});
+
+test('revenue bands parse to their floor', () => {
+  assert.equal(revenueFloor('$3M–$5M'), 3000000);
+  assert.equal(revenueFloor('Under $500k'), 0);
+  assert.equal(revenueFloor('$10M+'), 10000000);
+  assert.equal(revenueFloor('nonsense'), null);
+});
+
+test('database evidence comes from the answer, not from an invented count', () => {
+  assert.equal(databaseEvidenceFromAnswer('No usable customer list'), 'none');
+  assert.equal(databaseEvidenceFromAnswer('Regular campaigns'), 'at_least_500');
+  assert.equal(databaseEvidenceFromAnswer('Manual outreach'), 'unknown');
+  assert.equal(databaseEvidenceFromAnswer(undefined), 'unknown');
+});
+
+test('A2P: no offer name or price label contains the word "lead"', async () => {
+  const { OFFERS } = await import('../src/lib/offerRouting.ts');
+  const offenders = OFFERS.filter((o) => /\blead\b/i.test(o.name) || /\blead\b/i.test(o.priceLabel));
+  assert.deepEqual(offenders.map((o) => o.id), []);
+});

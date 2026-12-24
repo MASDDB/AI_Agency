@@ -59,6 +59,14 @@ export const PACKAGE_MISSIONS: Record<string, string> = {
   insurance: 'Missed calls, follow-up and booking',
   engine: 'Past-customer reactivation',
   dominator: 'Conversion first, then reactivation',
+  // Ratified ladder rows that are not monthly packages (C27). The mission names
+  // the same work the offer sells, so the report cannot contradict the price.
+  sprint: 'Missed-call and response recovery',
+  reactivation_test: 'Past-customer reactivation',
+  unsold_estimates: 'Unsold estimate follow-up',
+  legacy_readiness: 'Business freedom baseline',
+  legacy_accelerator: 'Owner independence and clean records',
+  legacy_growth: 'Transferable value, maintained',
 };
 
 export function missionForPackage(packageId: string | null | undefined, fallback: string): string {

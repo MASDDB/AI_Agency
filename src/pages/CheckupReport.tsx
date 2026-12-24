@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { offerName } from '../config/offers';
 import { Link, useParams } from 'react-router-dom';
 import { appendUtmToUrl } from '../lib/utmUtils';
 import { calculateGoalScore, type AssessmentGoal } from '../lib/goalAssessmentScoring';
@@ -7,12 +8,6 @@ import { calculateHiddenProfitEstimateV2, primaryLeverRange, missionForLever, wi
 const RECOVERY_BOOKING_URL = 'https://usezu.com/c/hidden-profit-recovery-review-30-min';
 const FREEDOM_BOOKING_URL = 'https://usezu.com/c/business-freedom-review-30-min';
 
-const PACKAGE_NAMES: Record<string, string> = {
-  magnet: 'Local Market Magnet',
-  insurance: 'Opportunity Insurance',
-  engine: 'Hidden Revenue Engine',
-  dominator: 'Local Market Dominator',
-};
 const REPORT_CATEGORY_LABELS: Record<string, string> = {
   acquisition: 'getting found',
   conversion: 'getting booked',
@@ -288,7 +283,7 @@ export default function CheckupReport(): React.ReactElement {
             {report.recommendedPackage ? (
               <p className="mt-4 text-sm text-ink-soft">
                 Based on these numbers, the growth package that fits is{' '}
-                <span className="font-semibold text-ink">{(PACKAGE_NAMES as Record<string, string>)[report.recommendedPackage] || report.recommendedPackage}</span>. We
+                <span className="font-semibold text-ink">{offerName(report.recommendedPackage)}</span>. We
                 will confirm it together on the review call before anything is proposed.
               </p>
             ) : null}

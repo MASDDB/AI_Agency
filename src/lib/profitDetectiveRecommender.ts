@@ -1,174 +1,107 @@
-// ── Package recommendation engine (deterministic, sales-critical) ───────────
-// Directive 2026-12-03 §12. Recommends exactly one primary package from the
-// scoring engine's category scores plus economic qualification. Stores
-// rationale, confidence, eligibility and next action. The package with the
-// strongest credible net benefit wins; suitability beats revenue.
+// ── Offer recommendation — thin wrapper over the ratified routing table ─────
+// Directive 2026-12-03 §12 asked for one deterministic primary offer with a
+// rationale. The ladder ratified 2026-12-24 (C27) replaced "pick the weakest
+// category" with §5's ordered rules, because the weakest-category engine
+// recommended a $497/mo maintenance package to a business the ladder routes to
+// the $3,500 build. Selection lives in offerRouting.ts; this file keeps the
+// shape the pages, the payload and the CRM already speak.
 
-import type { PackageId } from '../config/packages';
 import type { Category, ProfitDetectiveResult } from './profitDetectiveScoring';
+import type { OfferId } from '../config/offers';
+import {
+  routeOffer,
+  type DatabaseEvidence,
+  type OfferRoute,
+  ROUTING_VERSION,
+} from './offerRouting.ts';
 
-export const RECOMMENDATION_VERSION = 'pd2-recommendation-v2';
+export const RECOMMENDATION_VERSION = 'pd2-recommendation-v3';
 
 export interface Qualification {
+  goal?: 'recover_hidden_profits' | 'business_freedom';
+  freedomScore?: number | null;
   annualRevenue?: string;
   avgJobValue?: string;
-  databaseSize?: string;       // used for eligibility gating only, not health
+  databaseSize?: string;        // legacy field: see databaseEvidenceFromLegacySize
   monthlyCallVolume?: string;
-  marketingBudgetAck?: boolean; // owner-acknowledged budget suitability
-  capacityConfirmed?: boolean;  // can handle additional customers
+  marketingBudgetAck?: boolean;
+  capacityConfirmed?: boolean;
+  databaseEvidence?: DatabaseEvidence;   // preferred: what the answers actually said
+  openEstimates?: number | null;
+  avgTicket?: number | null;
+  freedomScore?: number | null;
+  exitTimelineYears?: number | null;
 }
 
 export interface Recommendation {
   version: string;
-  primary: PackageId | null;
+  primary: OfferId | null;              // null only when the route is "no offer"
+  followOn: OfferId | null;
+  rule: number;
+  name: string;
+  priceLabel: string;
   rationale: string;
   confidence: 'high' | 'medium' | 'low';
   eligibility: 'eligible' | 'gated' | 'insufficient_info';
-  alternativeForInternalReview: PackageId | null;
+  alternativeForInternalReview: OfferId | null;
   missingInformation: string[];
   nextAction: 'book_strategy_session' | 'manual_review' | 'educational_nurture' | 'no_offer';
+  dataGaps: string[];
+  route: OfferRoute;
 }
 
-interface PackageRule {
-  id: PackageId;
-  fits: (r: ProfitDetectiveResult, q: Qualification) => boolean;
-  describe: string;
+// The legacy field carried bands the live quiz never asked. Kept so older
+// callers still work, mapped conservatively: only a band clearly at or above
+// 500 records counts as evidence, and anything ambiguous stays unknown.
+export function databaseEvidenceFromLegacySize(size: string | undefined): DatabaseEvidence {
+  if (!size) return 'unknown';
+  if (size === 'No list' || size === 'Under 200' || size === 'None') return 'none';
+  if (size.includes('1,000') || size.includes('5,000') || size.includes('+')) return 'at_least_500';
+  return 'unknown';
 }
 
-const LOW_THRESHOLD = 60;
-
-// Dominator requires >=2 categories below 60 AND monetization eligibility is
-// NOT required (it includes the engine), but budget/capacity is.
-const canCarryDominator = (q: Qualification): boolean =>
-  q.capacityConfirmed === true && q.annualRevenue !== undefined &&
-  ['$3M–$5M', '$5M–$10M', '$10M+'].includes(q.annualRevenue);
-
-const rules: PackageRule[] = [
-  {
-    id: 'dominator',
-    fits: (r, q) => {
-      const lows = (['acquisition', 'conversion', 'monetization'] as Category[])
-        .filter((c) => (r.categories[c].score ?? 100) < LOW_THRESHOLD).length;
-      return lows >= 2 && canCarryDominator(q);
-    },
-    describe: 'at least two categories scored below 60 and the business has the revenue and capacity to carry a combined program',
-  },
-  {
-    id: 'insurance',
-    fits: (r) => (r.categories.conversion.score ?? 101) < LOW_THRESHOLD,
-    describe: 'customer conversion is the primary actionable weakness',
-  },
-  {
-    id: 'magnet',
-    fits: (r) => (r.categories.acquisition.score ?? 101) < LOW_THRESHOLD,
-    describe: 'customer acquisition is the primary actionable weakness',
-  },
-  {
-    id: 'engine',
-    fits: (r, q) => {
-      const score = r.categories.monetization.score;
-      const hasDatabase = q.databaseSize !== undefined && q.databaseSize !== 'No list' && q.databaseSize !== 'Under 200';
-      return (score ?? 101) < LOW_THRESHOLD && hasDatabase;
-    },
-    describe: 'monetization is the primary weakness AND the database has enough eligible contacts to make reactivation economic',
-  },
-];
+const scoreOf = (categories: ProfitDetectiveResult['categories'], c: Category): number | null =>
+  categories[c]?.score ?? null;
 
 export function recommendPackage(r: ProfitDetectiveResult, q: Qualification): Recommendation {
-  const missing: string[] = [];
-  if (r.categories.conversion.score === null) missing.push('conversion answers');
-  if (r.categories.acquisition.score === null) missing.push('acquisition answers');
-  if (r.categories.monetization.score === null) missing.push('monetization answers');
-  if (q.annualRevenue === undefined) missing.push('annual revenue');
+  const route = routeOffer({
+    goal: q.goal ?? 'recover_hidden_profits',
+    freedomScore: q.freedomScore ?? null,
+    categories: {
+      acquisition: scoreOf(r.categories, 'acquisition'),
+      conversion: scoreOf(r.categories, 'conversion'),
+      monetization: scoreOf(r.categories, 'monetization'),
+    },
+    completeness: r.completeness,
+    annualRevenue: q.annualRevenue,
+    capacityConfirmed: q.capacityConfirmed,
+    databaseEvidence: q.databaseEvidence ?? databaseEvidenceFromLegacySize(q.databaseSize),
+    openEstimates: q.openEstimates ?? null,
+    avgTicket: q.avgTicket ?? null,
+  });
 
-  const allHealthy = (['acquisition', 'conversion', 'monetization'] as Category[])
-    .every((c) => (r.categories[c].score ?? 0) >= 80);
-
-  // All systems healthy: do not force a sale (directive exception).
-  if (allHealthy) {
-    return {
-      version: RECOMMENDATION_VERSION,
-      primary: null,
-      rationale: 'All three diagnostic categories score healthy (80+). No package recommended at this time.',
-      confidence: 'high',
-      eligibility: 'eligible',
-      alternativeForInternalReview: null,
-      missingInformation: [],
-      nextAction: 'educational_nurture',
-    };
-  }
-
-  // Insufficient data: provisional → manual review, never fabricated precision.
-  if (r.completeness === 'provisional' || r.categories.conversion.score === null || r.categories.acquisition.score === null) {
-    return {
-      version: RECOMMENDATION_VERSION,
-      primary: null,
-      rationale: 'Insufficient valid answers to score at least one category. Provisional assessment — route for manual review rather than generate a misleading recommendation.',
-      confidence: 'low',
-      eligibility: 'insufficient_info',
-      alternativeForInternalReview: null,
-      missingInformation: missing,
-      nextAction: 'manual_review',
-    };
-  }
-
-  // Eligibility gate: monetization weakness but no usable database → do not
-  // recommend outreach that cannot legally/economically run.
-  const monetizationWeak = (r.categories.monetization.score ?? 100) < LOW_THRESHOLD;
-  const databaseUsable = q.databaseSize !== undefined && q.databaseSize !== 'No list' && q.databaseSize !== 'Under 200';
-  const conversionOk = (r.categories.conversion.score ?? 100) >= LOW_THRESHOLD;
-  const acquisitionOk = (r.categories.acquisition.score ?? 100) >= LOW_THRESHOLD;
-  if (monetizationWeak && !databaseUsable && conversionOk && acquisitionOk) {
-    return {
-      version: RECOMMENDATION_VERSION,
-      primary: null,
-      rationale: 'Monetization is weak but the database is too small or absent for a reactivation package to be economic. No unauthorized or non-viable outreach recommendation. Route to educational nurture.',
-      confidence: 'high',
-      eligibility: 'gated',
-      alternativeForInternalReview: 'insurance',
-      missingInformation: databaseUsable ? [] : ['usable database size'],
-      nextAction: 'educational_nurture',
-    };
-  }
-
-  // Rank applicable rules; within multiple matches prefer the one whose
-  // category is weakest (strongest credible net benefit).
-  const matches = rules.filter((rule) => rule.fits(r, q));
-  if (matches.length === 0) {
-    return {
-      version: RECOMMENDATION_VERSION,
-      primary: null,
-      rationale: 'Weaknesses present but none meets a package rule threshold with the information provided. Manual review.',
-      confidence: 'low',
-      eligibility: 'insufficient_info',
-      alternativeForInternalReview: null,
-      missingInformation: missing,
-      nextAction: 'manual_review',
-    };
-  }
-
-  const catOf: Record<PackageId, Category> = { magnet: 'acquisition', insurance: 'conversion', engine: 'monetization', dominator: 'acquisition' };
-  const best = matches.sort((a, b) => {
-    if (a.id === 'dominator' && b.id === 'dominator') return 0;
-    const sa = a.id === 'dominator' ? r.categories.acquisition.score ?? 0 : r.categories[catOf[a.id]].score ?? 0;
-    const sb = b.id === 'dominator' ? r.categories.acquisition.score ?? 0 : r.categories[catOf[b.id]].score ?? 0;
-    return sa - sb; // weaker category first
-  })[0];
-
-  const primaryWeakScore = r.categories[r.primaryWeakness ? r.primaryWeakness : catOf[best.id]].score;
-
-  // Alternative for internal review: the second applicable rule or the
-  // runner-up weakness package.
-  const alt = matches.find((m) => m.id !== best.id)?.id ?? null;
+  const noOffer = route.offer === 'no_offer';
+  const eligibility: Recommendation['eligibility'] =
+    route.rule === 2 ? 'insufficient_info' : route.rule === 8 || route.rule === 0 ? 'gated' : 'eligible';
+  const confidence: Recommendation['confidence'] =
+    route.rule === 0 || route.rule === 2 ? 'low' : route.offer === 'dominator' || route.offer === 'unsold_estimates' ? 'medium' : 'high';
 
   return {
     version: RECOMMENDATION_VERSION,
-    primary: best.id,
-    rationale: `${best.describe} (primary weakness: ${r.primaryWeakness ?? catOf[best.id]}, category score ${primaryWeakScore}).`,
-    confidence: best.id === 'dominator' ? 'medium' : 'high',
-    eligibility: 'eligible',
-    alternativeForInternalReview: alt,
-    missingInformation: missing,
-    nextAction: 'book_strategy_session',
+    primary: noOffer ? null : route.offer,
+    followOn: route.followOn,
+    rule: route.rule,
+    name: noOffer ? '' : route.name,
+    priceLabel: noOffer ? '' : route.priceLabel,
+    rationale: route.rationale,
+    confidence,
+    eligibility,
+    alternativeForInternalReview: noOffer ? null : route.followOn,
+    missingInformation: route.dataGaps,
+    nextAction: noOffer ? (route.nextAction === 'manual_review' ? 'manual_review' : 'educational_nurture') : 'book_strategy_session',
+    dataGaps: route.dataGaps,
+    route,
   };
 }
+
+export { ROUTING_VERSION };

@@ -32,7 +32,7 @@ test('TEST 1: weak visibility/reputation, healthy conversion → Local Market Ma
   assert.equal(rec.nextAction, 'book_strategy_session');
 });
 
-test('TEST 2: strong flow but missed calls and poor follow-up → Opportunity Insurance', () => {
+test('TEST 2: strong flow but missed calls and poor follow-up → Recovery Sprint (C27 rule 5)', () => {
   const r = scoreProfitDetective(merge({
     mapsVisibility: 'Always in the top 3', reviewVsCompetitors: 'More than any of them', reviewSystem: 'Yes, consistently', gbpFrequency: 'Weekly',
   }, conv, {
@@ -41,17 +41,24 @@ test('TEST 2: strong flow but missed calls and poor follow-up → Opportunity In
   assert.ok(r.categories.conversion.score < 60);
   assert.equal(r.primaryWeakness, 'conversion');
   const rec = recommendPackage(r, { annualRevenue: '$1M–$3M', databaseSize: '1,000–5,000', capacityConfirmed: true });
-  assert.equal(rec.primary, 'insurance');
+  // C27: conversion under 60 on $1M+ revenue routes to the build, not to the
+  // maintenance retainer. Insurance is the rung that follows the Sprint.
+  assert.equal(rec.primary, 'sprint');
+  assert.equal(rec.followOn, 'insurance');
+  assert.equal(rec.rule, 5);
 });
 
-test('TEST 3: large dormant database, poor reactivation → Hidden Revenue Engine', () => {
+test('TEST 3: large dormant database, poor reactivation → Reactivation Test (C27 rule 7)', () => {
   const r = scoreProfitDetective(merge({
     mapsVisibility: 'Always in the top 3', reviewVsCompetitors: 'More than any of them', reviewSystem: 'Yes, consistently', gbpFrequency: 'Weekly',
     missedCallsPercent: '< 10%', responseSpeed: 'Within a few minutes', followUpConsistency: 'A consistent follow-up sequence', estimateFollowUp: 'Managed follow-up sequence',
   }, money));
   assert.ok(r.categories.monetization.score < 60);
   const rec = recommendPackage(r, { annualRevenue: '$1M–$3M', databaseSize: '5,000+', capacityConfirmed: true });
-  assert.equal(rec.primary, 'engine');
+  // C27: a usable list is tested at 500 records before a retainer is sold.
+  assert.equal(rec.primary, 'reactivation_test');
+  assert.equal(rec.followOn, 'engine');
+  assert.equal(rec.rule, 7);
 });
 
 test('TEST 4: multiple leaks + adequate economics → Local Market Dominator', () => {
@@ -62,12 +69,14 @@ test('TEST 4: multiple leaks + adequate economics → Local Market Dominator', (
   assert.equal(rec.primary, 'dominator');
 });
 
-test('TEST 5: multiple weaknesses but no capacity → lower-cost package or manual review, never Dominator', () => {
+test('TEST 5: multiple weaknesses without capacity → never Dominator (C27 rule 4)', () => {
   const r = scoreProfitDetective(merge(acq, conv, money));
   const rec = recommendPackage(r, { annualRevenue: '$500k–$1M', databaseSize: '1,000–5,000', capacityConfirmed: false });
   assert.notEqual(rec.primary, 'dominator');
-  // without capacity, falls to the weakest single category package
-  assert.ok(rec.primary === 'insurance' || rec.primary === 'magnet' || rec.primary === null);
+  // C27: rule 3 is closed by the missing capacity, and rule 4 (two or more lows
+  // below $3M revenue) sends the business to the build rather than a retainer.
+  assert.equal(rec.primary, 'sprint');
+  assert.equal(rec.rule, 4);
 });
 
 test('TEST 6: healthy business → no package recommended (no forced sale)', () => {
